@@ -1,0 +1,66 @@
+AX09 two-source topology and priority test / idealized isolated converters and contacts
+* 0 is the isolated field RTN. Artificial common SPICE reference for the primary assembly for SPICE.
+* Loader R34's external star is modeled here only.
+Rref pr 0 1m
+Rstar hr pr 1m
+VHK hk hr PWL(0 0 2m 0 2.2m 12 115m 12 115.2m 3 133m 3 133.2m 12 180m 12 180.2m 0 190m 0 190.2m -12 220m -12)
+VMOT mot pr PWL(0 0 28m 0 28.2m 12 65m 12 65.2m 0 92m 0 92.2m 12 180m 12 180.2m 0 190m 0 190.2m -12 220m -12)
+VPRI pri pr PWL(0 0 1m 3.3 150m 3.3 150.1m 0 165m 0 165.1m 3.3 220m 3.3)
+VPERMIT req pr PWL(0 0 40m 0 40.1m 3.3 72m 3.3 72.1m 0 100m 0 100.1m 3.3 120m 3.3 120.1m 0 140m 0 140.1m 3.3 155m 3.3 155.1m 0 220m 0)
+D2 hk hp SS14
+D3 mot mp SS14
+.model SS14 D(Is=2u N=1.1 Rs=.08 Bv=40)
+RinH hp hr 210
+RinM mp pr 140
+* Regulated output assumption. Deliberate 3 V brownout deep below 9 V operating range.
+Bhk hi 0 V=12*(.5+.5*tanh((v(hp,hr)-9)/.12))
+Bmot mi 0 V=12*(.5+.5*tanh((v(mp,pr)-9)/.12))
+B3 bus 0 V=3.3*u(v(hi)-8.8)
+Biso1 cmd 0 V=v(bus)*u(v(pri,pr)-2.5)*u(v(req,pr)-2)
+Biso2 cmd2 0 V=v(bus)*u(v(pri,pr)-2.5)*u(v(req,pr)-2)
+Buvlog uvlog 0 V=u(v(hi)-8.55)*u(v(bus)-2.6)
+Slog hi log uvlog 0 pass
+.model pass sw(Ron=.15 Roff=1G Vt=.5 Vh=.1)
+Cpodlog log 0 4.7u
+Rpodlog log 0 150
+R20 log logok 68k
+R21 logok 0 27k
+M4 shared logok 0 0 NLOW L=1u W=1u
+M2 pgate cmd shared shared NLOW L=1u W=1u
+M3 local pgate mi mi PHIGH L=1u W=1u
+.model NLOW NMOS(Level=1 Vto=1.5 Kp=.14 Rd=.8 Rs=.5)
+.model PHIGH PMOS(Level=1 Vto=-2.5 Kp=.12 Rd=1 Rs=.5)
+R17 mi pgate 10k
+R18 local shut 27k
+R19 shut 0 10k
+Bshbias 0 shut I=10u*u(v(mi)-4.2)
+Befctl efctl 0 V=u(v(mi)-8.55)*u(v(shut)-.9)
+Sef mi fused efctl 0 pass
+Cfuse fused 0 1u
+Rweak fused 0 500k
+R5 cmd2 rg 100
+R6 rg 0 10k
+M1 clo rg shared shared NLOW L=1u W=1u
+Rcoil mi clo 960
+Dcoil clo mi fast
+.model fast D(Is=2n)
+* Checks settled electrical state. Physical operate/release time (and bounce) omitted.
+Brelay ctl 0 V=u(v(mi,clo)-9.0)
+Binv rel 0 V=1-v(ctl)
+Sno fused vm ctl 0 contact
+Snc dump vm rel 0 contact
+.model contact sw(Ron=.1 Roff=1G Vt=.5 Vh=.1)
+Rdump dump 0 22
+Cpodvm vm 0 22u
+Rpodvm vm 0 48
+Rleak shared 0 100Meg
+.options method=gear reltol=.003 abstol=1n vntol=5u trtol=5
+.tran 20u 215m
+.control
+run
+set wr_singlescale
+set wr_vecnames
+wrdata trace.dat v(hk,hr) v(mot,pr) v(pri,pr) v(req,pr) v(hi) v(mi) v(bus) v(log) v(shut) v(ctl) v(vm) v(dump) v(hp,hr) v(mp,pr)
+quit
+.endc
+.end

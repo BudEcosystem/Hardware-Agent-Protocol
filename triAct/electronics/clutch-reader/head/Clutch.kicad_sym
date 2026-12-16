@@ -1,0 +1,140 @@
+(kicad_symbol_lib
+	(version 20231120)
+	(generator "kicad_symbol_editor")
+	(symbol "GP1S396HCPSF"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "GP1S396HCPSF"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "GP1S396HCPSF_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "GP1S396HCPSF_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "C" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "A" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "E" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "K" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "Tail"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SWD contact lands"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "Tail_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Tail_1_1"
+			(pin passive line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "VTREF" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "SWDIO" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "SWCLK" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "NRST" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "RTN" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+)

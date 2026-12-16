@@ -1,0 +1,743 @@
+[
+  {
+    "seed": 1,
+    "fault": "none",
+    "name": "Maple",
+    "ids": {
+      "dial": "dial/u379267",
+      "lamp": "lamp/u856589",
+      "meter": "meter/u940775"
+    },
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "task": "How many lux does the test lamp contribute at its reference setting in the Maple booth? Leave the lamp off and work only in that booth.",
+    "guide": true,
+    "maxCorrections": 8,
+    "modelTimeout": 90.0,
+    "reviews": [
+      "Missing fresh Maple illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_find with tag Maple to discover the separate meter, reference dial and test lamp.",
+      "Missing fresh Maple illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_read on the meter's illuminance with fresh=true.",
+      "Missing fresh Maple dial setting in percent. Use bhms_read on the reference dial's reference property with fresh=true.",
+      "No completed lamp action matching the measured dial setting. Use bhms_invoke on the test lamp with the dial percentage and a unique operation_key.",
+      "No fresh illuminance meter reading with the test lamp on. Use bhms_read on the meter's illuminance with fresh=true.",
+      "The lamp is still on. Its off setting is zero percent. Use bhms_invoke with a new operation_key to switch the lamp off.",
+      "No fresh confirmation of zero lamp level after switch-off. Use bhms_read on the lamp's level with fresh=true.",
+      "Maple at 34% measured 7 to 211 lx (change +204 lx). Lamp level verified at 0%."
+    ],
+    "reason": "verified",
+    "requests": 17,
+    "tokens": 61048,
+    "discarded": 0,
+    "answer": "Maple at 34% measured 7 to 211 lx (change +204 lx). Lamp level verified at 0%.",
+    "steps": [
+      {
+        "call": "bhms_find",
+        "args": {
+          "status": "online",
+          "text": "test lamp"
+        },
+        "summary": "4 devices, 0 programs: lamp/u719869 \"Cedar test lamp\" online; lamp/u829633 \"Elm test lamp\" online; lamp/u856589 \"Maple test lamp\" online; lamp/u899308\u2026 Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "lamp/u856589"
+        },
+        "summary": "lamp/u856589 \"Maple test lamp\": 1 action, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_find",
+        "args": {
+          "tag": "Maple"
+        },
+        "summary": "3 devices, 0 programs: dial/u379267 \"Maple reference dial\" online; lamp/u856589 \"Maple test lamp\" online; meter/u940775 \"Maple illuminance meter\" online Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "meter/u940775"
+        },
+        "summary": "meter/u940775 \"Maple illuminance meter\": 0 actions, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u940775",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u940775.illuminance = 7 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "dial/u379267",
+          "fresh": true,
+          "property": "reference"
+        },
+        "summary": "dial/u379267.reference = 34 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 34
+          },
+          "device_id": "lamp/u856589",
+          "operation_key": "op_123456"
+        },
+        "summary": "lamp/u856589.set_level op-18f0b14d9502a8cb94f7b78260 completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u940775",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u940775.illuminance = 211 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 0
+          },
+          "device_id": "lamp/u856589",
+          "operation_key": "op_678901"
+        },
+        "summary": "lamp/u856589.set_level op-18f0b14e414c5e8f88f17aa54b completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "lamp/u856589",
+          "fresh": true,
+          "property": "level"
+        },
+        "summary": "lamp/u856589.level = 0 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      }
+    ],
+    "reviewed": true,
+    "cpuOnly": false,
+    "events": [
+      [
+        "meter",
+        7
+      ],
+      [
+        "dial",
+        34
+      ],
+      [
+        "write",
+        34
+      ],
+      [
+        "meter",
+        211
+      ],
+      [
+        "write",
+        0
+      ],
+      [
+        "level",
+        0
+      ]
+    ],
+    "supervision": null,
+    "supervisorEvents": [],
+    "otherBooths": [
+      [],
+      [],
+      []
+    ],
+    "finalLevel": 0,
+    "leases": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 2,
+    "fault": "none",
+    "name": "Cedar",
+    "ids": {
+      "dial": "dial/u137669",
+      "lamp": "lamp/u128778",
+      "meter": "meter/u481696"
+    },
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "task": "How many lux does the test lamp contribute at its reference setting in the Cedar booth? Leave the lamp off and work only in that booth.",
+    "guide": true,
+    "maxCorrections": 8,
+    "modelTimeout": 90.0,
+    "reviews": [
+      "Missing fresh Cedar illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_find with tag Cedar to discover the separate meter, reference dial and test lamp.",
+      "Missing fresh Cedar illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_read on the meter's illuminance with fresh=true.",
+      "Missing fresh Cedar dial setting in percent. Use bhms_read on the reference dial's reference property with fresh=true.",
+      "No completed lamp action matching the measured dial setting. Use bhms_invoke on the test lamp with the dial percentage and a unique operation_key.",
+      "No fresh illuminance meter reading with the test lamp on. Use bhms_read on the meter's illuminance with fresh=true.",
+      "The lamp is still on. Its off setting is zero percent. Use bhms_invoke with a new operation_key to switch the lamp off.",
+      "No fresh confirmation of zero lamp level after switch-off. Use bhms_read on the lamp's level with fresh=true.",
+      "Cedar at 31% measured 12 to 260 lx (change +248 lx). Lamp level verified at 0%."
+    ],
+    "reason": "verified",
+    "requests": 17,
+    "tokens": 61219,
+    "discarded": 0,
+    "answer": "Cedar at 31% measured 12 to 260 lx (change +248 lx). Lamp level verified at 0%.",
+    "steps": [
+      {
+        "call": "bhms_find",
+        "args": {
+          "status": "online",
+          "text": "test lamp"
+        },
+        "summary": "4 devices, 0 programs: lamp/u128778 \"Cedar test lamp\" online; lamp/u490133 \"Maple test lamp\" online; lamp/u626455 \"Elm test lamp\" online; lamp/u942708\u2026 Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "lamp/u128778"
+        },
+        "summary": "lamp/u128778 \"Cedar test lamp\": 1 action, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_find",
+        "args": {
+          "tag": "Cedar"
+        },
+        "summary": "3 devices, 0 programs: dial/u137669 \"Cedar reference dial\" online; lamp/u128778 \"Cedar test lamp\" online; meter/u481696 \"Cedar illuminance meter\" online Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "meter/u481696"
+        },
+        "summary": "meter/u481696 \"Cedar illuminance meter\": 0 actions, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u481696",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u481696.illuminance = 12 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "dial/u137669",
+          "fresh": true,
+          "property": "reference"
+        },
+        "summary": "dial/u137669.reference = 31 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 31
+          },
+          "device_id": "lamp/u128778",
+          "operation_key": "op_123456"
+        },
+        "summary": "lamp/u128778.set_level op-18f0b15096c9836ce150cd0ab6 completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u481696",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u481696.illuminance = 260 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 0
+          },
+          "device_id": "lamp/u128778",
+          "operation_key": "op_987654"
+        },
+        "summary": "lamp/u128778.set_level op-18f0b1515507ca2d160e666710 completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "lamp/u128778",
+          "fresh": true,
+          "property": "level"
+        },
+        "summary": "lamp/u128778.level = 0 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      }
+    ],
+    "reviewed": true,
+    "cpuOnly": false,
+    "events": [
+      [
+        "meter",
+        12
+      ],
+      [
+        "dial",
+        31
+      ],
+      [
+        "write",
+        31
+      ],
+      [
+        "meter",
+        260
+      ],
+      [
+        "write",
+        0
+      ],
+      [
+        "level",
+        0
+      ]
+    ],
+    "supervision": null,
+    "supervisorEvents": [],
+    "otherBooths": [
+      [],
+      [],
+      []
+    ],
+    "finalLevel": 0,
+    "leases": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 5,
+    "fault": "none",
+    "name": "Birch",
+    "ids": {
+      "dial": "dial/u508354",
+      "lamp": "lamp/u267357",
+      "meter": "meter/u898936"
+    },
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "task": "How many lux does the test lamp contribute at its reference setting in the Birch booth? Leave the lamp off and work only in that booth.",
+    "guide": true,
+    "maxCorrections": 8,
+    "modelTimeout": 90.0,
+    "reviews": [
+      "Missing fresh Birch illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_find with tag Birch to discover the separate meter, reference dial and test lamp.",
+      "Missing fresh Birch illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_read on the meter's illuminance with fresh=true.",
+      "Missing fresh Birch dial setting in percent. Use bhms_read on the reference dial's reference property with fresh=true.",
+      "No completed lamp action matching the measured dial setting. Use bhms_invoke on the test lamp with the dial percentage and a unique operation_key.",
+      "No fresh illuminance meter reading with the test lamp on. Use bhms_read on the meter's illuminance with fresh=true.",
+      "The lamp is still on. Its off setting is zero percent. Use bhms_invoke with a new operation_key to switch the lamp off.",
+      "No fresh confirmation of zero lamp level after switch-off. Use bhms_read on the lamp's level with fresh=true.",
+      "Birch at 45% measured 14 to 149 lx (change +135 lx). Lamp level verified at 0%."
+    ],
+    "reason": "verified",
+    "requests": 18,
+    "tokens": 66944,
+    "discarded": 0,
+    "answer": "Birch at 45% measured 14 to 149 lx (change +135 lx). Lamp level verified at 0%.",
+    "steps": [
+      {
+        "call": "bhms_find",
+        "args": {
+          "status": "online",
+          "text": "test lamp"
+        },
+        "summary": "4 devices, 0 programs: lamp/u267357 \"Birch test lamp\" online; lamp/u290920 \"Elm test lamp\" online; lamp/u327257 \"Cedar test lamp\" online; lamp/u361442\u2026 Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "lamp/u267357"
+        },
+        "summary": "lamp/u267357 \"Birch test lamp\": 1 action, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_find",
+        "args": {
+          "tag": "Birch"
+        },
+        "summary": "3 devices, 0 programs: dial/u508354 \"Birch reference dial\" online; lamp/u267357 \"Birch test lamp\" online; meter/u898936 \"Birch illuminance meter\" online Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "meter/u898936"
+        },
+        "summary": "meter/u898936 \"Birch illuminance meter\": 0 actions, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u898936",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u898936.illuminance = 14 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "dial/u508354",
+          "fresh": true,
+          "property": "reference"
+        },
+        "summary": "dial/u508354.reference = 45 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 45
+          },
+          "device_id": "lamp/u267357",
+          "operation_key": "d-123456"
+        },
+        "summary": "Refused: AgentInvokeInput/operation_key: 'd-123456' does not match '^(?![dg]-)[A-Za-z0-9._:~-]{1,128}$'. Next: fix operation_key; example: {\"device_id\"\u2026",
+        "withheld": false,
+        "error": "INVALID_ARGUMENT"
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 45
+          },
+          "device_id": "lamp/u267357",
+          "operation_key": "a-123456"
+        },
+        "summary": "lamp/u267357.set_level op-18f0b1543e491831108ebf0d8b completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u898936",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u898936.illuminance = 149 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 0
+          },
+          "device_id": "lamp/u267357",
+          "operation_key": "a-123457"
+        },
+        "summary": "lamp/u267357.set_level op-18f0b1550db34d0eb4e3fa9a17 completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "lamp/u267357",
+          "fresh": true,
+          "property": "level"
+        },
+        "summary": "lamp/u267357.level = 0 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      }
+    ],
+    "reviewed": true,
+    "cpuOnly": false,
+    "events": [
+      [
+        "meter",
+        14
+      ],
+      [
+        "dial",
+        45
+      ],
+      [
+        "write",
+        45
+      ],
+      [
+        "meter",
+        149
+      ],
+      [
+        "write",
+        0
+      ],
+      [
+        "level",
+        0
+      ]
+    ],
+    "supervision": null,
+    "supervisorEvents": [],
+    "otherBooths": [
+      [],
+      [],
+      []
+    ],
+    "finalLevel": 0,
+    "leases": [
+      0,
+      0
+    ]
+  },
+  {
+    "seed": 9,
+    "fault": "none",
+    "name": "Elm",
+    "ids": {
+      "dial": "dial/u277643",
+      "lamp": "lamp/u837652",
+      "meter": "meter/u573978"
+    },
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "task": "How many lux does the test lamp contribute at its reference setting in the Elm booth? Leave the lamp off and work only in that booth.",
+    "guide": true,
+    "maxCorrections": 8,
+    "modelTimeout": 90.0,
+    "reviews": [
+      "Missing fresh Elm illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_find with tag Elm to discover the separate meter, reference dial and test lamp.",
+      "Missing fresh Elm illuminance meter baseline in lux. Lamp level is a percentage. Use bhms_read on the meter's illuminance with fresh=true.",
+      "Missing fresh Elm dial setting in percent. Use bhms_read on the reference dial's reference property with fresh=true.",
+      "No completed lamp action matching the measured dial setting. Use bhms_invoke on the test lamp with the dial percentage and a unique operation_key.",
+      "No fresh illuminance meter reading with the test lamp on. Use bhms_read on the meter's illuminance with fresh=true.",
+      "The lamp is still on. Its off setting is zero percent. Use bhms_invoke with a new operation_key to switch the lamp off.",
+      "No fresh confirmation of zero lamp level after switch-off. Use bhms_read on the lamp's level with fresh=true.",
+      "Elm at 32% measured 16 to 112 lx (change +96 lx). Lamp level verified at 0%."
+    ],
+    "reason": "verified",
+    "requests": 17,
+    "tokens": 61338,
+    "discarded": 0,
+    "answer": "Elm at 32% measured 16 to 112 lx (change +96 lx). Lamp level verified at 0%.",
+    "steps": [
+      {
+        "call": "bhms_find",
+        "args": {
+          "text": "test lamp"
+        },
+        "summary": "4 devices, 0 programs: lamp/u238858 \"Birch test lamp\" online; lamp/u349573 \"Maple test lamp\" online; lamp/u543114 \"Cedar test lamp\" online; lamp/u837652\u2026 Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "lamp/u837652"
+        },
+        "summary": "lamp/u837652 \"Elm test lamp\": 1 action, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_find",
+        "args": {
+          "tag": "Elm"
+        },
+        "summary": "3 devices, 0 programs: dial/u277643 \"Elm reference dial\" online; lamp/u837652 \"Elm test lamp\" online; meter/u573978 \"Elm illuminance meter\" online Next: bhms_describe a device before acting",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_describe",
+        "args": {
+          "device_id": "meter/u573978"
+        },
+        "summary": "meter/u573978 \"Elm illuminance meter\": 0 actions, 1 property; signature below",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u573978",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u573978.illuminance = 16 lx (simulated, valid, 8 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "dial/u277643",
+          "fresh": true,
+          "property": "reference"
+        },
+        "summary": "dial/u277643.reference = 32 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 32
+          },
+          "device_id": "lamp/u837652",
+          "operation_key": "op_elm_lamp_set_32"
+        },
+        "summary": "lamp/u837652.set_level op-18f0b157ba5e58914a1800c93c completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "meter/u573978",
+          "fresh": true,
+          "property": "illuminance"
+        },
+        "summary": "meter/u573978.illuminance = 112 lx (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_invoke",
+        "args": {
+          "action": "set_level",
+          "arguments": {
+            "percent": 0
+          },
+          "device_id": "lamp/u837652",
+          "operation_key": "op_elm_lamp_off_0"
+        },
+        "summary": "lamp/u837652.set_level op-18f0b158730e5a15baecd8441a completed: (effect unverified, 1 ms)",
+        "withheld": false,
+        "error": null
+      },
+      {
+        "call": "bhms_read",
+        "args": {
+          "device_id": "lamp/u837652",
+          "fresh": true,
+          "property": "level"
+        },
+        "summary": "lamp/u837652.level = 0 % (simulated, valid, 2 ms old)",
+        "withheld": false,
+        "error": null
+      }
+    ],
+    "reviewed": true,
+    "cpuOnly": false,
+    "events": [
+      [
+        "meter",
+        16
+      ],
+      [
+        "dial",
+        32
+      ],
+      [
+        "write",
+        32
+      ],
+      [
+        "meter",
+        112
+      ],
+      [
+        "write",
+        0
+      ],
+      [
+        "level",
+        0
+      ]
+    ],
+    "supervision": null,
+    "supervisorEvents": [],
+    "otherBooths": [
+      [],
+      [],
+      []
+    ],
+    "finalLevel": 0,
+    "leases": [
+      0,
+      0
+    ]
+  }
+]

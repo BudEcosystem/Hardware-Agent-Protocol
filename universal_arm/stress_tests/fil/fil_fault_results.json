@@ -1,0 +1,188 @@
+{
+  "suite": "TendoBrick v1.4.0 C99 FIL & Hardware Fault-Injection Suite",
+  "label": "post_fix",
+  "library_path": "/home/bud/Desktop/bud/hms/universal_arm/stress_tests/fil/libtendobrick.so",
+  "mujoco_version": "4.1.0",
+  "passed_count": 10,
+  "total_count": 10,
+  "all_passed": true,
+  "elapsed_s": 15.991,
+  "tests": [
+    {
+      "test_id": "F1",
+      "name": "Nominal Closed-Loop C99->MuJoCo (Move + K-DOCK + J6 <50nm + TSA 25N)",
+      "passed": true,
+      "metrics": {
+        "hello_v3_ok": true,
+        "max_joint_err_rad": 0.0402,
+        "joint_errs_rad": [
+          0.0402,
+          0.00987,
+          0.03645,
+          0.02658,
+          0.02907,
+          0.01541
+        ],
+        "arm_lockout": false,
+        "arm_fault": "NONE",
+        "kdock_decoded_bins": {
+          "1": 1,
+          "2": 2,
+          "12": 12,
+          "24": 24
+        },
+        "kdock_12v_stayed_off": true,
+        "j6_target_z_nm": 12500.0,
+        "j6_mujoco_z_nm": 12460.7,
+        "j6_mujoco_err_nm": 39.3,
+        "j6_obs_err_nm": 48.83,
+        "j6_lockout": false,
+        "tsa_target_n": 25.0,
+        "tsa_mujoco_steady_n": 22.43,
+        "tsa_mujoco_peak_n": 24.13,
+        "tsa_obs_est_n": 14.79,
+        "tsa_obs_stroke_mm": 8.5,
+        "tsa_lockout": false
+      }
+    },
+    {
+      "test_id": "F2",
+      "name": "Corrupted UART / Bit-Flips / Truncated & Oversized HDLC Frames",
+      "passed": true,
+      "metrics": {
+        "corrupted_frames_injected": 55,
+        "corrupted_frames_accepted": 0,
+        "crc_fcs_rejection_pct": 100.0,
+        "nan_payload_atomic_reject": true,
+        "lockout_after_corrupted_estop": false,
+        "fence_11_recovery_ok": true
+      }
+    },
+    {
+      "test_id": "F3",
+      "name": "AS5600 I2C NACK & Frozen Encoder Watchdog",
+      "passed": true,
+      "metrics": {
+        "f3a_nack_passed": true,
+        "f3a_nack_lockout": true,
+        "f3a_nack_fault": "SENSOR_LOSS",
+        "f3a_nack_trip_ms": 20,
+        "f3a_all_pwm_zero": true,
+        "f3b_frozen_passed": true,
+        "f3b_frozen_lockout": true,
+        "f3b_frozen_fault": "ENCODER_STALL",
+        "f3b_frozen_trip_ms": 240,
+        "f3b_all_pwm_zero": true
+      }
+    },
+    {
+      "test_id": "F4",
+      "name": "INA219 I2C Timeout + Hard Mechanical Jam",
+      "passed": true,
+      "metrics": {
+        "peak_physical_j2_current_a": 0.8303,
+        "stall_unclamped_current_a": 1.7691,
+        "lockout": true,
+        "fault": "SENSOR_LOSS",
+        "trip_ms": 20,
+        "wdt_pin_low": true,
+        "sr_noe_high": true,
+        "all_pwm_zero": true
+      }
+    },
+    {
+      "test_id": "F5",
+      "name": "Host Freeze >150 ms Deadman Watchdog & Passive Worm Hold",
+      "passed": true,
+      "metrics": {
+        "deadman_trip_ms": 152,
+        "lockout": true,
+        "fault": "DEADMAN_TIMEOUT",
+        "gpio2_wdt_low": true,
+        "sr_noe_high": true,
+        "tb_stby_low": true,
+        "all_pwm_zero": true,
+        "worm_hold_sag_1s_mm": 0.2625
+      }
+    },
+    {
+      "test_id": "F6",
+      "name": "Mid-Lift J2 Tendon Snap Detection",
+      "passed": true,
+      "metrics": {
+        "q2_at_snap_rad": 0.1012,
+        "q2_at_trip_rad": -0.086,
+        "q2_final_rad": -0.086,
+        "lockout": true,
+        "fault": "FOLLOWING_ERROR",
+        "trip_ms": 132,
+        "wdt_pin_low": true,
+        "sr_noe_high": true,
+        "all_pwm_zero": true
+      }
+    },
+    {
+      "test_id": "F7",
+      "name": "11.8 V -> 8.5 V SMPS Brownout Droop (UVLO < 9.8 V)",
+      "passed": true,
+      "metrics": {
+        "droop_voltage_v": 8.5,
+        "obs_vm_v": 8.5,
+        "lockout": true,
+        "fault": "UVLO",
+        "trip_ms": 12,
+        "wdt_pin_low": true,
+        "sr_noe_high": true,
+        "all_pwm_zero": true,
+        "rearm_refused_at_8p5v": true,
+        "rearm_succeeded_at_11p8v": true
+      }
+    },
+    {
+      "test_id": "F8",
+      "name": "Hardware Cat-0 E-Stop During Active 50 N TSA Squeeze",
+      "passed": true,
+      "metrics": {
+        "pre_estop_peak_tsa_n": 45.59,
+        "reached_45n_plus": true,
+        "cutoff_latency_ms": 4,
+        "lockout": true,
+        "fault": "HW_ESTOP",
+        "all_pwm_zero_at_4ms": true,
+        "wdt_low_at_4ms": true,
+        "sr_noe_high_at_4ms": true,
+        "hostile_tsa_inhibited": true,
+        "max_pwm_after_switch_release": 0
+      }
+    },
+    {
+      "test_id": "F9",
+      "name": "K-DOCK Hot-Unplug Mid-Operation (12V_SW Cold Kill <= 4 ms)",
+      "passed": true,
+      "metrics": {
+        "f9a_12v_on_before": true,
+        "f9a_12v_off_1tick": true,
+        "f9a_i2c_off_1tick": true,
+        "f9a_kill_ms": 4,
+        "f9a_state_after": 0,
+        "f9b_ramping_12v_seen": true,
+        "f9b_12v_off_1tick": true,
+        "f9b_kill_ms": 4,
+        "f9c_ramp_handoff_nack_safe": true
+      }
+    },
+    {
+      "test_id": "F10",
+      "name": "Stale BHMS Lease Fence Rejection on Wire",
+      "passed": true,
+      "metrics": {
+        "active_fence": 42,
+        "stale_fence_41_error_code": 5,
+        "stale_fence_0_error_code": 5,
+        "max_unwanted_motion_rad": 0.000668,
+        "newer_fence_43_accepted": true,
+        "j2_moved_on_fence_43_rad": 0.1417
+      }
+    }
+  ]
+}

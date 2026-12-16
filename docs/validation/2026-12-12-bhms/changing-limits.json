@@ -1,0 +1,666 @@
+[
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "missing",
+    "changes": [],
+    "trace": [],
+    "other": {},
+    "error": "UNSUPPORTED",
+    "field": "property",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "uncovered",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "other": {},
+    "revision": "right",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      30,
+      27,
+      24,
+      21,
+      19,
+      15
+    ],
+    "usedAges": [
+      28,
+      25,
+      22,
+      20
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54.0,
+      "right": 36.0
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "reused",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "other": {},
+    "revision": "right/180",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      20,
+      18,
+      16,
+      14,
+      13,
+      10
+    ],
+    "usedAges": [
+      19,
+      17,
+      15,
+      14
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54.0,
+      "right": 36.0
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "missing",
+    "changes": [],
+    "trace": [],
+    "other": {},
+    "error": "UNSUPPORTED",
+    "field": "property",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "uncovered",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "other": {},
+    "revision": "right",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      19,
+      16,
+      14,
+      12,
+      10,
+      8
+    ],
+    "usedAges": [
+      17,
+      15,
+      13,
+      11
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "reused",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "other": {},
+    "revision": "right/180",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      21,
+      18,
+      16,
+      13,
+      11,
+      9
+    ],
+    "usedAges": [
+      19,
+      17,
+      14,
+      12
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "missing",
+    "changes": [],
+    "trace": [],
+    "other": {},
+    "error": "UNSUPPORTED",
+    "field": "property",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "uncovered",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "other": {},
+    "revision": "right",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      42,
+      37,
+      32,
+      28,
+      23,
+      19
+    ],
+    "usedAges": [
+      38,
+      33,
+      29,
+      24
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "reused",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "other": {},
+    "revision": "right/180",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      34,
+      29,
+      26,
+      23,
+      18,
+      15
+    ],
+    "usedAges": [
+      30,
+      27,
+      24,
+      19
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "missing",
+    "changes": [],
+    "trace": [],
+    "other": {},
+    "error": "UNSUPPORTED",
+    "field": "property",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "uncovered",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "other": {},
+    "revision": "right",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      29,
+      22,
+      21,
+      18,
+      14,
+      11
+    ],
+    "usedAges": [
+      23,
+      22,
+      19,
+      15
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "reused",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "other": {},
+    "revision": "right/180",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      31,
+      23,
+      21,
+      18,
+      14,
+      10
+    ],
+    "usedAges": [
+      24,
+      22,
+      19,
+      15
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 54,
+      "right": 36
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  }
+]

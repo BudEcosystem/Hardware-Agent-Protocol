@@ -10,8 +10,8 @@ root=$(cd "$here/../.." && pwd)
 dst="$here/arduino/BHMS/src"
 mode=${1:-sync}
 status=0
-for f in "$here/include/bhms.h" "$here/include/bhms_config.h" "$here/include/bhms_hal.h" \
-         "$here/src/bhms_codec.c" "$here/src/bhms_tx.c" "$here/src/bhms_endpoint.c" \
+for f in "$here/include/bhms.h" "$here/include/bhms_config.h" "$here/include/bhms_hal.h" "$here/include/bhms_epoch.h" \
+         "$here/src/bhms_codec.c" "$here/src/bhms_tx.c" "$here/src/bhms_endpoint.c" "$here/src/bhms_epoch.c" \
          "$root/protocol/serial/frame.c" "$root/protocol/serial/frame.h"; do
     if [ "$mode" = "--check" ]; then
         cmp -s "$f" "$dst/$(basename "$f")" || { echo "out of sync: $(basename "$f")" >&2; status=1; }

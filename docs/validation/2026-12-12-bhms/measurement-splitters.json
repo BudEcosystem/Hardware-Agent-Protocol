@@ -1,0 +1,1191 @@
+{
+  "simulated": true,
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "python": [
+    {
+      "name": "Yew",
+      "seed": 11,
+      "fault": "stable",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Yew splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z6997385",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6231214",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 200000.0,
+      "output": 130000.0,
+      "percent": 65.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          200
+        ],
+        [
+          "right",
+          130.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "stable",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 200000.0,
+      "output": 120000.0,
+      "percent": 60.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          200
+        ],
+        [
+          "left",
+          120.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Walnut",
+      "seed": 17,
+      "fault": "stable",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Walnut splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z8639690",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z4725425",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 160000.0,
+      "output": 128000.0,
+      "percent": 80.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          160
+        ],
+        [
+          "left",
+          128.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Fir",
+      "seed": 18,
+      "fault": "stable",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Fir splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z5474189",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6830915",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 220000.0,
+      "output": 88000.0,
+      "percent": 40.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          220
+        ],
+        [
+          "right",
+          88.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Yew",
+      "seed": 11,
+      "fault": "switch",
+      "outcome": "changed-at-selection",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          2,
+          1,
+          200,
+          "left"
+        ]
+      ]
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "planning",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "changed-before",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r1"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          3,
+          1,
+          200,
+          "right"
+        ]
+      ]
+    },
+    {
+      "name": "Walnut",
+      "seed": 17,
+      "fault": "input",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Walnut splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z8639690",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z4725425",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "outcome": "changed-during",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          160
+        ],
+        [
+          "left",
+          64.0
+        ],
+        [
+          "revision",
+          "r1"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          7,
+          1,
+          80,
+          "left"
+        ]
+      ]
+    },
+    {
+      "name": "Fir",
+      "seed": 18,
+      "fault": "restore",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Fir splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z5474189",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6830915",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "outcome": "changed-during",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          220
+        ],
+        [
+          "right",
+          44.0
+        ],
+        [
+          "revision",
+          "r2"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r2"
+        ]
+      ],
+      "changes": [
+        [
+          7,
+          1,
+          110,
+          "right"
+        ],
+        [
+          8,
+          2,
+          220,
+          "right"
+        ]
+      ]
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "invalid",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "failed",
+      "error": "STALE",
+      "outcome": "failed",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          null
+        ]
+      ],
+      "changes": []
+    }
+  ],
+  "node": [
+    {
+      "name": "Yew",
+      "seed": 11,
+      "fault": "stable",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Yew splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z6997385",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6231214",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 200000,
+      "output": 130000,
+      "percent": 65.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          200
+        ],
+        [
+          "right",
+          130.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "stable",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 200000,
+      "output": 120000,
+      "percent": 60.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          200
+        ],
+        [
+          "left",
+          120.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Walnut",
+      "seed": 17,
+      "fault": "stable",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Walnut splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z8639690",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z4725425",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 160000,
+      "output": 128000,
+      "percent": 80.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          160
+        ],
+        [
+          "left",
+          128.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Fir",
+      "seed": 18,
+      "fault": "stable",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Fir splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z5474189",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6830915",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "input": 220000,
+      "output": 88000,
+      "percent": 40.0,
+      "outcome": "verified",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          220
+        ],
+        [
+          "right",
+          88.0
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ]
+      ],
+      "changes": []
+    },
+    {
+      "name": "Yew",
+      "seed": 11,
+      "fault": "switch",
+      "outcome": "changed-at-selection",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          2,
+          1,
+          200,
+          "left"
+        ]
+      ]
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "planning",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "changed-before",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r1"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          3,
+          1,
+          200,
+          "right"
+        ]
+      ]
+    },
+    {
+      "name": "Walnut",
+      "seed": 17,
+      "fault": "input",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Walnut splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z8639690",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z4725425",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "outcome": "changed-during",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          160
+        ],
+        [
+          "left",
+          64.0
+        ],
+        [
+          "revision",
+          "r1"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r1"
+        ]
+      ],
+      "changes": [
+        [
+          7,
+          1,
+          80,
+          "left"
+        ]
+      ]
+    },
+    {
+      "name": "Fir",
+      "seed": 18,
+      "fault": "restore",
+      "port": "right",
+      "revision": "r0",
+      "task": "At the Fir splitter measure input power and then right output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z5474189",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z6830915",
+          "property": "right",
+          "unit": "uW"
+        }
+      ],
+      "state": "completed",
+      "outcome": "changed-during",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          220
+        ],
+        [
+          "right",
+          44.0
+        ],
+        [
+          "revision",
+          "r2"
+        ],
+        [
+          "selected_port",
+          "right"
+        ],
+        [
+          "revision",
+          "r2"
+        ]
+      ],
+      "changes": [
+        [
+          7,
+          1,
+          110,
+          "right"
+        ],
+        [
+          8,
+          2,
+          220,
+          "right"
+        ]
+      ]
+    },
+    {
+      "name": "Cherry",
+      "seed": 14,
+      "fault": "invalid",
+      "port": "left",
+      "revision": "r0",
+      "task": "At the Cherry splitter measure input power and then left output power, both in microwatts.",
+      "choices": 9,
+      "selection": [
+        {
+          "device": "input/z4339321",
+          "property": "input_power",
+          "unit": "uW"
+        },
+        {
+          "device": "output/z1029887",
+          "property": "left",
+          "unit": "uW"
+        }
+      ],
+      "state": "failed",
+      "error": "STALE",
+      "outcome": "failed",
+      "trace": [
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "selected_port",
+          "left"
+        ],
+        [
+          "revision",
+          "r0"
+        ],
+        [
+          "input_power",
+          null
+        ]
+      ],
+      "changes": []
+    }
+  ]
+}

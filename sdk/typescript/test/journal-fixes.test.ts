@@ -2,6 +2,8 @@
 // OBS-006 transaction exception, SEC-001 (no credential-less TCP), OPS-033 ordering.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { createInterface } from "node:readline";
 import { chmodSync, mkdirSync, readdirSync, realpathSync, statSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -238,7 +240,7 @@ test("OPS-033: the key lookup precedes the waitMs range check, and a refused ran
 
 const holder = (path: string): string => `const net=require("net");const s=net.createServer().listen(${JSON.stringify(path)},()=>console.log("up"));setInterval(()=>{},1000);`;
 
-test("N1: the journal lock is a kernel-held socket: live holder refused, concurrent starters yield one winner, SIGKILL frees it", async () => {
+test("N1: the journal lock rejects concurrent holders and is freed after SIGKILL", async () => {
   const dir = mkdtempSync(join(tmpdir(), "bhms-ts-lock-"));
   try {
     const file = join(dir, "j.jsonl");
@@ -255,13 +257,27 @@ test("N1: the journal lock is a kernel-held socket: live holder refused, concurr
     await c.acquire();
     await c.close();
     // a real server process holding the state dir is refused; after SIGKILL the next start succeeds (the same pid is irrelevant)
-    const child = spawn(process.execPath, [tsDevicePath(), "--state-dir", dir], { stdio: ["pipe", "ignore", "ignore"] });
-    child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover", params: { _meta: { "bhms/protocolVersion": "2026-11-13" } } }) + "\n");
-    await sleep(500);
+    const child = spawn(process.execPath, [tsDevicePath(), "--state-dir", dir], { stdio: ["pipe", "pipe", "ignore"] });
+    const replies = createInterface({ input: child.stdout });
+    const exited = once(child, "exit");
     const dev = build({ stateDir: dir, log: () => undefined });
-    await assert.rejects(dev.server.start(), /in use by another server/);
-    child.kill("SIGKILL");
-    await new Promise((r) => child.once("exit", r));
+    try {
+      // Wait for the server to open its journal and answer. Startup can exceed a fixed sleep under load.
+      const ready = once(replies, "line", { signal: AbortSignal.timeout(10_000) });
+      child.stdin.write(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "server/discover",
+        params: { _meta: { "bhms/protocolVersion": "2026-11-13" } } }) + "\n");
+      const [line] = await Promise.race([ready, exited]);
+      assert.equal(typeof line, "string", "child exited before discovery");
+      const response = JSON.parse(line);
+      assert.equal(response.id, 1);
+      assert.ok(response.result?.epoch);
+      await assert.rejects(dev.server.start(), /in use by another server/);
+    } finally {
+      replies.close();
+      child.kill("SIGKILL");
+      await exited;
+      await dev.server.close(100);
+    }
     const next = build({ stateDir: dir, log: () => undefined });
     await next.server.start();
     await next.server.close(100);

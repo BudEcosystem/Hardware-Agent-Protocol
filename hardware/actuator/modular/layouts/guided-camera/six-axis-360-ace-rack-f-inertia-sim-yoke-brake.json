@@ -1,0 +1,99 @@
+{
+  "revision": "TA90-A",
+  "modules": [
+    [
+      "joint",
+      0
+    ],
+    [
+      "elbow",
+      0
+    ],
+    [
+      "joint",
+      0
+    ],
+    [
+      "elbow",
+      2
+    ],
+    [
+      "joint",
+      0
+    ],
+    [
+      "elbow",
+      0
+    ],
+    [
+      "joint",
+      0
+    ],
+    [
+      "elbow",
+      2
+    ],
+    [
+      "joint",
+      0
+    ],
+    [
+      "elbow",
+      0
+    ],
+    [
+      "joint",
+      0
+    ]
+  ],
+  "payload_kg": 0.5066550695577579,
+  "payload_offset_mm": 72.60929364944002,
+  "guided_camera_deg_per_m": 360,
+  "tool_model": "ace-cmount-split-yoke-A",
+  "motor_harness": "motor-rack-F-coupon-sim",
+  "joint_inertias": [
+    {
+      "serial": "SIM-J1",
+      "estimate_kgm2": 1.0680025426669144,
+      "lower_kgm2": 1.0178425886351576,
+      "upper_kgm2": 1.117444483806796,
+      "receipt_sha256": "abf83a7f3f8fab5300f026c071981bc2d7f5922a904535fc605e3defa1fcf097"
+    },
+    {
+      "serial": "SIM-J2",
+      "estimate_kgm2": 1.0963129452147888,
+      "lower_kgm2": 1.050621123115,
+      "upper_kgm2": 1.147687181821118,
+      "receipt_sha256": "b54525fcc31d3b5f206a083045c826bbfff6edcc3fc6a0fc805557aac67e3897"
+    },
+    {
+      "serial": "SIM-J3",
+      "estimate_kgm2": 1.1106147149832353,
+      "lower_kgm2": 1.0622080190139438,
+      "upper_kgm2": 1.163011106301965,
+      "receipt_sha256": "937a66a90be1205497b7c1d99b44f4d7d5852c2d882de3b2e9edbcba00c1227a"
+    },
+    {
+      "serial": "SIM-J4",
+      "estimate_kgm2": 1.0580942280773216,
+      "lower_kgm2": 1.010447716413896,
+      "upper_kgm2": 1.107300797231144,
+      "receipt_sha256": "d3f72fc08f641ca1e60b891f2fca3d9981dbb69ae6deb429e54686409afd3518"
+    },
+    {
+      "serial": "SIM-J5",
+      "estimate_kgm2": 1.1016732935964262,
+      "lower_kgm2": 1.0537167405017722,
+      "upper_kgm2": 1.1523844637327072,
+      "receipt_sha256": "b4b23ef11929fe0f91963221e206fc659791e10a9b8e8b6a61a1ef605c6bb9f6"
+    },
+    {
+      "serial": "SIM-J6",
+      "estimate_kgm2": 1.1052167331452942,
+      "lower_kgm2": 1.060658857660521,
+      "upper_kgm2": 1.1535627059504046,
+      "receipt_sha256": "44e023aefa9a5441826ba7775669cb70422d1c1cb07924bcafd4a914e4eaa1de"
+    }
+  ],
+  "retainer_model": "J5-Cobot100-A"
+}

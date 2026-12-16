@@ -1,0 +1,30 @@
+{
+  "device": "vision/gpu_watcher",
+  "denied": {
+    "calibration": "UNAUTHORIZED",
+    "directNotification": "OUT_OF_RANGE"
+  },
+  "calls": [
+    "add_rule",
+    "io.bhms/operations.v1/lookup",
+    "list_rules",
+    "get_trigger_snapshot"
+  ],
+  "rule": "conditional_pickup",
+  "prompts": [
+    "a bag",
+    "a sofa"
+  ],
+  "snapshotBytes": 43078,
+  "snapshotDigest": "sha256:66859ea51da08719b37f7c5bf08ff6a618207de013e778e3f20c6350280839a7",
+  "sameReplaySnapshot": true,
+  "remotePathDisclosed": false,
+  "liveEvents": 1,
+  "matchingReplays": 1,
+  "subscriberLoadedModels": false,
+  "backend": "fast_cv",
+  "openDoorAlerts": 0,
+  "localNotifications": 1,
+  "externalModelCalls": 0,
+  "persistedRules": 1
+}

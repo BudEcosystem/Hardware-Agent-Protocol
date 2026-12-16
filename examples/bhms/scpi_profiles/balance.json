@@ -1,0 +1,25 @@
+{
+  "manufacturer": "SIMLAB",
+  "model": "BALANCE-220",
+  "device_id": "balance",
+  "name": "SimLab load cell",
+  "description": "Simulated balance with 1 mg readability. Check stability before recording net mass.",
+  "capabilities": ["bhms.balance"],
+  "properties": [
+    {
+      "name": "stable", "description": "Display has settled.",
+      "query": "MEAS:STAB?", "value": "boolean", "passive": true, "evidence": "simulated"
+    },
+    {
+      "name": "mass", "description": "Net mass on the pan.",
+      "query": "MEAS:MASS?", "value": {"unit": "g", "minimum": -220, "maximum": 220},
+      "passive": true, "evidence": "simulated"
+    }
+  ],
+  "actions": [
+    {
+      "name": "tare", "description": "Make the settled load the new zero. Check mass afterwards.",
+      "command": "TARE", "effect": "reversible", "require_true": "stable"
+    }
+  ]
+}

@@ -25,7 +25,7 @@ bhms doctor
 
 ```text output
 ok python ...
-ok schema bhms.schema.json, protocol 2026-11-15
+ok schema bhms.schema.json, protocol 2027-01-15
 ... checks, 0 failed; pass a target to check connectivity
 ```
 
@@ -112,8 +112,10 @@ property position: number um simulated observable
 stop: supported (reported); on disconnect: unknown
 ```
 
-Invoke the action with an operation key. The key makes the request safe to retry: the same key with the same request
-returns the same operation and never moves twice.
+Invoke the action with a fresh operation key. These calls use the same account,
+server epoch, key and intent within the retention window. The first admits a move.
+The second retrieves its journal entry. See [lost replies](guides/leases-and-safety.md#when-a-reply-is-lost-unknown-outcomes)
+for handling an uncertain outcome.
 
 ```sh run
 bhms call stage_server.py stage-z move_to target=42.5 --key first-move
@@ -174,7 +176,7 @@ printf 'ls\ndescribe 1\nquit\n' | bhms dev unix:stage.sock
 ```
 
 ```text output
-connected to quickstart-stage 0.1.0 as uid:..., protocol 2026-11-15
+connected to quickstart-stage 0.1.0 as uid:..., protocol 2027-01-15
 1 stage-z Z stage online move_to position
 ```
 
@@ -297,7 +299,7 @@ async def main():
         print(moved.content[0].text)
         refused = await session.call_tool("bhms_invoke", {"device_id": "stage-z", "action": "move_to",
                                                           "arguments": {"target": 900}})
-        print(refused.isError, refused.content[0].text)
+        print(refused.model_dump(by_alias=True)["isError"], refused.content[0].text)
 
 
 asyncio.run(main())

@@ -1,0 +1,13 @@
+station,physical_route,hardware,flash_image,placement,recovery
+AX01,stand 1 fine focus,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX02,stand 2 coarse focus,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX03,stand 3 stage X,Rev D STM32G031K8T6,pod-stage/TriAct-G031K8-clutch.bin,0x08000000,guarded paired with X rotor bridge
+AX04,stand 4 stage Y,Rev D STM32G031K8T6,pod-stage/TriAct-G031K8-clutch.bin,0x08000000,guarded paired with Y rotor bridge
+AX05,stand 5 objective,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX06,stand 6 illumination,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX07,stand 7 iris,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX08,stand 8 beam path,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+AX09,EXT 9 via loader AUX condenser,Rev D STM32G031K8T6,pod-seven/TriAct-G031K8-clutch.bin,0x08000000,clutch supervision
+HUB,right desktop hub,Pico H RP2040,hub/TriAct-Pico-hub.uf2,BOOTSEL 0x10000000,INFO revision 1 and physical ports 3/4 fence
+RR-X,reader rack slot 7 = AX03 independent USB,Pico SC0915,rotor/rotor-bridge-rp2040.uf2,BOOTSEL 0x10000000,RR1 read only; enroll unique reader UID and head EUI
+RR-Y,reader rack slot 8 = AX04 independent USB,Pico SC0915,rotor/rotor-bridge-rp2040.uf2,BOOTSEL 0x10000000,RR1 read only; enroll unique reader UID and head EUI

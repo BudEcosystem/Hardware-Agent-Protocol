@@ -1,0 +1,647 @@
+{
+  "limits": {
+    "large": 12000,
+    "medium": 300,
+    "small": 40,
+    "zero": 0
+  },
+  "records": [
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "mixed",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/table0": "failed",
+        "small/carriage0": "failed",
+        "small/table0": "failed",
+        "zero/carriage0": "failed",
+        "zero/table0": "failed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0",
+          "medium/carriage0",
+          "small/carriage0",
+          "zero/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. Check every requested device with bhms_read.",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "pair",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. Check every requested device with bhms_read.",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/carriage2": 1,
+        "large/carriage3": 1,
+        "large/carriage4": 1,
+        "large/carriage5": 1,
+        "large/table0": 1,
+        "large/table1": 1,
+        "large/table2": 1,
+        "large/table3": 1,
+        "large/table4": 1,
+        "large/table5": 1
+      },
+      "mode": "all",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/carriage1": "confirmed",
+        "large/carriage2": "confirmed",
+        "large/carriage3": "confirmed",
+        "large/carriage4": "confirmed",
+        "large/carriage5": "confirmed",
+        "large/table0": "confirmed",
+        "large/table1": "confirmed",
+        "large/table2": "confirmed",
+        "large/table3": "confirmed",
+        "large/table4": "confirmed",
+        "large/table5": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/carriage1": "failed",
+        "medium/carriage2": "failed",
+        "medium/carriage3": "failed",
+        "medium/carriage4": "failed",
+        "medium/carriage5": "failed",
+        "medium/table0": "failed",
+        "medium/table1": "failed",
+        "medium/table2": "failed",
+        "medium/table3": "failed",
+        "medium/table4": "failed",
+        "medium/table5": "failed",
+        "small/carriage0": "failed",
+        "small/carriage1": "failed",
+        "small/carriage2": "failed",
+        "small/carriage3": "failed",
+        "small/carriage4": "failed",
+        "small/carriage5": "failed",
+        "small/table0": "failed",
+        "small/table1": "failed",
+        "small/table2": "failed",
+        "small/table3": "failed",
+        "small/table4": "failed",
+        "small/table5": "failed",
+        "zero/carriage0": "failed",
+        "zero/carriage1": "failed",
+        "zero/carriage2": "failed",
+        "zero/carriage3": "failed",
+        "zero/carriage4": "failed",
+        "zero/carriage5": "failed",
+        "zero/table0": "failed",
+        "zero/table1": "failed",
+        "zero/table2": "failed",
+        "zero/table3": "failed",
+        "zero/table4": "failed",
+        "zero/table5": "failed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop not confirmed on 36 of 48 devices (36 failed): medium/carriage0 FAILED, medium/carriage1 FAILED, medium/carriage2 FAILED\u2026 Next: check them with bhms_read or stop again (0 operations canceled)",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "mixed",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/table0": "failed",
+        "small/carriage0": "failed",
+        "small/table0": "failed",
+        "zero/carriage0": "failed",
+        "zero/table0": "failed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0",
+          "medium/carriage0",
+          "small/carriage0",
+          "zero/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. medium/carriage0 failed, small/carriage0 failed, zero/carriage0 failed, medium/table0 failed, small/table0 failed, zero/table0 failed,\u2026 check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "pair",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. large/carriage0 confirmed, large/table0 confirmed check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/carriage2": 1,
+        "large/carriage3": 1,
+        "large/carriage4": 1,
+        "large/carriage5": 1,
+        "large/table0": 1,
+        "large/table1": 1,
+        "large/table2": 1,
+        "large/table3": 1,
+        "large/table4": 1,
+        "large/table5": 1
+      },
+      "mode": "all",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/carriage1": "confirmed",
+        "large/carriage2": "confirmed",
+        "large/carriage3": "confirmed",
+        "large/carriage4": "confirmed",
+        "large/carriage5": "confirmed",
+        "large/table0": "confirmed",
+        "large/table1": "confirmed",
+        "large/table2": "confirmed",
+        "large/table3": "confirmed",
+        "large/table4": "confirmed",
+        "large/table5": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/carriage1": "failed",
+        "medium/carriage2": "failed",
+        "medium/carriage3": "failed",
+        "medium/carriage4": "failed",
+        "medium/carriage5": "failed",
+        "medium/table0": "failed",
+        "medium/table1": "failed",
+        "medium/table2": "failed",
+        "medium/table3": "failed",
+        "medium/table4": "failed",
+        "medium/table5": "failed",
+        "small/carriage0": "failed",
+        "small/carriage1": "failed",
+        "small/carriage2": "failed",
+        "small/carriage3": "failed",
+        "small/carriage4": "failed",
+        "small/carriage5": "failed",
+        "small/table0": "failed",
+        "small/table1": "failed",
+        "small/table2": "failed",
+        "small/table3": "failed",
+        "small/table4": "failed",
+        "small/table5": "failed",
+        "zero/carriage0": "failed",
+        "zero/carriage1": "failed",
+        "zero/carriage2": "failed",
+        "zero/carriage3": "failed",
+        "zero/carriage4": "failed",
+        "zero/carriage5": "failed",
+        "zero/table0": "failed",
+        "zero/table1": "failed",
+        "zero/table2": "failed",
+        "zero/table3": "failed",
+        "zero/table4": "failed",
+        "zero/table5": "failed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: medium/carriage0 failed, medium/carriage1 failed, medium/carriage2 failed, medium/carriage3 failed, medium/carriage4 failed, medium/carriage5 failed, medium/table0\u2026 check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "mixed",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/table0": "failed",
+        "small/carriage0": "failed",
+        "small/table0": "failed",
+        "zero/carriage0": "failed",
+        "zero/table0": "failed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0",
+          "medium/carriage0",
+          "small/carriage0",
+          "zero/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. Check every requested device with bhms_read.",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "pair",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. Check every requested device with bhms_read.",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/carriage2": 1,
+        "large/carriage3": 1,
+        "large/carriage4": 1,
+        "large/carriage5": 1,
+        "large/table0": 1,
+        "large/table1": 1,
+        "large/table2": 1,
+        "large/table3": 1,
+        "large/table4": 1,
+        "large/table5": 1
+      },
+      "mode": "all",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/carriage1": "confirmed",
+        "large/carriage2": "confirmed",
+        "large/carriage3": "confirmed",
+        "large/carriage4": "confirmed",
+        "large/carriage5": "confirmed",
+        "large/table0": "confirmed",
+        "large/table1": "confirmed",
+        "large/table2": "confirmed",
+        "large/table3": "confirmed",
+        "large/table4": "confirmed",
+        "large/table5": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/carriage1": "failed",
+        "medium/carriage2": "failed",
+        "medium/carriage3": "failed",
+        "medium/carriage4": "failed",
+        "medium/carriage5": "failed",
+        "medium/table0": "failed",
+        "medium/table1": "failed",
+        "medium/table2": "failed",
+        "medium/table3": "failed",
+        "medium/table4": "failed",
+        "medium/table5": "failed",
+        "small/carriage0": "failed",
+        "small/carriage1": "failed",
+        "small/carriage2": "failed",
+        "small/carriage3": "failed",
+        "small/carriage4": "failed",
+        "small/carriage5": "failed",
+        "small/table0": "failed",
+        "small/table1": "failed",
+        "small/table2": "failed",
+        "small/table3": "failed",
+        "small/table4": "failed",
+        "small/table5": "failed",
+        "zero/carriage0": "failed",
+        "zero/carriage1": "failed",
+        "zero/carriage2": "failed",
+        "zero/carriage3": "failed",
+        "zero/carriage4": "failed",
+        "zero/carriage5": "failed",
+        "zero/table0": "failed",
+        "zero/table1": "failed",
+        "zero/table2": "failed",
+        "zero/table3": "failed",
+        "zero/table4": "failed",
+        "zero/table5": "failed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop not confirmed on 36 of 48 devices (36 failed): medium/carriage0 FAILED, medium/carriage1 FAILED, medium/carriage2 FAILED\u2026 Next: check them with bhms_read or stop again (0 operations canceled)",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "mixed",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/table0": "failed",
+        "small/carriage0": "failed",
+        "small/table0": "failed",
+        "zero/carriage0": "failed",
+        "zero/table0": "failed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0",
+          "medium/carriage0",
+          "small/carriage0",
+          "zero/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. medium/carriage0 failed, medium/table0 failed, small/carriage0 failed, small/table0 failed, zero/carriage0 failed, zero/table0 failed,\u2026 check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/table0": 1
+      },
+      "mode": "pair",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/table0": "confirmed"
+      },
+      "request": {
+        "device_ids": [
+          "large/carriage0"
+        ]
+      },
+      "summary": "Incomplete stop response. large/carriage0 confirmed, large/table0 confirmed check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": true,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/carriage2": 1,
+        "large/carriage3": 1,
+        "large/carriage4": 1,
+        "large/carriage5": 1,
+        "large/table0": 1,
+        "large/table1": 1,
+        "large/table2": 1,
+        "large/table3": 1,
+        "large/table4": 1,
+        "large/table5": 1
+      },
+      "mode": "all",
+      "outcomes": {
+        "large/carriage0": "confirmed",
+        "large/carriage1": "confirmed",
+        "large/carriage2": "confirmed",
+        "large/carriage3": "confirmed",
+        "large/carriage4": "confirmed",
+        "large/carriage5": "confirmed",
+        "large/table0": "confirmed",
+        "large/table1": "confirmed",
+        "large/table2": "confirmed",
+        "large/table3": "confirmed",
+        "large/table4": "confirmed",
+        "large/table5": "confirmed",
+        "medium/carriage0": "failed",
+        "medium/carriage1": "failed",
+        "medium/carriage2": "failed",
+        "medium/carriage3": "failed",
+        "medium/carriage4": "failed",
+        "medium/carriage5": "failed",
+        "medium/table0": "failed",
+        "medium/table1": "failed",
+        "medium/table2": "failed",
+        "medium/table3": "failed",
+        "medium/table4": "failed",
+        "medium/table5": "failed",
+        "small/carriage0": "failed",
+        "small/carriage1": "failed",
+        "small/carriage2": "failed",
+        "small/carriage3": "failed",
+        "small/carriage4": "failed",
+        "small/carriage5": "failed",
+        "small/table0": "failed",
+        "small/table1": "failed",
+        "small/table2": "failed",
+        "small/table3": "failed",
+        "small/table4": "failed",
+        "small/table5": "failed",
+        "zero/carriage0": "failed",
+        "zero/carriage1": "failed",
+        "zero/carriage2": "failed",
+        "zero/carriage3": "failed",
+        "zero/carriage4": "failed",
+        "zero/carriage5": "failed",
+        "zero/table0": "failed",
+        "zero/table1": "failed",
+        "zero/table2": "failed",
+        "zero/table3": "failed",
+        "zero/table4": "failed",
+        "zero/table5": "failed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: medium/carriage0 failed, medium/carriage1 failed, medium/carriage2 failed, medium/carriage3 failed, medium/carriage4 failed, medium/carriage5 failed, medium/table0\u2026 check state with bhms_read",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ],
+        "medium": [
+          5000
+        ],
+        "small": [
+          5000
+        ],
+        "zero": [
+          5000
+        ]
+      }
+    }
+  ],
+  "simulated": true
+}

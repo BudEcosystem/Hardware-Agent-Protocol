@@ -73,10 +73,27 @@ and end it per §6.6; `hold` — command the device to hold its current state an
 the operation `failed` with `LEASE_EXPIRED`. No new operation and no new program
 step MAY start under that lease.
 
+The failure records loss of authority. It cannot establish that the device
+received the command or that movement ceased. Keep `mayHaveActed` true
+when dispatch could have occurred. The reference servers run the hold
+procedure on release as well. They report a failed procedure or missing
+Compact acknowledgement with a `device.fault` event carrying the device,
+operation id and `data.code = "HOLD_UNCONFIRMED"`. Preserve that association
+across gateways using the local operation id when known. Record later
+evidence without changing the failure (§6). Absence of a fault is
+insufficient evidence of the current physical state.
+
 **BHMS-LSE-013** A gateway granting a lease that spans upstream servers MUST
 acquire the upstream leases in ascending resource-id order, MUST grant its own
 lease only after all of them are held, and MUST renew and release them with its
 own lease.
+
+Check the gateway's monotonic deadline again after upstream replies and
+local journal writes, immediately before reporting a grant or renewal.
+A scheduled timer can run late. If the lease has already ended, release
+the upstream reservations and report the expiry or revocation. Clients
+can use a longer `ttlMs` for a subsequent acquisition when contention or
+link latency consumed the original interval.
 
 **BHMS-LSE-014** While a lease is `active` on a resource, the server MUST refuse every
 action that declares that resource in `resources` unless the request presents that
@@ -106,7 +123,9 @@ gateway policy grants each principal **scopes**:
 | Scope | Grants |
 |---|---|
 | `read` | `server/discover` details, `devices/*`, retained `properties/read`, `events/read`, subscriptions, own operations |
-| `invoke:<pattern>` | `actions/invoke` and fresh `transaction` reads on matching actions/properties |
+| `invoke:<pattern>` | `actions/invoke`, fresh `transaction` reads and stream writes on matching actions, properties and sinks. Any invoke grant also allows `blobs/write` (§16). |
+| `blobs:write` | Store blobs. Writing to a stream requires a separate grant. |
+| `streams:write` | Write to visible stream sinks, including the sink of a pipe (§16). Device visibility, source reads and leases are still checked separately. |
 | `lease` | `leases/*` |
 | `stop` or `stop:<deviceGlob>` | `stop` on all or matching devices (also without `read`: a stop-only principal stops what its scope names; a device outside it is a `failed` entry of the result, never a request error) |
 | `programs:run` | `programs/run` (each step also needs its `invoke` scope) |
@@ -165,7 +184,7 @@ server SHOULD revoke the leases of a principal whose `lease` scope is revoked.
 forwarding, but only *after* its own `(principal, operationKey)` lookup (BHMS-OPS-033): a retry of an admitted request
 returns the original operation even when the principal's scope was revoked since. It MUST namespace idempotency keys per
 client principal when forwarding, so that two clients' keys cannot collide upstream, and the derivation MUST be
-deterministic so that a restarted gateway re-sends the same upstream key and the upstream deduplicates. The pinned
+deterministic so that a restarted gateway can locate the original upstream operation. The pinned
 formula is
 
 ```
@@ -288,6 +307,16 @@ stop result covers operations whose intent is written but not yet durable as
 well (it is exempt from the "not reported before durable" rule of BHMS-OPS-003):
 such an operation is never dispatched and ends `canceled` with `effect: "none"`.
 
+Implementation guidance for lease queues. During stop, invalidate pending
+acquisitions that overlap the stopped resources, including requests spanning
+other devices. Keep a request visible until the waiting code resumes. A
+release can wake a request just before a stop is processed. The reference
+implementations return `FENCED` for such interrupted waiters and require a
+new request to acquire control. Unrelated waiters remain eligible. If a
+gateway has already acquired part of a combined lease, release those parts
+before exposing any new grant. A stop does not establish a persistent
+lockout.
+
 **BHMS-AUTH-022** `outcome: "confirmed"` MUST be reported only with `reported` or
 `measured` evidence that the stop procedure finished. A server MUST NOT report
 `confirmed` because a process was killed, a connection closed or a command was
@@ -317,9 +346,63 @@ setpoints or any effect other than the device's commissioned stop procedure.
 **BHMS-AUTH-027** A durable server SHOULD read and dispatch `stop` on a path that does not
 wait for the journal's `fdatasync` (a reader thread or process of its own): on a server
 whose one event loop also runs a synchronous or inline sync, a `stop` that arrives meanwhile
-is read only when that sync returns. The reference Python server does not yet do this; its
-stop latency is bounded by one `fdatasync` in flight, about 1.3 ms typically on the shared
-test host of Task 12b, with loop stalls of up to 261.7 ms measured there (Ruling R48).
+is read only when that sync returns.
+
+The Python reference server and gateway default to a worker for explicit dispatch-mode
+WAL barriers. The event loop can receive a stop while the worker syncs an action intent,
+a program checkpoint, a lease counter or a Compact command handle. The operation still
+waits for durability before dispatch. A root lease reserves enough counter values for
+both its grant and its eventual release or revocation. Unused numbers can be skipped
+after a restart.
+
+The TypeScript file journal also waits asynchronously for the action dispatch or
+gateway forwarding intent. While waiting, a device server keeps the last durable
+operation state visible. A stop prevents the waiting command from reaching the
+handler. A repeated request waiting for the same key cannot start a fresh command
+after the stop. A gateway that has already admitted the intent retains the canceled
+result for replay.
+
+[Simulator measurements](../../docs/validation/2026-12-12-bhms/README.md#stopping-a-measurement-during-a-journal-write)
+cover these paths. Inline sync, SQLite's own I/O, management writes, blocking
+callbacks and other synchronous journal work can still delay a stop. On Node this
+includes file appends, compaction, counters, program writes and gateway outcomes.
+Measure receipt, dispatch and confirmation separately on the intended storage and
+transport. No software latency bound replaces an independent equipment stop.
+
+### Forwarding stops through gateways
+
+The gateway resolves `scope: "all"` against the requesting principal's stop
+grants. It forwards explicit upstream IDs. A gateway can have wider privileges
+at an instrument server. It caps the confirmation wait at the smaller of the
+requested wait and that server's `limits.maxWaitMs`, including zero. That limit
+affects waiting for evidence and leaves dispatch enabled.
+
+`StopParams.deviceIds` accepts up to 256 IDs per request. A gateway can send
+multiple priority requests concurrently. Keep a peer's declared
+`stopCoupledWith` component in one request so the peer does not dispatch it
+twice. If one component exceeds 256 members, a subset can seed its traversal
+(§17.5). Every expected device still needs its own report. For a missing,
+duplicate or invalid report, keep the other outcomes, report the affected
+device as failed with an uncertain effect, and retain any inhibition that
+would require a confirmed stop to clear.
+
+The optional `io.bhms/stop-scope.v1` extension preserves a narrower grant
+across a coupled group. The receiving server advertises
+`{exactTargets: true, ownerEpoch: <its discovery epoch>}` under that key in
+`capabilities.extensions`. The forwarding gateway checks the epoch against
+the current peer and sends an ordinary priority `stop` with explicit
+`deviceIds` and `_meta["io.bhms/stop-scope.v1"] = {exactTargets: true}`.
+The gateway has already expanded the group and filtered it by the original
+caller's grants. Only a transport-authenticated principal configured as a
+gateway can use this field. The receiver enforces its own stop checks on
+every ID and skips further expansion for this request. A nested gateway
+repeats the check on its next hop. The marker grants no additional authority.
+
+When a known cascade would reach outside the permitted set and the peer
+cannot enforce the restriction, the reference gateways withhold that
+component and return a per-device failure. They still dispatch independent
+components immediately. Commission interdependent devices with a shared
+stop grant when their procedures must always run together.
 
 ## 7.6 Gateways (notes)
 
@@ -343,16 +426,32 @@ BHMS-DEV-002, BHMS-LSE-011, BHMS-LSE-013, BHMS-AUTH-014 and BHMS-SEC-022/061:
   one sync of that record (group commit). A
   refusal deletes it; the upstream's answer promotes it to the operation; a record found without an answer (a retry with the
   same key, or a restart) becomes an `unknown` operation (BHMS-OPS-004, BHMS-OPS-080) whose resources are inhibited
-  (BHMS-OPS-042). The gateway reconciles by re-sending the **same** upstream request only while the upstream's epoch is
-  unchanged (BHMS-OPS-081) and never after a cancellation was requested, a stop covered the operation, or its deadline passed.
+  (BHMS-OPS-042). Bind the forward to the original authenticated upstream, journal epoch and upstream
+  principal. Reconcile by operation id, or by a read-only lookup of the original derived key and intent
+  digest (§6.7.1). Verify the device, action, key, digest and any known operation id before accepting evidence.
+  An unchanged epoch alone cannot prove deduplication. The caller can change and key retention can expire.
+  A gateway must never submit an action as a probe. When it cannot verify a matching record, the outcome
+  stays unknown. A pending cancellation may be forwarded once the original operation is identified (§6.6).
   The gateway mirrors the upstream along the legal transitions of §6.3: an upstream `accepted` (queued, nothing sent to
   the device) is `accepted` at the gateway until the upstream dispatches it, and an upstream `rejected` is `rejected` at the
   gateway with `effect: "none"` (a refusal before dispatch stays a refusal before dispatch); only an operation the gateway had
   already shown as `dispatching` can end `failed` with `effect: "none"`. A retained observation of a `transaction` property
   that the gateway relayed is served to a principal with read authority only (BHMS-OBS-011), with `ageMs` advanced.
+  A cross-device freshness check lasts through the journal write and upstream queue. Check the age
+  again before forwarding (§5.4).
 - *Leases.* The gateway lease is arbitrated at the gateway; the upstream leases are held for it, in ascending resource order,
   before it is granted, and the upstream's own lease id and fence are what is forwarded (BHMS-LSE-011, BHMS-LSE-013).
 - *Stop.* Fanned out to every upstream at once on a path that bypasses queues and concurrency limits; a device whose upstream
   has not answered within the deadline reports `initiated`, never `confirmed` (BHMS-AUTH-022).
 - *Events.* A gateway re-records its upstreams' events in its own log with its own cursors and ids (BHMS-EVT-001).
 
+## 7.7 Delegated leases
+
+**BHMS-LSE-015** From `2027-01-15`, a lease holder MUST be able to list active grants and delegate a restricted child with the parent fence and no longer lifetime.
+
+Use `leases/delegate` with `parentLeaseId` and `delegateTo`. Optional `resources`, `ttlMs`
+and `allowedActions` narrow the grant. An action reference is the exact `deviceId/action`
+as seen at that server, including the gateway namespace. For a sink use its stream name.
+Omission inherits the parent's restrictions. An empty action array grants no actions.
+Ending a child leaves the parent reservation intact. Ending the parent also ends its
+descendants. `leases/list` accepts an optional `resource` filter.

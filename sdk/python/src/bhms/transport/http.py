@@ -40,6 +40,7 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import hashlib
 import secrets
 import ssl as ssl_module
 from collections.abc import Callable
@@ -138,9 +139,27 @@ class HttpListener(Listener):
         await self._runner.cleanup()
 
 
+def _http_peer_cert_info(request: web.Request) -> tuple[str | None, str | None]:
+    transport = getattr(request, "transport", None)
+    ssl_obj = transport.get_extra_info("ssl_object") if transport is not None else None
+    if ssl_obj is None:
+        return None, None
+    try:
+        der = ssl_obj.getpeercert(binary_form=True)
+        info = ssl_obj.getpeercert(binary_form=False) or {}
+    except Exception:
+        return None, None
+    if not der:
+        return None, None
+    fp = "sha256:" + hashlib.sha256(der).hexdigest()
+    subj_parts = [f"{k}={v}" for rdn in info.get("subject", ()) for k, v in rdn]
+    return fp, ",".join(subj_parts) or None
+
+
 async def serve_http(host: str, port: int, rpc: RpcServer, *, authenticate: Callable[[str | None], bool] | None = None,
                      path: str = DEFAULT_PATH, ssl: ssl_module.SSLContext | None = None,
-                     max_message_bytes: int = DEFAULT_MAX_MESSAGE_BYTES) -> HttpListener:
+                     max_message_bytes: int = DEFAULT_MAX_MESSAGE_BYTES,
+                     oauth_resource_metadata: dict[str, Any] | None = None) -> HttpListener:
     """Serve ``rpc`` on ``http[s]://host:port<path>``; see the module docstring.
 
     ``authenticate(token)`` returns whether a bearer token (or None) maps to a principal; a request without a valid one is
@@ -161,14 +180,20 @@ async def serve_http(host: str, port: int, rpc: RpcServer, *, authenticate: Call
         if request.content_type != "application/json":
             return web.Response(status=415, text="Content-Type must be application/json (BHMS-TRN-040)\n")
         token = _bearer(request.headers.get("Authorization"))
+        cert_fp, cert_subj = _http_peer_cert_info(request)
         try:
             body = await request.read()
         except web.HTTPRequestEntityTooLarge:
             return _json(_rpc_error(None, -32600, f"message exceeds the {max_message_bytes} byte limit"), 413)
         message = _parse(body)
         method = message.get("method") if isinstance(message, dict) else None
-        if authenticate is not None and method != "server/discover" and not authenticate(token):
-            return web.Response(status=401, headers={"WWW-Authenticate": "Bearer"},
+        if authenticate is not None and method != "server/discover" and cert_fp is None and not authenticate(token):
+            www = "Bearer"
+            if oauth_resource_metadata is not None:
+                scheme = "https" if ssl is not None else "http"
+                req_host = request.headers.get("Host") or f"{host}:{port}"
+                www = f'Bearer resource_metadata="{scheme}://{req_host}/.well-known/oauth-protected-resource"'
+            return web.Response(status=401, headers={"WWW-Authenticate": www},
                                 text="missing or invalid bearer token (BHMS-SEC-001)\n")
         if isinstance(message, dict) and isinstance(method, str):
             problem = _header_problem(request, message)
@@ -185,11 +210,11 @@ async def serve_http(host: str, port: int, rpc: RpcServer, *, authenticate: Call
             return web.Response(status=202)  # an unknown or foreign exchange is ignored (BHMS-LIF-051)
         if isinstance(message, dict) and method is not None and "id" not in message:
             return web.Response(status=202)  # no other client notification exists; nothing to deliver (BHMS-LIF-014)
-        return await _exchange(request, body, message, token, who)
+        return await _exchange(request, body, message, token, who, cert_fp=cert_fp, cert_subj=cert_subj)
 
     async def _exchange(request: web.Request, body: bytes, message: Any, token: str | None,
-                        who: str) -> web.StreamResponse:
-        peer = Peer("http", address=request.remote, token=token)
+                        who: str, *, cert_fp: str | None = None, cert_subj: str | None = None) -> web.StreamResponse:
+        peer = Peer("http", address=request.remote, token=token, cert_fingerprint=cert_fp, cert_subject=cert_subj)
         exchange = HttpExchange(peer, max_message_bytes)
         session = rpc.session_for(exchange)
         request_id = message.get("id") if isinstance(message, dict) else None
@@ -250,6 +275,11 @@ async def serve_http(host: str, port: int, rpc: RpcServer, *, authenticate: Call
                                                                          "stream resumption (BHMS-TRN-043)\n")
 
     app = web.Application(client_max_size=max_message_bytes)
+    if oauth_resource_metadata is not None:
+        async def _prm(_request: web.Request) -> web.Response:
+            return web.json_response(oauth_resource_metadata)
+
+        app.router.add_get("/.well-known/oauth-protected-resource", _prm)
     app.router.add_post(path, post)
     app.router.add_route("*", path, not_allowed)
     runner = web.AppRunner(app, handler_cancellation=True, shutdown_timeout=1.0, access_log=None)
@@ -328,11 +358,20 @@ class HttpClientTransport(Transport):
         self._closed = False
 
     def _headers(self, message: dict[str, Any]) -> dict[str, str]:
-        meta = (message.get("params") or {}).get("_meta") or {}
+        params = message.get("params") or {}
+        meta = params.get("_meta") or {}
         headers = {"Content-Type": "application/json", "Accept": "application/json, text/event-stream",
                    METHOD_HEADER: str(message.get("method", ""))}
         if "bhms/protocolVersion" in meta:
             headers[VERSION_HEADER] = str(meta["bhms/protocolVersion"])
+        # BHMS v0.4 HTTP routing target header (parallel to MCP 2.0 Mcp-Name)
+        dev_id = params.get("deviceId")
+        if isinstance(dev_id, str) and dev_id:
+            target = dev_id
+            sub = params.get("action") or params.get("property") or params.get("source")
+            if isinstance(sub, str) and sub:
+                target = f"{dev_id}/{sub}"
+            headers["BHMS-Target"] = target
         if self.token:
             headers["Authorization"] = f"Bearer {self.token}"
         return headers

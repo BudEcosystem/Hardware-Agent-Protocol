@@ -6,6 +6,7 @@ here); this test reaches it over ssh, so the serial line of the board is ``ssh w
     BHMS_SIMAVR_SSH=bmh-worker python3 -m pytest tests/test_compact_simavr.py
 
 Prerequisite: ``sdk/c/scripts/run_avr_on_worker.sh`` has built ``~/hms-lab/bhms9a/src/sdk/c/build-avr`` on the worker.
+For a local simulator, set BHMS_SIMAVR_COMMAND to the built runner command that carries serial bytes on stdio.
 """
 
 from __future__ import annotations
@@ -26,13 +27,14 @@ from bhms.protocol.types import to_wire
 from bhms.testing.compact_endpoint import spawn_process_stream
 
 HOST = os.environ.get("BHMS_SIMAVR_SSH")
+LOCAL_RUNNER = os.environ.get("BHMS_SIMAVR_COMMAND")
 SRC = Path(__file__).resolve().parents[1] / "src"
 LAB = "~/hms-lab/bhms9a/src"
 REMOTE = (f"cd {LAB} && exec nice -n 10 docker run -i --rm --name hms-lab-bhms-simavr-$$ --cpus=2 --user $(id -u):$(id -g) "
           "-e HOME=/tmp -v $PWD:/work bhms9a-avr /work/sdk/c/build-avr/runner --mcu atmega328p --freq 16000000 --adc0-mv 1667 --led-pin 5 "
           "--eeprom /tmp/ee.bin /work/sdk/c/build-avr/atmega328p/atmega328p.elf")
 
-pytestmark = pytest.mark.skipif(not HOST, reason="opt-in: set BHMS_SIMAVR_SSH to the worker host that has the 9a AVR lab")
+pytestmark = pytest.mark.skipif(not (HOST or LOCAL_RUNNER), reason="opt-in: set BHMS_SIMAVR_COMMAND or BHMS_SIMAVR_SSH")
 
 
 async def bhms(*args: str, any_exit: bool = False) -> dict:
@@ -48,7 +50,7 @@ async def test_the_arduino_in_simavr_is_served_by_a_gateway_and_driven_with_bhms
     streams = []
 
     async def opener(port, baud):
-        streams.append(await spawn_process_stream(f"ssh -o BatchMode=yes {HOST} {_quote(REMOTE)}"))
+        streams.append(await spawn_process_stream(LOCAL_RUNNER or f"ssh -o BatchMode=yes {HOST} {_quote(REMOTE)}"))
         return streams[-1]
 
     timing = Timing(reply=1.5, retries=3, poll=2.0, probe=5.0, hello=1.5)
@@ -93,7 +95,7 @@ async def test_the_arduino_in_simavr_is_served_by_a_gateway_and_driven_with_bhms
                 # the device's own answer is on record: it completed the command, once, after the bound
                 assert [h.get("state") for h in history] == ["accepted", "dispatching", "unknown", "failed"], history
                 assert history[-1]["kind"] == "reconciliation" and "returned {'writes': 1}" in history[-1]["detail"], history
-            read = await bhms("read", url, "led/bench-led", "analog0")
+            read = await bhms("read", url, "led/bench-led", "analog0", "--max-age-ms", "500")
             assert json.dumps(read).count("341") >= 1  # 1667 mV on a 5000 mV reference is 341 counts
             again = await bhms("call", url, "led/bench-led", "led_set", "on=true", "--key", "simavr-1", any_exit=True)
             replay = again["data"]["operation"] if "operation" in again.get("data", {}) else again["data"]

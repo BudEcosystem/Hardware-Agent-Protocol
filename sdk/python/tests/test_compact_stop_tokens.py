@@ -7,6 +7,7 @@ import logging
 
 from helpers.compact_rig import BENCH, compact_rig, effects
 from helpers.compact_script import Scripted, scripted_rig
+from helpers.wal import Pause
 
 from bhms.gateway import compact_bridge
 from bhms.gateway.compact_bridge import CompactBridge, Timing
@@ -309,13 +310,31 @@ async def test_the_conformance_probe_of_the_token_drop_is_exercised_by_a_stop_th
         await raw.close()
 
 
-async def test_the_conformance_probe_is_inconclusive_not_failed_when_the_stop_finishes_before_the_hello(tmp_path, native):
+async def test_the_conformance_probe_is_inconclusive_not_failed_when_the_stop_finishes_before_the_hello(tmp_path, native, monkeypatch):
     """initiated -> confirmed(0x33) -> HELLO is a legitimate order (the stop finished before the endpoint handled the
     HELLO_REQ): it proves nothing about the token drop and must not fail a conforming endpoint."""
     from bhms.conformance.checks.compact import _stop_across_hello
 
     raw = await _raw_bench(native, tmp_path, "--stop-ms", "0")
     try:
+        # Even a zero-duration stop completes on the next firmware poll. A fast
+        # HELLO_REQ can win that race. Deliver the two actual endpoint replies
+        # together, in wire order, so this test exercises the early-confirmation case.
+        receive = raw.reply
+        buffered = []
+
+        async def coalesce(timeout):
+            if buffered:
+                return buffered.pop()
+            frame = await receive(timeout)
+            if frame and isinstance(frame.message, cp.StopAck) and frame.message.outcome == cp.STOPACK_INITIATED:
+                confirmation = await receive(timeout)
+                assert confirmation and isinstance(confirmation.message, cp.StopAck)
+                assert confirmation.message.outcome == cp.STOPACK_CONFIRMED
+                buffered.append(confirmation)
+            return frame
+
+        monkeypatch.setattr(raw, "reply", coalesce)
         assert await _stop_across_hello(_Verdicts(), raw) is False
     finally:
         await raw.close()
@@ -345,3 +364,38 @@ async def test_the_last_hello_a_stop_outlives_is_not_logged_as_a_resend(tmp_path
     assert len(ep.of(cp.Stop)) == compact_bridge.STOP_REARMS + 1
     resent = [r for r in caplog.records if "STOP sent again" in r.getMessage()]
     assert len(resent) == compact_bridge.STOP_REARMS, [r.getMessage() for r in resent]
+
+
+async def test_stop_during_durable_handle_assignment_suppresses_first_invoke(tmp_path, monkeypatch):
+    script = Scripted(cp.digest8_of(BENCH), epoch=7, flags=PERSISTENT)
+    async with scripted_rig(tmp_path, sidecar=BENCH, scripted=script) as (client, bridge, ep):
+        ep.on[cp.Stop] = confirm()
+        gate = Pause(monkeypatch, bridge.server.store, 2)  # dispatch intent, then the Compact handle
+        task = asyncio.create_task(client.actions_invoke(
+            "bench-rig", "set_level", {"value": 10}, operation_key="sample", wait_ms=5000))
+        try:
+            await gate.wait()
+            assert (await stop(client))["outcome"] == "confirmed"
+            assert not gate.finished.is_set() and not ep.of(cp.Invoke)
+        finally:
+            gate.resume.set()
+        op = (await task).operation
+        assert op.state == "canceled" and op.effect == "none"
+        assert not ep.of(cp.Invoke)
+        assert bridge.next_handle == 2  # assigned numbers are never returned to the pool
+
+
+async def test_no_silent_invoke_retransmission_across_confirmed_stop(tmp_path):
+    # The first INVOKE may have been lost before the device saw it. An identical retransmit
+    # would then start a new effect after stop, even with a persistent epoch and a replay ring.
+    script = Scripted(cp.digest8_of(BENCH), epoch=7, flags=PERSISTENT)
+    async with scripted_rig(tmp_path, sidecar=BENCH, scripted=script) as (client, bridge, ep):
+        ep.on[cp.Stop] = confirm()
+        heard = asyncio.Event()
+        ep.on[cp.Invoke] = lambda e, m: heard.set()
+        op = (await client.actions_invoke("bench-rig", "set_level", {"value": 10}, wait_ms=0)).operation
+        await asyncio.wait_for(heard.wait(), 2)
+        assert (await stop(client))["outcome"] == "confirmed"
+        result = (await client.operations_wait(op.operation_id, 4000)).operation
+        assert len(ep.of(cp.Invoke)) == 1
+        assert ep.of(cp.Query) and result.state == "unknown"

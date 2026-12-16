@@ -1,0 +1,1076 @@
+{
+  "stallMs": 350,
+  "inline": false,
+  "trials": [
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.717,
+      "handlerMs": 0.83,
+      "replyMs": 1.803,
+      "releasedMs": 353.03
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 0.616,
+      "handlerMs": 0.664,
+      "replyMs": 1.885,
+      "releasedMs": 355.743
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.728,
+      "handlerMs": 0.791,
+      "replyMs": 2.13,
+      "releasedMs": 352.38
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.062,
+      "handlerMs": 1.136,
+      "replyMs": 2.986,
+      "releasedMs": 355.208
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.397,
+      "handlerMs": 1.482,
+      "replyMs": 3.607,
+      "releasedMs": 356.345
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.048,
+      "handlerMs": 1.119,
+      "replyMs": 2.582,
+      "releasedMs": 354.456
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.151,
+      "handlerMs": 1.2,
+      "replyMs": 3.429,
+      "releasedMs": 354.065
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.179,
+      "handlerMs": 1.956,
+      "replyMs": 4.554,
+      "releasedMs": 356.014
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "DEVICE_UNAVAILABLE",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.273,
+      "handlerMs": 1.884,
+      "replyMs": 5.852,
+      "releasedMs": 354.726
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 4.548,
+      "handlerMs": 5.121,
+      "replyMs": 7.966,
+      "releasedMs": 358.221
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.848,
+      "handlerMs": 1.423,
+      "replyMs": 5.013,
+      "releasedMs": 357.926
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 6.684,
+      "handlerMs": 7.698,
+      "replyMs": 11.571,
+      "releasedMs": 387.825
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.642,
+      "handlerMs": 2.255,
+      "replyMs": 10.043,
+      "releasedMs": 360.448
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.214,
+      "handlerMs": 1.77,
+      "replyMs": 6.601,
+      "releasedMs": 353.349
+    },
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.312,
+      "handlerMs": 1.386,
+      "replyMs": 2.869,
+      "releasedMs": 359.21
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.674,
+      "handlerMs": 1.748,
+      "replyMs": 7.387,
+      "releasedMs": 354.946
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.255,
+      "handlerMs": 1.327,
+      "replyMs": 4.253,
+      "releasedMs": 356.5
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.568,
+      "handlerMs": 1.646,
+      "replyMs": 6.574,
+      "releasedMs": 353.739
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.319,
+      "handlerMs": 1.399,
+      "replyMs": 4.528,
+      "releasedMs": 350.576
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.19,
+      "handlerMs": 1.259,
+      "replyMs": 4.205,
+      "releasedMs": 353.993
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.259,
+      "handlerMs": 1.333,
+      "replyMs": 3.386,
+      "releasedMs": 353.615
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.751,
+      "handlerMs": 1.242,
+      "replyMs": 3.496,
+      "releasedMs": 396.661
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "DEVICE_UNAVAILABLE",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.303,
+      "handlerMs": 1.767,
+      "replyMs": 4.5,
+      "releasedMs": 353.231
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.782,
+      "handlerMs": 1.312,
+      "replyMs": 3.894,
+      "releasedMs": 354.729
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.769,
+      "handlerMs": 1.313,
+      "replyMs": 2.958,
+      "releasedMs": 353.264
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.843,
+      "handlerMs": 1.361,
+      "replyMs": 3.835,
+      "releasedMs": 353.226
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.239,
+      "handlerMs": 1.84,
+      "replyMs": 4.85,
+      "releasedMs": 355.249
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.484,
+      "handlerMs": 1.838,
+      "replyMs": 3.89,
+      "releasedMs": 352.994
+    },
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.347,
+      "handlerMs": 1.425,
+      "replyMs": 3.048,
+      "releasedMs": 354.638
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 0.939,
+      "handlerMs": 1.007,
+      "replyMs": 3.365,
+      "releasedMs": 353.117
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.046,
+      "handlerMs": 1.136,
+      "replyMs": 3.158,
+      "releasedMs": 353.011
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 5.628,
+      "handlerMs": 5.728,
+      "replyMs": 9.572,
+      "releasedMs": 354.354
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.918,
+      "handlerMs": 0.988,
+      "replyMs": 2.31,
+      "releasedMs": 353.1
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.914,
+      "handlerMs": 0.99,
+      "replyMs": 2.554,
+      "releasedMs": 353.057
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.06,
+      "handlerMs": 1.136,
+      "replyMs": 3.432,
+      "releasedMs": 356.608
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.898,
+      "handlerMs": 1.424,
+      "replyMs": 4.045,
+      "releasedMs": 353.219
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "DEVICE_UNAVAILABLE",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.699,
+      "handlerMs": 2.091,
+      "replyMs": 5.171,
+      "releasedMs": 355.694
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.232,
+      "handlerMs": 1.723,
+      "replyMs": 4.227,
+      "releasedMs": 354.626
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.699,
+      "handlerMs": 1.289,
+      "replyMs": 3.024,
+      "releasedMs": 353.092
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.772,
+      "handlerMs": 1.568,
+      "replyMs": 3.856,
+      "releasedMs": 357.126
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.089,
+      "handlerMs": 1.872,
+      "replyMs": 4.312,
+      "releasedMs": 353.267
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.435,
+      "handlerMs": 2.232,
+      "replyMs": 5.508,
+      "releasedMs": 353.122
+    },
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.985,
+      "handlerMs": 1.046,
+      "replyMs": 2.259,
+      "releasedMs": 353.17
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.204,
+      "handlerMs": 1.276,
+      "replyMs": 3.514,
+      "releasedMs": 355.944
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.199,
+      "handlerMs": 1.282,
+      "replyMs": 3.118,
+      "releasedMs": 352.948
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.237,
+      "handlerMs": 1.316,
+      "replyMs": 3.101,
+      "releasedMs": 353.307
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.218,
+      "handlerMs": 1.291,
+      "replyMs": 3.112,
+      "releasedMs": 353.254
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.011,
+      "handlerMs": 1.091,
+      "replyMs": 2.747,
+      "releasedMs": 352.96
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.906,
+      "handlerMs": 0.976,
+      "replyMs": 3.103,
+      "releasedMs": 353.173
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.938,
+      "handlerMs": 1.416,
+      "replyMs": 3.687,
+      "releasedMs": 353.078
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "DEVICE_UNAVAILABLE",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.045,
+      "handlerMs": 1.564,
+      "replyMs": 4.833,
+      "releasedMs": 353.074
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.177,
+      "handlerMs": 1.776,
+      "replyMs": 4.854,
+      "releasedMs": 352.847
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.879,
+      "handlerMs": 1.71,
+      "replyMs": 4.043,
+      "releasedMs": 352.947
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.021,
+      "handlerMs": 1.547,
+      "replyMs": 3.841,
+      "releasedMs": 353.041
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.327,
+      "handlerMs": 1.931,
+      "replyMs": 4.712,
+      "releasedMs": 352.978
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.88,
+      "handlerMs": 1.389,
+      "replyMs": 4.049,
+      "releasedMs": 353.106
+    },
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.67,
+      "handlerMs": 0.731,
+      "replyMs": 1.713,
+      "releasedMs": 354.849
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.068,
+      "handlerMs": 1.12,
+      "replyMs": 2.889,
+      "releasedMs": 353.775
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.263,
+      "handlerMs": 1.637,
+      "replyMs": 3.517,
+      "releasedMs": 353.22
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 5.131,
+      "handlerMs": 5.205,
+      "replyMs": 7.169,
+      "releasedMs": 352.939
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.213,
+      "handlerMs": 1.291,
+      "replyMs": 3.096,
+      "releasedMs": 353.121
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.121,
+      "handlerMs": 1.172,
+      "replyMs": 2.481,
+      "releasedMs": 353.087
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.035,
+      "handlerMs": 1.109,
+      "replyMs": 3.454,
+      "releasedMs": 353.988
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "FENCED",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.706,
+      "handlerMs": 1.021,
+      "replyMs": 2.511,
+      "releasedMs": 352.956
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "DEVICE_UNAVAILABLE",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 1.246,
+      "handlerMs": 1.845,
+      "replyMs": 5.508,
+      "releasedMs": 353.551
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.153,
+      "handlerMs": 1.712,
+      "replyMs": 4.248,
+      "releasedMs": 353.12
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.864,
+      "handlerMs": 1.424,
+      "replyMs": 3.72,
+      "releasedMs": 353.162
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.316,
+      "handlerMs": 2.151,
+      "replyMs": 5.316,
+      "releasedMs": 354.5
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 1.326,
+      "handlerMs": 2.238,
+      "replyMs": 8.788,
+      "releasedMs": 352.844
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "receivedMs": 0.99,
+      "handlerMs": 1.426,
+      "replyMs": 3.821,
+      "releasedMs": 353.043
+    }
+  ]
+}

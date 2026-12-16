@@ -50,6 +50,13 @@ def _no_structured(message: Message) -> Message:
     return message
 
 
+def _raw_find(message: Message) -> Message:
+    data = message.get("result", {}).get("structuredContent")
+    if isinstance(data, dict) and "devices" in data:
+        data["resultType"] = "complete"
+    return message
+
+
 def _ninth_tool(message: Message) -> Message:
     result = message.get("result")
     if isinstance(result, dict) and isinstance(result.get("tools"), list):
@@ -65,7 +72,27 @@ def _strip_identity(message: Message) -> Message:
     return message
 
 
+def _missing_conversion(message: Message) -> Message:
+    """Omit conversion from both copies so that equality alone cannot catch it."""
+    data = message.get("result", {}).get("structuredContent")
+    if isinstance(data, dict) and data.get("topic") == "program-grammar":
+        data["text"] = data["text"].replace("convertTo", "unknownMember")
+        return _texts(message, lambda text: text.replace("convertTo", "unknownMember"))
+    return message
+
+
+def _incomplete_grammar(message: Message) -> Message:
+    data = message.get("result", {}).get("structuredContent")
+    if isinstance(data, dict) and data.get("topic") == "program-grammar":
+        return _texts(message, lambda text: text[:200])
+    return message
+
+
 def _done_for_running(message: Message) -> Message:
+    # Only change operation results. Documentation may also contain the word "running".
+    data = message.get("result", {}).get("structuredContent")
+    if not isinstance(data, dict) or "operation" not in data:
+        return message
     return _texts(message, lambda text: re.sub(r"\b(dispatching|running|accepted)\b", "done", text))
 
 
@@ -100,9 +127,15 @@ DEFECTS: dict[str, BridgeDefect] = {d.name: d for d in (
                  ("agent.results-and-summaries",), ("BHMS-AGT-010",), to_client=_long_summary),
     BridgeDefect("no-structured-content", "tool results carry no structured content",
                  ("agent.results-and-summaries",), ("BHMS-AGT-010",), to_client=_no_structured),
+    BridgeDefect("raw-find", "find includes the server response envelope in the agent result",
+                 ("agent.find-no-match",), ("BHMS-AGT-015",), to_client=_raw_find),
     BridgeDefect("ninth-tool", "the bridge exposes a ninth tool", ("agent.tool-surface",), ("BHMS-AGT-001",), to_client=_ninth_tool),
     BridgeDefect("identity-from-arguments", "identity and authority members of tool arguments are silently dropped, not refused",
                  ("agent.no-authority-from-arguments",), ("BHMS-AGT-002",), to_bridge=_strip_identity),
+    BridgeDefect("incomplete-grammar", "the visible grammar is truncated",
+                 ("agent.describe-topic",), ("BHMS-AGT-016",), to_client=_incomplete_grammar),
+    BridgeDefect("missing-conversion", "neither copy of the grammar documents observation conversion",
+                 ("agent.describe-topic",), ("BHMS-AGT-016",), to_client=_missing_conversion),
     BridgeDefect("done-for-running", "a running operation is reported as done",
                  ("agent.results-and-summaries",), ("BHMS-AGT-011",), to_client=_done_for_running),
     BridgeDefect("refusal-loses-fields", "refusals drop bound, hint and mayHaveActed",
@@ -119,10 +152,11 @@ DEFECTS: dict[str, BridgeDefect] = {d.name: d for d in (
 # Measured against the full agent profile (asserted by tests/test_conformance_broken_bridges.py): a defect that removes the
 # structured content trips every check that reads it.
 _EXACT = {
+    "refusal-loses-fields": ("agent.refusals", "agent.freshness-and-keys"),  # missing lookup loses mayHaveActed
     "no-structured-content": ("agent.describe-topic", "agent.find-no-match", "agent.freshness-and-keys",
                               "agent.no-authority-from-arguments", "agent.refusals", "agent.results-and-summaries",
                               "agent.wait-and-leases"),
-    "done-for-running": ("agent.describe-topic", "agent.results-and-summaries", "agent.wait-and-leases"),  # it rewrites every text
+    "done-for-running": ("agent.results-and-summaries", "agent.wait-and-leases"),
 }
 DEFECTS = {name: replace(defect, checks=_EXACT.get(name, defect.checks)) for name, defect in DEFECTS.items()}
 

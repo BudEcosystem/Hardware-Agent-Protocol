@@ -1,0 +1,1031 @@
+{
+  "route": "node",
+  "simulated": true,
+  "deviceCount": 24,
+  "calls": {
+    "bhms_find": 1,
+    "bhms_lease": 2,
+    "bhms_invoke": 54,
+    "bhms_read": 51
+  },
+  "filterDigest": "sha256:bfa023e0e6ec74e72bc1f84ef4936ae051b93f6d7436000511dbb9e4a1663cb1",
+  "rows": [
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            550
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.2
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "nominal",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            550.5
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.205
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "upper-edge",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.5,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5505,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            549.5
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.205
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "lower-edge",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          549.5,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5495,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            600
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 500,
+      "case": "red-drift",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            500
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 500,
+      "case": "blue-drift",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            550
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            false
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.0
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "unlocked",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          false
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          0
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            600
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            false
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.0
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "both",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          false
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          0
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            550
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 500,
+      "case": "old-sample",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "measurements": {
+          "observed": [
+            "valid",
+            "measured",
+            550
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 500,
+      "case": "unknown-age",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "center": {
+        "state": "failed",
+        "effect": "unverified",
+        "error": "UNVERIFIED",
+        "measurements": {
+          "observed": [
+            "invalid",
+            "measured",
+            null
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ]
+      ],
+      "minimumNm": null,
+      "case": "invalid",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ]
+      ],
+      "verificationReads": 6,
+      "badSamples": 0
+    },
+    {
+      "center": {
+        "state": "failed",
+        "effect": "unverified",
+        "error": "UNVERIFIED",
+        "measurements": {
+          "observed": [
+            "valid",
+            "reported",
+            550
+          ],
+          "locked": [
+            "valid",
+            "measured",
+            true
+          ]
+        }
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ]
+      ],
+      "minimumNm": null,
+      "case": "reported-value",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ]
+      ],
+      "verificationReads": 6,
+      "badSamples": 0
+    },
+    {
+      "center": {
+        "state": "failed",
+        "effect": "unverified",
+        "error": "UNVERIFIED",
+        "measurements": {}
+      },
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ]
+      ],
+      "minimumNm": null,
+      "case": "reported-result",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ]
+      ],
+      "verificationReads": 4,
+      "badSamples": 0
+    }
+  ],
+  "badSamples": 6,
+  "spectra": 9
+}

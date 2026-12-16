@@ -1,0 +1,15 @@
+{
+  "$comment": "bhms_read needs exactly one of property or properties.",
+  "against": "#/$defs/AgentReadInput",
+  "expect": {
+    "path": "",
+    "keyword": "oneOf"
+  },
+  "message": {
+    "device_id": "pump-1",
+    "property": "pressure",
+    "properties": [
+      "flow"
+    ]
+  }
+}

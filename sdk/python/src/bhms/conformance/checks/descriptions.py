@@ -8,8 +8,11 @@ from typing import Any
 from bhms.conformance.checks._util import walk_schema
 from bhms.conformance.context import Context
 from bhms.conformance.core import NotApplicable, check
+from bhms.conformance.wire import tested_version as wire_version
 from bhms.protocol import units
 from bhms.protocol.canonical import canonical
+from bhms.protocol.catalog import CATALOG_EXTENSION, CATALOG_METHOD
+from bhms.protocol.version import V0_4
 from bhms.transport.compact import layout_problems
 
 
@@ -65,6 +68,27 @@ async def list_text_filter(c: Context) -> None:
         found = await listed({"text": target["capabilities"][0]})
         c.expect(device in found, f"text must match a capability id ({target['capabilities'][0]!r})")
     c.expect(await listed({"capability": "*"}) == everything, "capability * must list every device")
+    info = c.caps.get("extensions", {}).get(CATALOG_EXTENSION, {})
+    if info.get("search") is True and info.get("ownerEpoch") == c.discover_result["epoch"]:
+        text = " ".join(d["deviceId"][:60] for d in (summaries[0], summaries[-1]))
+        if len(summaries[-1]["deviceId"]) > 2:
+            text += " " + summaries[-1]["deviceId"][:60][:-1]
+        words = set(text.casefold().split())
+        if any(len(word) > 1 for word in words):
+            words = {word for word in words if len(word) > 1}
+
+        def score(row: dict[str, Any]) -> int:
+            fields = (row["deviceId"], row["name"], row["summary"], *row["tags"], *row["capabilities"])
+            return sum(any(word in value.casefold() for value in fields) for word in words)
+
+        expected = sorted((d for d in summaries if score(d)), key=lambda d: (-score(d), d["deviceId"]))
+        result = await c.ok(CATALOG_METHOD, {"filter": {"text": text}, "limit": 1})
+        c.expect([d["deviceId"] for d in result["devices"]] == [expected[0]["deviceId"]],
+                 "ranked discovery should return the highest scoring device first")
+        c.expect(bool(result.get("nextCursor")) == (len(expected) > 1), "wrong ranked continuation")
+        if result.get("nextCursor"):
+            bad = await c.call(CATALOG_METHOD, {"filter": {"text": nothing}, "cursor": result["nextCursor"]})
+            c.refused(bad, "INVALID_ARGUMENT", field="cursor", what="catalog cursor with a different text filter")
 
 
 @check("descriptions.unknown-device-hint", ["BHMS-DEV-014"], generic=True)
@@ -101,7 +125,8 @@ async def stale_digest(c: Context) -> None:
         c.expect(data["bound"] == current, f"STALE bound {data['bound']} is not the current digest {current}")
 
 
-def _problems_static(description: dict[str, Any]) -> dict[str, list[str]]:
+def _problems_static(description: dict[str, Any],
+                     inventory: dict[str, dict[str, Any]] | None = None) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {k: [] for k in ("DEV-032", "DEV-034", "DEV-040", "DEV-041", "DEV-042", "EVT-003")}
     device = description.get("deviceId")
     resources = set(description.get("resources") or [])
@@ -116,11 +141,15 @@ def _problems_static(description: dict[str, Any]) -> dict[str, list[str]]:
         seen = set()
         for entry in action.get("requiresFresh") or []:
             prop = entry.get("property")
-            if prop not in properties:
-                out["DEV-034"].append(f"{where}: requiresFresh names unknown property {prop!r}")
-            if prop in seen:
-                out["DEV-034"].append(f"{where}: requiresFresh names {prop!r} twice")
-            seen.add(prop)
+            source = entry.get("deviceId", device)
+            if "deviceId" in entry and inventory is None:
+                out["DEV-034"].append(f"{where}: requiresFresh.deviceId needs protocol {V0_4}")
+            available = properties if source == device else ((inventory or {}).get(source, {}).get("properties") or {})
+            if prop not in available:
+                out["DEV-034"].append(f"{where}: requiresFresh names unknown property {source}.{prop}")
+            if (source, prop) in seen:
+                out["DEV-034"].append(f"{where}: requiresFresh names {source}.{prop} twice")
+            seen.add((source, prop))
         schema = action.get("input") or {}
         if schema.get("type") != "object" or schema.get("additionalProperties") is not False:
             out["DEV-040"].append(f"{where}: input must be an object schema with additionalProperties false")
@@ -149,8 +178,10 @@ def _problems_static(description: dict[str, Any]) -> dict[str, list[str]]:
 async def static_rules(c: Context) -> None:
     """Resources, requiresFresh, closed inputs, no remote refs, units on every numeric schema, units from the registry."""
     problems: list[str] = []
-    for description in (await c.descriptions()).values():
-        for rid, found in _problems_static(description).items():
+    descriptions = await c.descriptions()
+    inventory = descriptions if wire_version() >= V0_4 else None
+    for description in descriptions.values():
+        for rid, found in _problems_static(description, inventory).items():
             problems.extend(f"BHMS-{rid}: {p}" for p in found if rid != "EVT-003")
     c.expect(not problems, "; ".join(problems[:6]))
 

@@ -80,7 +80,13 @@ def test_the_repository_keeps_one_source_of_the_schema_and_the_vectors():
 
 
 def test_an_sdist_holds_the_files_not_the_links(tmp_path):
-    built = _setup(PROJECT, tmp_path / "out", "sdist", "--dist-dir", str(tmp_path / "dist"))
+    # setuptools stages a release tree in cwd even when --dist-dir is absolute.
+    # Give it a private checkout with the original relative schema/vector links.
+    project = tmp_path / "sdk" / "python"
+    shutil.copytree(PROJECT, project, symlinks=True, ignore=shutil.ignore_patterns(
+        "__pycache__", "*.egg-info", "build", ".pytest_cache", ".ruff_cache"))
+    (tmp_path / "spec").symlink_to(SPEC.parent, target_is_directory=True)
+    built = _setup(project, tmp_path / "out", "sdist", "--dist-dir", str(tmp_path / "dist"))
     assert built.returncode == 0, built.stderr[-2000:]
     (archive,) = (tmp_path / "dist").glob("bhms-*.tar.gz")
     with tarfile.open(archive) as tar:

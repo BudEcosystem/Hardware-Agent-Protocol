@@ -1,0 +1,83 @@
+{
+ "result": {
+  "devices=10 unknown=0": {
+   "devices": 10,
+   "unknown_expected": 0,
+   "journal_bytes": 222296,
+   "to_ready_s": 0.439,
+   "to_first_response_s": 0.44,
+   "unknown_after": 0,
+   "load": {
+    "before": {
+     "load1": 5.591796875,
+     "load5": 5.6240234375,
+     "load15": 5.43798828125,
+     "t": 1796070516.01635
+    },
+    "after": {
+     "load1": 5.591796875,
+     "load5": 5.6240234375,
+     "load15": 5.43798828125,
+     "t": 1796070516.470337
+    }
+   }
+  },
+  "devices=10 unknown=10": {
+   "devices": 10,
+   "unknown_expected": 10,
+   "journal_bytes": 523056,
+   "to_ready_s": 0.757,
+   "to_first_response_s": 0.758,
+   "unknown_after": 10,
+   "load": {
+    "before": {
+     "load1": 5.591796875,
+     "load5": 5.6240234375,
+     "load15": 5.43798828125,
+     "t": 1796070516.9582195
+    },
+    "after": {
+     "load1": 5.591796875,
+     "load5": 5.6240234375,
+     "load15": 5.43798828125,
+     "t": 1796070517.7396784
+    }
+   }
+  },
+  "devices=100 unknown=100": {
+   "devices": 100,
+   "unknown_expected": 100,
+   "journal_bytes": 4338176,
+   "to_ready_s": 1.192,
+   "to_first_response_s": 1.193,
+   "unknown_after": 100,
+   "load": {
+    "before": {
+     "load1": 5.591796875,
+     "load5": 5.6240234375,
+     "load15": 5.43798828125,
+     "t": 1796070519.0319352
+    },
+    "after": {
+     "load1": 5.94482421875,
+     "load5": 5.69677734375,
+     "load15": 5.462890625,
+     "t": 1796070520.2567334
+    }
+   }
+  }
+ },
+ "seconds": 4.7,
+ "load_around": {
+  "before": [
+   5.591796875,
+   5.6240234375,
+   5.43798828125
+  ],
+  "after": [
+   5.94482421875,
+   5.69677734375,
+   5.462890625
+  ]
+ }
+}

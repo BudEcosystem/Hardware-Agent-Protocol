@@ -3,7 +3,7 @@
 Two kinds of fleet, both served over in-memory transports (:mod:`bhms.testing.memory`):
 
 * ``await build_light_fleet(1000, devices_per=10)`` — 1,000 *light* upstreams: protocol-correct but minimal servers
-  (``server/discover``, ``devices/list``, ``devices/describe``, ``subscriptions/listen`` with events pushed on demand by
+  (``server/discover``, ``devices/list``, ``devices/describe``, ``events/read``, ``subscriptions/listen`` with events pushed by
   :meth:`LightUpstream.emit`). A thousand of them with ten thousand devices start in seconds, which is what a scale
   measurement of the *gateway* needs.
 * ``await build_fleet(10, devices_per=2)`` — real device servers, for measuring the gateway's overhead per invoke.
@@ -32,6 +32,7 @@ from bhms.gateway.config import UpstreamConfig
 from bhms.jsonrpc.dispatcher import Server as RpcServer
 from bhms.jsonrpc.session import Notification
 from bhms.protocol.canonical import digest
+from bhms.protocol.types import to_wire
 from bhms.runtime.authority import Policy
 from bhms.testing.memory import connect_in_process
 
@@ -116,13 +117,14 @@ class LightUpstream:
             body["digest"] = digest(body)
             self.descriptions[f"d{j}"] = body
         self.subscribers: list[asyncio.Queue[dict[str, Any]]] = []
-        self.sequence = 0
+        self.history: list[dict[str, Any]] = []
         self.rpc = RpcServer(server_info={"name": f"light-{index}", "version": "0.1.0"}, epoch=f"light-{index}",
                              capabilities={"devices": {"listChanged": True},
                                            "events": {"retentionS": 86_400, "maxPageSize": 500}},
                              max_page_size=500)
         self.rpc.register("devices/list", self._list)
         self.rpc.register("devices/describe", self._describe)
+        self.rpc.register("events/read", self._events)
         self.rpc.register("subscriptions/listen", self._listen)
         self.rpc.register("stop", self._stop)
 
@@ -144,24 +146,55 @@ class LightUpstream:
         return {"stops": [{"deviceId": i, "outcome": "unsupported", "evidence": "none", "canceledOperations": [],
                            "revokedLeases": []} for i in ids]}
 
-    async def _listen(self, params: Any, ctx: Any) -> Any:
-        return self._stream()
+    def _cursor(self) -> str:
+        return f"light-{self.index}-{len(self.history)}"
 
-    async def _stream(self):
+    def _position(self, after: str | None) -> tuple[int, bool]:
+        if after is None:
+            return 0, False
+        prefix, _, sequence = after.rpartition("-")
+        if prefix == f"light-{self.index}" and sequence.isdecimal() and int(sequence) <= len(self.history):
+            return int(sequence), False
+        return 0, True
+
+    async def _events(self, params: Any, ctx: Any) -> dict[str, Any]:
+        start, gap = self._position(params.after)
+        rows = []
+        for event in self.history[start:]:
+            if (params.types and event["type"] not in params.types) or (
+                    params.device_id and event["deviceId"] != params.device_id):
+                continue
+            rows.append(event)
+            if len(rows) >= min(params.limit or 100, 500):
+                return {"events": rows, "cursor": event["cursor"], "gap": gap}
+        return {"events": rows, "cursor": self._cursor(), "gap": gap}
+
+    async def _listen(self, params: Any, ctx: Any) -> Any:
+        return self._stream(params.notifications.events)
+
+    async def _stream(self, events):
         queue: asyncio.Queue[dict[str, Any]] = asyncio.Queue()
         self.subscribers.append(queue)
         try:
-            yield Notification("notifications/subscriptions/acknowledged", {"notifications": {}})
+            start, gap = self._position(events.after if events else None)
+            if events and events.after:
+                for item in self.history[start:]:
+                    queue.put_nowait(item)
+            ack = {"notifications": {"events": to_wire(events)}, "eventsGap": gap} if events else {"notifications": {}}
+            yield Notification("notifications/subscriptions/acknowledged", ack)
             while True:
-                yield Notification("notifications/event", {"event": await queue.get()})
+                item = await queue.get()
+                if events and (not events.types or item["type"] in events.types) and (
+                        not events.device_ids or item["deviceId"] in events.device_ids):
+                    yield Notification("notifications/event", {"event": item})
         finally:
             self.subscribers.remove(queue)
 
     def emit(self, type: str = "device.fault", device: str = "d0", message: str = "fault") -> None:
         """Push one event to every subscriber (the gateway has exactly one stream per upstream)."""
-        self.sequence += 1
-        event = {"cursor": f"light-{self.index}-{self.sequence}", "time": "2026-11-13T00:00:00.000000Z", "type": type,
+        event = {"cursor": f"light-{self.index}-{len(self.history) + 1}", "time": "2026-11-13T00:00:00.000000Z", "type": type,
                  "severity": "info", "deviceId": device, "message": message}
+        self.history.append(event)
         for queue in self.subscribers:
             queue.put_nowait(event)
 

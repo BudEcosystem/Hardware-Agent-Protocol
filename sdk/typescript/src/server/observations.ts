@@ -27,7 +27,7 @@
  */
 import { randomBytes } from "node:crypto";
 import { BhmsError } from "../errors.js";
-import type { Observation } from "../generated/types.js";
+import type { FreshnessRequirement, Observation } from "../generated/types.js";
 import { SchemaValidator } from "../schema.js";
 import { canonical } from "../canonical.js";
 import { Reading } from "./context.js";
@@ -40,7 +40,7 @@ interface Sample {
   value: unknown;
   quality: "valid" | "stale" | "invalid" | "unknown";
   startedMono: number;
-  latencyMs: number;
+  latencyMs: number | null;
   receivedMs: number;
   sequence: number;
   uncertainty?: number;
@@ -57,6 +57,8 @@ interface Subscriber {
 
 interface Slot {
   sample?: Sample;
+  generation: number;
+  lastEffectMono?: number;
   sequence: number;
   subs: Set<Subscriber>;
   poller?: NodeJS.Timeout;
@@ -68,6 +70,21 @@ export const MAX_NOTIFICATION_BYTES = 64 * 1024;
 export class ObservationHub {
   readonly epoch = `boot-${randomBytes(4).toString("hex")}`;
   private readonly slots = new Map<string, Slot>();
+  private readonly stopped = new WeakMap<Device, number>();
+
+  interrupt(device: Device): void {
+    this.stopped.set(device, (this.stopped.get(device) ?? 0) + 1);
+  }
+
+  /** Pin the stop generation before waiting on a bus or another device's sensor. */
+  stopGuard(device: Device): () => void {
+    const generation = this.stopped.get(device);
+    return () => {
+      if (generation !== this.stopped.get(device)) {
+        throw new BhmsError("DEVICE_UNAVAILABLE", "stopped before acquisition or dispatch", { mayHaveActed: false });
+      }
+    };
+  }
   private readonly validators = new WeakMap<PropertySpec, SchemaValidator>();
 
   constructor(private readonly server: DeviceServer, readonly minIntervalMs: number) {}
@@ -76,7 +93,7 @@ export class ObservationHub {
     const key = `${deviceId}\0${prop}`;
     let s = this.slots.get(key);
     if (!s) {
-      s = { sequence: 0, subs: new Set() };
+      s = { generation: 0, sequence: 0, subs: new Set() };
       this.slots.set(key, s);
     }
     return s;
@@ -103,7 +120,7 @@ export class ObservationHub {
     return v;
   }
 
-  private newSample(spec: PropertySpec, slot: Slot, started: number, value: unknown, o: { quality?: Sample["quality"]; latencyMs?: number; uncertainty?: number; source?: string }): Sample {
+  private newSample(spec: PropertySpec, slot: Slot, started: number, value: unknown, o: { quality?: Sample["quality"]; latencyMs?: number | null; uncertainty?: number; source?: string }): Sample {
     let quality = o.quality ?? "valid";
     let v = value;
     if (v === undefined || v === null) {
@@ -114,39 +131,58 @@ export class ObservationHub {
       v = null;
     }
     if (quality === "invalid" || quality === "unknown") v = null;
-    const s: Sample = { value: v, quality, startedMono: started, latencyMs: Math.max(0, o.latencyMs ?? 0), receivedMs: Date.now(), sequence: ++slot.sequence };
+    const latency = o.latencyMs === undefined ? 0 : o.latencyMs;
+    const latencyMs = latency !== null && Number.isFinite(latency) && latency >= 0 ? latency : null;
+    const s: Sample = { value: v, quality, startedMono: started, latencyMs, receivedMs: Date.now(), sequence: ++slot.sequence };
     if (o.uncertainty !== undefined) s.uncertainty = o.uncertainty;
     if (o.source !== undefined) s.source = o.source;
     return s;
   }
 
-  /** Acquire one sample from the getter (bounded by the property's timeout) and retain it. */
-  async acquire(device: Device, spec: PropertySpec): Promise<Sample> {
-    const slot = this.slot(device.deviceId, spec.name);
-    const started = mono();
-    let sample: Sample;
-    try {
-      const got = await Promise.race([
-        Promise.resolve().then(() => spec.getter!()),
-        new Promise<never>((_, reject) => { setTimeout(() => reject(new Error("acquisition timed out")), spec.timeoutMs).unref(); }),
-      ]);
-      sample = got instanceof Reading
-        ? this.newSample(spec, slot, started, got.value, got.options)
-        : this.newSample(spec, slot, started, got, {});
-      if (sample.quality !== "invalid") device.reportAlive();
-    } catch {
-      sample = this.newSample(spec, slot, started, null, { quality: "invalid" });
-    }
-    slot.sample = sample;
-    this.emit(device, spec, slot);
-    return sample;
+  /** Discard acquisitions overtaken by an effect before they reach the cache or subscribers. */
+  async acquire(device: Device, spec: PropertySpec, challenged = false, beforeRead?: () => void): Promise<Sample | undefined> {
+    return this.server.withBusLock(spec.bus, async () => {
+      beforeRead?.();
+      const slot = this.slot(device.deviceId, spec.name);
+      const generation = slot.generation;
+      const started = mono();
+      let sample: Sample;
+      try {
+        const got = await Promise.race([
+          Promise.resolve(spec.getter!()),
+          new Promise<never>((_, reject) => { setTimeout(() => reject(new Error("acquisition timed out")), spec.timeoutMs).unref(); }),
+        ]);
+        if (generation !== slot.generation) return undefined;
+        sample = got instanceof Reading
+          ? this.newSample(spec, slot, started, got.value, got.options)
+          : this.newSample(spec, slot, started, got, {});
+        if (sample.quality !== "invalid") device.reportAlive();
+      } catch {
+        if (generation !== slot.generation) return undefined;
+        if (challenged) {
+          throw new BhmsError("STALE", "challenged acquisition failed", {
+            field: "challenge", mayHaveActed: spec.readEffect === "transaction", retry: "never",
+          });
+        }
+        sample = this.newSample(spec, slot, started, null, { quality: "invalid" });
+      }
+      slot.sample = sample;
+      this.emit(device, spec, slot);
+      return sample;
+    });
   }
 
   /** Retain a value the device pushed and return its observation. */
-  async publish(device: Device, prop: string, value: unknown, o: { quality?: Sample["quality"]; uncertainty?: number; source?: string; latencyMs?: number } = {}): Promise<Observation> {
+  async publish(device: Device, prop: string, value: unknown, o: { quality?: Sample["quality"]; uncertainty?: number; source?: string; latencyMs?: number | null } = {}): Promise<Observation> {
     const spec = this.spec(device, prop);
     const slot = this.slot(device.deviceId, prop);
     const sample = this.newSample(spec, slot, mono(), value, o);
+    // The push may have been in flight at settlement, even if a new read
+    // has already completed. Do not retain or broadcast the earlier state.
+    if (slot.lastEffectMono !== undefined &&
+        (sample.latencyMs === null || sample.startedMono - sample.latencyMs < slot.lastEffectMono)) {
+      return this.present(spec, sample);
+    }
     slot.sample = sample;
     device.reportAlive();
     this.emit(device, spec, slot);
@@ -155,15 +191,16 @@ export class ObservationHub {
 
   /** The `Observation` of a sample as of now. */
   present(spec: PropertySpec, s: Sample): Observation {
-    const ageMs = Math.ceil(mono() - s.startedMono + s.latencyMs);
+    const ageMs = s.latencyMs === null ? null : Math.ceil(mono() - s.startedMono + s.latencyMs);
     let quality = s.quality;
-    if (quality === "valid" && spec.validityMs !== undefined && ageMs > spec.validityMs) quality = "stale";
+    if (quality === "valid" && spec.validityMs !== undefined && (ageMs === null || ageMs > spec.validityMs)) quality = "stale";
     const unit = typeof spec.schema["x-bhms-unit"] === "string" ? (spec.schema["x-bhms-unit"] as string) : undefined;
     const obs: Observation = {
       value: quality === "invalid" || quality === "unknown" ? null : s.value,
       ...(unit !== undefined ? { unit } : {}),
       evidence: spec.evidence, quality,
-      acquiredAt: iso(s.receivedMs - s.latencyMs), receivedAt: iso(s.receivedMs), ageMs, sequence: s.sequence, epoch: this.epoch,
+      acquiredAt: s.latencyMs === null ? null : iso(s.receivedMs - s.latencyMs),
+      receivedAt: iso(s.receivedMs), ageMs, sequence: s.sequence, epoch: this.epoch,
     };
     if (s.uncertainty !== undefined) obs.uncertainty = s.uncertainty;
     if (s.source !== undefined) obs.source = s.source;
@@ -176,79 +213,135 @@ export class ObservationHub {
   }
 
   /** `properties/read` semantics (§5.2); `internal` reads run under an operation's own authority. */
-  async read(device: Device, prop: string, o: { maxAgeMs?: number; fresh?: boolean; principal?: Principal; internal?: boolean } = {}): Promise<Observation> {
+  async read(device: Device, prop: string, o: { maxAgeMs?: number; fresh?: boolean; principal?: Principal; internal?: boolean; leaseId?: string; challenge?: string; beforeAcquire?: () => void } = {}): Promise<Observation> {
     const spec = this.spec(device, prop);
     const slot = this.slot(device.deviceId, prop);
     const requested = mono();
+    const wantFresh = Boolean(o.fresh) || o.challenge !== undefined;
     let sample = slot.sample;
-    if (!o.fresh && sample) {
+    if (!wantFresh && sample) {
       const current = this.present(spec, sample);
       if (o.maxAgeMs === undefined || (current.ageMs !== null && current.ageMs <= o.maxAgeMs)) return current;
     }
     if (!spec.getter) {
-      if (!sample) return this.unknown(spec);
-      const [what, bound] = o.fresh ? ["fresh", true] : ["maxAgeMs", o.maxAgeMs];
+      if (!sample && !wantFresh && o.maxAgeMs === undefined) return this.unknown(spec);
+      const [what, bound] = wantFresh ? ["fresh", true] : ["maxAgeMs", o.maxAgeMs];
       throw new BhmsError("STALE", `${device.deviceId}.${prop} cannot be acquired on demand and its latest value does not satisfy ${what}`, {
         field: what as string, bound, hint: "this property is published by the device; read it without fresh/maxAgeMs, or subscribe to it",
       });
     }
-    if (!o.internal) this.authorizeAcquisition(device, spec, o.principal);
-    sample = await this.acquire(device, spec);
+    const check = o.internal ? undefined : this.authorizeAcquisition(device, spec, o.principal, o.leaseId);
+    sample = await this.acquire(device, spec, o.challenge !== undefined, () => {
+      o.beforeAcquire?.();
+      check?.();
+    });
+    if (!sample) {
+      throw new BhmsError("STALE", `${device.deviceId}.${prop}: an effect settled during acquisition`,
+        { field: "fresh", bound: true, hint: "request a new observation of the current state" });
+    }
     const observation = this.present(spec, sample);
-    if (o.fresh && sample.startedMono < requested) {
+    if (wantFresh && sample.startedMono < requested) {
       throw new BhmsError("STALE", `${device.deviceId}.${prop}: no acquisition started after the request`, { field: "fresh", bound: true, hint: "retry; the device did not acquire a new value" });
     }
     if (o.maxAgeMs !== undefined && (observation.ageMs === null || observation.ageMs > o.maxAgeMs)) {
-      throw new BhmsError("STALE", `${device.deviceId}.${prop}: the newest observation is ${observation.ageMs} ms old, above maxAgeMs ${o.maxAgeMs}`, {
+      const reason = observation.ageMs === null ? "the acquisition age is unknown"
+        : `the newest observation is ${observation.ageMs} ms old, above maxAgeMs ${o.maxAgeMs}`;
+      throw new BhmsError("STALE", `${device.deviceId}.${prop}: ${reason}`, {
+        ...(spec.readEffect === "transaction" ? { mayHaveActed: true, retry: "never" as const } : {}),
         field: "maxAgeMs", bound: o.maxAgeMs, hint: "ask for a larger maxAgeMs or check the device's acquisition latency",
       });
     }
+    // A challenge belongs to this response alone. Never retain or broadcast it.
+    if (o.challenge !== undefined) observation.challenge = o.challenge;
     return observation;
   }
 
   /** BHMS-OBS-011 / BHMS-AUTH-012: a transaction acquisition is an effect and needs an invoke scope and the lease. */
-  private authorizeAcquisition(device: Device, spec: PropertySpec, principal: Principal | undefined): void {
+  private authorizeAcquisition(device: Device, spec: PropertySpec, principal: Principal | undefined, leaseId?: string, implicit = true): (() => void) | undefined {
     if (spec.readEffect !== "transaction" || !principal) return;
     if (!principal.canInvoke(device.deviceId, spec.name, device.capabilities)) {
       throw new BhmsError("UNAUTHORIZED", `a fresh read of ${device.deviceId}.${spec.name} is a device transaction and needs an invoke scope`, {
         field: "property", hint: `missing scope invoke:${device.deviceId}/${spec.name}`,
       });
     }
-    if (spec.requiresLease && !this.server.leases.holds(principal.id, spec.resources)) {
-      throw new BhmsError("LEASE_REQUIRED", `${device.deviceId}.${spec.name} needs a lease on ${spec.resources.join(", ")}`, {
-        field: "property", bound: [...spec.resources], hint: `acquire a lease covering ${spec.resources.join(", ")} with leases/acquire first`,
-      });
+    const resources = spec.resources.length > 0 ? spec.resources : device.resources;
+    const effective = leaseId ?? (implicit ? this.server.leases.heldBy(principal.id, resources)?.leaseId : undefined);
+    const uninterrupted = this.stopGuard(device);
+    const check = () => {
+      uninterrupted();
+      this.server.leases.admit(principal.id, effective, resources, spec.requiresLease);
+    };
+    check();
+    return check;
+  }
+
+  private source(device: Device, req: FreshnessRequirement): Device {
+    if (!req.deviceId || req.deviceId === device.deviceId) return device;
+    const source = this.server.devices.get(req.deviceId);
+    if (!source || source.status === "offline") {
+      throw new BhmsError("DEVICE_UNAVAILABLE", `required sensor ${req.deviceId} is unavailable`,
+        { hint: "check the source device and its observation history" });
     }
+    return source;
   }
 
   /** Hold a valid observation no older than `maxAgeMs` for each requirement, or refuse with `STALE` (BHMS-OBS-030). */
-  async requireFresh(device: Device, requirements: ReadonlyArray<{ property: string; maxAgeMs: number }>, principal: Principal | undefined): Promise<Record<string, Observation>> {
-    const held: Record<string, Observation> = {};
+  async requireFresh(device: Device, requirements: readonly FreshnessRequirement[], principal: Principal | undefined, leaseId?: string,
+                     allowTransactions = true, beforeAcquire?: () => void): Promise<Record<string, Observation>> {
     for (const [index, req] of requirements.entries()) {
-      const spec = this.spec(device, req.property);
-      const slot = this.slot(device.deviceId, req.property);
+      const source = this.source(device, req);
+      const spec = this.spec(source, req.property);
+      const slot = this.slot(source.deviceId, req.property);
       let obs = slot.sample ? this.present(spec, slot.sample) : undefined;
       const ok = (o?: Observation): boolean => o !== undefined && o.quality === "valid" && o.ageMs !== null && o.ageMs <= req.maxAgeMs;
-      if (!ok(obs) && spec.getter && (spec.readEffect !== "transaction" || !principal || principal.canInvoke(device.deviceId, spec.name, device.capabilities))) {
-        obs = this.present(spec, await this.acquire(device, spec));
-      }
-      if (!ok(obs)) {
-        throw new BhmsError("STALE", `${device.deviceId}.${req.property} has no valid observation within ${req.maxAgeMs} ms`, {
-          field: `requiresFresh[${index}]`, bound: { property: req.property, maxAgeMs: req.maxAgeMs },
-          hint: `${req.property} is ${obs?.quality ?? "unknown"} (age ${obs?.ageMs ?? null} ms); restore the sensor or wait for a valid reading before retrying`,
+      const permitted = spec.readEffect !== "transaction"
+        || (allowTransactions && principal?.canInvoke(source.deviceId, spec.name, source.capabilities));
+      if (!ok(obs) && spec.getter && permitted) {
+        const check = this.authorizeAcquisition(source, spec, principal, leaseId, false);
+        const acquired = await this.acquire(source, spec, false, () => {
+          beforeAcquire?.();
+          this.source(device, req);
+          check?.();
         });
+        obs = acquired ? this.present(spec, acquired) : undefined;
       }
-      held[req.property] = obs!;
+      this.checkRequirement(source, req, index, obs);
+    }
+    return this.checkFresh(device, requirements);
+  }
+
+  /** Re-evaluate all prerequisites together, without reacquiring a sample under a bus lock. */
+  checkFresh(device: Device, requirements: readonly FreshnessRequirement[]): Record<string, Observation> {
+    const held: Record<string, Observation> = {};
+    for (const [index, req] of requirements.entries()) {
+      const source = this.source(device, req);
+      const sample = this.slot(source.deviceId, req.property).sample;
+      const obs = sample && this.present(this.spec(source, req.property), sample);
+      const key = req.deviceId ? `${req.deviceId}/${req.property}` : req.property;
+      held[key] = this.checkRequirement(source, req, index, obs);
     }
     return held;
   }
 
+  private checkRequirement(device: Device, req: { property: string; maxAgeMs: number }, index: number, obs?: Observation): Observation {
+    if (!obs || obs.quality !== "valid" || obs.ageMs === null || obs.ageMs > req.maxAgeMs) {
+      throw new BhmsError("STALE", `${device.deviceId}.${req.property} has no valid observation within ${req.maxAgeMs} ms`, {
+        field: `requiresFresh[${index}]`, bound: { property: req.property, maxAgeMs: req.maxAgeMs },
+        hint: `${req.property} is ${obs?.quality ?? "unknown"} (age ${obs?.ageMs ?? null} ms). Restore the sensor or wait for a valid reading.`,
+      });
+    }
+    return obs;
+  }
+
   /** BHMS-OBS-006: after an effectful operation settles, on-demand properties must be acquired anew. */
   afterSettled(device: Device): void {
+    const settled = mono();
     for (const spec of device.properties.values()) {
       if (spec.getter && spec.readEffect !== "transaction") { // a transaction property is never re-read implicitly (OBS-006/011)
-        const slot = this.slots.get(`${device.deviceId}\0${spec.name}`);
-        if (slot) slot.sample = undefined;
+        const slot = this.slot(device.deviceId, spec.name);
+        slot.generation++;
+        slot.sample = undefined;
+        slot.lastEffectMono = settled;
       }
     }
   }

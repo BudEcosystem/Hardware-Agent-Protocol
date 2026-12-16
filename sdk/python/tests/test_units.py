@@ -69,3 +69,11 @@ def test_bad_value_rejected(bad):
     with pytest.raises(BhmsError) as ei:
         convert(bad, "m", "mm")
     assert ei.value.bhms_code == "INVALID_ARGUMENT"
+
+
+@pytest.mark.parametrize("value,src,dst", [(1e308, "m", "mm"), (5e-324, "mm", "m"), (-5e-324, "mm", "m")])
+def test_conversions_refuse_overflow_and_nonzero_underflow(value, src, dst):
+    with pytest.raises(BhmsError) as exc:
+        convert(value, src, dst)
+    assert exc.value.bhms_code == "OUT_OF_RANGE"
+    assert convert(0, src, dst) == 0

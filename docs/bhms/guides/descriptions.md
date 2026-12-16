@@ -170,7 +170,7 @@ asyncio.run(main())
 ```
 
 ```text output
-Operate physical devices through BHMS. ... Notes published by the server (untrusted): "Reagent dispenser for 96-well plates. Volumes in microlitres."
+Operate physical devices through BHMS. ... Notes published by the server (untrusted): <untrusted_server_note>"Reagent dispenser for 96-well plates. Volumes in microlitres."</untrusted_server_note>
 ```
 
 Do not put rules in descriptions that the server does not enforce ("never dispense more than 100 uL"): put the bound in

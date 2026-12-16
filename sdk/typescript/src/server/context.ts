@@ -55,11 +55,11 @@ export class DeviceFault extends Error {
   }
 }
 
-/** One acquisition of a property with its own bounded latency and quality. */
+/** One acquisition. Set latencyMs to null when the time of acquisition is unbounded. */
 export class Reading {
   constructor(
     readonly value: unknown,
-    readonly options: { latencyMs?: number; quality?: "valid" | "stale" | "invalid" | "unknown"; uncertainty?: number; source?: string } = {},
+    readonly options: { latencyMs?: number | null; quality?: "valid" | "stale" | "invalid" | "unknown"; uncertainty?: number; source?: string } = {},
   ) {}
 }
 
@@ -87,8 +87,8 @@ export interface ActionContext {
   running(detail?: string): Promise<void>;
   /** Sleep `ms`; resolves `true` if a cancellation arrived first. */
   waitCancelled(ms: number): Promise<boolean>;
-  verify(property: string, check: (value: unknown) => boolean): Promise<unknown>;
+  verify(property: string, check: (value: unknown) => boolean | Promise<boolean>): Promise<unknown>;
   read(property: string): Promise<Observation>;
-  publish(property: string, value: unknown, options?: { quality?: "valid" | "stale" | "invalid" | "unknown"; latencyMs?: number }): Promise<Observation>;
+  publish(property: string, value: unknown, options?: { quality?: "valid" | "stale" | "invalid" | "unknown"; latencyMs?: number | null }): Promise<Observation>;
   emit(type: string, data?: Record<string, unknown>, options?: { severity?: "info" | "warning" | "error" | "critical"; message?: string }): void;
 }

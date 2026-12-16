@@ -14,6 +14,7 @@ Retry classes: `never` (change the request first), `backoff` (try again later, w
 | `INVALID_ARGUMENT` | -32602 | `never` | error response or operation error | Malformed params, unknown member, wrong type, unknown property/operation/cursor/digest |
 | `OUT_OF_RANGE` | -32602 | `never` | error response or operation error | A value outside the effective envelope or a limit |
 | `UNIT_MISMATCH` | -32602 | `never` | error response or operation error | A quantity in a unit other than the declared one; nothing is converted silently |
+| `FRAME_MISMATCH` | -32602 | `never` | error response or operation error | A spatial coordinate or pose was given in a coordinate frame other than the declared `x-bhms-frame`; nothing is transformed silently |
 | `UNKNOWN_DEVICE` | -32001 | `never` | error response or operation error | Device id not registered or not visible |
 | `UNKNOWN_ACTION` | -32002 | `never` | error response or operation error | Action not on the device |
 | `UNSUPPORTED` | -32003 | `never` | error response or operation error | Capability, method or requirement not available; refuse rather than emulate |
@@ -31,5 +32,6 @@ Retry classes: `never` (change the request first), `backoff` (try again later, w
 | `UNSUPPORTED_VERSION` | -32015 | `never` | error response or operation error | Protocol version not served; `bound` lists supported versions |
 | `UNVERIFIED` | -32016 | `after-reconcile` | operation error only | Required measured evidence was absent or contradicted the effect |
 | `DEVICE_FAULT` | -32017 | `after-reconcile` | operation error only | The device reported a fault while acting; partial effects possible |
+| `PRECONDITION_FAILED` | -32018 | `never` | error response or operation error | A non-staleness precondition failed (user declined elicitation, delegation cycle or hop limit, uncommissioned device) |
 
 `mayHaveActed` is the member to branch on: `false` means nothing reached the device, `true` means it may have acted (the operation becomes `unknown` rather than `failed` when nobody can say). `OUT_OF_RANGE` with a `field` that starts with `result.` is a measurement outside the action's declared output range (the device acted), not a refused request.

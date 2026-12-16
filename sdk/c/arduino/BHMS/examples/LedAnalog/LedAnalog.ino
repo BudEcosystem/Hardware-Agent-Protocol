@@ -9,8 +9,10 @@ static uint8_t ledRun(void *, const bhms_value *a, bhms_call *c) {
   c->results[0].u = ++writes;
   return BHMS_RUN_DONE;
 }
-static uint8_t adcRead(void *, uint8_t, bhms_value *v, bhms_sample *) {
+static uint8_t adcRead(void *, uint8_t, bhms_value *v, bhms_sample *meta) {
   v->u = analogRead(A0);
+  meta->age_ms = 0;
+  meta->evidence = BHMS_VEV_MEASURED;
   return BHMS_Q_VALID;
 }
 BHMS_FIELDS(ledIn) = {BHMS_BOOL()};
@@ -20,7 +22,8 @@ static const bhms_action actions[] BHMS_PROGMEM = {
 static const bhms_property props[] BHMS_PROGMEM = {BHMS_PROPERTY(adcRead, BHMS_U16)};
 static const bhms_device dev = {
     BHMS_DIGEST8, 0, actions, 1, props, 1, 0, 0};
-BHMSDevice bhms(Serial, dev);
+// Reserve EEPROM bytes 0..63 for four CRC-verified boot counter slots.
+BHMSDevice bhms(Serial, dev, -1, true, 0, 0, 4);
 
 void setup() {
   pinMode(LED_BUILTIN, OUTPUT);

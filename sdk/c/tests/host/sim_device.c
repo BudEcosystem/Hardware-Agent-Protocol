@@ -26,6 +26,7 @@ static uint8_t led_run(void *u, const bhms_value *a, bhms_call *c) {
 
 static uint8_t adc_read(void *u, uint8_t fresh, bhms_value *v, bhms_sample *m) {
     (void)u; (void)fresh; (void)m;
+    /* The host fixture replays a configured value with no sample timestamp (BHMS-CMP-061). */
     v->u = g_analog;
     return BHMS_Q_VALID;
 }

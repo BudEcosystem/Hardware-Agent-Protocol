@@ -18,6 +18,14 @@ from bhms.testing.conformance_device import build
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples" / "bench_stage.py"
 
 
+async def test_delayed_stop_fixture_only_delays_while_a_lease_is_active():
+    async with await Client.connect(f"stdio:{sys.executable} -m bhms.testing.broken_devices stop-waits-for-leases") as client:
+        lease = (await client.leases_acquire(["axis-1/clamp"], 60_000)).lease
+        await client.leases_release(lease.lease_id)
+        stop = await client.stop("after release", device_ids=["axis-1"], timeout=2)
+        assert not stop.stops[0].revoked_leases
+
+
 @pytest.fixture
 async def device(tmp_path):
     srv, sim = build(state_dir=str(tmp_path), strict=True)  # strict: every request and result is schema-checked

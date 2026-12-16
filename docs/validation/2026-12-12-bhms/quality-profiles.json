@@ -1,0 +1,256 @@
+{
+  "gateway": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "transport": "ws",
+    "implementation": {
+      "name": "conformance-gateway",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "devices": "simulated",
+    "profiles": [
+      "core",
+      "leases",
+      "events",
+      "programs",
+      "registry",
+      "authority",
+      "ws",
+      "gateway"
+    ],
+    "target": "gateway",
+    "strict": true,
+    "checks": {
+      "passed": 127,
+      "not-applicable": 6,
+      "skipped": 2
+    },
+    "requirements": {
+      "passed": 209,
+      "failed": 0,
+      "skipped": 25,
+      "not-applicable": 8,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "check": "programs.measurement-quality",
+    "status": "passed",
+    "ids": [
+      "BHMS-PRG-001",
+      "BHMS-PRG-005",
+      "BHMS-PRG-010",
+      "BHMS-PRG-011"
+    ],
+    "claimable": {
+      "core": false,
+      "leases": false,
+      "events": false,
+      "programs": false,
+      "registry": false,
+      "authority": false,
+      "ws": false,
+      "gateway": false
+    }
+  },
+  "tsgateway": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "transport": "ws",
+    "implementation": {
+      "name": "conformance-gateway",
+      "version": "0.4.0",
+      "commit": "unknown"
+    },
+    "devices": "simulated",
+    "profiles": [
+      "core",
+      "leases",
+      "events",
+      "programs",
+      "registry",
+      "authority",
+      "ws",
+      "gateway"
+    ],
+    "target": "gateway",
+    "strict": true,
+    "checks": {
+      "passed": 127,
+      "not-applicable": 6,
+      "skipped": 2
+    },
+    "requirements": {
+      "passed": 209,
+      "failed": 0,
+      "skipped": 25,
+      "not-applicable": 8,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "check": "programs.measurement-quality",
+    "status": "passed",
+    "ids": [
+      "BHMS-PRG-001",
+      "BHMS-PRG-005",
+      "BHMS-PRG-010",
+      "BHMS-PRG-011"
+    ],
+    "claimable": {
+      "core": false,
+      "leases": false,
+      "events": false,
+      "programs": false,
+      "registry": false,
+      "authority": false,
+      "ws": false,
+      "gateway": false
+    }
+  },
+  "python": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "transport": "stdio",
+    "implementation": {
+      "name": "conformance-device",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "devices": "simulated",
+    "profiles": [
+      "core",
+      "leases",
+      "events",
+      "programs",
+      "registry"
+    ],
+    "target": "conformance-device",
+    "strict": true,
+    "checks": {
+      "passed": 104,
+      "not-applicable": 8
+    },
+    "requirements": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "check": "programs.measurement-quality",
+    "status": "passed",
+    "ids": [
+      "BHMS-PRG-001",
+      "BHMS-PRG-005",
+      "BHMS-PRG-010",
+      "BHMS-PRG-011"
+    ],
+    "claimable": {
+      "core": false,
+      "leases": false,
+      "events": false,
+      "programs": false,
+      "registry": false
+    }
+  },
+  "typescript": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "transport": "stdio",
+    "implementation": {
+      "name": "conformance-device",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "devices": "simulated",
+    "profiles": [
+      "core",
+      "leases",
+      "events",
+      "programs",
+      "registry"
+    ],
+    "target": "conformance-device",
+    "strict": true,
+    "checks": {
+      "passed": 104,
+      "not-applicable": 8
+    },
+    "requirements": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "check": "programs.measurement-quality",
+    "status": "passed",
+    "ids": [
+      "BHMS-PRG-001",
+      "BHMS-PRG-005",
+      "BHMS-PRG-010",
+      "BHMS-PRG-011"
+    ],
+    "claimable": {
+      "core": false,
+      "leases": false,
+      "events": false,
+      "programs": false,
+      "registry": false
+    }
+  },
+  "unix": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "transport": "unix",
+    "implementation": {
+      "name": "conformance-device",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "devices": "simulated",
+    "profiles": [
+      "core",
+      "leases",
+      "events",
+      "programs",
+      "registry"
+    ],
+    "target": "conformance-device:unix",
+    "strict": true,
+    "checks": {
+      "passed": 105,
+      "not-applicable": 7
+    },
+    "requirements": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "check": "programs.measurement-quality",
+    "status": "passed",
+    "ids": [
+      "BHMS-PRG-001",
+      "BHMS-PRG-005",
+      "BHMS-PRG-010",
+      "BHMS-PRG-011"
+    ],
+    "claimable": {
+      "core": false,
+      "leases": false,
+      "events": false,
+      "programs": false,
+      "registry": false
+    }
+  }
+}

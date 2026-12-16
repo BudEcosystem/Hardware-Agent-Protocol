@@ -1,0 +1,2888 @@
+{
+  "devices": 36,
+  "programs": 73,
+  "pageSize": 7,
+  "runs": [
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 20,
+        "pos0": 0,
+        "lux0": 196.0,
+        "pos30": 30,
+        "lux30": 152.0,
+        "pos60": 60,
+        "lux60": 64.0,
+        "pos90": 90,
+        "lux90": 20.0
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 20,
+        "pos0": 0,
+        "lux0": 196,
+        "pos30": 30,
+        "lux30": 152,
+        "pos60": 60,
+        "lux60": 64,
+        "pos90": 90,
+        "lux90": 20
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 20,
+        "pos0": 0,
+        "lux0": 196,
+        "pos30": 30,
+        "lux30": 152,
+        "pos60": 60,
+        "lux60": 64,
+        "pos90": 90,
+        "lux90": 20
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 20,
+        "pos0": 0,
+        "lux0": 196,
+        "pos30": 30,
+        "lux30": 152,
+        "pos60": 60,
+        "lux60": 64,
+        "pos90": 90,
+        "lux90": 20
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 5,
+      "bench": "Indigo",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 11,
+        "pos0": 0,
+        "lux0": 391.0,
+        "pos30": 30,
+        "lux30": 296.0,
+        "pos60": 60,
+        "lux60": 106.0,
+        "pos90": 90,
+        "lux90": 11.0
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 11,
+        "pos0": 0,
+        "lux0": 391,
+        "pos30": 30,
+        "lux30": 296,
+        "pos60": 60,
+        "lux60": 106,
+        "pos90": 90,
+        "lux90": 11
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 11,
+        "pos0": 0,
+        "lux0": 391,
+        "pos30": 30,
+        "lux30": 296,
+        "pos60": 60,
+        "lux60": 106,
+        "pos90": 90,
+        "lux90": 11
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 11,
+        "pos0": 0,
+        "lux0": 391,
+        "pos30": 30,
+        "lux30": 296,
+        "pos60": 60,
+        "lux60": 106,
+        "pos90": 90,
+        "lux90": 11
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 17,
+      "bench": "Hazel",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 3,
+        "pos0": 0,
+        "lux0": 143.0,
+        "pos30": 30,
+        "lux30": 108.0,
+        "pos60": 60,
+        "lux60": 38.0,
+        "pos90": 90,
+        "lux90": 3.0
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "python",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 3,
+        "pos0": 0,
+        "lux0": 143,
+        "pos30": 30,
+        "lux30": 108,
+        "pos60": 60,
+        "lux60": 38,
+        "pos90": 90,
+        "lux90": 3
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "python",
+      "host": "node",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 3,
+        "pos0": 0,
+        "lux0": 143,
+        "pos30": 30,
+        "lux30": 108,
+        "pos60": 60,
+        "lux60": 38,
+        "pos90": 90,
+        "lux90": 3
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "python",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": false,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "completed",
+      "result": {
+        "dark": 3,
+        "pos0": 0,
+        "lux0": 143,
+        "pos30": 30,
+        "lux30": 108,
+        "pos60": 60,
+        "lux60": 38,
+        "pos90": 90,
+        "lux90": 3
+      },
+      "error": null,
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    },
+    {
+      "pages": [
+        2
+      ],
+      "wrongGrant": "UNAUTHORIZED",
+      "replayed": true,
+      "lookup": true,
+      "selected": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "searches": 1,
+      "programLists": 0,
+      "gateway": "node",
+      "host": "node",
+      "seed": 32,
+      "bench": "Delta",
+      "slip": true,
+      "catalog": [
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          7,
+          7
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          7
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "state": "failed",
+      "result": null,
+      "error": "STALE",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          61
+        ],
+        [
+          "set",
+          0
+        ]
+      ]
+    }
+  ],
+  "searchPages": 4
+}

@@ -1,0 +1,14 @@
+Item,Qty,Specification,Source
+At-source DC fuse,1,Littelfuse 0287001.PXCN 1A 32V ATOF black,https://www.littelfuse.com/assetdocs/littelfuse_datasheet_287_atof_r2.7.pdf?assetguid=43dcdce8-8ca2-426f-8998-7e566f048d40
+Covered in-line holder,1,Littelfuse FHAC0001ZXJ 16AWG 32Vdc,https://www.littelfuse.com/assetdocs/ato-fhac-datasheet?assetguid=272e0b1a-a576-4173-8740-c1eb469efd79
+Fuse-holder output transition,1,WAGO 221-412 two-way 16AWG to 22–24 AWG stranded; insulate and restrain,https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-412
+Positive tap and return distribution,2,WAGO 221-413 3-way for S1 and separate proof return fanout; original return terminal connection must accept one correctly terminated lead,https://www.wago.com/us/wire-splicing-connectors/compact-splicing-connector/p/221-413
+Proof current limit,2,Yageo MFR-25FBF52-1K8 1.8k 1% axial at actual contact sockets; mount and insulate at source,https://www.yageo.com/en/GroupIndex/Chip-Resistors/Through_Hole_Resistors
+Reverse clamps,2,Vishay 1N4148-TAP opposite polarity to each AQZ LED at adapter-side harness,https://www.vishay.com/docs/81857/1n4148.pdf
+Adapter proof housing,1,JST XHP-4 mate with 4 SXH-001T-P0.6 contacts in separate twisted pairs,https://www.jst.com/wp-content/uploads/2021/01/eXH.pdf
+Original carrier cable,1,JST PHR-7 to XHP-7 populated 2 through 6 (5 PH+5 XH contacts); existing original J2 port,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Adapter to tile cable,1,JST PHR-7 to PHR-7 populated 1 through 7; 14 SPH-002T-P0.5S contacts,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Shim signal cable,1,JST PHR-5 to PHR-5 populated 1 through 5; 10 SPH-002T-P0.5S contacts; keep short separated from PWM,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Adapter source,1,JST VHR-2N with only cavity 1 populated SVH-21T-P1.1; sleeve/block cavity 2,https://www.jst.com/wp-content/uploads/2021/01/eVH.pdf
+Mezzanine height stops,2,Insulating row spacer 51.2 by 2.6 by 3.4 mm; see STEP; through aperture 1.35 and shallow 2.12 counterbore; tolerance and insulation validated on article,review/socket-spacer.step
+Field/installation,as fitted,Captive jumper to K3.43; 22–24 AWG positive matched to crimp and joints; 24–26 AWG harness and protected proof returns; labels strain relief insulated branch case standoffs and cable route,README.md

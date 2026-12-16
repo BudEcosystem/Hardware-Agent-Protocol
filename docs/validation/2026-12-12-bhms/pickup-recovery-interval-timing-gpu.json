@@ -1,0 +1,47 @@
+{
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "liftToReceiptMs": 578.2,
+  "frameAgeMs": 314.7,
+  "masks": {
+    "beforePixels": 2345,
+    "afterPixels": 2364,
+    "minPredictedMaskIoU": 0.944,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "full",
+    "referenceMaxSide": 640,
+    "detectionMaxSide": 640,
+    "maskSide": 1024
+  },
+  "streamDrops": 1,
+  "expiredEvaluations": 0,
+  "profileTrials": [],
+  "ruleChanges": [
+    "disabled",
+    "enabled"
+  ],
+  "ruleCoverage": [
+    "interrupted",
+    "verify_feed"
+  ],
+  "backend": "cuda",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0
+}

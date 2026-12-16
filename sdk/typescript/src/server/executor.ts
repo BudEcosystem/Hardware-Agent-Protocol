@@ -41,7 +41,7 @@ import type { DeviceServer } from "./server.js";
 import { StoreError, StoreSyncError, type StoredOperation } from "./store.js";
 import { InvalidTransition, OperationRecord, unknownError, type Effect, type TransitionOptions } from "./operations.js";
 import type { Lease } from "./leases.js";
-import { iso, mono, newId, sleep } from "./time.js";
+import { iso, mono, newId, setLongTimeout, sleep, type LongTimer } from "./time.js";
 import { checkResult } from "./results.js";
 import { INVALID_RESOLUTION_HINT, recordOperatorResolution, type OperatorResolution } from "./resolution.js";
 
@@ -64,12 +64,14 @@ interface Execution {
   abort: AbortController;
   cancelReason?: string;
   deadlineHit: boolean;
+  called: boolean;
+  waitError?: BhmsError;
   leaseLossFail: boolean;
   evidence: Record<string, Observation>;
   confirmed: boolean[];
   deadlineMono?: number;
   boundMono: number;
-  timer?: NodeJS.Timeout;
+  timer?: LongTimer;
   grace?: NodeJS.Timeout;
   done?: Promise<void>;
 }
@@ -78,7 +80,10 @@ type Outcome = { kind: "return"; value: unknown } | { kind: "throw"; error: unkn
 
 export class Executor {
   private waiting: OperationRecord[] = [];
-  private readonly queuedTimers = new Map<string, NodeJS.Timeout>();
+  // Only live admissions carry authority to start a new transaction for requiresFresh.
+  // After a restart, a retained observation or a passive acquisition can still qualify.
+  private readonly callers = new WeakMap<OperationRecord, Principal>();
+  private readonly queuedTimers = new Map<string, LongTimer>();
   private readonly busy = new Map<string, string>();
   private readonly running = new Map<string, Execution>();
   private readonly reserving = new Map<string, Promise<void>>();
@@ -115,11 +120,11 @@ export class Executor {
     const lock = key === undefined ? undefined : `${principal.id}\0${key}`;
     if (key !== undefined) {
       for (;;) {
+        const pending = this.reserving.get(lock!);
+        if (pending) { await pending; continue; } // the first request must finish its admission barrier (BHMS-OPS-032)
         const existing = journal.byKey(principal.id, key);
         if (existing) return { rec: existing, replayed: this.sameIntent(existing, requestDigest, key) };
-        const pending = this.reserving.get(lock!);
-        if (!pending) break;
-        await pending; // a concurrent first request with this key: then answer from its record (BHMS-OPS-032)
+        break;
       }
     }
     if (waitMs !== undefined && waitMs > srvMaxWait(this.server)) {
@@ -146,14 +151,7 @@ export class Executor {
     });
   }
 
-  /**
-   * Admission steps 3-10 (§6.5) for one action. `extra` is used by programs: a child operation names its parent and carries
-   * the program's absolute deadline, with `origin: "derived"` and the derived key (BHMS-PRG-010).
-   */
-  async admit(
-    principal: Principal, p: ActionsInvokeParams, key: string, origin: "client" | "server" | "derived", requestDigest: string,
-    extra: { parentId?: string; deadlineAtMs?: number } = {},
-  ): Promise<OperationRecord> {
+  private validateIntent(principal: Principal, p: ActionsInvokeParams) {
     const srv = this.server;
     const device = srv.visibleDevice(principal, p.deviceId);
     const spec = device.actions.get(p.action);
@@ -163,10 +161,7 @@ export class Executor {
     if (!principal.canInvoke(device.deviceId, spec.name, device.capabilities, spec.effect)) {
       throw new BhmsError("UNAUTHORIZED", `the principal may not invoke ${p.deviceId}/${p.action}`, { field: "action", hint: `missing scope invoke:${p.deviceId}/${p.action}` });
     }
-    const description = device.description();
-    if (p.descriptionDigest !== undefined && p.descriptionDigest !== description.digest) {
-      throw new BhmsError("STALE", `${p.deviceId}'s description changed`, { field: "descriptionDigest", bound: description.digest, hint: "describe the device again and replan against the new description" });
-    }
+    this.checkPin(device, p.descriptionDigest);
     const policyBounds = principal.boundsFor(device.deviceId, spec.name);
     if (policyBounds) {
       const empty = emptyEnvelopeMember(spec.input, policyBounds);
@@ -176,16 +171,54 @@ export class Executor {
     if (p.require?.effect === "verified" && spec.completionEvidence !== "measured") {
       throw new BhmsError("UNSUPPORTED", `${p.action} cannot be verified: its completionEvidence is ${spec.completionEvidence}`, { field: "require", hint: "drop require, or use an action whose completionEvidence is measured (BHMS-OPS-007)" });
     }
-    const lease = srv.leases.admit(principal.id, p.leaseId, spec.resources, spec.requiresLease); // BHMS-LSE-010, BHMS-LSE-014
+    return { device, spec, admitted, differs };
+  }
+
+  private checkAvailability(principal: Principal, p: ActionsInvokeParams, device: Device, spec: ActionSpec) {
+    const srv = this.server;
+    if (device.isStopLatched) {
+      throw new BhmsError("PRECONDITION_FAILED", `${device.deviceId} is in post-stop safety lockout`, {
+        mayHaveActed: false, hint: "re-arm the device after confirming physical safety before invoking actions",
+      });
+    }
+    const lease = srv.leases.admit(principal.id, p.leaseId, spec.resources, spec.requiresLease, `${device.deviceId}/${spec.name}`); // BHMS-LSE-010, BHMS-LSE-014
     srv.requireJournal();
     if (device.status === "offline") {
       throw new BhmsError("DEVICE_UNAVAILABLE", `${p.deviceId} is offline`, { hint: "retry later with the same operationKey" });
     }
     this.assertNotInhibited(spec.resources);
-    if (spec.requiresFresh.length > 0) await srv.observations.requireFresh(device, spec.requiresFresh, principal);
+    return lease;
+  }
+
+  private checkCapacity(device: Device): void {
     if (this.waiting.filter((r) => r.op.deviceId === device.deviceId).length >= this.queueLimit) {
-      throw new BhmsError("BUSY", `${p.deviceId} has ${this.queueLimit} operations queued`, { hint: "retry later with the same operationKey" });
+      throw new BhmsError("BUSY", `${device.deviceId} has ${this.queueLimit} operations queued`, { hint: "retry later with the same operationKey" });
     }
+  }
+
+  /**
+   * Admission steps 3-10 (§6.5) for one action. `extra` is used by programs: a child operation names its parent and carries
+   * the program's absolute deadline, with `origin: "derived"` and the derived key (BHMS-PRG-010).
+   */
+  async admit(
+    principal: Principal, p: ActionsInvokeParams, key: string, origin: "client" | "server" | "derived", requestDigest: string,
+    extra: { parentId?: string; deadlineAtMs?: number; beforeAcquire?: () => void } = {},
+  ): Promise<OperationRecord> {
+    const srv = this.server;
+    const { device, spec, admitted, differs } = this.validateIntent(principal, p);
+    let lease = this.checkAvailability(principal, p, device, spec);
+    if (spec.requiresFresh.length > 0) {
+      const uninterrupted = srv.observations.stopGuard(device);
+      const check = () => {
+        extra.beforeAcquire?.();
+        uninterrupted();
+        this.checkPin(device, p.descriptionDigest);
+        lease = this.checkAvailability(principal, p, device, spec);
+      };
+      await srv.observations.requireFresh(device, spec.requiresFresh, principal, p.leaseId, true, check);
+      check();
+    }
+    this.checkCapacity(device);
     const now = Date.now();
     const op: Operation = {
       operationId: newId("op"), operationKey: key, keyOrigin: origin, kind: "action", deviceId: p.deviceId, action: p.action,
@@ -200,6 +233,7 @@ export class Executor {
       cancelSupported: spec.cancel === "supported", onLeaseLoss: spec.onLeaseLoss ?? "finish", completionEvidence: spec.completionEvidence,
       maxDurationMs: spec.maxDurationMs, admitted,
     };
+    if (p.descriptionDigest !== undefined) bounds.descriptionDigest = p.descriptionDigest;
     if (extra.parentId !== undefined) op.parentOperationId = extra.parentId;
     const deadlineAt = p.deadlineMs !== undefined ? now + p.deadlineMs : extra.deadlineAtMs;
     if (deadlineAt !== undefined) {
@@ -215,7 +249,10 @@ export class Executor {
       if (e instanceof StoreError) { srv.journalFailed(e); throw srv.journalBusy(); }
       throw e;
     }
-    this.enqueue(rec); // an immediate dispatch has made it durable (its dispatching fsync) by the time this returns
+    if (spec.requiresFresh.length) this.callers.set(rec, principal);
+    this.enqueue(rec);
+    // Even waitMs=0 and same-key retries wait for the intent. Execution owns failure settlement.
+    if (rec.pending) await rec.pending.ready.catch(() => undefined);
     if (rec.state === "accepted") {
       // queued, or waiting for a fresh read: durable before it is answered or announced (§6.5 step 10, Ruling R57)
       try {
@@ -229,10 +266,37 @@ export class Executor {
     return rec;
   }
 
+  /** Validate an action invocation without mutating state or dispatching (`dryRun: true`, v0.4). */
+  async dryRun(principal: Principal, p: ActionsInvokeParams): Promise<Record<string, unknown>> {
+    const srv = this.server;
+    const { device, spec, admitted } = this.validateIntent(principal, p);
+    this.checkAvailability(principal, p, device, spec);
+    if (spec.requiresFresh.length > 0) {
+      await srv.observations.requireFresh(device, spec.requiresFresh, principal, p.leaseId, false);
+      this.checkAvailability(principal, p, device, spec);
+    }
+    this.checkCapacity(device);
+    const projectedCharges = srv.budgets.charges(principal, device.deviceId, spec.name, admitted, spec.input)
+      .map(({ budgetId, amount }) => ({ budgetId, amount }));
+    return {
+      dryRun: true,
+      projectedCharges,
+      admitted: true,
+      wouldAdmit: true,
+      deviceId: device.deviceId,
+      action: spec.name,
+      admittedArguments: admitted,
+      requiredResources: [...spec.resources],
+      requiresLease: spec.requiresLease,
+      effect: spec.effect,
+      maxDurationMs: spec.maxDurationMs,
+    };
+  }
+
   private assertNotInhibited(resources: readonly string[], except?: string): void {
-    const set = new Set(resources);
+    const topo = this.server.topology();
     for (const rec of this.server.journal.records.values()) {
-      if (rec.state === "unknown" && rec.op.kind === "action" && rec.id !== except && rec.data.effectClass !== "none" && !rec.data.inhibitionLifted && rec.data.resources.some((r) => set.has(r))) {
+      if (rec.state === "unknown" && rec.op.kind === "action" && rec.id !== except && rec.data.effectClass !== "none" && !rec.data.inhibitionLifted && topo.overlaps(rec.data.resources, resources)) {
         throw new BhmsError("STALE", `operation ${rec.id} is unknown and uses the same resources`, {
           field: "operationId", operationId: rec.id, hint: `reconcile ${rec.id} with operations/get, or stop the device, before starting new work (BHMS-OPS-042)`,
         });
@@ -245,8 +309,7 @@ export class Executor {
   private enqueue(rec: OperationRecord): void {
     this.waiting.push(rec);
     if (rec.data.deadlineMs !== undefined) {
-      const t = setTimeout(() => this.rejectQueued(rec, new BhmsError("DEADLINE_EXCEEDED", "the deadline passed before the operation could be dispatched", { hint: "retry with a later deadline or when the device is free" })), Math.max(0, rec.data.deadlineMs - Date.now()));
-      t.unref();
+      const t = setLongTimeout(() => this.rejectQueued(rec, new BhmsError("DEADLINE_EXCEEDED", "the deadline passed before the operation could be dispatched", { hint: "retry with a later deadline or when the device is free" })), Math.max(0, rec.data.deadlineMs - Date.now()), true);
       this.queuedTimers.set(rec.id, t);
     }
     this.pump();
@@ -255,7 +318,7 @@ export class Executor {
   private dequeue(rec: OperationRecord): void {
     this.waiting = this.waiting.filter((r) => r !== rec);
     const t = this.queuedTimers.get(rec.id);
-    if (t) { clearTimeout(t); this.queuedTimers.delete(rec.id); }
+    if (t) { t.clear(); this.queuedTimers.delete(rec.id); }
   }
 
   private rejectQueued(rec: OperationRecord, e: BhmsError): void {
@@ -275,11 +338,12 @@ export class Executor {
     if (this.pumping || this.server.closing) return;
     this.pumping = true;
     try {
+      const topo = this.server.topology();
       const reserved = new Set<string>();
       for (const rec of [...this.waiting]) {
         if (rec.state !== "accepted") { this.dequeue(rec); continue; }
         const res = rec.data.resources;
-        if (res.some((r) => this.busy.has(r) || reserved.has(r))) { for (const r of res) reserved.add(r); continue; }
+        if (topo.overlaps(res, this.busy.keys()) || topo.overlaps(res, reserved)) { for (const r of res) reserved.add(r); continue; }
         this.dequeue(rec);
         for (const r of res) this.busy.set(r, rec.id);
         const task = this.dispatch(rec).catch((e: unknown) => { this.server.log(`dispatch of ${rec.id} failed: ${String(e)}`); });
@@ -303,7 +367,12 @@ export class Executor {
       if (!device || !spec) throw new BhmsError("UNKNOWN_ACTION", `${rec.op.deviceId}/${rec.op.action} is no longer available`, { hint: "describe the device again" });
       this.recheck(rec, device, spec);
       if (spec.requiresFresh.length > 0) {
-        await srv.observations.requireFresh(device, spec.requiresFresh, undefined);
+        const principal = this.callers.get(rec);
+        this.callers.delete(rec);
+        await srv.observations.requireFresh(device, spec.requiresFresh, principal, rec.op.leaseId, true, () => {
+          if (rec.state !== "accepted") throw new BhmsError("DEVICE_UNAVAILABLE", "action canceled before acquisition");
+          this.recheck(rec, device, spec);
+        });
         // the read awaited the device, during which a lease could be taken, revoked or released, the device could go
         // offline or another operation become unknown: check again, with no await between this and the dispatch commit
         if (rec.state === "accepted") this.recheck(rec, device, spec);
@@ -319,7 +388,7 @@ export class Executor {
       throw e;
     }
     try {
-      srv.journal.transition(rec, "dispatching", { strict: true }); // durable before the command can reach the device
+      srv.journal.transition(rec, "dispatching", { strict: true, deferIntent: true });
     } catch (e) {
       if (e instanceof StoreSyncError) { // written but not durable (BHMS-OPS-003): nothing is sent; it reads dispatching
         srv.journalFailed(e);
@@ -349,26 +418,35 @@ export class Executor {
    * inhibition (BHMS-OPS-042). Throws the refusal.
    */
   private recheck(rec: OperationRecord, device: Device, spec: ActionSpec): void {
+    this.checkPin(device, rec.data.descriptionDigest);
     if (rec.data.deadlineMs !== undefined && Date.now() >= rec.data.deadlineMs) {
       throw new BhmsError("DEADLINE_EXCEEDED", "the deadline passed before the operation could be dispatched", { hint: "retry with a later deadline" });
     }
-    this.server.leases.admit(rec.principal, rec.op.leaseId, spec.resources, spec.requiresLease);
+    this.server.leases.admit(rec.principal, rec.op.leaseId, spec.resources, spec.requiresLease, `${device.deviceId}/${spec.name}`);
     if (device.status === "offline") throw new BhmsError("DEVICE_UNAVAILABLE", `${device.deviceId} is offline`, { hint: "retry later" });
     this.assertNotInhibited(spec.resources, rec.id);
   }
 
   // ------------------------------------------------------------------------------------------------ execution
 
+  private checkPin(device: Device, pin: string | undefined): void {
+    if (pin !== undefined && device.description().digest !== pin) {
+      throw new BhmsError("STALE", `${device.deviceId}'s description changed`, {
+        field: "descriptionDigest", bound: device.description().digest, hint: "describe the device again and replan",
+      });
+    }
+  }
+
   private start(rec: OperationRecord, device: Device, spec: ActionSpec): void {
     const now = mono();
     const remaining = rec.data.deadlineMs !== undefined ? Math.max(0, rec.data.deadlineMs - Date.now()) : Infinity;
     const bound = Math.min(spec.maxDurationMs, remaining);
     const exec: Execution = {
-      rec, device, spec, admitted: rec.data.admitted, abort: new AbortController(), deadlineHit: false, leaseLossFail: false,
+      rec, device, spec, admitted: rec.data.admitted, abort: new AbortController(), deadlineHit: false, called: false, leaseLossFail: false,
       evidence: {}, confirmed: [], boundMono: now + bound, deadlineMono: Number.isFinite(remaining) ? now + remaining : undefined,
     };
     this.running.set(rec.id, exec);
-    exec.timer = setTimeout(() => this.onBound(exec), bound);
+    exec.timer = setLongTimeout(() => this.onBound(exec), bound, true);
     exec.done = this.execute(exec).catch((e: unknown) => { this.server.log(`execution of ${rec.id} failed: ${String(e)}`); });
     this.tasks.add(exec.done);
     void exec.done.finally(() => this.tasks.delete(exec.done!));
@@ -380,6 +458,7 @@ export class Executor {
     exec.deadlineHit = true;
     exec.cancelReason = "duration bound exceeded";
     exec.abort.abort();
+    if (!exec.called) return; // the waiting task can prove the handler never ran
     if (rec.data.cancelSupported) {
       this.server.journal.setCancel(rec, "requested", { reason: "duration bound exceeded" });
       exec.grace = setTimeout(() => this.markUnknown(exec, "the duration bound passed and termination was not observed"), this.cancelGraceMs);
@@ -394,23 +473,85 @@ export class Executor {
     this.server.journal.transition(rec, "unknown", { error: unknownError(message), detail: message });
   }
 
+  /** A queued bus callback may outlive its requester. Remove its permission to
+   * start as soon as cancellation, a deadline or lease loss wakes the waiter. */
+  private async callHandler(exec: Execution): Promise<unknown> {
+    const { signal } = exec.abort;
+    const ctx = this.contextFor(exec);
+    const call = this.server.withBusLock(exec.spec.bus, async () => {
+      if (signal.aborted || exec.rec.state !== "dispatching") return;
+      if (mono() >= exec.boundMono) throw new BhmsError("DEADLINE_EXCEEDED", "duration elapsed before dispatch");
+      this.recheck(exec.rec, exec.device, exec.spec);
+      this.server.observations.checkFresh(exec.device, exec.spec.requiresFresh);
+      exec.called = true;
+      return exec.spec.handler(ctx, structuredClone(exec.admitted));
+    });
+    if (exec.called || !exec.spec.bus) return call;
+    let wake!: () => void;
+    const canceled = new Promise<void>(resolve => { wake = () => { if (!exec.called) resolve(); }; });
+    signal.addEventListener("abort", wake, { once: true });
+    try {
+      if (signal.aborted) wake();
+      return await Promise.race([call, canceled]);
+    } finally { signal.removeEventListener("abort", wake); }
+  }
+
+  private unsent(exec: Execution, outcome: Outcome): void {
+    const { rec } = exec;
+    if (rec.state !== "dispatching") return;
+    const error = exec.waitError ?? (exec.deadlineHit
+      ? new BhmsError("DEADLINE_EXCEEDED", "the command expired while waiting for the bus")
+      : outcome.kind === "throw" && outcome.error instanceof BhmsError ? outcome.error : undefined);
+    if (!error && exec.abort.signal.aborted) {
+      this.server.journal.transition(rec, "canceled", { effect: "none", detail: "canceled before the handler was called" });
+      return;
+    }
+    const cause = error ?? new BhmsError("INTERNAL", "pre-dispatch check failed");
+    this.server.journal.transition(rec, "failed", {
+      effect: "none", proof: "the handler was never called",
+      error: new BhmsError(cause.bhmsCode, cause.message, { field: cause.field, bound: cause.bound,
+        mayHaveActed: false, hint: cause.hint || "Check the device and use a new key for a new command." }).toOperationError(),
+    });
+  }
+
   private async execute(exec: Execution): Promise<void> {
     let outcome: Outcome;
     try {
-      const ctx = this.contextFor(exec);
-      const value = await exec.spec.handler(ctx, structuredClone(exec.admitted));
-      outcome = { kind: "return", value };
+      if (exec.rec.pending) {
+        await exec.rec.pending.ready;
+        if (this.server.closing) throw new BhmsError("DEVICE_UNAVAILABLE", "server closed before dispatch");
+      }
+      outcome = { kind: "return", value: await this.callHandler(exec) };
     } catch (error) {
+      if (error instanceof StoreError && !exec.called) {
+        this.server.journalFailed(error);
+        exec.waitError = new BhmsError("INTERNAL", "the dispatch record could not be made durable. Nothing was sent.");
+      }
       outcome = { kind: "throw", error };
     }
-    if (exec.timer) clearTimeout(exec.timer);
+    if (exec.timer) exec.timer.clear();
     if (exec.grace) clearTimeout(exec.grace);
     try {
-      this.settle(exec, outcome);
+      if (exec.called) this.settle(exec, outcome);
+      else this.unsent(exec, outcome);
     } finally {
       this.running.delete(exec.rec.id);
       this.release(exec.rec);
-      if (exec.spec.effect !== "none") this.server.observations.afterSettled(exec.device);
+      if (exec.called && exec.spec.effect !== "none") {
+        this.server.observations.afterSettled(exec.device);
+        for (const targetId of this.server.topology().operatedTargetsOf(exec.device.deviceId)) {
+          const targetDev = this.server.devices.get(targetId);
+          if (targetDev) {
+            this.server.observations.afterSettled(targetDev);
+            this.server.events.append("device.state_perturbed", {
+              deviceId: targetId,
+              severity: "info",
+              message: `${targetId} may have been physically perturbed by ${exec.device.deviceId}/${exec.spec.name}`,
+              data: { operatorDeviceId: exec.device.deviceId, action: exec.spec.name, operationId: exec.rec.id },
+            });
+          }
+        }
+      }
       this.pump();
     }
   }
@@ -438,9 +579,14 @@ export class Executor {
           exec.confirmed.push(false);
           return null;
         }
-        const ok = spec?.evidence === "measured" && obs.quality === "valid" && check(obs.value);
         exec.evidence[property] = obs;
-        exec.confirmed.push(ok);
+        let ok = false;
+        try {
+          ok = spec?.evidence === "measured" && obs.evidence === "measured" && obs.quality === "valid"
+            && (await check(obs.value)) === true;
+        } finally {
+          exec.confirmed.push(ok);
+        }
         return obs.quality === "valid" ? obs.value : null;
       },
       read: async (property) => { markRunning(); return srv.observations.read(device, property, { internal: true }); },
@@ -449,9 +595,9 @@ export class Executor {
     };
   }
 
-  private fail(exec: Execution, code: ConstructorParameters<typeof BhmsError>[0], message: string, o: { effect: Effect; hint: string; mayHaveActed?: boolean; proof?: string }): void {
+  private fail(exec: Execution, code: ConstructorParameters<typeof BhmsError>[0], message: string, o: { effect: Effect; hint: string; mayHaveActed?: boolean; proof?: string; evidence?: Operation["evidence"] }): void {
     const err = new BhmsError(code, message, { mayHaveActed: o.mayHaveActed ?? true, hint: o.hint });
-    this.apply(exec, "failed", { error: err.toOperationError(), effect: o.effect, detail: message, proof: o.proof });
+    this.apply(exec, "failed", { error: err.toOperationError(), effect: o.effect, evidence: o.evidence, detail: message, proof: o.proof });
   }
 
   /** Apply a terminal outcome; a late outcome of an `unknown` operation is a reconciliation (BHMS-OPS-005). */
@@ -491,7 +637,7 @@ export class Executor {
       const e = outcome.error;
       if (e instanceof Canceled) {
         if (exec.leaseLossFail) {
-          this.fail(exec, "LEASE_EXPIRED", "the lease ended while the action ran and the device was held", { effect: e.effect, hint: "reacquire the lease, check the device state, then retry" });
+          this.fail(exec, "LEASE_EXPIRED", "HOLD unconfirmed. The lease ended while the action ran.", { effect: e.effect, hint: "check the device state before continuing" });
         } else if (exec.deadlineHit) {
           this.fail(exec, "DEADLINE_EXCEEDED", `the action did not finish within its ${spec.maxDurationMs} ms bound or deadline and was cancelled`, { effect: e.effect, hint: "read the device state before retrying" });
         } else {
@@ -542,7 +688,7 @@ export class Executor {
     const { effect, evidence } = this.completionEffect(exec);
     if (rec.op.require?.effect === "verified" && effect !== "verified") {
       this.fail(exec, "UNVERIFIED", `${spec.name} finished but its effect could not be verified by measurement`, {
-        effect: "unverified", hint: "inspect the device before acting again; the effect may have happened",
+        effect: "unverified", evidence, hint: "inspect the device before acting again; the effect may have happened",
       });
       return;
     }
@@ -591,8 +737,9 @@ export class Executor {
   /** Stop, step 2: move this device's `accepted` operations to `canceled` (no effect); returns their ids. */
   cancelAccepted(deviceId: string, reason: string): string[] {
     const ids: string[] = [];
-    for (const rec of [...this.waiting]) {
-      if (rec.op.deviceId !== deviceId || rec.state !== "accepted") continue;
+    // A record awaiting a prerequisite has left the resource queue but is still accepted.
+    for (const rec of this.server.journal.records.values()) {
+      if (rec.op.kind !== "action" || rec.op.deviceId !== deviceId || rec.state !== "accepted") continue;
       this.dequeue(rec);
       this.server.journal.annotate(rec, "stop", `stop: ${reason}`);
       this.server.journal.setCancel(rec, "requested", { reason });
@@ -609,9 +756,9 @@ export class Executor {
     for (const rec of this.server.journal.records.values()) {
       if (rec.op.deviceId !== deviceId || !(rec.state === "dispatching" || rec.state === "running" || rec.state === "unknown")) continue;
       this.server.journal.annotate(rec, "stop", `stop requested: ${reason}`);
-      if (rec.data.cancelSupported) {
+      const exec = this.running.get(rec.id);
+      if (rec.data.cancelSupported || (exec && !exec.called)) {
         this.server.journal.setCancel(rec, "requested", { reason });
-        const exec = this.running.get(rec.id);
         if (exec) { exec.cancelReason = reason; exec.abort.abort(); }
       }
       ids.push(rec.id);
@@ -627,21 +774,43 @@ export class Executor {
   }
 
   /** BHMS-LSE-012: apply `onLeaseLoss` to operations admitted under the ended lease. */
-  onLeaseEnded(lease: Lease, reason: "expired" | "revoked"): void {
+  private async commandHold(exec: Execution): Promise<void> {
+    try {
+      if (!exec.device.holdHandler) throw new Error("missing hold handler");
+      await exec.device.holdHandler();
+    } catch {
+      const message = "HOLD unconfirmed after lease loss. Inspect the device before continuing.";
+      exec.device.emit("device.fault", { code: "HOLD_UNCONFIRMED" },
+        { severity: "error", message, operationId: exec.rec.id });
+      this.server.journal.annotate(exec.rec, "evidence", message);
+    }
+  }
+
+  onLeaseEnded(lease: Lease, reason: "expired" | "revoked" | "released"): void {
     for (const exec of [...this.running.values()]) {
       const rec = exec.rec;
       if (rec.op.leaseId !== lease.leaseId || rec.terminal) continue;
       const policy = rec.data.onLeaseLoss;
       this.server.journal.annotate(rec, "lease", `lease ${lease.leaseId} ${reason}; onLeaseLoss=${policy}`);
+      if (!exec.called) {
+        if (exec.abort.signal.aborted) continue; // a preceding stop already prevented dispatch
+        exec.waitError = new BhmsError(reason === "revoked" ? "FENCED" : "LEASE_EXPIRED",
+          "the lease ended before the handler was called", { field: "leaseId" });
+        exec.abort.abort();
+        continue;
+      }
       if (policy === "finish") continue;
       if (policy === "hold") {
         exec.leaseLossFail = true;
-        this.fail(exec, "LEASE_EXPIRED", "the lease ended while the action ran and the device was held", {
+        this.fail(exec, "LEASE_EXPIRED", "HOLD unconfirmed. The lease ended while the action ran.", {
           effect: "unknown", hint: "reacquire the lease and check the device state before retrying",
         });
-        void Promise.resolve().then(() => exec.device.holdHandler?.()).catch((e: unknown) => this.server.log(`hold handler failed: ${String(e)}`));
+        void this.commandHold(exec).catch(() => this.server.log("Could not record a HOLD failure"));
+        exec.cancelReason = "hold";
+        exec.abort.abort();
+        continue;
       }
-      if (rec.data.cancelSupported || policy === "hold") {
+      if (rec.data.cancelSupported) {
         this.server.journal.setCancel(rec, "requested", { reason: `lease ${reason}` });
         exec.cancelReason = `lease ${reason}`;
         exec.abort.abort();

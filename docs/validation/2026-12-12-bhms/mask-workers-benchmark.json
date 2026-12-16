@@ -1,0 +1,69 @@
+{
+  "model": "de431c4043854a71d8101e17995dfe596bf101a5",
+  "device": "NVIDIA GeForce RTX 3080",
+  "torch": "2.10.0+cu128",
+  "benchmark": true,
+  "setupMs": 7787.2,
+  "calls": [
+    {
+      "worker": "setup",
+      "ms": 177.4,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    },
+    {
+      "worker": "first",
+      "ms": 2837.3,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    },
+    {
+      "worker": "first",
+      "ms": 135.4,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    },
+    {
+      "worker": "second",
+      "ms": 3022.5,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    },
+    {
+      "worker": "second",
+      "ms": 143.1,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    },
+    {
+      "worker": "setup",
+      "ms": 166.2,
+      "masks": {
+        "beforePixels": 2343,
+        "afterPixels": 2362,
+        "minPredictedMaskIoU": 0.944,
+        "medianColorDifference": 0.0
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ int cal_store_load(const cal_store *s, arm_cal *out) {
     unsigned i;
     if (!reclog_latest(&s->log, &seq, p)) return 0;
     for (i = 0; i < ARM_NUM_SERVOS; ++i) {
-        out->raw_zero[i] = (int16_t)(uint16_t)(p[2u * i] | (p[2u * i + 1u] << 8));
+        out->raw_zero[i] = (int16_t)(uint16_t)((uint16_t)p[2u * i] | ((uint16_t)p[2u * i + 1u] << 8));
         out->sign[i] = (int8_t)p[2u * ARM_NUM_SERVOS + i];
         if (out->sign[i] != 1 && out->sign[i] != -1) return 0;
     }

@@ -1,0 +1,119 @@
+{
+  "limits": {
+    "large": 12000,
+    "medium": 300,
+    "small": 40,
+    "zero": 0
+  },
+  "records": [
+    {
+      "devices": 48,
+      "error": false,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/table0": 1,
+        "large/table1": 1
+      },
+      "mode": "nested",
+      "outcomes": {
+        "large/inner/carriage0": "confirmed",
+        "large/inner/carriage1": "confirmed",
+        "large/inner/table1": "confirmed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: 3 confirmed large/inner/carriage0 confirmed, large/inner/carriage1 confirmed, large/inner/table1 confirmed (0 operations canceled)",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": false,
+      "gateway": "python",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/table0": 1,
+        "large/table1": 1
+      },
+      "mode": "nested",
+      "outcomes": {
+        "large/inner/carriage0": "confirmed",
+        "large/inner/carriage1": "confirmed",
+        "large/inner/table1": "confirmed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: large/inner/carriage0 confirmed, large/inner/carriage1 confirmed, large/inner/table1 confirmed",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": false,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/table1": 1
+      },
+      "mode": "nested",
+      "outcomes": {
+        "large/inner/carriage0": "confirmed",
+        "large/inner/carriage1": "confirmed",
+        "large/inner/table1": "confirmed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: 3 confirmed large/inner/carriage1 confirmed, large/inner/table1 confirmed, large/inner/carriage0 confirmed (0 operations canceled)",
+      "tools": "python",
+      "waits": {
+        "large": [
+          5000,
+          5000
+        ]
+      }
+    },
+    {
+      "devices": 48,
+      "error": false,
+      "gateway": "node",
+      "handlers": {
+        "large/carriage0": 1,
+        "large/carriage1": 1,
+        "large/table1": 1
+      },
+      "mode": "nested",
+      "outcomes": {
+        "large/inner/carriage0": "confirmed",
+        "large/inner/carriage1": "confirmed",
+        "large/inner/table1": "confirmed"
+      },
+      "request": {
+        "all": true
+      },
+      "summary": "stop: large/inner/carriage1 confirmed, large/inner/table1 confirmed, large/inner/carriage0 confirmed",
+      "tools": "node",
+      "waits": {
+        "large": [
+          5000,
+          5000
+        ]
+      }
+    }
+  ],
+  "simulated": true
+}

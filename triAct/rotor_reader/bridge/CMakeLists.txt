@@ -1,0 +1,17 @@
+cmake_minimum_required(VERSION 3.16)
+set(PICO_BOARD pico)
+set(PICO_PLATFORM rp2040)
+set(PICO_NO_PICOTOOL 1)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(triact_rotor_reader C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+add_executable(triact_rotor_reader pico.c bridge.c)
+set_source_files_properties(bridge.c pico.c PROPERTIES COMPILE_OPTIONS "-Wall;-Wextra;-Werror")
+target_compile_definitions(triact_rotor_reader PRIVATE PICO_STDIO_USB_ENABLE_RESET_VIA_BAUD_RATE=0
+    PICO_STDIO_USB_ENABLE_RESET_VIA_VENDOR_INTERFACE=0 PICO_STDIO_USB_STDOUT_TIMEOUT_US=1000
+    PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS=0)
+target_link_libraries(triact_rotor_reader pico_stdlib pico_stdio_usb pico_rand pico_unique_id hardware_i2c)
+pico_enable_stdio_uart(triact_rotor_reader 0)
+pico_enable_stdio_usb(triact_rotor_reader 1)
+pico_add_extra_outputs(triact_rotor_reader)

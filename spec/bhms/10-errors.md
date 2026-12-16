@@ -76,6 +76,7 @@ contain `bhmsCode`.
 | `INVALID_ARGUMENT` | -32602 | never | Malformed params, unknown member, wrong type, unknown property/operation/cursor/digest |
 | `OUT_OF_RANGE` | -32602 | never | A value outside the effective envelope or a limit |
 | `UNIT_MISMATCH` | -32602 | never | A quantity in a unit other than the declared one; nothing is converted silently |
+| `FRAME_MISMATCH` | -32602 | never | A spatial coordinate or pose was given in a coordinate frame other than the declared `x-bhms-frame`; nothing is transformed silently |
 | `UNKNOWN_DEVICE` | -32001 | never | Device id not registered or not visible |
 | `UNKNOWN_ACTION` | -32002 | never | Action not on the device |
 | `UNSUPPORTED` | -32003 | never | Capability, method or requirement not available; refuse rather than emulate |
@@ -93,9 +94,10 @@ contain `bhmsCode`.
 | `UNSUPPORTED_VERSION` | -32015 | never | Protocol version not served; `bound` lists supported versions |
 | `UNVERIFIED` | -32016 | after-reconcile | Required measured evidence was absent or contradicted the effect |
 | `DEVICE_FAULT` | -32017 | after-reconcile | The device reported a fault while acting; partial effects possible |
+| `PRECONDITION_FAILED` | -32018 | never | A non-staleness precondition failed (user declined elicitation, delegation cycle or hop limit, uncommissioned device) |
 
-The numbers lie in JSON-RPC's implementation-defined server range; `-32018`
-and `-32019` are reserved for future BHMS codes. The table is implemented by
+The numbers lie in JSON-RPC's implementation-defined server range; `-32019`
+is reserved for future BHMS codes. The table is implemented by
 `bhms.protocol.errors` and mirrored by the schema's `x-bhms-errors` map.
 
 **BHMS-ERR-010** Implementations MUST use exactly these numbers and default retry
@@ -110,6 +112,14 @@ unit.
 **BHMS-ERR-012** `DEVICE_FAULT` and `UNVERIFIED` MUST appear only as
 `OperationError`s of admitted operations (they describe what happened while
 acting), with `mayHaveActed: true`.
+
+`DEVICE_FAULT` and `UNVERIFIED` (BHMS-ERR-012) describe admitted operations.
+
+- **WebSocket origins (CSWSH defense, v0.3):** WebSocket servers MUST reject an
+  HTTP upgrade carrying a browser `Origin` header not listed in `allowedOrigins`
+  with `403 Forbidden`.
+- **No-sketch error codes (Compact v3):** Endpoints MAY also map invalid pin or
+  configuration errors cleanly into `INVALID_ARGUMENT` (`-32602`) / `OUT_OF_RANGE`.
 
 `OUT_OF_RANGE` usually refuses a request before anything acts (`mayHaveActed:
 false`). It also appears as the `OperationError` of a `failed` operation whose

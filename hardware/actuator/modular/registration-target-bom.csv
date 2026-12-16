@@ -1,0 +1,9 @@
+item,quantity,unit,definition,interface,acceptance
+REG-GLASS,1,each,Proposed 75 x 25 x 1 mm optical glass slide,Pattern centered on upper face in existing slide holder,Measure actual thickness and face flatness across both fields
+REG-MASK,1,process,Chrome on upper face exposed to GDS layer 1 datatype 0,Positive XY as viewed from patterned face; 0.8 um minimum module,Identify all 225 codes and survey all associated disc centers with uncertainty
+REG-HOLDER,1,existing fixture,Stage slide holder with edge location and compliant retention,Select on installed microscope after checking working distance and glass clearance,Measure settling and local drift at both exposure windows
+REG-PRIMARY,1,existing assembly,TA90 camera head and 5.3 um pitch modeled sensor,Use fixed magnification and uncropped native pixel sampling for reticle mode,Calibrate both field size and pixel center
+REG-SPLIT,1,assembly,Common microscope objective with fixed image splitter and separate primary and witness relay branches,Split before moving arm sensor; set overlapping fields at nominal dock,Verify parity contrast distortion and response in both image branches
+REG-WITNESS,1,assembly,Global exposure monochrome camera and relay rigidly mounted to bench datum,Set fixed field and survey arm and witness optical axes; normalize mirrored image if needed,Qualify independent mount stability and photon budget
+REG-SYNC,1,set,Common hardware trigger fanout and independent exposure-active timestamp capture,Use one calibrated clock and camera-specific isolated or level-matched I/O,Measure exposure midpoint skew jitter exposure duration and worst-case slide speed
+REG-SURVEY,1,service,Coordinate survey plus independent displacement reference,Serial-numbered slide and calibrated translation or angle reference on bench,Store actual per-axis uncertainty and verify held-out displacements

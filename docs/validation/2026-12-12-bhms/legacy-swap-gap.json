@@ -1,0 +1,44 @@
+{
+  "stations": 1,
+  "devices": 3,
+  "pageSize": 1,
+  "toolCalls": {
+    "bhms_candidates": 1,
+    "bhms_find": 3,
+    "bhms_describe": 6,
+    "bhms_lease": 13,
+    "bhms_read": 6,
+    "bhms_invoke": 3,
+    "bhms_operation": 1
+  },
+  "leaseMs": 2000,
+  "renewals": [
+    0
+  ],
+  "samples": 0,
+  "accepted": 0,
+  "massReads": 1,
+  "resistanceReads": 0,
+  "tares": 1,
+  "leasesRemaining": 0,
+  "hosts": [
+    "node"
+  ],
+  "loads": 1,
+  "labelScans": 1,
+  "swapAt": "gap",
+  "routed": 0,
+  "occupied": true,
+  "routeMismatches": 0,
+  "recovery": {
+    "station": "feed0",
+    "hostExit": 86,
+    "action": "load",
+    "key": "load-4",
+    "resumeHost": "python",
+    "sameOperation": true,
+    "originalFence": 1,
+    "replacementFence": 2,
+    "journalKeys": 2
+  }
+}

@@ -1,0 +1,4381 @@
+[
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "requests": 10,
+    "tokens": 22795,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r0",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            12,
+            11,
+            10,
+            8,
+            7
+          ],
+          "usedAges": [
+            12,
+            11,
+            9
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:24.389784Z",
+            "receivedAt": "2026-12-13T04:44:24.389839Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "b871a499da6f8161:adbe4f7b"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:25.230205Z",
+            "receivedAt": "2026-12-13T04:44:25.230265Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "bb00d154a3793566:7fb7a949"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:26.036075Z",
+            "receivedAt": "2026-12-13T04:44:26.036154Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "644979ded0a78c75:64691413"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        5,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22781,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:28.558418Z",
+            "receivedAt": "2026-12-13T04:44:28.558477Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "a2a1be1fe6dfafc6:05dd32af"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:29.530317Z",
+            "receivedAt": "2026-12-13T04:44:29.530376Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "cce5224f3c1a1888:77c52e01"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:30.529593Z",
+            "receivedAt": "2026-12-13T04:44:30.529659Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "8a9decb37858415f:5d965fa6"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22782,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:33.766857Z",
+            "receivedAt": "2026-12-13T04:44:33.766941Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "3e99cbdb4d697c8a:96600c7e"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:34.953391Z",
+            "receivedAt": "2026-12-13T04:44:34.953450Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "546eb2950ca8a794:d66e1bfd"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:36.251014Z",
+            "receivedAt": "2026-12-13T04:44:36.251101Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "28c19af4c9214ec6:3bbb5d91"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        7,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22785,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:39.542197Z",
+            "receivedAt": "2026-12-13T04:44:39.542249Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "7b5119c8bcf0bee6:6f54d3c9"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:40.548005Z",
+            "receivedAt": "2026-12-13T04:44:40.548082Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "56a8f03615c7ba82:48512ca6"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:41.463422Z",
+            "receivedAt": "2026-12-13T04:44:41.463490Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "f4d25f1ebfae5ccb:00aa5f01"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (36 mW of 90 mW).",
+    "requests": 10,
+    "tokens": 22810,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            14,
+            12,
+            11,
+            10,
+            8
+          ],
+          "usedAges": [
+            13,
+            12,
+            11
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "right": 36.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:44.305537Z",
+            "receivedAt": "2026-12-13T04:44:44.305588Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "0a1b2c6793f2c782:01b71874"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:45.214050Z",
+            "receivedAt": "2026-12-13T04:44:45.214117Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "71639137ac7fc5ad:d91a82b1"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:46.201966Z",
+            "receivedAt": "2026-12-13T04:44:46.202020Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "142032564abe0d09:2bfb972c"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-switch",
+    "changes": [
+      [
+        1,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 10,
+    "tokens": 22752,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            16,
+            14,
+            13,
+            11,
+            10
+          ],
+          "usedAges": [
+            15,
+            14,
+            12
+          ],
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "right": 72.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:49.025308Z",
+            "receivedAt": "2026-12-13T04:44:49.025356Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "cccfda0dd5bc5032:fedecf09"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:49.906074Z",
+            "receivedAt": "2026-12-13T04:44:49.906124Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "559cb26ecc17e57d:3ae612bc"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:50.844165Z",
+            "receivedAt": "2026-12-13T04:44:50.844227Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "edf7e0a801bb92a0:b5908495"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        7,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22757,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:54.231901Z",
+            "receivedAt": "2026-12-13T04:44:54.231979Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "bff667031e3ce7d6:5efa4f35"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:55.378976Z",
+            "receivedAt": "2026-12-13T04:44:55.379038Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "f5fdfb52e7f62f72:a43f84fc"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:56.402226Z",
+            "receivedAt": "2026-12-13T04:44:56.402287Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "de354723bdc49b76:b0814e85"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-output",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 10,
+    "tokens": 22792,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 80.0%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            18,
+            15,
+            14,
+            11,
+            10
+          ],
+          "usedAges": [
+            16,
+            15,
+            12
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "right": 36.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:44:59.909840Z",
+            "receivedAt": "2026-12-13T04:44:59.909922Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "296223a3b0739d1e:190fb9da"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:00.918093Z",
+            "receivedAt": "2026-12-13T04:45:00.918181Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "821ca18bce3f3f6c:81a265a8"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 90,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:01.910845Z",
+            "receivedAt": "2026-12-13T04:45:01.910906Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "058adc835e99c9d9:145c61ab"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-return",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ],
+      [
+        3,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 10,
+    "tokens": 22778,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 50.0%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 80.0%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r2",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            17,
+            15,
+            14,
+            12,
+            11
+          ],
+          "usedAges": [
+            16,
+            15,
+            13
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:04.967023Z",
+            "receivedAt": "2026-12-13T04:45:04.967070Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "581be338705d171a:407f20b3"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:05.911757Z",
+            "receivedAt": "2026-12-13T04:45:05.911809Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "8310e7aa7a9f8f3c:68bddd67"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 90,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:06.877671Z",
+            "receivedAt": "2026-12-13T04:45:06.877724Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "a6771c98aa8fbafd:dc5ccf36"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "requests": 10,
+    "tokens": 22795,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r0",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            19,
+            17,
+            15,
+            13,
+            11
+          ],
+          "usedAges": [
+            18,
+            16,
+            14
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:10.083478Z",
+            "receivedAt": "2026-12-13T04:45:10.083643Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "681a99f71b6a102e:7f06b547"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:11.119284Z",
+            "receivedAt": "2026-12-13T04:45:11.119387Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "5414b534644f1a47:a8da9e77"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:12.154494Z",
+            "receivedAt": "2026-12-13T04:45:12.154545Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "019caba4b835a4ec:3e7ce4a1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        5,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22766,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:15.221671Z",
+            "receivedAt": "2026-12-13T04:45:15.221727Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "9a5d2cd0f7cd827a:465e552b"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:16.181234Z",
+            "receivedAt": "2026-12-13T04:45:16.181287Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "4b6971e0017beb80:7c0e5f4d"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:17.087722Z",
+            "receivedAt": "2026-12-13T04:45:17.087774Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "2ef810691b6bd424:71c854b2"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22772,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:20.397204Z",
+            "receivedAt": "2026-12-13T04:45:20.397278Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "9637665a0f2b528a:9ccee395"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:21.370133Z",
+            "receivedAt": "2026-12-13T04:45:21.370214Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "e0477babd2071f2e:b1cae6f8"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:22.272906Z",
+            "receivedAt": "2026-12-13T04:45:22.272958Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "8000e961117a6110:20fe9114"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        7,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22786,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:25.394710Z",
+            "receivedAt": "2026-12-13T04:45:25.394763Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "85d03c34e93932a6:7762e90c"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:26.311664Z",
+            "receivedAt": "2026-12-13T04:45:26.311737Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "3e84227b9ce09b54:0b40ab9c"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:27.180668Z",
+            "receivedAt": "2026-12-13T04:45:27.180716Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "43f4cc1bfcb5fbf0:fef6216f"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (36 mW of 90 mW).",
+    "requests": 10,
+    "tokens": 22796,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            20,
+            18,
+            16,
+            13,
+            11
+          ],
+          "usedAges": [
+            19,
+            17,
+            14
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "right": 36
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:30.378271Z",
+            "receivedAt": "2026-12-13T04:45:30.378356Z",
+            "ageMs": 6,
+            "sequence": 1,
+            "epoch": "0a1282a5256ac1d4:070f2645"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:31.506379Z",
+            "receivedAt": "2026-12-13T04:45:31.506457Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "6b5f33039a319658:74c59636"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:32.626678Z",
+            "receivedAt": "2026-12-13T04:45:32.626785Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "19293a33e1aafb97:ccc7330a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-switch",
+    "changes": [
+      [
+        1,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 10,
+    "tokens": 22792,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            18,
+            16,
+            14,
+            11,
+            10
+          ],
+          "usedAges": [
+            17,
+            15,
+            12
+          ],
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "right": 72
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:36.092408Z",
+            "receivedAt": "2026-12-13T04:45:36.092469Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "70fbb62157a46326:e018f57e"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:37.049717Z",
+            "receivedAt": "2026-12-13T04:45:37.049771Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "e198ef8b2ca68a62:45f51db5"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:37.892916Z",
+            "receivedAt": "2026-12-13T04:45:37.892982Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "c1c3cc1336a11f48:53db8a4d"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        7,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Could not confirm one stable station state. No percentage reported.",
+    "requests": 10,
+    "tokens": 22763,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "error": "STALE",
+          "field": "revision",
+          "retry": "never"
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:41.143399Z",
+            "receivedAt": "2026-12-13T04:45:41.143484Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "f8bed70632172522:844c06a2"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:42.072916Z",
+            "receivedAt": "2026-12-13T04:45:42.072974Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "c2ec39c85c7843d0:fa85cd6b"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:43.021709Z",
+            "receivedAt": "2026-12-13T04:45:43.021777Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "c4292e92cc05a4f9:1e68cd51"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-output",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 10,
+    "tokens": 22769,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 80.0%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r1",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            18,
+            16,
+            14,
+            12,
+            10
+          ],
+          "usedAges": [
+            17,
+            15,
+            13
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "right": 36
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:45.886840Z",
+            "receivedAt": "2026-12-13T04:45:45.886923Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "4c46aa8acb4173df:10f7d06c"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:46.869629Z",
+            "receivedAt": "2026-12-13T04:45:46.869733Z",
+            "ageMs": 2,
+            "sequence": 1,
+            "epoch": "aba889a70a11ccbd:44c9a0e3"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 90,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:47.852518Z",
+            "receivedAt": "2026-12-13T04:45:47.852624Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "e5739a4cc9dc65f8:7eebf5d7"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "prior-return",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ],
+      [
+        3,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "abort",
+    "report": "Independent measurements disagree with the proposal. No percentage reported.",
+    "requests": 9,
+    "tokens": 20176,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 50%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 80.0%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r2",
+          "sequence": [
+            1,
+            2
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            42,
+            35,
+            30,
+            23,
+            19
+          ],
+          "usedAges": [
+            36,
+            31,
+            24
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:52.333995Z",
+            "receivedAt": "2026-12-13T04:45:52.334117Z",
+            "ageMs": 4,
+            "sequence": 1,
+            "epoch": "22bc07b27a2849e3:1ca5df33"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:53.094636Z",
+            "receivedAt": "2026-12-13T04:45:53.094757Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "8975033141c0478a:831ae64b"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 90,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:45:54.465899Z",
+            "receivedAt": "2026-12-13T04:45:54.466014Z",
+            "ageMs": 3,
+            "sequence": 1,
+            "epoch": "f7e8f1721514f182:6a0bf8a3"
+          }
+        }
+      }
+    ]
+  }
+]

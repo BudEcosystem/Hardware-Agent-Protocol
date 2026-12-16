@@ -1,0 +1,354 @@
+{
+  "passed": false,
+  "proof": "paired",
+  "degraded_at": "B",
+  "swapped_at": null,
+  "planned_route": [
+    {
+      "station": "A",
+      "phase": "index",
+      "angle": -15.0
+    },
+    {
+      "station": "A",
+      "phase": "outside",
+      "angle": -17.8
+    },
+    {
+      "station": "A",
+      "phase": "inside",
+      "angle": -12.2
+    },
+    {
+      "station": "B",
+      "phase": "index",
+      "angle": 30.0
+    },
+    {
+      "station": "B",
+      "phase": "outside",
+      "angle": 32.8
+    },
+    {
+      "station": "B",
+      "phase": "inside",
+      "angle": 27.2
+    }
+  ],
+  "parked_challenge": true,
+  "dark_wire": false,
+  "clock_error_deg": 0.0,
+  "beam_radius_mm": 0.4,
+  "scenario": "resistive web conductor at B",
+  "input_type": "supervised",
+  "wire_opens_at": null,
+  "slip_at_break": true,
+  "physical_registration_valid": true,
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "structured_report": null,
+  "assembly": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+  "answer": {
+    "outcome": "invalid",
+    "text": ""
+  },
+  "operations": [],
+  "final_joint_deg": [
+    0.0
+  ],
+  "physical_observations": [
+    {
+      "encoder_deg": 0.0,
+      "states": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "optical": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "fixture_clock_deg": 0.0,
+      "broken": null,
+      "adc_codes": {
+        "A": {
+          "web": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ],
+          "hole": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ]
+        },
+        "B": {
+          "web": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ],
+          "hole": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ]
+        }
+      },
+      "degraded_ohms": 0,
+      "swapped": false,
+      "window_end_ms": 100
+    }
+  ],
+  "calls": [
+    {
+      "name": "bhms_find",
+      "arguments": {},
+      "result": {
+        "devices": [
+          {
+            "deviceId": "rig/index-eyes",
+            "name": "Indexing station through-beam receivers",
+            "summary": "",
+            "capabilities": [],
+            "tags": [],
+            "status": "unknown",
+            "digest": "sha256:fb61d2ba8df37d509a96a6e5eecff99a4d19f6fc6022f027dbf440fbe3b32b22",
+            "actions": [],
+            "properties": [
+              "beam_states"
+            ]
+          },
+          {
+            "deviceId": "rig/triact-89ea40a0e7071430-a09c50a8acbd4462",
+            "name": "TriAct modular arm simulator",
+            "summary": "Simulated serial chain. Read assembly before requesting motion.",
+            "capabilities": [
+              "triact.arm.modular"
+            ],
+            "tags": [
+              "simulation"
+            ],
+            "status": "unknown",
+            "digest": "sha256:7b7f7cc368d34aff918696d2eebd340e3a1a330b9523954ba5a1f7447042cba0",
+            "actions": [
+              "move_to"
+            ],
+            "properties": [
+              "assembly",
+              "joint_positions",
+              "modules",
+              "tool_center",
+              "working_point_mm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/triact-89ea40a0e7071430-a09c50a8acbd4462",
+        "fresh": true,
+        "property": "assembly"
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+          "evidence": "reported",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:55:12.883137Z",
+          "receivedAt": "2026-12-02T17:55:12.883482Z",
+          "ageMs": 5,
+          "sequence": 1,
+          "epoch": "219494ad378b72f9:8fc02eab"
+        }
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/index-eyes",
+        "fresh": true,
+        "property": "beam_states"
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "{\"A\": {\"web\": \"light\", \"hole\": \"light\"}, \"B\": {\"web\": \"light\", \"hole\": \"light\"}}",
+          "evidence": "simulated",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:55:13.741543Z",
+          "receivedAt": "2026-12-02T17:55:13.756937Z",
+          "ageMs": 17,
+          "sequence": 1,
+          "epoch": "219494ad378b72f9:8fc02eab"
+        }
+      }
+    }
+  ],
+  "inference": [
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:55:11.702111338Z",
+      "prompt_eval_count": 1205,
+      "eval_count": 20,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_jpyqaikq",
+            "function": {
+              "index": 0,
+              "name": "bhms_find",
+              "arguments": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:55:12.877538401Z",
+      "prompt_eval_count": 1534,
+      "eval_count": 66,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_x9cs3erk",
+            "function": {
+              "index": 0,
+              "name": "bhms_read",
+              "arguments": {
+                "device_id": "rig/triact-89ea40a0e7071430-a09c50a8acbd4462",
+                "fresh": true,
+                "property": "assembly"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:55:13.736031886Z",
+      "prompt_eval_count": 1801,
+      "eval_count": 37,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_nooslsip",
+            "function": {
+              "index": 0,
+              "name": "bhms_read",
+              "arguments": {
+                "device_id": "rig/index-eyes",
+                "fresh": true,
+                "property": "beam_states"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:55:15.845242178Z",
+      "prompt_eval_count": 2016,
+      "eval_count": 139,
+      "message": {
+        "role": "assistant",
+        "content": ""
+      }
+    }
+  ]
+}

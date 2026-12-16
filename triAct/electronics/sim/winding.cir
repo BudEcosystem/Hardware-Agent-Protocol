@@ -1,0 +1,28 @@
+TriAct R4 | one stationary motor phase with hysteretic current control
+* Buck-equivalent drive/freewheel for one polarity; excludes changing BEMF,
+* microstep indexer, switching dead time and the proprietary mixed-decay algorithm.
+.param Vs=12 Lph=8m Rt=30 Iref=.132
+@include_params
+Vsource src 0 {Vs}
+Rfeed src motorin .45
+Cvm motorin 0 22u
+Berror error 0 V={Iref-I(Vsense)}
+Sreg motorin sw error 0 REG
+.model REG SW(Ron=1.5 Roff=1e9 Vt=0 Vh=.003)
+Ven enable 0 PULSE(0 1 1m .01u .01u 11m 100m)
+Sgate sw out enable 0 GATE
+.model GATE SW(Ron=.02 Roff=1e9 Vt=.5 Vh=.01)
+Dfly 0 out DREC
+.model DREC D(Is=3u N=1.2 Rs=.2)
+Lw out w {Lph}
+Rw w sense {Rt}
+Vsense sense 0 0
+.tran .5u 20m uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata @output i(Vsense) v(motorin) i(Vsource)
+quit
+.endc
+.end

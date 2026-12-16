@@ -1,0 +1,177 @@
+{
+  "simulated": true,
+  "records": [
+    {
+      "mode": "delayed",
+      "batch": false,
+      "retained": {
+        "value": 220,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 220,
+      "actual": 220
+    },
+    {
+      "mode": "delayed",
+      "batch": true,
+      "retained": {
+        "value": 221,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 221,
+      "actual": 221
+    },
+    {
+      "mode": "after",
+      "batch": false,
+      "retained": {
+        "value": 222,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 222,
+      "actual": 742
+    },
+    {
+      "mode": "after",
+      "batch": true,
+      "retained": {
+        "value": 223,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 223,
+      "actual": 743
+    },
+    {
+      "mode": "reverse",
+      "batch": false,
+      "retained": {
+        "value": 224,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 224,
+      "actual": 744
+    },
+    {
+      "mode": "reverse",
+      "batch": true,
+      "retained": {
+        "value": 225,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 225,
+      "actual": 745
+    },
+    {
+      "mode": "lost",
+      "batch": false,
+      "retained": {
+        "value": 226,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 226,
+      "actual": 226
+    },
+    {
+      "mode": "lost",
+      "batch": true,
+      "retained": {
+        "value": 227,
+        "bounded": true,
+        "sequence": 3
+      },
+      "requests": 0,
+      "outcome": "applied",
+      "selected": 3,
+      "copied": 227,
+      "actual": 227
+    },
+    {
+      "mode": "on_time",
+      "batch": false,
+      "retained": null,
+      "requests": 1,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 228
+    },
+    {
+      "mode": "on_time",
+      "batch": true,
+      "retained": null,
+      "requests": 1,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 229
+    },
+    {
+      "mode": "late",
+      "batch": false,
+      "retained": null,
+      "requests": 1,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 230
+    },
+    {
+      "mode": "late",
+      "batch": true,
+      "retained": null,
+      "requests": 1,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 231
+    },
+    {
+      "mode": "retry",
+      "batch": false,
+      "retained": null,
+      "requests": 2,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 232
+    },
+    {
+      "mode": "retry",
+      "batch": true,
+      "retained": null,
+      "requests": 2,
+      "outcome": "STALE",
+      "selected": null,
+      "copied": 0,
+      "actual": 233
+    }
+  ]
+}

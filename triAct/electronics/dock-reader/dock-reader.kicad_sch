@@ -1,0 +1,3178 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "71b21258-8897-5a88-9b49-c12d2e2b034a")
+	(paper "A2")
+	(title_block
+		(title "TriAct   /   Coded stage dock contact reader")
+		(rev "A")
+		(company "TriAct")
+		(comment 1 "Two supervised field loops / four diagnostic outputs")
+	)
+	(lib_symbols
+		(symbol "DockReader:R"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "R"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:U1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 14.16 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TLV1704AIPWR"
+				(at 0 12.16 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U1_0_1"
+				(rectangle
+					(start -6.35 10.16)
+					(end 6.35 -10.16)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U1_1_1"
+				(pin open_collector line
+					(at -8.89 7.62 0)
+					(length 2.54)
+					(name "2OUT" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at -8.89 5.08 0)
+					(length 2.54)
+					(name "1OUT" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "V+" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "1IN-" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "1IN+" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -5.08 0)
+					(length 2.54)
+					(name "2IN-" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -7.62 0)
+					(length 2.54)
+					(name "2IN+" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 7.62 180)
+					(length 2.54)
+					(name "3IN-" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 5.08 180)
+					(length 2.54)
+					(name "3IN+" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "4IN-" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "4IN+" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "V-" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 -5.08 180)
+					(length 2.54)
+					(name "4OUT" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 -7.62 180)
+					(length 2.54)
+					(name "3OUT" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:C"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "C"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.55 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy -0.55 -1.25)
+						(xy -0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 -1.25)
+						(xy 0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:U2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 14.16 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TLV1704AIPWR"
+				(at 0 12.16 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U2_0_1"
+				(rectangle
+					(start -6.35 10.16)
+					(end 6.35 -10.16)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U2_1_1"
+				(pin open_collector line
+					(at -8.89 7.62 0)
+					(length 2.54)
+					(name "2OUT" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at -8.89 5.08 0)
+					(length 2.54)
+					(name "1OUT" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "V+" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "1IN-" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "1IN+" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -5.08 0)
+					(length 2.54)
+					(name "2IN-" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -7.62 0)
+					(length 2.54)
+					(name "2IN+" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 7.62 180)
+					(length 2.54)
+					(name "3IN-" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 5.08 180)
+					(length 2.54)
+					(name "3IN+" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "4IN-" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "4IN+" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "V-" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 -5.08 180)
+					(length 2.54)
+					(name "4OUT" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 -7.62 180)
+					(length 2.54)
+					(name "3OUT" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:J1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "XH 2 way"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J1_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J1_1_1"
+				(pin power_out line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:J2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "XH 4 way"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J2_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "3" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "DockReader:J3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "XH 5 way"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J3_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J3_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "3" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(text "Field wiring"
+		(exclude_from_sim no)
+		(at 12 24 0)
+		(effects
+			(font (size 2.3 2.3))
+			(justify left)
+		)
+		(uuid "79bb75f1-89c2-5843-a571-30e6e1bfc8d1")
+	)
+	(symbol
+		(lib_id "DockReader:J1")
+		(at 38.1 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fc390ac8-912c-584c-b775-170b517bb4e4")
+		(property "Reference" "J1"
+			(at 38.1 43.02 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "XH 2 way"
+			(at 38.1 44.42 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 38.1 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 38.1 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B2B-XH-A(LF)(SN)"
+			(at 38.1 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "474694c1-90a0-51a8-a224-b25f172b17b5"))
+		(pin "2" (uuid "6aff3e60-7b43-54c6-b9f7-c74b50e394a4"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 29.21 48.26)
+			(xy 15.24 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c853aff0-4c04-5497-b14d-39456429497b")
+	)
+	(label "V12"
+		(at 15.24 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "570789d2-b18f-5198-a275-97b5a2e87251")
+	)
+	(wire
+		(pts
+			(xy 46.99 48.26)
+			(xy 60.96 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "434ccba5-cbd6-5d7e-85a9-a5f3953a101c")
+	)
+	(label "RET"
+		(at 60.96 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "be41a7dc-aa9c-570c-930c-1d362d4575f0")
+	)
+	(symbol
+		(lib_id "DockReader:J2")
+		(at 38.1 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ab548af8-0764-5495-b591-a8dbafa2dd7b")
+		(property "Reference" "J2"
+			(at 38.1 69.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "XH 4 way"
+			(at 38.1 71.09 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+			(at 38.1 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 38.1 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B4B-XH-A(LF)(SN)"
+			(at 38.1 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "4a2767c4-851f-5f93-8386-c1664137e22e"))
+		(pin "2" (uuid "c287bba7-6a90-5846-8de9-7f17a696823d"))
+		(pin "3" (uuid "c9b30b31-e50c-52cd-8ffd-d7104683a277"))
+		(pin "4" (uuid "940ebbcb-0ff1-5f11-9dff-66bb1482a4e1"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 29.21 74.93)
+			(xy 15.24 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e239e574-1c66-5ef6-9b99-2977e1f7b823")
+	)
+	(label "PIN"
+		(at 15.24 74.93 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "18b99641-c5e7-5db6-a8a5-d2403d63bc7d")
+	)
+	(wire
+		(pts
+			(xy 29.21 77.47)
+			(xy 15.24 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c852f65-f9fe-5a0c-a69f-0dcfddf99140")
+	)
+	(label "RET"
+		(at 15.24 77.47 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5810f84b-186a-5f63-b1c6-117c1f89e88e")
+	)
+	(wire
+		(pts
+			(xy 46.99 74.93)
+			(xy 60.96 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01740494-5a11-5532-aa4f-707f933c1a0a")
+	)
+	(label "TAIL"
+		(at 60.96 74.93 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a0cb200a-98cc-5707-aaf2-514aa2a4b63a")
+	)
+	(wire
+		(pts
+			(xy 46.99 77.47)
+			(xy 60.96 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71e1d48f-7b05-5017-ac0d-8d90c4e85c8e")
+	)
+	(label "RET"
+		(at 60.96 77.47 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4586808a-6915-5c99-ae04-851694037284")
+	)
+	(symbol
+		(lib_id "DockReader:J3")
+		(at 38.1 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3028ae61-6145-56e4-ad38-97ed24b0b37c")
+		(property "Reference" "J3"
+			(at 38.1 96.36 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "XH 5 way"
+			(at 38.1 97.76 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
+			(at 38.1 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eXH.pdf"
+			(at 38.1 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B5B-XH-A(LF)(SN)"
+			(at 38.1 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bb81a68d-6088-5d77-8191-db6c7a1da0ae"))
+		(pin "2" (uuid "3a44ea01-63a5-5c3e-8ce3-70ffee819d0a"))
+		(pin "3" (uuid "222fbac5-c6fd-5b05-8b5c-99869881fe2b"))
+		(pin "4" (uuid "13294555-15b6-5de5-a5fe-5d50b8b98a98"))
+		(pin "5" (uuid "683e21f1-cbe9-5d50-85fd-faf03df890f4"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 29.21 101.6)
+			(xy 15.24 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bac0c85d-e4d0-5695-b470-a2e32db1694f")
+	)
+	(label "RET"
+		(at 15.24 101.6 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a311d4d4-9350-533c-9d76-0a51510ed915")
+	)
+	(wire
+		(pts
+			(xy 29.21 104.14)
+			(xy 15.24 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28a4a440-e48b-5de1-8cb1-fdf95aa441be")
+	)
+	(label "SEATED"
+		(at 15.24 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b14ff5c5-9618-56ba-9392-f33d325da098")
+	)
+	(wire
+		(pts
+			(xy 29.21 106.68)
+			(xy 15.24 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eca7f8d6-7efe-5750-a1a4-0498753c0d9f")
+	)
+	(label "CLEAR"
+		(at 15.24 106.68 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6cbfb145-5194-507a-8c7a-eb412c0d2347")
+	)
+	(wire
+		(pts
+			(xy 46.99 101.6)
+			(xy 60.96 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b443070a-d99e-55d0-8333-84649e30a8e7")
+	)
+	(label "RETRACTED"
+		(at 60.96 101.6 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a6a6660c-de6d-5569-8137-515b53ed8311")
+	)
+	(wire
+		(pts
+			(xy 46.99 104.14)
+			(xy 60.96 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a772175-b4d0-579b-8ce1-b23cac2ba324")
+	)
+	(label "AWAY"
+		(at 60.96 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "acda7f23-39d2-51e2-8116-0f0e3c3db235")
+	)
+	(text "Ratiometric reference ladder"
+		(exclude_from_sim no)
+		(at 121 24 0)
+		(effects
+			(font (size 2.3 2.3))
+			(justify left)
+		)
+		(uuid "31a43ffc-d22f-5319-94cf-ac47f15072d5")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 147.32 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3a650ae7-c8a5-506b-acba-28a140d42306")
+		(property "Reference" "R1"
+			(at 147.32 44.19 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "44.2k"
+			(at 147.32 45.59 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 147.32 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 147.32 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0744K2L"
+			(at 147.32 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e45e7835-26b7-5a99-a676-0eb45541d6df"))
+		(pin "2" (uuid "6f4d4fe2-87e4-5e45-b437-83deb591f6f5"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 48.26)
+			(xy 128.27 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "48d78ac0-2fe2-50f4-bf6c-2d07f6c941fd")
+	)
+	(label "RET"
+		(at 128.27 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "87c52656-ba59-5890-b263-7e2c066e1c6b")
+	)
+	(wire
+		(pts
+			(xy 152.4 48.26)
+			(xy 166.37 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0958801-daed-5f59-9004-220a54d0522a")
+	)
+	(label "P_LO"
+		(at 166.37 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fea60f31-c85d-5c05-8b03-b3da757ac3f8")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 147.32 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1237f649-8991-5ab9-b567-ce0aba5f8ae6")
+		(property "Reference" "R2"
+			(at 147.32 72.13 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "8.06k"
+			(at 147.32 73.53 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 147.32 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 147.32 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-078K06L"
+			(at 147.32 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "59b5a4c2-0e14-59f8-bef5-33a82b5775a6"))
+		(pin "2" (uuid "fe5173f1-f406-5c6a-8d60-10501fb38292"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 76.2)
+			(xy 128.27 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4b76be9b-2c72-536e-9621-9cb23c91870e")
+	)
+	(label "P_LO"
+		(at 128.27 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9467864d-5a5b-5e25-a372-6c9576addbad")
+	)
+	(wire
+		(pts
+			(xy 152.4 76.2)
+			(xy 166.37 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d0eee9f-7d28-50a9-9d0f-cacf1cce7016")
+	)
+	(label "P_HI"
+		(at 166.37 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e30f35d1-3b4c-5c8e-9045-96b66bad6738")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 147.32 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bde5b80a-9f3c-5e08-9430-ae059240186c")
+		(property "Reference" "R3"
+			(at 147.32 100.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.02k"
+			(at 147.32 101.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 147.32 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 147.32 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-074K02L"
+			(at 147.32 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "b5631779-beec-5e56-aa20-5987ad422c1b"))
+		(pin "2" (uuid "3c96d04a-2a33-57cf-8016-08625396b86d"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 104.14)
+			(xy 128.27 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a13be52-28dd-5150-a46d-e091004df243")
+	)
+	(label "P_HI"
+		(at 128.27 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2750deae-116f-5b44-9f4d-282c5e13569f")
+	)
+	(wire
+		(pts
+			(xy 152.4 104.14)
+			(xy 166.37 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fc15175-4cee-5fe9-9496-1a8ee2088478")
+	)
+	(label "T_LO"
+		(at 166.37 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d4a9dbf8-c6ab-5f46-aa42-d23d8bc8d535")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 147.32 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b284ed39-2e68-5f3d-aaf5-25c1221116d4")
+		(property "Reference" "R4"
+			(at 147.32 128.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "8.06k"
+			(at 147.32 129.41 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 147.32 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 147.32 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-078K06L"
+			(at 147.32 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "55a4d1c1-fce8-5ae3-97d5-e4832ed1049d"))
+		(pin "2" (uuid "3d17ee1e-39cd-5f0a-b844-242284e8d527"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 132.08)
+			(xy 128.27 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d542c77e-2779-5ba9-9ca9-4d75b852029d")
+	)
+	(label "T_LO"
+		(at 128.27 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8731581d-9445-57ea-bddd-327ed25f0d2a")
+	)
+	(wire
+		(pts
+			(xy 152.4 132.08)
+			(xy 166.37 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eeb332d4-6633-5ae4-bb0f-deafdfd2ac5e")
+	)
+	(label "T_HI"
+		(at 166.37 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5aedb16d-e63a-5b11-88cd-859caf9eb9b2")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 147.32 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cc5882fe-5ce1-5a0b-8e75-b03af56c6f58")
+		(property "Reference" "R5"
+			(at 147.32 155.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.53k"
+			(at 147.32 157.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 147.32 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 147.32 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-074K53L"
+			(at 147.32 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "175f9650-501e-55b6-aff0-5383b1607982"))
+		(pin "2" (uuid "799f759c-4df0-54ab-8452-e936e87d5a94"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 160.02)
+			(xy 128.27 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3d8483f-3b9c-51bf-980b-05bd4d4da2b9")
+	)
+	(label "T_HI"
+		(at 128.27 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "199b68e7-92d6-5d70-bfbd-231a8f281854")
+	)
+	(wire
+		(pts
+			(xy 152.4 160.02)
+			(xy 166.37 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b5b2c32-c983-5336-904b-f76ab4887d9a")
+	)
+	(label "A_LO"
+		(at 166.37 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7832e546-65e3-5efb-a407-6523452d6311")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 204.47 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "38249d8c-a3bc-5254-b23f-09877764b861")
+		(property "Reference" "R6"
+			(at 204.47 44.19 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "6.49k"
+			(at 204.47 45.59 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 204.47 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 204.47 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-076K49L"
+			(at 204.47 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c1052640-a2f0-51c5-bacc-52c3ab6e960e"))
+		(pin "2" (uuid "bc37ee9f-2f02-5824-83aa-9ad5664f68b9"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 199.39 48.26)
+			(xy 185.42 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04b9ec73-cb03-50ad-8f10-2217d3bf7076")
+	)
+	(label "A_LO"
+		(at 185.42 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f3777b0e-1342-5080-8094-a8fe9bc70ce2")
+	)
+	(wire
+		(pts
+			(xy 209.55 48.26)
+			(xy 223.52 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bb9bae0-f012-50b2-b7b2-e81a0cfdc988")
+	)
+	(label "A_HI"
+		(at 223.52 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "36bd7cbe-44c6-5b1f-a479-3a45763082c7")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 204.47 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e557426b-6cdf-5694-a51c-b3250d2ab0a1")
+		(property "Reference" "R7"
+			(at 204.47 72.13 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.50k"
+			(at 204.47 73.53 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 204.47 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 204.47 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071K5L"
+			(at 204.47 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f17025a9-2003-542f-912f-1be878dcd653"))
+		(pin "2" (uuid "e607420d-2006-5066-9a2a-3eeda57019f9"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 199.39 76.2)
+			(xy 185.42 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1062fe7b-2287-5fe6-8d4b-6abcb18057c8")
+	)
+	(label "A_HI"
+		(at 185.42 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b244e2bf-35dc-582a-816e-6bbf7b109a2c")
+	)
+	(wire
+		(pts
+			(xy 209.55 76.2)
+			(xy 223.52 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95337319-084e-57f2-a021-ff832542fe14")
+	)
+	(label "C_LO"
+		(at 223.52 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "68d9faed-ac0b-567a-bbb9-fd90f8ed6d31")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 204.47 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "542c3e6e-54e2-5640-b5ae-e8f5abdcf94d")
+		(property "Reference" "R8"
+			(at 204.47 100.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "6.04k"
+			(at 204.47 101.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 204.47 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 204.47 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-076K04L"
+			(at 204.47 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "933a4900-67f6-5738-9c44-a566131d4668"))
+		(pin "2" (uuid "cc44496a-b86e-5c1f-b1c4-c4f58c012a7e"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 199.39 104.14)
+			(xy 185.42 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dd2fbd1-92c9-580d-a4b7-3ed2dba2069f")
+	)
+	(label "C_LO"
+		(at 185.42 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "26bfae41-b606-5b07-b008-f194d274de19")
+	)
+	(wire
+		(pts
+			(xy 209.55 104.14)
+			(xy 223.52 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0cadb77f-5b83-531e-83c3-4d5bedddb283")
+	)
+	(label "C_HI"
+		(at 223.52 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "60a8f3b9-2eaf-5bea-8398-f575eacc53f0")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 204.47 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b7439de4-761d-5d6f-99a0-41f9b0382602")
+		(property "Reference" "R9"
+			(at 204.47 128.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "17.4k"
+			(at 204.47 129.41 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 204.47 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 204.47 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0717K4L"
+			(at 204.47 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "78ab63dd-2491-5f7a-b9e7-d149c2e11e92"))
+		(pin "2" (uuid "cd086f66-8afc-510e-9d20-5a459afd8278"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 199.39 132.08)
+			(xy 185.42 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08ec1127-e5e5-5228-b2c9-44ef962a5126")
+	)
+	(label "C_HI"
+		(at 185.42 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "90e9daa4-8ce2-5aa1-8ad2-b483b3bb3650")
+	)
+	(wire
+		(pts
+			(xy 209.55 132.08)
+			(xy 223.52 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37b2c29c-c639-54e9-9470-fc62c7899529")
+	)
+	(label "V12"
+		(at 223.52 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "af7809ce-0de5-57bc-8d88-a9b2e928287a")
+	)
+	(text "Receiver contact windows"
+		(exclude_from_sim no)
+		(at 251 24 0)
+		(effects
+			(font (size 2.3 2.3))
+			(justify left)
+		)
+		(uuid "869b02db-7a11-5a1c-89bc-dfb8fbaacdd5")
+	)
+	(symbol
+		(lib_id "DockReader:U1")
+		(at 276.86 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "688102ee-938f-5aa2-b331-476baf59f172")
+		(property "Reference" "U1"
+			(at 276.86 35.4 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TLV1704AIPWR"
+			(at 276.86 36.8 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:TSSOP-14_4.4x5mm_P0.65mm"
+			(at 276.86 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1701.pdf"
+			(at 276.86 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TLV1704AIPWR"
+			(at 276.86 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "b2d141bd-f972-5385-90fd-b6198e37d6cf"))
+		(pin "2" (uuid "00bbbd57-d893-57c9-a291-b3b1e5138323"))
+		(pin "3" (uuid "60b83b18-06d8-5ea2-8008-68b034e59527"))
+		(pin "4" (uuid "f9cf92bf-64eb-5793-a714-d3976cb67cbd"))
+		(pin "5" (uuid "5a9fce20-e533-5f5c-9834-e74cc921da2d"))
+		(pin "6" (uuid "0afe292f-ce8b-5d42-acc8-82bf4c83617f"))
+		(pin "7" (uuid "2ca34734-8eac-54e1-b4c4-8f794d05af6f"))
+		(pin "8" (uuid "b7ac6fd5-ab5a-5215-a4d4-889a2a596993"))
+		(pin "9" (uuid "f9fae5a4-ae29-5dec-8bf5-2e95ea93d2c1"))
+		(pin "10" (uuid "c7cb0efb-6554-5f45-8ace-a4422e7a8363"))
+		(pin "11" (uuid "dc14b33f-0cc0-5a6e-a897-6356504dacd3"))
+		(pin "12" (uuid "d0e5255b-f0d0-51d7-8999-c5ab1e54af91"))
+		(pin "13" (uuid "e4e473c1-a430-59a4-ae71-f04e6ff16df1"))
+		(pin "14" (uuid "914a8f14-c97b-5e10-8dbe-53f6c55e03f0"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 267.97 40.64)
+			(xy 254 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c4d826f-0c20-56e0-a92d-c7e97cf357d0")
+	)
+	(label "SEATED"
+		(at 254 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "05cda13b-8682-5abf-a475-938e9f066afe")
+	)
+	(wire
+		(pts
+			(xy 267.97 43.18)
+			(xy 254 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e83193d9-4488-525d-a52c-91b3342ddc3f")
+	)
+	(label "SEATED"
+		(at 254 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "792802fb-9a4b-5002-9351-f01a93cd1a0a")
+	)
+	(wire
+		(pts
+			(xy 267.97 45.72)
+			(xy 254 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0145d525-5fdf-51e8-bc00-f779841fc073")
+	)
+	(label "V12"
+		(at 254 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "77863ca9-7996-56db-ad62-97d7b201ddba")
+	)
+	(wire
+		(pts
+			(xy 267.97 48.26)
+			(xy 254 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ed46464-4be4-53d5-b078-221053991d90")
+	)
+	(label "P_LO"
+		(at 254 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "66603037-53e8-5260-969c-cde6f7f26e77")
+	)
+	(wire
+		(pts
+			(xy 267.97 50.8)
+			(xy 254 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2fb7f7b6-141c-5ea0-a3df-0bb897e693d4")
+	)
+	(label "PIN"
+		(at 254 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f2c10146-b086-5771-87a0-0a21f5c24672")
+	)
+	(wire
+		(pts
+			(xy 267.97 53.34)
+			(xy 254 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89915a8c-d97c-5c1a-920c-0481c9ece797")
+	)
+	(label "PIN"
+		(at 254 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "15e34484-eea2-561b-b14a-56061392e513")
+	)
+	(wire
+		(pts
+			(xy 267.97 55.88)
+			(xy 254 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1df80d2-e312-5d64-9cf7-156a0ff28ee6")
+	)
+	(label "P_HI"
+		(at 254 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "caf70f74-4bec-58f1-8ea3-de48fada2f66")
+	)
+	(wire
+		(pts
+			(xy 285.75 40.64)
+			(xy 299.72 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87dc9097-6195-539c-84f7-89fd08e9a20f")
+	)
+	(label "C_LO"
+		(at 299.72 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1021a5de-63bf-50d1-9d38-24e910a19dca")
+	)
+	(wire
+		(pts
+			(xy 285.75 43.18)
+			(xy 299.72 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00fdb95b-3e27-5aab-90e9-06286a79bee9")
+	)
+	(label "PIN"
+		(at 299.72 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "933cf472-2e68-5948-a106-89769627407f")
+	)
+	(wire
+		(pts
+			(xy 285.75 45.72)
+			(xy 299.72 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4507722a-4809-5004-96d8-5a507280e1eb")
+	)
+	(label "PIN"
+		(at 299.72 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b097491a-1914-5ef8-af8d-b75348b75cf4")
+	)
+	(wire
+		(pts
+			(xy 285.75 48.26)
+			(xy 299.72 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cb9775f-505b-5b78-87f8-4aeba4fc6682")
+	)
+	(label "C_HI"
+		(at 299.72 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "00acbdf3-7713-52bc-b2e9-24bb6fd8ffad")
+	)
+	(wire
+		(pts
+			(xy 285.75 50.8)
+			(xy 299.72 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25023c04-cf0a-5216-86b6-876060ace47a")
+	)
+	(label "RET"
+		(at 299.72 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8d5b8ca8-828d-5786-82c2-f87e362ab509")
+	)
+	(wire
+		(pts
+			(xy 285.75 53.34)
+			(xy 299.72 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25610533-d103-53be-8470-d1759046b28b")
+	)
+	(label "CLEAR"
+		(at 299.72 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a4538995-3095-5e14-a652-a68a4475e744")
+	)
+	(wire
+		(pts
+			(xy 285.75 55.88)
+			(xy 299.72 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eee20fda-7137-5df3-850d-0412fcbb372a")
+	)
+	(label "CLEAR"
+		(at 299.72 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "32d896e9-8992-5491-959e-784f65fec099")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 276.86 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "09cebd5f-f827-508b-89a5-d8208275019a")
+		(property "Reference" "R10"
+			(at 276.86 72.13 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.80k"
+			(at 276.86 73.53 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 276.86 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 276.86 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071K8L"
+			(at 276.86 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "5f1518c1-3bc8-52ce-bcf2-75dbe60c37ac"))
+		(pin "2" (uuid "d5b4fe65-a813-593a-9d39-0e0e210f3b60"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 76.2)
+			(xy 257.81 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "811d9901-e084-5905-81d1-7d446d3987d0")
+	)
+	(label "V12"
+		(at 257.81 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4d6004c0-4cd0-513a-9414-e2f570ee27a2")
+	)
+	(wire
+		(pts
+			(xy 281.94 76.2)
+			(xy 295.91 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba51e3f6-bb4e-5348-a224-aaa185d7c591")
+	)
+	(label "PIN"
+		(at 295.91 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b8984ecc-7ce0-5434-8dbc-524e9df09c08")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 276.86 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb68185a-a986-56fc-b9b3-9088ee6d22e1")
+		(property "Reference" "R11"
+			(at 276.86 100.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10.0k"
+			(at 276.86 101.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 276.86 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 276.86 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 276.86 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "873d7eab-df71-582c-a6bf-e0cbe3f66e04"))
+		(pin "2" (uuid "087aa4a2-7f36-579a-8b8a-675232ca4326"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 104.14)
+			(xy 257.81 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "00e967a9-0aac-51a0-a4c0-b407bb65bf7a")
+	)
+	(label "V12"
+		(at 257.81 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1761fc77-c9c3-59ee-b132-4ccd0316147c")
+	)
+	(wire
+		(pts
+			(xy 281.94 104.14)
+			(xy 295.91 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fd37990-c475-5801-9fb7-efffa49581ca")
+	)
+	(label "SEATED"
+		(at 295.91 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b1fb7e22-5ff7-57af-849d-351024eb7f19")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 276.86 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fdcc60d0-8c52-54cf-b878-21c7bc6cb40d")
+		(property "Reference" "R12"
+			(at 276.86 128.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10.0k"
+			(at 276.86 129.41 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 276.86 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 276.86 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 276.86 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0f4df84a-ff8f-588a-9d94-118aaaaf0bd2"))
+		(pin "2" (uuid "63199450-3f4e-5729-9f94-c2eab38b1b9c"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 132.08)
+			(xy 257.81 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95859811-09bd-57b7-a649-374e5acfc348")
+	)
+	(label "V12"
+		(at 257.81 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2e21ed9a-f1ea-592b-a778-b1d35090b8e1")
+	)
+	(wire
+		(pts
+			(xy 281.94 132.08)
+			(xy 295.91 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d7868b6-3d2a-567d-8723-1edca10e4a5a")
+	)
+	(label "CLEAR"
+		(at 295.91 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0574a65f-53e4-52ca-bc8a-2a15ee2eb067")
+	)
+	(symbol
+		(lib_id "DockReader:C")
+		(at 276.86 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f384a466-4568-52f6-b010-74bc6c0d34d2")
+		(property "Reference" "C1"
+			(at 276.86 155.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 276.86 157.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:C_0805_2012Metric"
+			(at 276.86 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
+			(at 276.86 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H104KA01L"
+			(at 276.86 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7c2b733f-7fc6-58eb-bfc3-c8585a5e82d9"))
+		(pin "2" (uuid "20ebfff0-8259-570f-922d-a7b7caa34f1b"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 271.78 160.02)
+			(xy 257.81 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca096ef8-d0d8-5f33-bc85-40f71ae810de")
+	)
+	(label "V12"
+		(at 257.81 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fc15010b-9412-5168-91b5-0fea2b980319")
+	)
+	(wire
+		(pts
+			(xy 281.94 160.02)
+			(xy 295.91 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ade22384-b17a-5c37-945f-159c7b85ea21")
+	)
+	(label "RET"
+		(at 295.91 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0fbe19de-7e9c-515b-92bf-2cefa7395a1e")
+	)
+	(text "Return switch windows"
+		(exclude_from_sim no)
+		(at 386 24 0)
+		(effects
+			(font (size 2.3 2.3))
+			(justify left)
+		)
+		(uuid "d613c837-dfeb-515a-9d85-e2f975d517ed")
+	)
+	(symbol
+		(lib_id "DockReader:U2")
+		(at 411.48 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f6c9ed25-d8d2-5d53-87d9-225d79f6fb19")
+		(property "Reference" "U2"
+			(at 411.48 35.4 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TLV1704AIPWR"
+			(at 411.48 36.8 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:TSSOP-14_4.4x5mm_P0.65mm"
+			(at 411.48 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv1701.pdf"
+			(at 411.48 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TLV1704AIPWR"
+			(at 411.48 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c8e5fadc-a310-5fbe-a0b4-040d719f712d"))
+		(pin "2" (uuid "24dbf449-df60-5d43-943c-9e4c8c9c890e"))
+		(pin "3" (uuid "86ce3c0c-b181-51d9-bc45-8ca6756b57ac"))
+		(pin "4" (uuid "2a92faa2-d288-5835-b20b-6c688db87213"))
+		(pin "5" (uuid "83287f02-3b4b-53d7-94db-2e7604ebcac9"))
+		(pin "6" (uuid "81737636-35c0-5975-8cd0-a02554f0da88"))
+		(pin "7" (uuid "8b99c69d-33e0-5863-86b9-e7593eaaa85f"))
+		(pin "8" (uuid "cd753acf-659d-5238-89b8-68da2e2d85cd"))
+		(pin "9" (uuid "64692dd8-4a2e-5d5a-958e-f6f15c01bc18"))
+		(pin "10" (uuid "4d35e4bc-90b0-5d80-ae62-7d9946b6a3c1"))
+		(pin "11" (uuid "d27b3e00-966e-5a09-9bca-7cfd4006a720"))
+		(pin "12" (uuid "e2080a05-6219-5670-817c-5befe44b1408"))
+		(pin "13" (uuid "bbff070a-da80-5f30-b89a-9be849e9ae07"))
+		(pin "14" (uuid "8d274329-a1b3-5b49-8da0-8377e2948634"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 402.59 40.64)
+			(xy 388.62 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69cddee0-10da-59cd-8524-065812015a67")
+	)
+	(label "RETRACTED"
+		(at 388.62 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c9d3a324-10b0-5415-9b1c-ce5ad20bd767")
+	)
+	(wire
+		(pts
+			(xy 402.59 43.18)
+			(xy 388.62 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99ebd767-a219-56e1-bb90-2b4dc2bcbb93")
+	)
+	(label "RETRACTED"
+		(at 388.62 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "af6f3932-ca14-525b-9549-573dcc0bbf3e")
+	)
+	(wire
+		(pts
+			(xy 402.59 45.72)
+			(xy 388.62 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f959563f-cad7-5153-92ba-57b22c9325a5")
+	)
+	(label "V12"
+		(at 388.62 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3681ba37-a3fe-5f5a-b214-9dca9befa5d6")
+	)
+	(wire
+		(pts
+			(xy 402.59 48.26)
+			(xy 388.62 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5393ec12-c06e-506b-8b52-8c22db22fb54")
+	)
+	(label "T_LO"
+		(at 388.62 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "71da578c-8b8c-5b22-9b45-089fbac1d1ab")
+	)
+	(wire
+		(pts
+			(xy 402.59 50.8)
+			(xy 388.62 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b0e0fd7-0da0-5106-8ae0-753691d4f8cc")
+	)
+	(label "TAIL"
+		(at 388.62 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b56dd6ec-c1ff-5645-b993-b253f4406807")
+	)
+	(wire
+		(pts
+			(xy 402.59 53.34)
+			(xy 388.62 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ab34eae-505c-5fe6-9971-4bbe48d601c9")
+	)
+	(label "TAIL"
+		(at 388.62 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "64200591-1f14-571a-9f1f-415fbf720cd7")
+	)
+	(wire
+		(pts
+			(xy 402.59 55.88)
+			(xy 388.62 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e982823b-c924-5f9c-a29d-bb4e1edb34ee")
+	)
+	(label "T_HI"
+		(at 388.62 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "aa3b0daf-b311-56e4-97ef-f0b1c584e4dc")
+	)
+	(wire
+		(pts
+			(xy 420.37 40.64)
+			(xy 434.34 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87dbc7dd-056a-5a8d-bf64-78d1ed83f0ec")
+	)
+	(label "A_LO"
+		(at 434.34 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f896a4f9-bed9-59fa-b70d-f621a7b9d8c0")
+	)
+	(wire
+		(pts
+			(xy 420.37 43.18)
+			(xy 434.34 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15019163-7c7c-5d19-a588-6ab967fe0833")
+	)
+	(label "TAIL"
+		(at 434.34 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "54463918-0644-5cb7-a34e-5426b5e82a5e")
+	)
+	(wire
+		(pts
+			(xy 420.37 45.72)
+			(xy 434.34 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1b807fc-1b5d-5cb8-a565-f80fcbebc0cf")
+	)
+	(label "TAIL"
+		(at 434.34 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "40de4a91-91b5-57ed-b47c-d768c7e5094d")
+	)
+	(wire
+		(pts
+			(xy 420.37 48.26)
+			(xy 434.34 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e018689c-b033-59cb-b2ff-b6048e4c2889")
+	)
+	(label "A_HI"
+		(at 434.34 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b7df37e6-2c4b-5f0e-bc84-f93022c75067")
+	)
+	(wire
+		(pts
+			(xy 420.37 50.8)
+			(xy 434.34 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "153d6d5e-2804-52c3-ab97-57d8531d08d3")
+	)
+	(label "RET"
+		(at 434.34 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "698c1037-f18d-5527-9dc7-af65330699a7")
+	)
+	(wire
+		(pts
+			(xy 420.37 53.34)
+			(xy 434.34 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9723ce37-7855-5992-895c-4f9131af9bbb")
+	)
+	(label "AWAY"
+		(at 434.34 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d6f799ff-8397-56e2-9da4-91df6232e1bf")
+	)
+	(wire
+		(pts
+			(xy 420.37 55.88)
+			(xy 434.34 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9d37479-222d-5752-941e-1bb47e7ed584")
+	)
+	(label "AWAY"
+		(at 434.34 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3270665c-3b9b-5723-9a11-42f0b6c4a91a")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 411.48 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "07beb7b3-7870-51a9-b4e2-87d04ac432ad")
+		(property "Reference" "R13"
+			(at 411.48 72.13 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.80k"
+			(at 411.48 73.53 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 411.48 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 411.48 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071K8L"
+			(at 411.48 76.2 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7deaa129-110c-54ff-acf0-58aeec11d27d"))
+		(pin "2" (uuid "5b9df20f-eec5-545c-9f8a-1f7274ea019b"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 406.4 76.2)
+			(xy 392.43 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d40e59c-434c-5720-adb9-eb13803fc5e1")
+	)
+	(label "V12"
+		(at 392.43 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ee816e48-d725-5a01-8f92-0143c54feecc")
+	)
+	(wire
+		(pts
+			(xy 416.56 76.2)
+			(xy 430.53 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa0f1bcb-a818-564a-891f-cc594c4f0b4d")
+	)
+	(label "TAIL"
+		(at 430.53 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d7be5041-ee5c-5dd9-a8dd-901a3ebb642e")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 411.48 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2d3e2b5f-f0a0-539d-acba-4775eb2c9082")
+		(property "Reference" "R14"
+			(at 411.48 100.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10.0k"
+			(at 411.48 101.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 411.48 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 411.48 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 411.48 104.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "80dfb5b3-0c05-56cb-aab4-61ed47d4d12c"))
+		(pin "2" (uuid "af2c2304-34ff-56d8-8bbb-482420e9162b"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 406.4 104.14)
+			(xy 392.43 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7de8b63c-f80d-5b30-8eea-35c9e62c4d87")
+	)
+	(label "V12"
+		(at 392.43 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d912b308-5a4f-5929-b2e2-0832e2a096b6")
+	)
+	(wire
+		(pts
+			(xy 416.56 104.14)
+			(xy 430.53 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5c8ce08-16e8-54dd-8762-15ae3e87882d")
+	)
+	(label "RETRACTED"
+		(at 430.53 104.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d2b420a0-7d2c-5ccc-8b92-4ba1c1abb67e")
+	)
+	(symbol
+		(lib_id "DockReader:R")
+		(at 411.48 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b66ef83-1431-5459-8768-8a246825308b")
+		(property "Reference" "R15"
+			(at 411.48 128.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10.0k"
+			(at 411.48 129.41 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:R_0805_2012Metric"
+			(at 411.48 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/ProductSearch/PartNumber"
+			(at 411.48 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 411.48 132.08 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a37e574e-2db5-549e-8a6c-29bd30dc084c"))
+		(pin "2" (uuid "0dc1fede-622b-5c3b-8977-05ed83fc77b7"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 406.4 132.08)
+			(xy 392.43 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9629de0-be9b-5b24-9408-ab5988de9da6")
+	)
+	(label "V12"
+		(at 392.43 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1e084b88-44a9-5c40-9f54-c6a7448a0f65")
+	)
+	(wire
+		(pts
+			(xy 416.56 132.08)
+			(xy 430.53 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97944c4d-f557-54c6-b5d4-f2c7d21199a1")
+	)
+	(label "AWAY"
+		(at 430.53 132.08 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4e231623-02e6-5c7a-9c46-94dea9c4caee")
+	)
+	(symbol
+		(lib_id "DockReader:C")
+		(at 411.48 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "63473cb4-1e25-5bb9-b920-82ca6fe1d250")
+		(property "Reference" "C2"
+			(at 411.48 155.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 411.48 157.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "DockReader:C_0805_2012Metric"
+			(at 411.48 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/capacitor/ceramiccapacitor"
+			(at 411.48 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H104KA01L"
+			(at 411.48 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "22f211fb-19ba-5bd6-8f97-d84ad496839c"))
+		(pin "2" (uuid "962bfbd8-5023-51b8-aad3-e839a0bdd91d"))
+		(instances
+			(project "dock-reader"
+				(path "/71b21258-8897-5a88-9b49-c12d2e2b034a"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 406.4 160.02)
+			(xy 392.43 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71f7c629-905e-5b04-9064-74746ba71207")
+	)
+	(label "V12"
+		(at 392.43 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "705a75ab-c93e-5fb7-92ba-3d8cd90ed072")
+	)
+	(wire
+		(pts
+			(xy 416.56 160.02)
+			(xy 430.53 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e0a32d52-2d18-52e7-aaa3-9c614eb22dee")
+	)
+	(label "RET"
+		(at 430.53 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "04954e4c-67aa-5e97-ab2c-badc9d5e167b")
+	)
+	(text "Dock position reader   /   dry bench fixture"
+		(exclude_from_sim no)
+		(at 12 12 0)
+		(effects
+			(font (size 3 3))
+			(justify left)
+		)
+		(uuid "f6285826-d483-510a-91ad-dd661254f21d")
+	)
+	(text "J1 uses an externally limited, regulated 12 V supply. J3 carries four 12 V status lines and return."
+		(exclude_from_sim no)
+		(at 12 216 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "8798f531-f188-5197-bed0-6ea94108807a")
+	)
+	(text "J2.1 and .2 terminate in 6.80k across the fixed pogo pair. Seating adds the floating 2.20k on the moving receiver in parallel."
+		(exclude_from_sim no)
+		(at 12 224 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "910d4ba8-b8ea-5e70-8bf0-986ae9630483")
+	)
+	(text "J2.3 reaches the D2F-01F common. Connect NO through 2.70k and NC through 4.70k to J2.4 at the switch."
+		(exclude_from_sim no)
+		(at 12 232 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "487b3eaa-08c3-59a0-982a-5343fb91fb79")
+	)
+	(text "Both channels observe one probe pair and one switch. External load switching, supply qualification and contact timing belong to the supervisor."
+		(exclude_from_sim no)
+		(at 12 240 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left)
+		)
+		(uuid "bb3bcb58-d3e6-5b05-8bf0-9f4e4c762887")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

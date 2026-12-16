@@ -1,0 +1,138 @@
+check,profile,stdio_initial,stdio,websocket_initial,websocket,http_initial,http,requirements
+arguments.refusals-from-description,core,passed,passed,passed,passed,,,BHMS-DEV-043 BHMS-DEV-044 BHMS-OPS-040 BHMS-ERR-003 BHMS-ERR-011
+arguments.unexecutable-refusals,core,passed,passed,passed,passed,,,BHMS-OPS-040 BHMS-ERR-004 BHMS-DEV-044
+arguments.vectors-accepted,core,passed,passed,passed,passed,,,BHMS-DEV-043 BHMS-DEV-044
+arguments.vectors-refusals,core,passed,passed,passed,passed,,,BHMS-DEV-043 BHMS-DEV-044 BHMS-SEC-030 BHMS-OPS-040 BHMS-ERR-004
+authority.budget-survives-restart,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-034
+authority.budget-total,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-030 BHMS-AUTH-031 BHMS-AUTH-032 BHMS-AUTH-033 BHMS-AUTH-035
+authority.default-deny,authority,skipped,skipped,passed,passed,,,BHMS-SEC-010 BHMS-AUTH-002 BHMS-DEV-010
+authority.effective-envelope,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-010 BHMS-AUTH-011
+authority.hazardous-needs-literal-scope,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-003
+authority.key-isolation,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-014 BHMS-OPS-030
+authority.operator-resolution,authority,skipped,skipped,failed,passed,,,BHMS-OPS-100 BHMS-OPS-101 BHMS-OPS-102
+authority.ownership,authority,skipped,skipped,failed,passed,,,BHMS-OPS-054 BHMS-OPS-062 BHMS-LSE-005
+authority.policy-changes,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-013 BHMS-SEC-012 BHMS-SEC-011
+authority.program-grant,authority,skipped,skipped,not-applicable,not-applicable,,,BHMS-PRG-023
+authority.programs-need-authority,authority,skipped,skipped,passed,passed,,,BHMS-PRG-006 BHMS-PRG-021
+authority.read-revocation-ends-delivery,authority,skipped,skipped,passed,passed,,,BHMS-LIF-042
+authority.scope-refusals,authority,skipped,skipped,passed,passed,,,BHMS-AUTH-002 BHMS-AUTH-012
+authority.stop-scope-independence,authority,skipped,skipped,passed,passed,,,BHMS-SEC-040 BHMS-AUTH-020
+descriptions.digest-and-immutability,core,passed,passed,passed,passed,,,BHMS-DEV-020 BHMS-DEV-021 BHMS-LIF-002
+descriptions.duration-bounds,core,passed,passed,passed,passed,,,BHMS-DEV-036
+descriptions.events-declared,events,passed,passed,passed,passed,,,BHMS-EVT-003
+descriptions.hazardous-actions-require-lease,core,passed,passed,passed,passed,,,BHMS-DEV-033
+descriptions.list-text-filter,core,passed,passed,passed,passed,,,BHMS-DEV-013
+descriptions.size-and-summary,core,passed,passed,passed,passed,,,BHMS-DEV-011
+descriptions.stale-digest,core,passed,passed,passed,passed,,,BHMS-DEV-022
+descriptions.static-rules,core,passed,passed,passed,passed,,,BHMS-DEV-032 BHMS-DEV-034 BHMS-DEV-040 BHMS-DEV-041 BHMS-DEV-042
+descriptions.stop-and-disconnect-claims,core,passed,passed,passed,passed,,,BHMS-DEV-060
+descriptions.unknown-device-hint,core,passed,passed,passed,passed,,,BHMS-DEV-014
+devices.description-change,core,skipped,skipped,failed,passed,,,BHMS-DEV-023
+devices.status-follows-reachability,core,skipped,skipped,failed,passed,,,BHMS-DEV-012
+events.listen-replay-then-live,events,failed,passed,passed,passed,,,BHMS-EVT-020 BHMS-LIF-041
+events.no-notification-without-listen,events,failed,passed,passed,passed,,,BHMS-LIF-045
+events.read-order-and-stability,events,passed,passed,passed,passed,,,BHMS-EVT-001 BHMS-EVT-010 BHMS-EVT-012
+events.recorded-types,events,skipped,skipped,failed,passed,,,BHMS-EVT-002
+gateway.cross-upstream-lease,gateway,passed,passed,passed,passed,,,BHMS-LSE-013 BHMS-LSE-001
+gateway.fence-forwarded,gateway,skipped,skipped,passed,passed,,,BHMS-LSE-011
+gateway.ids-stable-across-restart,gateway,passed,passed,failed,passed,,,BHMS-DEV-002 BHMS-DEV-001
+gateway.namespaced-device-ids,gateway,passed,passed,passed,passed,,,BHMS-DEV-002
+gateway.refuses-wrong-upstream-digest,gateway,skipped,skipped,failed,passed,,,BHMS-SEC-022
+gateway.restart-recovery,gateway,not-applicable,not-applicable,failed,passed,,,BHMS-OPS-005 BHMS-OPS-034 BHMS-OPS-063 BHMS-OPS-080 BHMS-OPS-081 BHMS-LSE-003 BHMS-DEV-001 BHMS-EVT-011 BHMS-LIF-045
+gateway.stalled-upstream-isolated,gateway,skipped,skipped,passed,passed,,,BHMS-SEC-061
+gateway.trace-context-propagated,gateway,skipped,skipped,failed,passed,,,BHMS-LIF-018
+gateway.upstream-operation-id,gateway,skipped,skipped,passed,passed,,,BHMS-OPS-064
+leases.enforcement-at-admission,leases,failed,passed,passed,passed,,,BHMS-LSE-010 BHMS-LSE-007
+leases.grant-renew-release,leases,passed,passed,passed,passed,,,BHMS-LSE-002 BHMS-LSE-003 BHMS-LSE-006
+leases.held-lease-blocks-everyone,leases,passed,passed,passed,passed,,,BHMS-LSE-014 BHMS-LSE-007 BHMS-LSE-010
+leases.key-lookup-before-lease,leases,passed,passed,passed,passed,,,BHMS-OPS-033
+leases.loss-behaviour,leases,skipped,skipped,passed,passed,,,BHMS-LSE-012
+leases.parameter-bounds,leases,failed,passed,passed,passed,,,BHMS-LSE-004 BHMS-LSE-007 BHMS-LSE-001
+lifecycle.cancel-request-keeps-work,core,failed,passed,passed,passed,,,BHMS-LIF-050 BHMS-TRN-012 BHMS-TRN-032 BHMS-LIF-044
+lifecycle.closed-params,core,passed,passed,passed,passed,,,BHMS-LIF-015
+lifecycle.core-methods-implemented,core,failed,passed,passed,passed,,,BHMS-LIF-020
+lifecycle.cursors-and-ordering,core,failed,passed,passed,passed,,,BHMS-LIF-060 BHMS-LIF-061 BHMS-LIF-062
+lifecycle.discover,core,passed,passed,passed,passed,,,BHMS-LIF-020 BHMS-LIF-021 BHMS-LIF-023 BHMS-LIF-024 BHMS-LIF-025 BHMS-TRN-004
+lifecycle.earlier-version-behaviour,core,passed,passed,passed,passed,,,BHMS-LIF-026
+lifecycle.extensions,core,passed,passed,passed,passed,,,BHMS-LIF-070
+lifecycle.invalid-utf8-and-truncation,core,passed,passed,skipped,skipped,,,BHMS-LIF-001
+lifecycle.meta-keys,core,passed,passed,passed,passed,,,BHMS-LIF-016 BHMS-LIF-017 BHMS-AUTH-001
+lifecycle.minted-identifiers,core,failed,passed,passed,passed,,,BHMS-LIF-031
+lifecycle.nan-tokens,core,passed,passed,passed,passed,,,BHMS-LIF-001
+lifecycle.notifications-get-no-response,core,passed,passed,passed,passed,,,BHMS-LIF-014 BHMS-LIF-051
+lifecycle.params-and-meta-required,core,failed,passed,passed,passed,,,BHMS-LIF-011
+lifecycle.request-id-rules,core,passed,passed,passed,passed,,,BHMS-LIF-010
+lifecycle.stateless-connection,core,passed,passed,passed,passed,,,BHMS-LIF-030
+lifecycle.subscription-stream,core,failed,passed,passed,passed,,,BHMS-LIF-040 BHMS-LIF-041 BHMS-LIF-044 BHMS-LIF-046 BHMS-OBS-020 BHMS-OPS-090
+lifecycle.unknown-and-unadvertised-methods,core,passed,passed,passed,passed,,,BHMS-LIF-013
+lifecycle.version-negotiation,core,passed,passed,passed,passed,,,BHMS-LIF-019 BHMS-ERR-011
+limits.bounded-requests,core,failed,passed,passed,passed,,,BHMS-SEC-060
+observations.evidence-not-stronger,core,skipped,skipped,passed,passed,,,BHMS-OBS-002
+observations.read-semantics,core,failed,passed,passed,passed,,,BHMS-OBS-012 BHMS-OBS-004 BHMS-OBS-005 BHMS-OBS-010
+observations.required-fresh,core,skipped,skipped,passed,passed,,,BHMS-OBS-030
+observations.retained-after-effect,core,failed,passed,passed,passed,,,BHMS-OBS-006 BHMS-OBS-011
+observations.stale-and-invalid-sensors,core,skipped,skipped,passed,passed,,,BHMS-OBS-001 BHMS-OBS-003 BHMS-OBS-010
+observations.subscription-delivery,core,skipped,skipped,passed,passed,,,BHMS-OBS-021 BHMS-OBS-022 BHMS-LIF-043
+observers.all-traffic,core,failed,passed,failed,passed,,,BHMS-AUTH-022 BHMS-DEV-011 BHMS-ERR-001 BHMS-ERR-003 BHMS-ERR-005 BHMS-ERR-006 BHMS-ERR-007 BHMS-ERR-010 BHMS-ERR-012 BHMS-EVT-030 BHMS-LIF-003 BHMS-LIF-012 BHMS-LIF-041 BHMS-LIF-052 BHMS-OBS-001 BHMS-OBS-005 BHMS-OPS-001 BHMS-OPS-002 BHMS-OPS-004 BHMS-OPS-006 BHMS-OPS-008 BHMS-OPS-009 BHMS-TRN-001 BHMS-TRN-010
+operations.cancel-is-not-confirmation,core,skipped,skipped,passed,passed,,,BHMS-OPS-052
+operations.cancel-queued,core,passed,passed,passed,passed,,,BHMS-OPS-050 BHMS-OPS-006 BHMS-OPS-001
+operations.cancel-states,core,skipped,skipped,passed,passed,,,BHMS-OPS-051 BHMS-OPS-053 BHMS-OPS-062 BHMS-OPS-001
+operations.completion-evidence,core,passed,passed,passed,passed,,,BHMS-OPS-006 BHMS-OPS-008 BHMS-OPS-001 BHMS-OPS-002 BHMS-OPS-053 BHMS-LIF-046
+operations.concurrent-same-key,core,passed,passed,passed,passed,,,BHMS-OPS-032
+operations.deadline-before-dispatch,core,passed,passed,passed,passed,,,BHMS-OPS-070
+operations.deadline-while-running,core,passed,passed,passed,passed,,,BHMS-OPS-071
+operations.device-fault,core,passed,passed,passed,passed,,,BHMS-ERR-012 BHMS-OPS-009 BHMS-ERR-004
+operations.idempotency,core,passed,passed,passed,passed,,,BHMS-OPS-030 BHMS-OPS-031 BHMS-OPS-035 BHMS-OPS-037 BHMS-OPS-040
+operations.journal-unwritable,core,skipped,skipped,passed,passed,,,BHMS-OPS-003 BHMS-AUTH-025 BHMS-SEC-041
+operations.late-terminal-report,core,failed,passed,passed,passed,,,BHMS-OPS-072
+operations.lease-expiry-before-dispatch,core,passed,passed,passed,passed,,,BHMS-OPS-041
+operations.lost-reply-becomes-unknown,core,skipped,skipped,passed,passed,,,BHMS-OPS-004 BHMS-OPS-042 BHMS-OPS-002
+operations.max-duration,core,skipped,skipped,passed,passed,,,BHMS-DEV-030
+operations.reconcile-on-return,core,skipped,skipped,passed,passed,,,BHMS-OPS-082
+operations.require-verified,core,skipped,skipped,passed,passed,,,BHMS-OPS-007
+operations.restart-recovery,core,not-applicable,not-applicable,skipped,skipped,,,BHMS-OPS-034 BHMS-OPS-063 BHMS-OPS-080 BHMS-OPS-081 BHMS-OPS-005 BHMS-LSE-003 BHMS-OBS-004 BHMS-DEV-001 BHMS-EVT-011 BHMS-LIF-045
+operations.wait-semantics,core,failed,passed,passed,passed,,,BHMS-OPS-060 BHMS-OPS-061 BHMS-OPS-063
+programs.assert-and-wait-until,programs,skipped,skipped,passed,passed,,,BHMS-PRG-013
+programs.cancel,programs,failed,passed,passed,passed,,,BHMS-PRG-014
+programs.execution-order-and-effects,programs,failed,passed,passed,passed,,,BHMS-PRG-007 BHMS-PRG-010 BHMS-PRG-015 BHMS-PRG-016
+programs.max-duration-enforced,programs,failed,passed,passed,passed,,,BHMS-PRG-012
+programs.observation-units,programs,,passed,,passed,,,BHMS-PRG-001 BHMS-PRG-005 BHMS-PRG-010
+programs.registry,registry,failed,passed,passed,passed,,,BHMS-PRG-020 BHMS-PRG-022 BHMS-PRG-007
+programs.restart-never-resumes,programs,not-applicable,not-applicable,failed,passed,,,BHMS-PRG-017
+programs.reviewed-descriptions,registry,,skipped,,passed,,,BHMS-PRG-001 BHMS-PRG-007 BHMS-PRG-022 BHMS-PRG-025
+programs.step-failure-stops,programs,failed,passed,passed,passed,,,BHMS-PRG-011 BHMS-PRG-016
+programs.validation-refusals,programs,failed,passed,passed,passed,,,BHMS-PRG-001 BHMS-PRG-002 BHMS-PRG-003 BHMS-PRG-004 BHMS-PRG-005
+programs.verified-step,programs,,skipped,,passed,,,BHMS-PRG-001 BHMS-PRG-010 BHMS-PRG-011
+security.credentials-required,core,not-applicable,not-applicable,passed,passed,,,BHMS-SEC-001
+security.schema-validation-bounds,core,skipped,skipped,passed,passed,,,BHMS-SEC-021
+stop.closed-parameters,core,passed,passed,passed,passed,,,BHMS-AUTH-026 BHMS-LIF-015
+stop.not-blocked-by-load,core,failed,passed,passed,passed,,,BHMS-AUTH-020
+stop.semantics,core,failed,passed,passed,passed,,,BHMS-AUTH-020 BHMS-AUTH-021 BHMS-AUTH-023 BHMS-AUTH-024 BHMS-AUTH-022
+stop.target-validation,core,passed,passed,passed,passed,,,BHMS-AUTH-026 BHMS-LIF-015
+transport.batch-rejected,core,passed,passed,passed,passed,,,BHMS-TRN-002
+transport.concurrent-requests,core,passed,passed,passed,passed,,,BHMS-TRN-003
+transport.connection-close-keeps-state,leases,not-applicable,not-applicable,passed,passed,,,BHMS-TRN-005
+transport.credential-carrier,core,not-applicable,not-applicable,failed,passed,,,BHMS-SEC-005 BHMS-SEC-006
+transport.http-headers-and-streams,http,,,,,failed,passed,BHMS-TRN-040 BHMS-TRN-041 BHMS-TRN-043
+transport.http-malformed-frames,http,,,,,failed,passed,BHMS-LIF-001 BHMS-LIF-010 BHMS-TRN-002
+transport.http-stream-close-is-cancel,http,,,,,passed,passed,BHMS-TRN-042
+transport.message-size-limit,core,passed,passed,passed,passed,,,BHMS-TRN-004
+transport.no-token-in-logs,core,passed,passed,passed,passed,,,
+transport.socket-framing,core,not-applicable,not-applicable,not-applicable,not-applicable,,,BHMS-TRN-020
+transport.stdio-exit-on-eof,core,passed,passed,not-applicable,not-applicable,,,BHMS-TRN-011
+transport.stdio-opens-no-listeners,core,passed,passed,not-applicable,not-applicable,,,BHMS-SEC-003
+transport.unix-socket-permissions,core,not-applicable,not-applicable,not-applicable,not-applicable,,,BHMS-TRN-022
+transport.ws-auth,core,not-applicable,not-applicable,not-applicable,not-applicable,,,BHMS-TRN-031
+transport.ws-subprotocol,core,not-applicable,not-applicable,passed,passed,,,BHMS-TRN-030
+v03.blobs-roundtrip,core,passed,passed,passed,passed,,,BHMS-EVT-031
+v03.effective-digest-and-topology,core,passed,passed,passed,passed,,,BHMS-DEV-072
+v03.programs-v3-control-flow,programs,passed,passed,passed,passed,,,BHMS-PRG-024
+v03.read-challenge-echo,core,passed,passed,passed,passed,,,BHMS-OBS-031
+v03.streams-lifecycle,core,passed,passed,passed,passed,,,BHMS-EVT-032
+v04.batch-read-and-partial-describe,core,passed,passed,passed,passed,,,BHMS-DEV-073
+v04.downgrade-strips-v04-caps,core,passed,passed,passed,passed,,,BHMS-LIF-072
+v04.leases-list-and-delegate,leases,passed,passed,passed,passed,,,BHMS-LSE-015
+v04.manuals-toc-and-read,core,passed,passed,passed,passed,,,BHMS-AGT-052
+v04.sink-pipe-lifecycle,core,passed,passed,passed,passed,,,BHMS-EVT-033
+v04.validate,programs,passed,passed,passed,passed,,,BHMS-PRG-025
+vectors.canonical-digests,core,passed,passed,passed,passed,,,BHMS-LIF-002

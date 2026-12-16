@@ -1,0 +1,115 @@
+{
+  "plan": {
+    "required": [
+      "zero-shot-object-detection",
+      "mask-generation"
+    ],
+    "publicResearch": null,
+    "agentMaxDownloadBytes": 0,
+    "watcherMaxBytes": 900000000,
+    "candidates": [
+      {
+        "task": "pickup",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-tiny"
+        ],
+        "digest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+        "fileBytes": 846220082,
+        "downloadBytes": 0,
+        "reasons": []
+      },
+      {
+        "task": "pickup_small",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-small"
+        ],
+        "digest": "sha256:d2386883d314c44222e95d99840836f56210f6bf9fb69c509def9be3f4588f1c",
+        "fileBytes": 874617301,
+        "downloadBytes": 0,
+        "reasons": []
+      }
+    ],
+    "selected": "pickup"
+  },
+  "activatedModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "newFiles": 0,
+  "newBytes": 0,
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "triggerModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "rulePipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "liftToReceiptMs": 3686.0,
+  "frameAgeMs": 1526.2,
+  "masks": {
+    "beforePixels": 2555,
+    "afterPixels": 2558,
+    "minPredictedMaskIoU": 0.925,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "reduced",
+    "referenceMaxSide": 448,
+    "detectionMaxSide": 384,
+    "maskSide": 288
+  },
+  "streamDrops": 111,
+  "expiredEvaluations": 0,
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2116.3,
+      "detectionMs": 2327.0,
+      "maskPairMs": 3567.1,
+      "pickupMs": 5894.1
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1102.9,
+      "detectionMs": 949.2,
+      "maskPairMs": 279.6,
+      "pickupMs": 1228.8
+    }
+  ],
+  "ruleChanges": [
+    "disabled",
+    "enabled"
+  ],
+  "ruleCoverage": [
+    "interrupted",
+    "verify_feed"
+  ],
+  "backend": "cpu",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0
+}

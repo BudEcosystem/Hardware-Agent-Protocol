@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qubo Guardian Studio — BHMS v0.4 Physical-AI Observer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Top Mission Control Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <span class="pulse-dot" id="conn-dot"></span>
+      </div>
+      <div>
+        <div class="brand-title">Qubo Guardian Studio</div>
+        <div class="brand-sub">BHMS v0.4 · Local vision · Event-triggered alerts</div>
+      </div>
+    </div>
+
+    <div class="telemetry-strip" id="telemetry-strip">
+      <div class="pill pill-mode" id="pill-mode">CONNECTING…</div>
+      <div class="pill" title="Local detection latency">
+        <span class="pill-k">Detector</span>
+        <span class="pill-v" id="stat-gpu">-- ms</span>
+      </div>
+      <div class="pill" title="GPU VRAM allocated">
+        <span class="pill-k">VRAM</span>
+        <span class="pill-v" id="stat-vram">-- MiB</span>
+      </div>
+      <div class="pill" title="Frames evaluated locally">
+        <span class="pill-k">Frames</span>
+        <span class="pill-v" id="stat-frames">0</span>
+      </div>
+      <div class="pill pill-emerald" title="Total LLM calls (0 during idle 24x7 monitoring)">
+        <span class="pill-k">LLM Calls</span>
+        <span class="pill-v" id="stat-llm">0</span>
+      </div>
+      <div class="pill" title="Ambient room luminance (0..255)">
+        <span class="pill-k">Luma</span>
+        <span class="pill-v" id="stat-luma">--</span>
+      </div>
+      <div class="pill" title="Camera Wi-Fi signal strength">
+        <span class="pill-k">Wi-Fi</span>
+        <span class="pill-v" id="stat-wifi">-- dBm</span>
+      </div>
+    </div>
+
+    <button class="btn-estop" id="btn-estop" title="Request a software stop on all devices. Physical safety controls remain necessary.">
+      ■ SOFTWARE STOP
+    </button>
+  </header>
+
+  <!-- Main Two-Column Workspace -->
+  <main class="workspace">
+    <!-- LEFT COLUMN: Natural Language Composer + Live Feed + Active Rules -->
+    <section class="col-main">
+
+      <!-- 1. Natural Language Monitor -> Agent Action Composer -->
+      <div class="card composer-card">
+        <div class="card-head">
+          <div>
+            <h2>Natural-Language Observer Builder</h2>
+            <p class="muted">Describe what to watch for and what the AI agent should do. Local rules wake the agent when a trigger fires.</p>
+          </div>
+          <div class="card-head-actions">
+            <select id="model-select" class="model-select" aria-label="Active Claude model" title="Active Claude model for rule compilation and event triggers">
+              <option value="claude-sonnet-5-5" selected>claude-sonnet-5-5</option>
+              <option value="claude-opus-5-5">claude-opus-5-5</option>
+              <option value="claude-haiku-5-5">claude-haiku-5-5</option>
+              <option value="claude-sonnet-4-6">claude-sonnet-4-6</option>
+            </select>
+            <span class="badge badge-violet" id="compiler-badge">claude-sonnet-5-5 Compiler</span>
+          </div>
+        </div>
+
+        <!-- Quick Starter Templates -->
+        <div class="presets-row" aria-label="Starter monitoring templates">
+          <span class="presets-label">Templates:</span>
+          <button type="button" class="chip" data-preset="son">👶 Little Son Watch</button>
+          <button type="button" class="chip" data-preset="moved">📦 Anything Moved</button>
+          <button type="button" class="chip" data-preset="night">🌙 Auto Night Vision</button>
+          <button type="button" class="chip" data-preset="anomaly">🛡️ Anomaly Inspector</button>
+          <button type="button" class="chip" data-preset="package">📬 Delivery / Package</button>
+          <button type="button" class="chip" data-preset="pickup">Bag pickup</button>
+        </div>
+
+        <details id="pickup-sim" hidden>
+          <summary>Simulated room · bag pickup</summary>
+          <p>Place the bag on the sofa. Wait for the feed to update before labeling the door.
+            After deploying the rule, let the bag rest for several frames before lifting it.</p>
+          <div class="presets-row">
+            <button type="button" class="chip" data-room="open">Bag on sofa · open door</button>
+            <button type="button" class="chip" data-room="closed">Bag on sofa · closed door</button>
+            <button type="button" class="chip" data-room="lift">Person lifts bag</button>
+          </div>
+        </details>
+        <details id="pickup-survey">
+          <summary>Find a pickup view · optional</summary>
+          <p>Enter the pickup condition under Monitor. Start with no active rules or door labels.
+            The search uses local models. Prepare them first if needed.</p>
+          <label for="survey-positions">Allowed positions, one x,y pair per line</label>
+          <textarea id="survey-positions" rows="2" placeholder="Leave blank to check only the current view"></textarea>
+          <p class="muted">Use Qubo coordinates from −1000 to 1000 for x and −500 to 150 for y.
+            The camera checks here first, then moves in order until a match. It returns here after a miss.
+            After an interruption check its position.</p>
+          <div class="presets-row">
+            <button type="button" class="chip" id="survey-start">Check current view</button>
+            <button type="button" class="chip" id="survey-clear" hidden>Discard selection</button>
+          </div>
+          <p id="survey-result" role="status"></p>
+        </details>
+        <details id="pickup-setup" hidden>
+          <summary>Pickup setup · <span id="pickup-status"></span><span id="pickup-expiry-count"></span></summary>
+          <p id="pickup-profile" class="muted"></p>
+          <p id="pickup-expiry-detail" role="status"></p>
+          <p>Keep the camera still with one door in view. Prepare the models, then label each state when
+            you see it in the live feed. Both labels expire when the server restarts.</p>
+          <div class="presets-row">
+            <button type="button" class="chip" data-label="prepare">Prepare pickup models</button>
+            <button type="button" class="chip" data-label="detect" hidden>Prepare detector only</button>
+            <button type="button" class="chip" data-label="closed">Door is closed</button>
+            <button type="button" class="chip" data-label="open">Door is open</button>
+            <button type="button" class="chip" data-label="clear">Clear labels</button>
+          </div>
+          <p id="pickup-result" role="status"></p>
+        </details>
+
+        <form id="nl-rule-form" class="composer-form">
+          <div class="composer-grid">
+            <div class="field-group">
+              <label for="monitor-input">
+                <span class="step-num">1</span> What should the camera monitor?
+              </label>
+              <textarea
+                id="monitor-input"
+                rows="3"
+                required
+                placeholder="e.g., When my little son enters the room, or when anything on the desk is moved, or when it gets dark at night…"
+              ></textarea>
+            </div>
+
+            <div class="composer-arrow" aria-hidden="true">→</div>
+
+            <div class="field-group">
+              <label for="action-input">
+                <span class="step-num">2</span> What should the agent do when that happens?
+              </label>
+              <textarea
+                id="action-input"
+                rows="3"
+                required
+                placeholder="e.g., Take control of the camera, pan gently to inspect the room, verify visually if genuine, restore position, and send me a WhatsApp message…"
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="composer-footer">
+            <div class="composer-hint" id="composer-status">
+              Rules are saved locally. Pickup monitoring requires fresh door labels after restart.
+            </div>
+            <div class="composer-actions">
+              <button type="button" class="btn btn-ghost" id="btn-clear-form">Clear</button>
+              <button type="submit" class="btn btn-primary" id="btn-deploy-rule">
+                <span class="spinner hidden" id="deploy-spinner"></span>
+                <span id="deploy-label">✨ Compile &amp; Deploy Rule</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Active Monitoring Rules Deck -->
+      <div class="card rules-card">
+        <div class="card-head">
+          <div>
+            <h2>Active Monitors <span class="count-pill" id="rules-count">0</span></h2>
+            <p class="muted">Running locally on <span id="gpu-model-name">IDEA-Research/grounding-dino-tiny</span> · <span id="prog-runs-label">0</span> zero-LLM BHMS program runs</p>
+          </div>
+          <div class="card-head-actions">
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-reset-baseline" title="Capture current room as clean baseline for object-moved rules">
+              ↺ Reset Movement Baseline
+            </button>
+          </div>
+        </div>
+
+        <div id="rules-list" class="rules-list">
+          <div class="empty-state">
+            No rules deployed yet. Type what you want to monitor above or pick a starter template!
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Live Camera Viewport + Hardware & PTZ Controls -->
+      <div class="card viewport-card">
+        <div class="card-head">
+          <div>
+            <h2>Live Room Feed <span class="sub-tag" id="cam-meta">--</span></h2>
+          </div>
+          <div class="card-head-actions">
+            <label class="toggle-inline">
+              <input type="checkbox" id="chk-overlay" checked />
+              <span>Detection boxes</span>
+            </label>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-snap">📸 Snapshot</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-reload-stream">↻ Reconnect</button>
+          </div>
+        </div>
+
+        <div class="video-stage">
+          <img id="live-stream" src="/api/stream.mjpeg?overlay=1&fps=3" alt="Live Qubo Cam360 room feed" />
+          <div class="video-hud-top">
+            <span class="hud-badge hud-live" id="hud-stream-badge">● LIVE</span>
+            <span class="hud-badge" id="hud-fps">-- FPS</span>
+            <span class="hud-badge" id="hud-ptz">PTZ --, --</span>
+          </div>
+          <div class="video-hud-bottom" id="live-detections-bar">
+            <span class="muted">Waiting for detections…</span>
+          </div>
+        </div>
+
+        <!-- Compact BHMS PTZ & Vision Control Dock -->
+        <div class="controls-dock">
+          <div class="ptz-cluster">
+            <div class="cluster-label">BHMS PTZ (Leased)</div>
+            <div class="dpad">
+              <span></span>
+              <button type="button" class="dpad-btn" data-dy="100" title="Tilt Up (+100)">▲</button>
+              <span></span>
+              <button type="button" class="dpad-btn" data-dx="-180" title="Pan Left (-180 / ~32°)">◀</button>
+              <button type="button" class="dpad-btn dpad-home" id="btn-ptz-save-home" title="Save current position as 'home' preset">⌂</button>
+              <button type="button" class="dpad-btn" data-dx="180" title="Pan Right (+180 / ~32°)">▶</button>
+              <span></span>
+              <button type="button" class="dpad-btn" data-dy="-100" title="Tilt Down (-100)">▼</button>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="toggles-cluster">
+            <div class="control-row">
+              <span class="cluster-label">Night Vision</span>
+              <div class="seg-group" id="nv-group">
+                <button type="button" class="seg-btn" data-nv="auto">Auto</button>
+                <button type="button" class="seg-btn" data-nv="on">On</button>
+                <button type="button" class="seg-btn" data-nv="off">Off</button>
+              </div>
+            </div>
+            <div class="control-row wrap-buttons">
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-led" data-ctrl="led">LED</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-wdr" data-ctrl="wdr">WDR</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-track" data-ctrl="motion_tracking">Auto-Track</button>
+              <button type="button" class="btn btn-sm btn-toggle" id="btn-baby" data-ctrl="baby_audio_alert">Baby-Cry Audio</button>
+              <button type="button" class="btn btn-sm btn-warn" id="btn-siren-dry" title="Verify hazardous siren admission via BHMS dryRun without physical sound">
+                🔇 Dry-Run Siren
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT COLUMN: Real-Time Agent Console, WhatsApp Alerts, BHMS Inspector & Chat -->
+    <aside class="col-side">
+      <div class="card side-card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-tab="activity" role="tab">
+            ⚡ Agent &amp; Triggers
+          </button>
+          <button type="button" class="tab" data-tab="alerts" role="tab">
+            💬 WhatsApp <span class="tab-badge" id="alerts-badge">0</span>
+          </button>
+          <button type="button" class="tab" data-tab="bhms" role="tab">
+            🔌 BHMS Inspector
+          </button>
+        </div>
+
+        <!-- Tab 1: Live Agent & Trigger Feed -->
+        <div class="tab-panel active" id="panel-activity">
+          <div id="activity-feed" class="feed-scroll">
+            <div class="empty-state">Waiting for activity, vision triggers, or agent runs…</div>
+          </div>
+        </div>
+
+        <!-- Tab 2: WhatsApp Alerts Outbox -->
+        <div class="tab-panel" id="panel-alerts">
+          <div class="channel-bar">
+            <span>Channel:</span>
+            <strong id="wa-channel-label">local_whatsapp_outbox</strong>
+          </div>
+          <div id="alerts-feed" class="feed-scroll">
+            <div class="empty-state">No WhatsApp alerts dispatched yet.</div>
+          </div>
+        </div>
+
+        <!-- Tab 3: BHMS v0.4 Protocol & Agent Manual Inspector -->
+        <div class="tab-panel" id="panel-bhms">
+          <div class="bhms-toolbar">
+            <select id="manual-device-select" aria-label="Select BHMS device manual">
+              <option value="">Gateway Server Manual</option>
+              <option value="qubo/cam360">qubo/cam360 Manual</option>
+              <option value="vision/gpu_watcher">vision/gpu_watcher Manual</option>
+              <option value="notify/whatsapp">notify/whatsapp Manual</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-ghost" id="btn-refresh-bhms">↻ Refresh</button>
+          </div>
+          <div id="bhms-summary" class="bhms-summary"></div>
+          <pre id="bhms-manual-content" class="manual-pre">Click Refresh to inspect BHMS devices &amp; live enforced constraints…</pre>
+        </div>
+
+        <!-- Direct Natural-Language Ask / Control Box -->
+        <form id="chat-form" class="chat-bar">
+          <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask camera or command agent (e.g., 'What is in the room right now?')"
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-primary btn-sm" id="btn-chat-send">Ask</button>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Full-Resolution Snapshot Lightbox -->
+  <div class="modal hidden" id="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="lightbox-close-bg"></div>
+    <div class="modal-content">
+      <div class="modal-head">
+        <span id="lightbox-title">Snapshot</span>
+        <button type="button" class="btn btn-sm btn-ghost" id="lightbox-close">✕</button>
+      </div>
+      <img id="lightbox-img" src="" alt="Full resolution trigger snapshot" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

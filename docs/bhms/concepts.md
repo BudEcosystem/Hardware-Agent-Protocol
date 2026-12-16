@@ -56,10 +56,18 @@ how it is known ([spec 5](../../spec/bhms/05-observations.md)):
 | `value`, `unit` | The value, in the UCUM unit the schema declares. `null` when the reading is invalid or unknown, never a substitute such as zero or the last good value. |
 | `evidence` | How it was obtained: `measured` (an independent sensor), `reported` (the device or driver says so), `commanded` (a setpoint echoed back), `estimated` (a model), `simulated` (a simulator). Never stronger than what was obtained. |
 | `quality` | `valid`, `stale` (older than its validity interval), `invalid` (the source failed), `unknown`. |
-| `acquiredAt`, `ageMs` | When the device acquired it, and a conservative age. `ageMs` is `null` when the latency is unbounded; such a reading fails every freshness requirement. |
+| `acquiredAt`, `ageMs` | When the device acquired it, and a conservative age. `ageMs` is `null` when the latency is unbounded. Such a reading cannot satisfy an age limit. |
 
-`maxAgeMs` or `fresh: true` on a read asks for a recent acquisition. An action can require fresh observations before it
-runs (`requiresFresh`), which the server checks at admission and again before dispatch.
+Use `fresh: true` to start a new acquisition. It can still return a poor reading or one of unknown age.
+Use `maxAgeMs` to require a bounded age at delivery. A retained sample can satisfy that limit.
+Use both for a new acquisition with a deadline on its age. Check the quality separately.
+A program step can [require valid quality](guides/programs.md#check-a-measurement-before-using-it).
+An action can require fresh observations before it runs (`requiresFresh`), which the server checks
+at admission and again before dispatch.
+
+For a passive property with a getter, a push that could predate the latest effect cannot replace
+a current reading. A delayed [Compact update](guides/arduino.md) carries the endpoint's sample
+age but no bound on transit time. A caller that specifies an age limit may trigger a new READ.
 
 An **action** is something you ask the device to do. Its declaration is the contract a client reasons with:
 

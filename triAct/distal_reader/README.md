@@ -1,0 +1,7 @@
+# Independent distal readers
+
+Build the capture helper, identify both physical cameras, record independent gauge observations and serve the qualified result using the [hardware UVC commissioning guide](UVC.md). The [native transport receipt](tests/transport-receipt.json) records the tested user-space behavior.
+
+On each fitted mount, independently measure the normal displacement of the moving mark from the calibrated plane, in-plane clip movement and camera-centre uncertainty after loading and reseating. Enter the repeated signed readings in millimetres in `mount_survey` together with the gauge, its positive uncertainty, the mount ID, record ID and test conditions. Choose each corresponding `mount_bounds` to cover all observations, gauge uncertainty and the admitted operating conditions. The image-only gauge checks then cover both approach directions and all declared reference positions. The running reader propagates the geometric allowance through the observed viewing angles on every sample. [Measurement limitation and 20 µm challenge](../design/distal-reader/review/vision/README.md)
+
+The installed console requires a separate qualification for the connected motor and actual microscope transitions. Its commissioning guide covers hard stops, direction-specific excursions, repeated landings and observing the specimen image. [Installed control registration](../console/INSTALLED-DISTAL.md)

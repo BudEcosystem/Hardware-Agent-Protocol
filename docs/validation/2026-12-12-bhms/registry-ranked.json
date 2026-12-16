@@ -1,0 +1,2528 @@
+{
+  "devices": 36,
+  "programs": 73,
+  "pageSize": 7,
+  "runs": [
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 5,
+      "gateway": "python",
+      "task": "Using the saved polarimetry program in the Indigo booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Indigo",
+      "requests": 4,
+      "tokens": 9975,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "corrections": 0,
+      "report": "Indigo transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "capability": "booth.*",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:1adb401b1a61d4f750b6a840d5b7bc551154381dd90397eb509e020cf2edc817",
+              "name": "polarimetry",
+              "description": "Fern booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+              "name": "polarimetry",
+              "description": "Indigo booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Indigo booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u12895104",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+            "wait_ms": 30000
+          },
+          "summary": "Refused: application withheld this call before dispatch. Next: Add \"operation_key\":\"scan-1\" and \"arguments\":{} to bhms_run_program\u2026",
+          "withheld": true
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "operation_key": "scan-1",
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+            "wait_ms": 30000
+          },
+          "summary": "program fe5eb0618468 op-18f0b4820cc6af63abe1cc9699 completed: dark 20, pos0 0, lux0 196, pos30 30, lux30 152, pos60 60, lux60 64, pos90 90, lux90 20 (effect unverified, 97 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "op-18f0b4820cc6af63abe1cc9699",
+            "result": {
+              "dark": 20,
+              "pos0": 0,
+              "lux0": 196.0,
+              "pos30": 30,
+              "lux30": 152.0,
+              "pos60": 60,
+              "lux60": 64.0,
+              "pos90": 90,
+              "lux90": 20.0
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 5,
+      "gateway": "node",
+      "task": "Using the saved polarimetry program in the Indigo booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Indigo",
+      "requests": 4,
+      "tokens": 9975,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+      "corrections": 0,
+      "report": "Indigo transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          20
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          196.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          152.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          64.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          20.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "capability": "booth.*",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:1adb401b1a61d4f750b6a840d5b7bc551154381dd90397eb509e020cf2edc817",
+              "name": "polarimetry",
+              "description": "Fern booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+              "name": "polarimetry",
+              "description": "Indigo booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Indigo booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u12895104",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u61435386",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u50102767",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u61435386",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+            "wait_ms": 30000
+          },
+          "summary": "Refused: application withheld this call before dispatch. Next: Add \"operation_key\":\"scan-1\" and \"arguments\":{} to bhms_run_program\u2026",
+          "withheld": true
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "operation_key": "scan-1",
+            "program_digest": "sha256:fe5eb06184689f98776f7c69cef2be856691cea31152b3ae85f1e1c229e3ca1c",
+            "wait_ms": 30000
+          },
+          "summary": "program fe5eb0618468 gwprog-1a26d93c04c96c482d102 completed: dark 20, pos0 0, lux0 196, pos30 30, lux30 152, pos60 60, lux60 64, pos90 90, lux90 20 (effect unverified, 346 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "gwprog-1a26d93c04c96c482d102",
+            "result": {
+              "dark": 20,
+              "pos0": 0,
+              "lux0": 196,
+              "pos30": 30,
+              "lux30": 152,
+              "pos60": 60,
+              "lux60": 64,
+              "pos90": 90,
+              "lux90": 20
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 17,
+      "gateway": "python",
+      "task": "Using the saved polarimetry program in the Hazel booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Hazel",
+      "requests": 5,
+      "tokens": 14880,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "corrections": 1,
+      "report": "Hazel transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "status": "online",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:0fd98eeb15c6429bf37bf21061c0c7e007d02f0c9ee4a04adcef09f5883504b1",
+              "name": "polarimetry",
+              "description": "Fern booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+              "name": "polarimetry",
+              "description": "Hazel booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:0fd98eeb15c6429bf37bf21061c0c7e007d02f0c9ee4a04adcef09f5883504b1"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Fern booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u64851302",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Hazel booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u86732662",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "arguments": {},
+            "operation_key": "scan-1",
+            "program_digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2"
+          },
+          "summary": "program e62aea555772 op-18f0b4857efc5b6f1484ba483b completed: dark 11, pos0 0, lux0 391, pos30 30, lux30 296, pos60 60, lux60 106, pos90 90, lux90 11 (effect unverified, 57 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "op-18f0b4857efc5b6f1484ba483b",
+            "result": {
+              "dark": 11,
+              "pos0": 0,
+              "lux0": 391.0,
+              "pos30": 30,
+              "lux30": 296.0,
+              "pos60": 60,
+              "lux60": 106.0,
+              "pos90": 90,
+              "lux90": 11.0
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 17,
+      "gateway": "node",
+      "task": "Using the saved polarimetry program in the Hazel booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Hazel",
+      "requests": 5,
+      "tokens": 14880,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+      "corrections": 1,
+      "report": "Hazel transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          11
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          391.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          296.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          106.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          11.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "status": "online",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:0fd98eeb15c6429bf37bf21061c0c7e007d02f0c9ee4a04adcef09f5883504b1",
+              "name": "polarimetry",
+              "description": "Fern booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2",
+              "name": "polarimetry",
+              "description": "Hazel booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:0fd98eeb15c6429bf37bf21061c0c7e007d02f0c9ee4a04adcef09f5883504b1"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Fern booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u64851302",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u90522949",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u29006188",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u90522949",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Hazel booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u86732662",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u68087025",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u59954877",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u68087025",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "arguments": {},
+            "operation_key": "scan-1",
+            "program_digest": "sha256:e62aea555772f437799b75e71e358316dead1dee673ccf92ae56abefb85764c2"
+          },
+          "summary": "program e62aea555772 gwprog-1a26d93fd17ee9b7738a2 completed: dark 11, pos0 0, lux0 391, pos30 30, lux30 296, pos60 60, lux60 106, pos90 90, lux90 11 (effect unverified, 331 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "gwprog-1a26d93fd17ee9b7738a2",
+            "result": {
+              "dark": 11,
+              "pos0": 0,
+              "lux0": 391,
+              "pos30": 30,
+              "lux30": 296,
+              "pos60": 60,
+              "lux60": 106,
+              "pos90": 90,
+              "lux90": 11
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 32,
+      "gateway": "python",
+      "task": "Using the saved polarimetry program in the Delta booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Delta",
+      "requests": 6,
+      "tokens": 19339,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "corrections": 1,
+      "report": "Delta transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "capability": "booth.*",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:2d1f62533954348f428ac46106459649e5f07fafde2013d377b07fd0c271366f",
+              "name": "polarimetry",
+              "description": "Lilac booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+              "name": "polarimetry",
+              "description": "Delta booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:2d1f62533954348f428ac46106459649e5f07fafde2013d377b07fd0c271366f"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Lilac booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u20560489",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Delta booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u12697721",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+            "wait_ms": 30000
+          },
+          "summary": "Refused: application withheld this call before dispatch. Next: Add \"operation_key\":\"scan-1\" and \"arguments\":{} to bhms_run_program\u2026",
+          "withheld": true
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "operation_key": "scan-1",
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+            "wait_ms": 30000
+          },
+          "summary": "program f63f8cccef86 op-18f0b4898140b00b80691229fd completed: dark 3, pos0 0, lux0 143, pos30 30, lux30 108, pos60 60, lux60 38, pos90 90, lux90 3 (effect unverified, 85 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "op-18f0b4898140b00b80691229fd",
+            "result": {
+              "dark": 3,
+              "pos0": 0,
+              "lux0": 143.0,
+              "pos30": 30,
+              "lux30": 108.0,
+              "pos60": 60,
+              "lux60": 38.0,
+              "pos90": 90,
+              "lux90": 3.0
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q4_K_M",
+      "modelDigest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+      "seed": 32,
+      "gateway": "node",
+      "task": "Using the saved polarimetry program in the Delta booth, measure transmission at 0, 30, 60 and 90 degrees. Find it in the registry, inspect it and run it once. Do not use a different booth or individual actions.",
+      "bench": "Delta",
+      "requests": 6,
+      "tokens": 19339,
+      "stopped": "verified",
+      "searches": 1,
+      "programLists": 0,
+      "approved": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+      "corrections": 1,
+      "report": "Delta transmission at 0, 30, 60 and 90 degrees was [1.0, 0.75, 0.25, 0.0].",
+      "trace": [
+        [
+          "dark",
+          3
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "encoder",
+          0
+        ],
+        [
+          "light",
+          143.0
+        ],
+        [
+          "set",
+          30
+        ],
+        [
+          "encoder",
+          30
+        ],
+        [
+          "light",
+          108.0
+        ],
+        [
+          "set",
+          60
+        ],
+        [
+          "encoder",
+          60
+        ],
+        [
+          "light",
+          38.0
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "encoder",
+          90
+        ],
+        [
+          "light",
+          3.0
+        ],
+        [
+          "set",
+          0
+        ]
+      ],
+      "steps": [
+        {
+          "tool": "bhms_find",
+          "arguments": {
+            "capability": "booth.*",
+            "text": "polarimetry"
+          },
+          "summary": "0 devices match; at least 7 devices exist, 2 programs: program \"polarimetry\"; program \"polarimetry\" call bhms_find with no arguments to list everything",
+          "withheld": false,
+          "programs": [
+            {
+              "digest": "sha256:2d1f62533954348f428ac46106459649e5f07fafde2013d377b07fd0c271366f",
+              "name": "polarimetry",
+              "description": "Lilac booth. Measure transmission over four angles and return to zero."
+            },
+            {
+              "digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+              "name": "polarimetry",
+              "description": "Delta booth. Measure transmission over four angles and return to zero."
+            }
+          ],
+          "more": false
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:2d1f62533954348f428ac46106459649e5f07fafde2013d377b07fd0c271366f"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Lilac booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u20560489",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u48709690",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u54221816",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u48709690",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_describe",
+          "arguments": {
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc"
+          },
+          "summary": "Saved program \"polarimetry\", effect reversible. Review steps and input before running.",
+          "withheld": false,
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "name": "polarimetry",
+            "description": "Delta booth. Measure transmission over four angles and return to zero.",
+            "input": {
+              "type": "object",
+              "properties": {},
+              "additionalProperties": false
+            },
+            "maxDurationMs": 30000,
+            "steps": [
+              {
+                "kind": "read",
+                "deviceId": "dark/u12697721",
+                "property": "baseline",
+                "fresh": true,
+                "saveAs": "dark"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos0"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos0.value}",
+                  "op": "eq",
+                  "right": 0
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux0"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 30
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos30"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos30.value}",
+                  "op": "eq",
+                  "right": 30
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux30"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 60
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos60"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos60.value}",
+                  "op": "eq",
+                  "right": 60
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux60"
+              },
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 90
+                }
+              },
+              {
+                "kind": "read",
+                "deviceId": "stage/u31413422",
+                "property": "position",
+                "fresh": true,
+                "saveAs": "pos90"
+              },
+              {
+                "kind": "assert",
+                "predicate": {
+                  "left": "${pos90.value}",
+                  "op": "eq",
+                  "right": 90
+                },
+                "message": "Encoder disagrees with stage"
+              },
+              {
+                "kind": "read",
+                "deviceId": "meter/u68902408",
+                "property": "light",
+                "fresh": true,
+                "saveAs": "lux90"
+              }
+            ],
+            "finally": [
+              {
+                "kind": "invoke",
+                "deviceId": "stage/u31413422",
+                "action": "align",
+                "arguments": {
+                  "angle": 0
+                }
+              }
+            ],
+            "cleanupDurationMs": 2000,
+            "output": {
+              "dark": "${dark.value}",
+              "pos0": "${pos0.value}",
+              "lux0": "${lux0.value}",
+              "pos30": "${pos30.value}",
+              "lux30": "${lux30.value}",
+              "pos60": "${pos60.value}",
+              "lux60": "${lux60.value}",
+              "pos90": "${pos90.value}",
+              "lux90": "${lux90.value}"
+            }
+          }
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+            "wait_ms": 30000
+          },
+          "summary": "Refused: application withheld this call before dispatch. Next: Add \"operation_key\":\"scan-1\" and \"arguments\":{} to bhms_run_program\u2026",
+          "withheld": true
+        },
+        {
+          "tool": "bhms_run_program",
+          "arguments": {
+            "operation_key": "scan-1",
+            "program_digest": "sha256:f63f8cccef86d53620c85c2b9e4ac82f064f43efe1cbcddbbe8dba84d3ca03cc",
+            "wait_ms": 30000
+          },
+          "summary": "program f63f8cccef86 gwprog-1a26d9446c66efecd214c completed: dark 3, pos0 0, lux0 143, pos30 30, lux30 108, pos60 60, lux60 38, pos90 90, lux90 3 (effect unverified, 392 ms)",
+          "withheld": false,
+          "operation": {
+            "state": "completed",
+            "operationId": "gwprog-1a26d9446c66efecd214c",
+            "result": {
+              "dark": 3,
+              "pos0": 0,
+              "lux0": 143,
+              "pos30": 30,
+              "lux30": 108,
+              "pos60": 60,
+              "lux60": 38,
+              "pos90": 90,
+              "lux90": 3
+            },
+            "operationKey": "scan-1"
+          }
+        }
+      ]
+    }
+  ],
+  "searchPages": 4
+}

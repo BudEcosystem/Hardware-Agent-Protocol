@@ -1,0 +1,16 @@
+{
+  "$comment": "streams/push request (v0.4).",
+  "against": "#/$defs/StreamsPushRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 33,
+    "method": "streams/push",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      },
+      "streamId": "str-01",
+      "dataBase64": "YWJj"
+    }
+  }
+}

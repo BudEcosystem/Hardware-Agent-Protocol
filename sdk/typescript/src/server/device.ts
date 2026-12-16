@@ -27,18 +27,22 @@
  *
  * Thread-safety: declare everything before serving; runtime methods run on the server's event loop.
  */
+import { STREAM_EXTENSION } from "../stream-support.js";
 import { descriptionDigest, canonical } from "../canonical.js";
-import type { DeviceDescription, DeviceSummary, Event, Observation } from "../generated/types.js";
+import type { DeviceDescription, DeviceSummary, Event, FreshnessRequirement, Observation } from "../generated/types.js";
 import type { ActionContext, Reading, Reconciled } from "./context.js";
 import { asObjectSchema, num, type Schema } from "./schemas.js";
 import { checkUnits } from "./validation.js";
 import { mono } from "./time.js";
 import { SchemaValidator } from "../schema.js";
 import type { DeviceServer } from "./server.js";
+import { ResourceTopology, effectiveDigest as computeEffectiveDigest, schemaDigest as computeSchemaDigest, type TopologySpec } from "./topology.js";
+import type { DeliveryMode, SinkConsumer, SinkStopHook } from "./streams.js";
+import type { ManualDocument, ManualProvenance } from "./manuals.js";
 
 const DEVICE_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/;
 const NAME = /^[a-z][a-z0-9_]{0,63}$/;
-const CORE_EVENT_TYPES = new Set(["device.online", "device.offline", "device.degraded", "device.replaced", "device.epoch", "device.fault", "operation.state", "operation.resolved", "operation.late_report", "stop", "lease.revoked", "lease.expired", "policy.changed"]);
+export const CORE_EVENT_TYPES: ReadonlySet<string> = new Set(["stream.frame", "device.online", "device.offline", "device.degraded", "device.replaced", "device.epoch", "device.fault", "operation.state", "operation.resolved", "operation.late_report", "stop", "lease.revoked", "lease.expired", "policy.changed"]);
 const SUMMARY_HARD_LIMIT = 4096;
 
 /** `safety.stopMaxDurationMs` is at most one day (§4.7), the bound of a program's `maxDurationMs`. */
@@ -53,6 +57,12 @@ export class DescriptionError extends Error {
 }
 
 export type Evidence = "measured" | "reported" | "commanded" | "estimated" | "simulated";
+
+export interface StreamOptions {
+  mediaType?: string;
+  delivery?: DeliveryMode;
+  description?: string;
+}
 
 export interface PropertyOptions {
   /** UCUM unit; builds a `number` schema when `schema` is not given. */
@@ -70,6 +80,8 @@ export interface PropertyOptions {
   /** Acquisition bound in ms (default 1000). */
   timeoutMs?: number;
   description?: string;
+  /** Optional shared physical bus identifier (e.g. "i2c-1", "ttyUSB0") for mutex serialization. */
+  bus?: string;
 }
 
 export type Getter = () => unknown | Reading | Promise<unknown | Reading>;
@@ -87,6 +99,7 @@ export interface PropertySpec {
   resources: string[];
   validityMs?: number;
   timeoutMs: number;
+  bus?: string;
 }
 
 export interface ActionOptions {
@@ -109,9 +122,11 @@ export interface ActionOptions {
   /** Default: all the device's resources for effectful actions. */
   resources?: string[];
   onLeaseLoss?: "finish" | "cancel" | "hold";
-  /** `{ pressure: 1000 }`: property name to `maxAgeMs` (BHMS-OBS-030). */
-  requiresFresh?: Record<string, number>;
+  /** Use `{ pressure: 1000 }` locally or `[{ deviceId: "meter", property: "level", maxAgeMs: 200 }]` for a peer (BHMS-OBS-030). */
+  requiresFresh?: Record<string, number> | FreshnessRequirement[];
   preconditions?: string;
+  /** Optional shared physical bus identifier (e.g. "i2c-1", "ttyUSB0") for mutex serialization. */
+  bus?: string;
 }
 
 export type ActionHandler = (ctx: ActionContext, args: Record<string, unknown>) => Promise<unknown> | unknown;
@@ -132,8 +147,9 @@ export interface ActionSpec {
   verifiedBy: string[];
   typicalDurationMs?: number;
   onLeaseLoss?: "finish" | "cancel" | "hold";
-  requiresFresh: Array<{ property: string; maxAgeMs: number }>;
+  requiresFresh: FreshnessRequirement[];
   preconditions?: string;
+  bus?: string;
 }
 
 export interface StopSpec {
@@ -143,6 +159,9 @@ export interface StopSpec {
 }
 
 export type DeviceStatus = "online" | "offline" | "degraded" | "unknown";
+
+export const DEVICE_KINDS = ["native", "passive-mediated", "coupled-bhms", "coupled-mediated", "composite", "virtual"] as const;
+export type DeviceKind = (typeof DEVICE_KINDS)[number];
 
 export interface DeviceOptions {
   name?: string;
@@ -157,6 +176,16 @@ export interface DeviceOptions {
   /** Seconds after which reachability evidence is stale (default 60, BHMS-DEV-012). */
   livenessS?: number;
   extensions?: Record<string, unknown>;
+  /** Resource topology declarations (aliases, partOf, exclusiveWith, operates, observes, stopCoupledWith). */
+  topology?: TopologySpec;
+  /** Emit v0.3 `schemaDigest` and `effectiveDigest` in `description()` (auto-true when `topology` is declared). */
+  includeDigests?: boolean;
+  /** BHMS v0.4 device classification (`native` | `passive-mediated` | `coupled-bhms` | `coupled-mediated` | `composite` | `virtual`). */
+  deviceKind?: DeviceKind;
+  /** BHMS v0.4 mediation metadata (operatedBy / observedBy). */
+  mediation?: Record<string, unknown>;
+  /** When true, calling `stop` latches a post-stop safety lockout until explicit `rearm()`. */
+  stopLockout?: boolean;
 }
 
 function describeProperty(p: PropertySpec): Record<string, unknown> {
@@ -200,6 +229,12 @@ export class Device {
   readonly capabilities: string[];
   readonly tags: string[];
   readonly resources: string[];
+  readonly topology: ResourceTopology;
+  readonly stopLockout: boolean;
+  readonly streams = new Map<string, { source: string } & StreamOptions>();
+  private readonly streamSources = new Map<string, StreamOptions>();
+  private readonly streamSinks = new Map<string, StreamOptions>();
+  private stopLatched = false;
   /** The display name; reassigning it takes effect with the next {@link invalidate}. */
   name: string;
   /**
@@ -226,11 +261,27 @@ export class Device {
   constructor(readonly server: DeviceServer | undefined, readonly deviceId: string, private readonly o: DeviceOptions = {}) {
     if (!DEVICE_ID.test(deviceId)) throw new DescriptionError(`device id ${JSON.stringify(deviceId)} must match ${DEVICE_ID.source} (BHMS §4.1)`);
     if (o.onDisconnect !== undefined && !["continue", "hold", "stop", "unknown"].includes(o.onDisconnect)) throw new DescriptionError("onDisconnect must be continue, hold, stop or unknown");
+    if (o.deviceKind !== undefined && !(DEVICE_KINDS as readonly string[]).includes(o.deviceKind)) {
+      throw new DescriptionError(`deviceKind must be one of ${DEVICE_KINDS.join(", ")}, got ${JSON.stringify(o.deviceKind)}`);
+    }
     this.name = o.name ?? deviceId;
     this.capabilities = [...(o.capabilities ?? [])];
     this.tags = [...(o.tags ?? [])];
     this.resources = [...(o.resources ?? [])];
+    this.topology = new ResourceTopology(o.topology);
+    this.stopLockout = Boolean(o.stopLockout);
     this.livenessS = o.livenessS ?? 60;
+  }
+
+  get isStopLatched(): boolean { return this.stopLatched; }
+
+  latchStop(): void {
+    if (this.stopLockout) this.stopLatched = true;
+  }
+
+  /** Clear a post-stop safety lockout after physical conditions are verified safe. */
+  rearm(): void {
+    this.stopLatched = false;
   }
 
   // ------------------------------------------------------------------------------------------------ declarations
@@ -250,10 +301,52 @@ export class Device {
       name, getter, schema, evidence: options.evidence ?? "reported", observable: options.observable ?? true,
       readEffect: options.readEffect ?? "none", description: options.description ?? "", maxRateHz: options.maxRateHz,
       requiresLease: options.requiresLease ?? false, resources: [...(options.resources ?? [])],
-      validityMs: options.validityMs, timeoutMs: options.timeoutMs ?? 1000,
+      validityMs: options.validityMs, timeoutMs: options.timeoutMs ?? 1000, bus: options.bus,
     });
     this.invalidate();
     return this;
+  }
+
+  /** Declare a named high-throughput binary stream source on this device (v0.3). */
+  stream(source: string, options: StreamOptions = {}): this {
+    if (!NAME.test(source)) throw new DescriptionError(`stream source ${JSON.stringify(source)} must be snake_case (${NAME.source})`);
+    const entry = { source, ...options };
+    this.streamSources.set(source, entry);
+    this.streams.set(source, entry);
+    this.invalidate();
+    return this;
+  }
+
+  /** Declare a named binary stream sink (display, projector, speaker, etc.) on this device (v0.4). */
+  sink(name: string, consumer: SinkConsumer, options: StreamOptions & { onStop?: SinkStopHook } = {}): this {
+    if (!NAME.test(name)) throw new DescriptionError(`stream sink ${JSON.stringify(name)} must be snake_case (${NAME.source})`);
+    const entry = { source: name, ...options };
+    this.streamSinks.set(name, entry);
+    if (!this.streamSources.has(name)) this.streams.set(name, entry);
+    this.invalidate();
+    this.server?.streams.registerSink(this.deviceId, name, consumer, options.onStop);
+    return this;
+  }
+
+  /** Attach an authored Agent Manual (Markdown string or ManualDocument) to this device (v0.4). */
+  setManual(manual: ManualDocument | string, opts: { provenance?: ManualProvenance; pinnedSchemaDigest?: string } = {}): this {
+    if (!this.server) throw new Error("the device is not attached to a server");
+    this.server.manuals.setDeviceManual(this.deviceId, manual, opts);
+    return this;
+  }
+
+  /** Push one binary frame onto a declared stream source (synchronous buffer enqueue). */
+  pushFrame(source: string, data: Buffer, options: { mediaType?: string; width?: number; height?: number; metadata?: Record<string, unknown>; ptsNs?: number } = {}): number {
+    if (!this.server) throw new Error("the device is not attached to a server");
+    const decl = this.streams.get(source);
+    return this.server.streams.push(this.deviceId, source, data, { mediaType: options.mediaType ?? decl?.mediaType, width: options.width, height: options.height, metadata: options.metadata, ptsNs: options.ptsNs });
+  }
+
+  /** Push one binary frame asynchronously, honouring `block-producer` backpressure. */
+  pushFrameWait(source: string, data: Buffer, options: { mediaType?: string; width?: number; height?: number; metadata?: Record<string, unknown>; ptsNs?: number } = {}): Promise<number> {
+    if (!this.server) throw new Error("the device is not attached to a server");
+    const decl = this.streams.get(source);
+    return this.server.streams.pushWait(this.deviceId, source, data, { mediaType: options.mediaType ?? decl?.mediaType, width: options.width, height: options.height, metadata: options.metadata, ptsNs: options.ptsNs });
   }
 
   /** Declare an action (see the module docs). */
@@ -279,8 +372,9 @@ export class Device {
       completionEvidence: options.completionEvidence ?? "reported", maxDurationMs: options.maxDurationMs ?? 1000,
       requiresLease: options.requiresLease ?? false, resources, description: options.description ?? "",
       verifiedBy: [...(options.verifiedBy ?? [])], typicalDurationMs: options.typicalDurationMs, onLeaseLoss: options.onLeaseLoss,
-      requiresFresh: Object.entries(options.requiresFresh ?? {}).map(([property, maxAgeMs]) => ({ property, maxAgeMs })),
-      preconditions: options.preconditions,
+      requiresFresh: Array.isArray(options.requiresFresh) ? options.requiresFresh.map(req => ({ ...req }))
+        : Object.entries(options.requiresFresh ?? {}).map(([property, maxAgeMs]) => ({ property, maxAgeMs })),
+      preconditions: options.preconditions, bus: options.bus,
     });
     this.invalidate();
     return this;
@@ -368,6 +462,7 @@ export class Device {
       ? { stop: "supported", stopEvidence: this.stopSpec.evidence, ...(this.stopSpec.maxDurationMs !== undefined ? { stopMaxDurationMs: this.stopSpec.maxDurationMs } : {}) }
       : { stop: "unsupported", stopEvidence: "none" };
     out.onDisconnect = this.o.onDisconnect ?? "unknown";
+    if (this.stopLockout) out.stopLockout = true;
     out.summary = this.o.safetySummary ?? (this.stopSpec
       ? "stop runs the device's commissioned stop procedure, cancels its operations and revokes its leases"
       : "no commissioned stop procedure; stop only cancels operations and revokes leases");
@@ -385,9 +480,30 @@ export class Device {
       safety: this.safety(),
     };
     if (this.o.identity && Object.keys(this.o.identity).length > 0) body.identity = { ...this.o.identity };
+    if (this.o.deviceKind !== undefined) body.deviceKind = this.o.deviceKind;
+    if (this.o.mediation !== undefined) body.mediation = this.o.mediation;
     if (this.events.size > 0) body.events = sorted(Object.fromEntries(this.events));
-    if (this.o.extensions && Object.keys(this.o.extensions).length > 0) body.extensions = this.o.extensions;
+    const extensions = { ...this.o.extensions };
+    if (this.streamSources.size || this.streamSinks.size) {
+      const channels = (entries: Map<string, StreamOptions>) => sorted(Object.fromEntries(
+        [...entries].map(([name, meta]) => [name, {
+          mediaType: meta.mediaType ?? "application/octet-stream", description: meta.description ?? "",
+        }]),
+      ));
+      extensions[STREAM_EXTENSION] = { sources: channels(this.streamSources), sinks: channels(this.streamSinks) };
+    }
+    if (Object.keys(extensions).length) body.extensions = extensions;
+    const hasTopo = Boolean(this.o.topology && (
+      this.o.topology.aliases || this.o.topology.partOf || this.o.topology.exclusiveWith
+      || this.o.topology.operates || this.o.topology.operatedBy || this.o.topology.observes
+      || this.o.topology.observedBy || this.o.topology.stopCoupledWith
+    ));
+    if (hasTopo) body.topology = this.o.topology;
     this.check(body);
+    if (this.o.includeDigests || hasTopo) {
+      body.schemaDigest = computeSchemaDigest(body);
+      body.effectiveDigest = computeEffectiveDigest(body);
+    }
     body.digest = descriptionDigest(body);
     const description = body as unknown as DeviceDescription;
     if (canonical(this.summary("unknown", description)).length > SUMMARY_HARD_LIMIT) {
@@ -401,7 +517,7 @@ export class Device {
   private check(body: Record<string, unknown>): void {
     const where = `device ${this.deviceId}`;
     const props = body.properties as Record<string, { schema: unknown }>;
-    const actions = body.actions as Record<string, { input: unknown; output?: unknown; verifiedBy?: string[]; requiresFresh?: Array<{ property: string }>; onLeaseLoss?: string }>;
+    const actions = body.actions as Record<string, { input: unknown; output?: unknown; verifiedBy?: string[]; requiresFresh?: FreshnessRequirement[]; onLeaseLoss?: string }>;
     try {
       for (const [n, p] of Object.entries(props)) checkUnits(p.schema, `${where} property ${n}`);
       for (const [n, a] of Object.entries(actions)) {
@@ -410,9 +526,13 @@ export class Device {
         for (const p of a.verifiedBy ?? []) if (!(p in props)) throw new RangeError(`${where} action ${n}: verifiedBy names unknown property ${JSON.stringify(p)}`);
         const seen = new Set<string>();
         (a.requiresFresh ?? []).forEach((f, i) => {
-          if (!(f.property in props)) throw new RangeError(`${where} action ${n}: requiresFresh[${i}] names unknown property ${JSON.stringify(f.property)} (BHMS-DEV-034)`);
-          if (seen.has(f.property)) throw new RangeError(`${where} action ${n}: requiresFresh names ${f.property} twice (BHMS-DEV-034)`);
-          seen.add(f.property);
+          const source = f.deviceId ?? this.deviceId;
+          const found = source === this.deviceId ? Object.hasOwn(props, f.property)
+            : this.server?.devices.get(source)?.properties.has(f.property);
+          const key = `${source}/${f.property}`;
+          if (!found) throw new RangeError(`${where} action ${n}: requiresFresh[${i}] names unknown property ${key} (BHMS-DEV-034)`);
+          if (seen.has(key)) throw new RangeError(`${where} action ${n}: requiresFresh names ${key} twice (BHMS-DEV-034)`);
+          seen.add(key);
         });
         if (a.onLeaseLoss === "hold" && !this.holdHandler) throw new RangeError(`${where} action ${n}: onLeaseLoss "hold" needs an onHold handler`);
       }
@@ -424,6 +544,10 @@ export class Device {
   }
 
   get digest(): string { return this.description().digest; }
+  get schemaDigest(): string { return this.description().schemaDigest ?? computeSchemaDigest(this.description() as unknown as Record<string, unknown>); }
+  effectiveDigest(opts?: { allowedActions?: Iterable<string>; bounds?: Record<string, Record<string, unknown>> }): string {
+    return computeEffectiveDigest(this.description() as unknown as Record<string, unknown>, opts);
+  }
 
   /** The `DeviceSummary` for `devices/list` (BHMS-DEV-011). */
   summary(status: DeviceStatus, desc: DeviceDescription = this.description()): DeviceSummary {
@@ -493,7 +617,7 @@ export class Device {
   // ------------------------------------------------------------------------------------------------ runtime helpers
 
   /** Record a value the device pushed (for subscriptions and later reads); returns its `Observation`. */
-  publish(property: string, value: unknown, options: { quality?: "valid" | "stale" | "invalid" | "unknown"; uncertainty?: number; source?: string; latencyMs?: number } = {}): Promise<Observation> {
+  publish(property: string, value: unknown, options: { quality?: "valid" | "stale" | "invalid" | "unknown"; uncertainty?: number; source?: string; latencyMs?: number | null } = {}): Promise<Observation> {
     if (!this.server) throw new Error("the device is not attached to a server");
     return this.server.observations.publish(this, property, value, options);
   }

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import sqlite3
 import sys
 from typing import Annotated
 
@@ -65,10 +66,33 @@ def register(app: typer.Typer) -> None:
                                                      "of stdio (at /mcp).")] = None,
             http_token: Annotated[str | None, typer.Option("--http-token", envvar="BHMS_MCP_TOKEN",
                                                            help="Bearer token required from MCP HTTP clients.")] = None,
-            token: Annotated[str | None, typer.Option("--token", envvar="BHMS_TOKEN", help="Token for the BHMS target.")] = None
+            token: Annotated[str | None, typer.Option("--token", envvar="BHMS_TOKEN", help="Token for the BHMS target.")] = None,
+            init_operation_journal: Annotated[str | None, typer.Option("--init-operation-journal", metavar="FILE",
+                help="Create a new agent key journal for this target and exit.")] = None,
+            operation_journal: Annotated[str | None, typer.Option("--operation-journal", metavar="FILE",
+                help="Open an existing agent key journal. Recover repeated keys with read-only lookup.")] = None,
+            session_lease_tool: Annotated[bool, typer.Option("--session-lease-tool", help="Expose bhms_lease for explicit "
+                                                             "session-wide resource leases.")] = False,
+            auto_lease_tool: Annotated[bool, typer.Option("--auto-lease-tool", help="Expose bhms_lease automatically once "
+                                                          "a lease-requiring device is described.")] = False,
+            stream_tools: Annotated[bool, typer.Option("--stream-tools", help="Expose bhms_capture_frame for stream "
+                                                       "snapshot capture.")] = False,
+            manual_tool: Annotated[bool, typer.Option("--manual-tool", help="Expose bhms_manual for server and device "
+                                                      "Agent Manuals (device.md).")] = False,
+            skill_tool: Annotated[bool, typer.Option("--skill-tool", help="Expose bhms_skill for live device SKILL.md "
+                                                     "operating recipes.")] = False,
+            resolve_tool: Annotated[bool, typer.Option("--resolve-tool", help="Expose bhms_resolve for operator "
+                                                       "reconciliation of unknown operations.")] = False,
+            discovery_tool: Annotated[bool, typer.Option("--discovery-tool", help="Expose bhms_candidates for listing "
+                                                         "and scanning configured sources without approval authority.")] = False,
+            image_projection_max_bytes: Annotated[int, typer.Option("--image-projection-max-bytes", help="Maximum image size "
+                                                                    "projected as ImageContent (0 disables).")] = 4 * 1024 * 1024
             ) -> None:
-        """Serve the eight BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`."""
-        from bhms.bridges import mcp as bridge
+        """Serve the BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`."""
+        from bhms.bridges import OperationJournal, mcp as bridge
+
+        if init_operation_journal is not None and operation_journal is not None:
+            raise typer.BadParameter("choose either --init-operation-journal or --operation-journal")
 
         try:
             bridge._require_mcp()
@@ -77,16 +101,32 @@ def register(app: typer.Typer) -> None:
 
         async def go() -> None:
             async with open_client(target, token=token) as client:
+                journal = None
+                try:
+                    if init_operation_journal is not None:
+                        OperationJournal.create(init_operation_journal, client)
+                        return
+                    if operation_journal is not None:
+                        journal = OperationJournal(operation_journal)
+                        journal._check(client)
+                except (OSError, sqlite3.Error, ValueError) as exc:
+                    raise CliError(f"Cannot open the agent operation journal. {exc}",
+                                   "Check the path and permissions. Preserve the original file for recovery.") from None
+                opts = {"operation_journal": journal, "session_lease_tool": session_lease_tool,
+                        "auto_lease_tool": auto_lease_tool, "stream_tools": stream_tools,
+                        "manual_tool": manual_tool, "skill_tool": skill_tool, "resolve_tool": resolve_tool,
+                        "discovery_tool": discovery_tool,
+                        "image_projection_max_bytes": image_projection_max_bytes}
                 if http:
                     host, _, port = http.rpartition(":")
                     if not host or not port.isdigit():
                         raise CliError(f"--http {http!r} is not HOST:PORT", "e.g. --http 127.0.0.1:8770", code=2)
                     print(f"bhms mcp: Streamable HTTP on http://{host}:{port}/mcp", file=sys.stderr)
                     try:
-                        await bridge.serve_http(client, host.strip("[]"), int(port), token=http_token)
+                        await bridge.serve_http(client, host.strip("[]"), int(port), token=http_token, **opts)
                     except ValueError as exc:
                         raise CliError(str(exc), "") from None
                 else:
-                    await bridge.serve_stdio(client)
+                    await bridge.serve_stdio(client, **opts)
         os.environ.setdefault("PYTHONUNBUFFERED", "1")
         run(go())

@@ -1,0 +1,101 @@
+{
+  "noAlert": [
+    "resting",
+    "open-door lift",
+    "door closes after lift",
+    "restored on sofa",
+    "lift without person",
+    "returned to sofa",
+    "missing bag",
+    "reappears held",
+    "restored before occlusion",
+    "door out of view",
+    "resting before pickup"
+  ],
+  "linkRecoveryMs": 211.8,
+  "upstreamConnections": 2,
+  "liftToNotificationMs": 375.2,
+  "evidence": {
+    "before": [
+      {
+        "label": "a bag",
+        "score": 0.9,
+        "box": [
+          90.0,
+          190.0,
+          140.0,
+          245.0
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.9,
+        "box": [
+          24.0,
+          196.0,
+          205.0,
+          296.0
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.9,
+        "box": [
+          548.0,
+          46.0,
+          631.0,
+          259.0
+        ]
+      }
+    ],
+    "after": [
+      {
+        "label": "a bag",
+        "score": 0.9,
+        "box": [
+          90.0,
+          80.0,
+          140.0,
+          135.0
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.9,
+        "box": [
+          24.0,
+          196.0,
+          205.0,
+          296.0
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.9,
+        "box": [
+          548.0,
+          46.0,
+          631.0,
+          259.0
+        ]
+      },
+      {
+        "label": "a person",
+        "score": 0.82,
+        "box": [
+          95.0,
+          85.0,
+          185.0,
+          315.0
+        ]
+      }
+    ],
+    "evidence": "estimated",
+    "inferenceMs": 8.87
+  },
+  "backend": "cpu",
+  "events": 1,
+  "matchingReplays": 1,
+  "localNotifications": 1,
+  "externalModelCalls": 0
+}

@@ -1070,7 +1070,8 @@ static void test_failed_init_is_inert(void) {
     CHECK(next(&r, &f) == 0);
 }
 
-/* I3 + M6: a refused INVOKE still raises the fence floor; nothing else is consumed. */
+/* Fence-poisoning protection: a rejected/invalid/inhibited/expired/BUSY INVOKE
+ * MUST NEVER advance ep.fence_floor, ep.fence_floors, or ep.max_fence. */
 static void test_fence_floor_on_refusal(void) {
     rig r;
     bhms_hello h;
@@ -1083,33 +1084,31 @@ static void test_fence_floor_on_refusal(void) {
     memcpy(a, &over, 4);
     invoke(&r, e, 1, 1, 5, 0, a, 7); /* fence 5, OUT_OF_RANGE */
     expect_error(&r, BHMS_MSG_INVOKE, 1, BHMS_E_OUT_OF_RANGE);
-    CHECK(r.ep.last_handle == 0 && r.ep.fence_floor == 5);
-    invoke(&r, e, 1, 0, 4, 0, kOn, 1); /* older lease holder: fenced */
-    expect_error(&r, BHMS_MSG_INVOKE, 1, BHMS_E_FENCED);
-    invoke(&r, e, 1, 0, 5, 0, kOn, 1);
+    CHECK(r.ep.last_handle == 0 && r.ep.fence_floor == 0 && r.ep.max_fence == 0);
+    /* Legitimate caller with lower fence 4 is NOT locked out by the rejected request. */
+    invoke(&r, e, 1, 0, 4, 0, kOn, 1);
     CHECK(next(&r, &f) == 1 && f.payload[0] == BHMS_MSG_RESULT);
+    CHECK(r.ep.fence_floor == 4 && r.ep.max_fence == 4);
 
-    /* BUSY refusal raises it too. */
+    /* BUSY refusal must not poison the fence watermark either. */
     invoke(&r, e, 2, 1, 10, 0, kMoveArgs, 7);
     CHECK(next(&r, &f) == 1);
     invoke(&r, e, 3, 1, 11, 0, kMoveArgs, 7);
     CHECK(next(&r, &f) == 1);
-    invoke(&r, e, 4, 1, 12, 0, kMoveArgs, 7);
+    invoke(&r, e, 4, 1, 9999, 0, kMoveArgs, 7);
     expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_BUSY);
-    CHECK(r.ep.fence_floor == 12);
-    invoke(&r, e, 4, 0, 11, 0, kOn, 1);
-    expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_FENCED);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
 
-    /* INHIBITED refusal raises it. */
+    /* INHIBITED refusal must not poison the fence watermark. */
     bhms_set_inhibit(&r.ep, 1);
-    invoke(&r, e, 4, 0, 20, 0, kOn, 1);
+    invoke(&r, e, 4, 0, 2000, 0, kOn, 1);
     expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_INHIBITED);
-    CHECK(r.ep.fence_floor == 20);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
     bhms_set_inhibit(&r.ep, 0);
 
-    /* EXPIRED refusal raises it. */
+    /* EXPIRED (TTL) refusal must not poison the fence watermark. */
     uint8_t b[64], wire[HMS_FRAME_WIRE_MAX];
-    size_t n = bhms_enc_invoke(b, 4, 0, 30, 10, kOn, 1);
+    size_t n = bhms_enc_invoke(b, 4, 0, 3000, 10, kOn, 1);
     size_t w = bhms_frame_encode(wire, sizeof wire, 1, 1, e, 50, b, n);
     r.host.now_ms = 1000;
     bhms_host_feed(&r.host, wire, 5);
@@ -1118,19 +1117,30 @@ static void test_fence_floor_on_refusal(void) {
     bhms_host_feed(&r.host, wire + 5, w - 5);
     bhms_poll(&r.ep);
     expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_EXPIRED);
-    CHECK(r.ep.fence_floor == 30);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
 
-    /* M6: frames refused before the fence check never move the fence state. */
+    /* Frames refused before fence check never move fence state. */
     invoke(&r, e, 9, 9, 0xFFFFFFFFu, 0, kOn, 1); /* unknown action */
     expect_error(&r, BHMS_MSG_INVOKE, 9, BHMS_E_UNKNOWN_ACTION);
     invoke(&r, e, 9, 0, 0xFFFFFFFFu, 0, kOn2, 2); /* bad length */
     expect_error(&r, BHMS_MSG_INVOKE, 9, BHMS_E_MALFORMED);
-    CHECK(r.ep.fence_floor == 30 && r.ep.max_fence == 30);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
+
+    /* Callback-level BHMS_RUN_REJECTED must not poison the fence watermark either. */
     CHECK(bhms_op_finish(&r.ep, 2, BHMS_ST_FAILED, 0, 1, 0) == BHMS_OK);
     CHECK(bhms_op_finish(&r.ep, 3, BHMS_ST_FAILED, 0, 1, 0) == BHMS_OK);
     CHECK(next(&r, &f) == 1 && next(&r, &f) == 1);
-    invoke(&r, e, 4, 0, 31, 0, kOn, 1);
+    g.reject_error = BHMS_E_PRECONDITION;
+    invoke(&r, e, 4, 3, 5555, 0, 0, 0);
+    expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_PRECONDITION);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
+
+    /* Legitimate caller at fence 11 still succeeds; fence 10 is properly fenced. */
+    invoke(&r, e, 4, 0, 10, 0, kOn, 1);
+    expect_error(&r, BHMS_MSG_INVOKE, 4, BHMS_E_FENCED);
+    invoke(&r, e, 4, 0, 11, 0, kOn, 1);
     CHECK(next(&r, &f) == 1 && f.payload[0] == BHMS_MSG_RESULT);
+    CHECK(r.ep.fence_floor == 11 && r.ep.max_fence == 11);
 }
 
 /* M6: saturation is explicit. A STOP after fence 0xFFFFFFFF pins the floor there:

@@ -55,11 +55,14 @@ from bhms.jsonrpc.session import RequestContext
 from bhms.protocol.errors import BhmsError
 from bhms.runtime.authority import Authenticator, Policy, Principal, check_budgets, token_digest
 from bhms.runtime.budgets import BudgetLedger, principal_wire
+from bhms.runtime.elicitation import ElicitationManager
 from bhms.runtime.events import EventLog
 from bhms.runtime.heap import freeze_startup_heap
 from bhms.runtime.leases import Lease, LeaseManager
+from bhms.runtime.manuals import ManualStore
 from bhms.runtime.observations import ObservationHub
 from bhms.runtime.operations import Journal, OperationRecord, intent_digest, key_conflict_error, server_key
+from bhms.runtime.stop_thread import StopWatchdogThread
 from bhms.runtime.store import Store, StoreError
 from bhms.server.device import Device
 from bhms.server.executor import Executor
@@ -100,6 +103,8 @@ class DeviceServer:
         cancel_grace_ms: how long a cancelled handler may take to terminate after a duration bound.
         stop_shutdown_ceiling_s: the longest :meth:`close` waits for a running stop procedure, whatever its declared
             bound (BHMS-AUTH-024); set it below your supervisor's kill timeout so a stop ended at shutdown is recorded.
+        async_sync: use a worker for dispatch-mode barriers, including an isolated request (default).
+            Disabling this can delay the software stop path during a slow sync.
         programs: enable ``programs/*`` (with a durable registry).
         strict: full JSON Schema validation of every request and result (conformance mode).
     """
@@ -113,7 +118,8 @@ class DeviceServer:
                  observation_min_interval_ms: int = 50, cancel_grace_ms: int = 1000, programs: bool = True,
                  program_limits: dict[str, int] | None = None, strict: bool = False,
                  liveness_interval_s: float | None = None, reconcile_timeout_s: float = 10.0,
-                 stop_shutdown_ceiling_s: float = 60.0) -> None:
+                 stop_shutdown_ceiling_s: float = 60.0, async_sync: bool = True,
+                 coalesce_ms: float = 0.0, include_clock_meta: bool = False) -> None:
         if not re.match(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$", name):
             raise ValueError(f"server name {name!r} must be 1-128 characters of [A-Za-z0-9._-]")
         if liveness_interval_s is not None and liveness_interval_s <= 0:
@@ -131,6 +137,9 @@ class DeviceServer:
         self._state_dir_defaulted = state_dir is None and not os.environ.get("BHMS_STATE_DIR")
         self._store_arg = store
         self.durability = durability
+        self.async_sync = async_sync
+        self.coalesce_ms = coalesce_ms
+        self.include_clock_meta = include_clock_meta
         self.token = token or os.environ.get("BHMS_TOKEN")
         self.policy = policy or Policy()
         if self.token:
@@ -151,11 +160,39 @@ class DeviceServer:
         self._listeners: list[Any] = []
         self._extensions: dict[str, dict[str, Any]] = {}
         self._extension_methods: dict[str, Any] = {}
+        from bhms.protocol.stop_scope import STOP_SCOPE
+        self.extension(STOP_SCOPE, {"exactTargets": True}, {})
+        from bhms.protocol.lookup import install_lookup
+        install_lookup(self, self.name)
+        from bhms.protocol.catalog import install_catalog_search
+        install_catalog_search(self)
+        if programs:
+            from bhms.protocol.registry import install_search
+            install_search(self)
+        self._stop_hooks: list[Any] = []
+        self.manuals = ManualStore(self.name)
+        self.elicitation = ElicitationManager()
+        self._stop_watchdog: StopWatchdogThread | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
         self.rpc: RpcServer | None = None
         self._ready = False  # start() finished: a device that returns from now on triggers its reconcile hook
         self._liveness_tasks: dict[str, asyncio.Task[None]] = {}
         self._returning: dict[str, asyncio.Task[None]] = {}
         self._return_again: set[str] = set()
+        self._bus_locks: dict[str, asyncio.Lock] = {}
+
+    def bus_lock(self, name: str) -> asyncio.Lock:
+        """Shared asyncio lock serializing concurrent access on a physical bus (e.g. ``rs485:/dev/ttyUSB0``)."""
+        lock = self._bus_locks.get(name)
+        if lock is None:
+            lock = self._bus_locks[name] = asyncio.Lock()
+        return lock
+
+    def topology(self) -> Any:
+        """Merged resource topology across all declared devices on this server."""
+        from bhms.runtime.topology import ResourceTopology
+
+        return ResourceTopology.merge(dev.topology for dev in self.devices.values())
 
     # ------------------------------------------------------------------ declaration
 
@@ -191,6 +228,59 @@ class DeviceServer:
         self._extensions[key] = info
         self._extension_methods.update(methods)
 
+    def register_stop_hook(self, fn: Any) -> None:
+        """Register a synchronous ``fn(device_id, reason)`` hook invoked immediately on ``stop``."""
+        self._stop_hooks.append(fn)
+
+    def set_manual(self, manual: Any) -> None:
+        """Attach a server/system-level Agent Manual (Markdown string or :class:`ManualDocument`)."""
+        self.manuals.set_server_manual(manual)
+
+    def attach_stop_watchdog(self, hardware_estop_fn: Any = None) -> StopWatchdogThread:
+        """Attach a dedicated OS-thread E-stop watchdog immune to event-loop starvation."""
+        if self._stop_watchdog is None:
+            captured_loop: asyncio.AbstractEventLoop | None = None
+            with contextlib.suppress(RuntimeError):
+                captured_loop = asyncio.get_running_loop()
+
+            def _on_trigger(reason: str) -> None:
+                if hardware_estop_fn is not None:
+                    try:
+                        hardware_estop_fn(reason)
+                    except Exception:
+                        log.exception("hardware E-stop callback failed")
+                loop = self._loop or captured_loop
+
+                def _loop_stop() -> None:
+                    for dev in list(self.devices.values()):
+                        if hasattr(self, "streams"):
+                            with contextlib.suppress(Exception):
+                                self.streams.stop_device(dev.device_id, reason)
+                        for hook in list(self._stop_hooks):
+                            with contextlib.suppress(Exception):
+                                hook(dev.device_id, reason)
+                    if self._started:
+                        from types import SimpleNamespace
+
+                        admin = Principal("estop-watchdog", ("admin",))
+                        p = SimpleNamespace(scope="all", device_ids=None, reason=reason, wait_ms=0)
+                        asyncio.ensure_future(self.stopper.stop(admin, p))
+
+                if loop is not None and not loop.is_closed():
+                    with contextlib.suppress(RuntimeError):
+                        loop.call_soon_threadsafe(_loop_stop)
+                else:
+                    # Fallback if no event loop is running yet: still fire synchronous stop hooks
+                    for dev in list(self.devices.values()):
+                        for hook in list(self._stop_hooks):
+                            with contextlib.suppress(Exception):
+                                hook(dev.device_id, reason)
+
+            self._stop_watchdog = StopWatchdogThread(_on_trigger)
+        elif hardware_estop_fn is not None:
+            self._stop_watchdog.register(hardware_estop_fn)
+        return self._stop_watchdog
+
     def resources(self) -> set[str]:
         return {r for dev in self.devices.values() for r in dev.resources}
 
@@ -205,17 +295,35 @@ class DeviceServer:
         """Open the store, recover, validate descriptions and register every method (idempotent)."""
         if self._started:
             return
+        self._loop = asyncio.get_running_loop()
         for dev in self.devices.values():
             dev.description()  # fail fast on invalid declarations
-        self.store = Store(self._store_path(), durability=self.durability)
+        self.store = Store(self._store_path(), durability=self.durability,
+                           async_sync=self.async_sync, coalesce_ms=self.coalesce_ms)
         try:
             self._closing = asyncio.Event()
+            from bhms.runtime.streams import BlobStore, StreamManager
+
+            self.blobs = BlobStore()
+            self.streams = StreamManager(self.blobs)
+            for dev in self.devices.values():
+                for sink_name, cb in dev._sink_callbacks.items():
+                    self.streams.register_sink(dev.device_id, sink_name, cb)
+                if dev._manual_doc is not None:
+                    doc, prov, pinned = dev._manual_doc
+                    self.manuals.set_device_manual(dev.device_id, doc, provenance=prov, pinned_schema_digest=pinned)
             self.journal = Journal(self.store)
             self.events = EventLog(self.store, retention_s=self.event_retention_s)
-            self.observations = ObservationHub(self, min_interval_ms=self.observation_min_interval_ms)
+            from bhms.runtime.clock import default_clock_monitor
+
+            self.observations = ObservationHub(
+                self,
+                min_interval_ms=self.observation_min_interval_ms,
+                clock_monitor=default_clock_monitor() if self.include_clock_meta else None,
+            )
             lo, hi, wait = self._lease_cfg
             self.leases = LeaseManager(self.store, resources=self.resources, min_ttl_ms=lo, max_ttl_ms=hi,
-                                       max_wait_ms=wait, on_end=self._lease_ended)
+                                       max_wait_ms=wait, on_end=self._lease_ended, topology=self.topology)
             self.executor = Executor(self, queue_limit=self.queue_limit, cancel_grace_ms=self.cancel_grace_ms)
             from bhms.runtime.programs import ProgramRunner
             from bhms.runtime.stop import StopController
@@ -231,6 +339,10 @@ class DeviceServer:
             self.store.prune_operations(["completed", "failed", "canceled", "rejected"],
                                         _ns_ago(self.key_retention_s))
             self.events.prune()
+            self.store.start_periodic_prune(
+                key_retention_s=self.key_retention_s,
+                event_retention_ns=self.event_retention_s * 1_000_000_000,
+            )
             describe = lambda d: self.devices[d].description() if d in self.devices else None  # noqa: E731
             self.policy.check_bounds(describe)
             check_budgets(self.policy, describe, sorted(self.devices))
@@ -243,6 +355,7 @@ class DeviceServer:
             for dev in self.devices.values():
                 await self._check_liveness(dev)
                 await self.executor.reconcile(dev)
+            await self.programs.resume_after_restart()
             self._ready = True
             for dev in self.devices.values():
                 self.start_liveness(dev)
@@ -260,12 +373,20 @@ class DeviceServer:
             "leases": self.leases.capability,
             "events": {"retentionS": self.event_retention_s, "maxPageSize": self.max_page_size}}
         if self.programs_enabled:  # grants: program-scoped grants are honoured (BHMS-PRG-023; v0.2 requests see it)
-            caps["programs"] = {"registry": True, "limits": self.program_limits, "grants": True}
+            caps["programs"] = {"registry": True, "limits": self.program_limits, "grants": True, "v3": True, "resumable": self.store.durable}
+        caps["topology"] = True
+        if getattr(self, "blobs", None) is not None:
+            caps["blobs"] = self.blobs.capability
+        if getattr(self, "streams", None) is not None:
+            caps["streams"] = self.streams.capability
+        caps["manuals"] = {"scopes": ["server", "device"]}
+        caps["elicitation"] = self.elicitation.capability
         authority = self.policy.authority_capability()
         if authority is not None:
             caps["authority"] = authority
         if self._extensions:
-            caps["extensions"] = dict(self._extensions)
+            from bhms.protocol.catalog import local_extensions
+            caps["extensions"] = local_extensions(self._extensions, self.store.epoch)
         info = {"name": self.name, "version": self.version}
         if self.title:
             info["title"] = self.title
@@ -348,9 +469,11 @@ class DeviceServer:
         finally:
             self._returning.pop(dev.device_id, None)
 
-    async def listen(self, url: str, *, ssl: ssl_module.SSLContext | None = None) -> Any:
-        """Start (if needed) and accept connections on ``unix:<path>`` or ``ws[s]://host:port``; returns the
-        listener (``await listener.close()`` stops accepting)."""
+    async def listen(self, url: str, *, ssl: ssl_module.SSLContext | None = None,
+                     allowed_origins: Any = None,
+                     oauth_resource_metadata: dict[str, Any] | None = None) -> Any:
+        """Start (if needed) and accept connections on ``unix:<path>``, ``ws[s]://host:port``,
+        ``http[s]://host:port[/path]`` (Streamable HTTP) or ``tcp[s]://host:port``."""
         from bhms.transport import serve_tcp, serve_unix, serve_websocket
         from bhms.transport.stream import is_loopback
 
@@ -369,11 +492,30 @@ class DeviceServer:
                                  "(BHMS-SEC-004); pass ssl=<SSLContext> or bind 127.0.0.1")
             self._ensure_token()
             loopback = is_loopback(host)
-            # A loopback upgrade without Authorization is accepted: each request on it then carries its credential in
-            # _meta["bhms/authorization"] or is refused (BHMS-SEC-005); beyond loopback the header is required (BHMS-TRN-031).
             listener = await serve_websocket(
-                host, port, self.rpc.handle_connection, ssl=ssl,
+                host, port, self.rpc.handle_connection, ssl=ssl, allowed_origins=allowed_origins,
                 authenticate=lambda token: (token is None and loopback) or self.policy.by_token(token) is not None)
+        elif url.startswith(("http://", "https://")):
+            from bhms.transport.http import serve_http
+
+            scheme, rest = url.split("://", 1)
+            authority, _, path_part = rest.partition("/")
+            host, sep, port_s = authority.rpartition(":")
+            if not sep or not port_s.isdigit():
+                raise ValueError(f"bad url {url!r}; expected {scheme}://host:port[/path]")
+            host, port, path = host.strip("[]"), int(port_s), ("/" + path_part if path_part else "/bhms")
+            if scheme == "https" and ssl is None:
+                raise ValueError(f"refusing to serve {url} without a TLS context (BHMS-SEC-007)")
+            if scheme == "http" and ssl is not None:
+                raise ValueError(f"refusing to serve {url} with TLS on http:// (BHMS-SEC-007)")
+            if not is_loopback(host) and ssl is None:
+                raise ValueError(f"refusing to serve {url} without TLS beyond loopback (BHMS-SEC-004)")
+            self._ensure_token()
+            listener = await serve_http(
+                host, port, self.rpc,
+                authenticate=lambda token: token is not None and self.policy.by_token(token) is not None,
+                path=path, ssl=ssl, oauth_resource_metadata=oauth_resource_metadata,
+            )
         elif url.startswith(("tcp://", "tcps://")):
             host, port = _host_port(url)
             if url.startswith("tcps://") and ssl is None:
@@ -385,13 +527,18 @@ class DeviceServer:
             self._ensure_token()  # every TCP request carries _meta["bhms/authorization"] (BHMS-SEC-005)
             listener = await serve_tcp(host, port, self.rpc.handle_connection, ssl=ssl)
         else:
-            raise ValueError(f"unsupported url {url!r}; use stdio (default), unix:<path>, ws://host:port or "
-                             "tcp://host:port")
+            raise ValueError(f"unsupported url {url!r}; use stdio (default), unix:<path>, ws://host:port, "
+                             "http://host:port/bhms or tcp://host:port")
         self._listeners.append(listener)
         return listener
 
     def _ensure_token(self) -> None:
-        if any(p.id == "token" for p in self.policy.principals) or self.token:
+        has_network_auth = (
+            self.token is not None
+            or self.policy.oauth_verifier is not None
+            or any(e.token_digests or e.cert_fingerprints for e in self.policy._entries)
+        )
+        if has_network_auth:
             return
         self.token = secrets.token_urlsafe(24)
         self.policy = _with_admin_token(self.policy, self.token)
@@ -454,6 +601,8 @@ class DeviceServer:
         await asyncio.gather(*background, return_exceptions=True)
         self._liveness_tasks.clear()
         await self.programs.close()
+        if getattr(self, "streams", None) is not None:
+            await self.streams.close_all()
         await self.stopper.close()
         pending = [t for t in self.executor.tasks if not t.done()]
         if pending:
@@ -462,6 +611,11 @@ class DeviceServer:
             task.cancel()
         with contextlib.suppress(Exception):
             await asyncio.gather(*self.executor.tasks, return_exceptions=True)
+        if self._stop_watchdog is not None:
+            self._stop_watchdog.close()
+            self._stop_watchdog = None
+        if getattr(self, "blobs", None) is not None:
+            self.blobs.close()
         self.observations.close()
         self.leases.close()
         self.store.close()
@@ -499,6 +653,10 @@ class DeviceServer:
         with contextlib.suppress(StoreError):
             self.events.append("policy.changed", message="the authorization policy changed")
         self.subscriptions.policy_changed()
+
+    def program_description_digest(self, principal: Principal, device_id: str) -> str:
+        """Use exactly the description visible to the caller through devices/describe."""
+        return self.visible_device(principal, device_id).digest
 
     def visible_device(self, principal: Principal, device_id: str, *, field: str = "deviceId") -> Device:
         """The device if the principal may read it; otherwise ``UNKNOWN_DEVICE`` (BHMS-DEV-010, BHMS-AUTH-002)."""
@@ -612,9 +770,11 @@ class DeviceServer:
                                data={"state": "unknown", "previousState": _previous_state(rec)})
 
     def _lease_ended(self, lease: Lease, reason: str) -> None:
-        with contextlib.suppress(StoreError):
-            self.events.append(f"lease.{reason}", severity="warning" if reason == "revoked" else "info",
-                               data={"leaseId": lease.lease_id})
+        if reason in ("expired", "revoked"):
+            with contextlib.suppress(StoreError):
+                self.events.append(f"lease.{reason}", severity="warning" if reason == "revoked" else "info",
+                                   data={"leaseId": lease.lease_id})
+        self.streams.on_lease_revoked(lease.lease_id)
         self.executor.on_lease_end(lease, reason)
         self.programs.on_lease_end(lease, reason)
 
@@ -643,6 +803,8 @@ def _with_admin_token(policy: Policy, token: str) -> Policy:
             spec["tokens"] = list(entry.token_digests)
         if entry.uids:
             spec["uids"] = list(entry.uids)
+        if entry.cert_fingerprints:
+            spec["certFingerprints"] = list(entry.cert_fingerprints)
         if principal.bounds:
             spec["bounds"] = principal.bounds
         if principal.gateway:
@@ -652,7 +814,8 @@ def _with_admin_token(policy: Policy, token: str) -> Policy:
         entries[principal.id] = spec
     if "token" not in entries:
         entries["token"] = {"tokens": [token_digest(token)], "scopes": ["admin"]}
-    return Policy(entries, trust_same_uid=policy.trust_same_uid, stdio_scopes=policy.stdio.scopes)
+    return Policy(entries, trust_same_uid=policy.trust_same_uid, stdio_scopes=policy.stdio.scopes,
+                  oauth_verifier=policy.oauth_verifier)
 
 
 def _host_port(url: str) -> tuple[str, int]:

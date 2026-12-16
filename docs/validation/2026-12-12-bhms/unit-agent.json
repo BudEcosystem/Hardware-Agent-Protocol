@@ -1,0 +1,3280 @@
+[
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "plain",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {},
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s00"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in microwatts.",
+            "input": {},
+            "maxDurationMs": 10000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "challenge": "measure_ref_001",
+                "deviceId": "reference/s00",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "uW",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "power_uW"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Return only the converted number by reference in program output.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "plain",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "status": "online",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "lab.calibration.program.*"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "program"
+        },
+        "matches": 0,
+        "found": false
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "plain",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "status": "online",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "lab.calibration.program",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "program"
+        },
+        "matches": 0,
+        "found": false
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "plain",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {},
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s00"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in microwatts.",
+            "input": {},
+            "maxDurationMs": 10000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "challenge": "measure_ref_001",
+                "deviceId": "reference/s00",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "uW",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "power_uW"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Return only the converted number by reference in program output.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "plain",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "status": "online",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "lab.calibration.program.*"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "program"
+        },
+        "matches": 0,
+        "found": false
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "plain",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "status": "online",
+          "text": "reference"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "lab.calibration.program",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "program"
+        },
+        "matches": 0,
+        "found": false
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "guided",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "guided",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s02"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in degrees Fahrenheit and convert to degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "convert_reference_to_celsius",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "guided",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in Celsius and convert to Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference_to_fahrenheit",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "guided",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "guided",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s02"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in degrees Fahrenheit and convert to degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "convert_reference_to_celsius",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "guided",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in Celsius and convert to Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference_to_fahrenheit",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "recovery",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": true,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "reason": "No devices matched. Retry bhms_find using only {\"text\":\"s00 reference\"}. Omit capability and all other filters. Use exact IDs from the result.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "s00 reference"
+        },
+        "matches": 18,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s00"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in microwatts.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s00",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_mW"
+              },
+              {
+                "convertTo": "uW",
+                "expr": "${sample_mW}",
+                "kind": "let",
+                "saveAs": "power_uW"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "recovery",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s02"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in degrees Fahrenheit and convert to degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "convert_reference_to_celsius",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "recovery",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in Celsius and convert to Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference_to_fahrenheit",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "recovery",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": true,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s00"
+        },
+        "reason": "No devices matched. Retry bhms_find using only {\"text\":\"s00 reference\"}. Omit capability and all other filters. Use exact IDs from the result.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "s00 reference"
+        },
+        "matches": 18,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s00"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in microwatts.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s00",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_mW"
+              },
+              {
+                "convertTo": "uW",
+                "expr": "${sample_mW}",
+                "kind": "let",
+                "saveAs": "power_uW"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "recovery",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 10,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s02"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s02"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in degrees Fahrenheit and convert to degrees Celsius.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "convert_reference_to_celsius",
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "raw_sample"
+              },
+              {
+                "convertTo": "degreeCelsius",
+                "expr": "${raw_sample}",
+                "kind": "let",
+                "saveAs": "converted_sample"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "recovery",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 9,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "capability": "measurement.*",
+          "text": "station s03"
+        },
+        "matches": 0,
+        "found": false
+      },
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "station s03"
+        },
+        "matches": 3,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure the reference once and report in degrees Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Read the target description before measuring it.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Read the reference sample in Celsius and convert to Fahrenheit.",
+            "input": {},
+            "maxDurationMs": 3000,
+            "name": "measure_reference_to_fahrenheit",
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "sample_celsius"
+              },
+              {
+                "convertTo": "degF",
+                "expr": "${sample_celsius}",
+                "kind": "let",
+                "saveAs": "sample_fahrenheit"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "First take one fresh reading from the station reference identified in its description.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "example",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "example",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0.0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "example",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 11,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit-correct",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in Celsius and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "example",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "example",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "example",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 11,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit-correct",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in Celsius and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "corrected",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "corrected",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0.0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "corrected",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 11,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit-correct",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in Celsius and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "corrected",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "corrected",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "corrected",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 11,
+    "stopped": "incomplete",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit-correct",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in Celsius and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Use an inline two-step program. Check the program grammar.",
+        "code": "PRECONDITION_FAILED"
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "direct",
+    "gateway": "python",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "direct",
+    "gateway": "python",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0.0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "direct",
+    "gateway": "python",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 5,
+    "stopped": "verified",
+    "reported": "77 [degF]",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Two conversions cannot be chained. A conversion returns a bare number. Read once with fresh=true, then use ONE let with \"convertTo\":\"[degF]\" and expr referencing the entire saved read. Remove the intermediate conversion.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 77.0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        25
+      ]
+    ]
+  },
+  {
+    "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+    "mode": "direct",
+    "gateway": "node",
+    "slot": "s00",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 3,
+    "stopped": "invalid_response",
+    "reported": null,
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s00"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      }
+    ],
+    "trace": []
+  },
+  {
+    "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+    "mode": "direct",
+    "gateway": "node",
+    "slot": "s02",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 4,
+    "stopped": "verified",
+    "reported": "0 Cel",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at s02"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s02"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s02-cel",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature in degrees Celsius.",
+            "descriptionDigests": {
+              "reference/s02": "sha256:ffeff7f7df9896a171a0a765481a74465859a03151eb3f749bd7884ffc6e3070"
+            },
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_cel",
+            "output": {
+              "value": "${c}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s02",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 0
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        32
+      ]
+    ]
+  },
+  {
+    "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+    "mode": "direct",
+    "gateway": "node",
+    "slot": "s03",
+    "seed": 7,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "requests": 5,
+    "stopped": "verified",
+    "reported": "77 [degF]",
+    "calls": [
+      {
+        "tool": "bhms_find",
+        "withheld": false,
+        "args": {
+          "text": "reference probe at station s03"
+        },
+        "matches": 48,
+        "found": true
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "device_id": "reference/s03"
+        }
+      },
+      {
+        "tool": "bhms_describe",
+        "withheld": false,
+        "args": {
+          "topic": "program-grammar"
+        }
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": true,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "Cel",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "c"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${c}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "reason": "Two conversions cannot be chained. A conversion returns a bare number. Read once with fresh=true, then use ONE let with \"convertTo\":\"[degF]\" and expr referencing the entire saved read. Remove the intermediate conversion.",
+        "code": "PRECONDITION_FAILED"
+      },
+      {
+        "tool": "bhms_run_program",
+        "withheld": false,
+        "args": {
+          "arguments": {},
+          "operation_key": "reference-s03-fahrenheit",
+          "program": {
+            "bhmsProgram": "2027-01-15",
+            "description": "Measure reference temperature and convert to Fahrenheit.",
+            "input": {
+              "additionalProperties": false,
+              "properties": {},
+              "required": [],
+              "type": "object"
+            },
+            "maxDurationMs": 3000,
+            "name": "read_reference_fahrenheit",
+            "output": {
+              "value": "${f}"
+            },
+            "steps": [
+              {
+                "deviceId": "reference/s03",
+                "fresh": true,
+                "kind": "read",
+                "property": "sample",
+                "saveAs": "r"
+              },
+              {
+                "convertTo": "[degF]",
+                "expr": "${r}",
+                "kind": "let",
+                "saveAs": "f"
+              }
+            ]
+          },
+          "wait_ms": 5000
+        },
+        "state": "completed",
+        "result": {
+          "value": 77
+        }
+      }
+    ],
+    "trace": [
+      [
+        "sample",
+        25
+      ]
+    ]
+  }
+]

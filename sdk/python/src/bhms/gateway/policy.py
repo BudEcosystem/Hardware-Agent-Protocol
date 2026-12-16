@@ -113,6 +113,17 @@ class GatewayPolicy:
         check_budgets(self.policy, describe, sorted(catalog), allow_unknown=True)
 
 
+def _default_allowed(default: Any, effective: dict[str, Any]) -> bool:
+    numeric = isinstance(default, (int, float)) and not isinstance(default, bool)
+    if "minimum" in effective and numeric and default < effective["minimum"]:
+        return False
+    if "maximum" in effective and numeric and default > effective["maximum"]:
+        return False
+    if "enum" in effective and default not in effective["enum"]:
+        return False
+    return True
+
+
 def _narrow(description: dict[str, Any], bounds: dict[str, dict[str, dict[str, Any]]]) -> dict[str, Any]:
     """Write the effective envelope into the input schemas; drop actions whose envelope is empty."""
     actions = dict(description["actions"])
@@ -121,6 +132,7 @@ def _narrow(description: dict[str, Any], bounds: dict[str, dict[str, dict[str, A
         if spec is None:
             continue
         properties = dict(spec["input"].get("properties", {}))
+        required = list(spec["input"].get("required") or [])
         empty = False
         for member, bound in members.items():
             node = properties.get(member)
@@ -134,11 +146,18 @@ def _narrow(description: dict[str, Any], bounds: dict[str, dict[str, dict[str, A
             for keyword in ("minimum", "maximum", "enum"):
                 if keyword in effective:
                     narrowed[keyword] = effective[keyword]
+            if "default" in narrowed and not _default_allowed(narrowed["default"], effective):
+                del narrowed["default"]
+                if member not in required:
+                    required.append(member)
             properties[member] = narrowed
         if empty:
             del actions[action]
         else:
-            actions[action] = {**spec, "input": {**spec["input"], "properties": properties}}
+            new_input = {**spec["input"], "properties": properties}
+            if required or "required" in spec["input"]:
+                new_input["required"] = required
+            actions[action] = {**spec, "input": new_input}
     body = {**{k: v for k, v in description.items() if k != "digest"}, "actions": actions}
     body["digest"] = digest(body)
     return body

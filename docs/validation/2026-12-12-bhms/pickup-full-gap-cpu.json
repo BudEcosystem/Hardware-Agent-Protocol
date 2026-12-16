@@ -1,0 +1,103 @@
+{
+  "suite": "full",
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2219.0,
+      "detectionMs": 2611.3,
+      "maskPairMs": 4457.5,
+      "pickupMs": 7068.8
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1295.3,
+      "detectionMs": 1098.3,
+      "maskPairMs": 349.5,
+      "pickupMs": 1447.8
+    }
+  ],
+  "calibration": {
+    "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+    "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+  },
+  "noAlert": [
+    "resting",
+    "open-door lift",
+    "door closes after lift",
+    "restored on sofa",
+    "lift without person",
+    "returned to sofa",
+    "missing bag",
+    "reappears held",
+    "restored before occlusion",
+    "door out of view",
+    "restored before light change",
+    "unfamiliar light",
+    "resting before pickup"
+  ],
+  "outcome": "failed",
+  "checkpoint": "pickup",
+  "errorType": "TimeoutError",
+  "backend": "cpu",
+  "learned": true,
+  "localNotifications": 0,
+  "externalModelCalls": 0,
+  "framesProcessed": 283,
+  "diagnostics": {
+    "references": [
+      "closed",
+      "open"
+    ],
+    "cameraFresh": true,
+    "lastDoorState": "unknown",
+    "lastDetectorMs": 2743.46,
+    "lastReferenceAgeMs": 1576.4,
+    "expiredReferences": 0,
+    "expiredEvaluations": 1,
+    "cpuAttention": "sdpa",
+    "streamDrops": 602,
+    "observationGaps": 1,
+    "observationInterrupted": false,
+    "lastGapReason": "timeout",
+    "pickupProfile": {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288
+    },
+    "profileTrials": [
+      {
+        "name": "full",
+        "referenceMaxSide": 640,
+        "detectionMaxSide": 640,
+        "maskSide": 1024,
+        "fits": false,
+        "referenceMs": 2219.0,
+        "detectionMs": 2611.3,
+        "maskPairMs": 4457.5,
+        "pickupMs": 7068.8
+      },
+      {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288,
+        "fits": true,
+        "referenceMs": 1295.3,
+        "detectionMs": 1098.3,
+        "maskPairMs": 349.5,
+        "pickupMs": 1447.8
+      }
+    ],
+    "detectorLoaded": true,
+    "segmentationLoaded": true
+  }
+}

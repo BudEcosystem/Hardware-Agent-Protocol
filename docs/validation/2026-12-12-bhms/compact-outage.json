@@ -1,0 +1,139 @@
+{
+  "via": "python",
+  "tools": 35,
+  "guardMs": 750,
+  "devices": 16,
+  "started": 14,
+  "holds": 10,
+  "completed": 4,
+  "rows": [
+    {
+      "station": "axis00",
+      "fault": "intact",
+      "started": 1,
+      "held": 0,
+      "completed": 1,
+      "state": "completed"
+    },
+    {
+      "station": "axis01",
+      "fault": "brief",
+      "started": 1,
+      "held": 0,
+      "completed": 1,
+      "state": "completed"
+    },
+    {
+      "station": "axis02",
+      "fault": "no-start",
+      "started": 0,
+      "held": 0,
+      "completed": 0,
+      "state": "failed"
+    },
+    {
+      "station": "axis03",
+      "fault": "lost-permit",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis04",
+      "fault": "lost-challenge",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis05",
+      "fault": "outbound",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis06",
+      "fault": "inbound",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis07",
+      "fault": "blackout",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis08",
+      "fault": "intact",
+      "started": 1,
+      "held": 0,
+      "completed": 1,
+      "state": "completed"
+    },
+    {
+      "station": "axis09",
+      "fault": "brief",
+      "started": 1,
+      "held": 0,
+      "completed": 1,
+      "state": "completed"
+    },
+    {
+      "station": "axis10",
+      "fault": "no-start",
+      "started": 0,
+      "held": 0,
+      "completed": 0,
+      "state": "failed"
+    },
+    {
+      "station": "axis11",
+      "fault": "lost-permit",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis12",
+      "fault": "lost-challenge",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis13",
+      "fault": "outbound",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis14",
+      "fault": "inbound",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    },
+    {
+      "station": "axis15",
+      "fault": "blackout",
+      "started": 1,
+      "held": 1,
+      "completed": 0,
+      "state": "canceled"
+    }
+  ]
+}

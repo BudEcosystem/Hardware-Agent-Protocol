@@ -1,0 +1,1768 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/bud/Desktop/bud/hms/universal_arm/electronics/tendobrick_v131.kicad_sch</source>
+    <date>Tue 15 Dec 2026 03:59:52 PM IST</date>
+    <tool>Eeschema 7.0.11+dfsg-1build4</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>TendoBrick v1.3.1 — Universal Robotic Arm Primitives Electronics &amp; Safety Core</title>
+        <company>Bud HMS — Sub-₹10,000 INR Canonical Standard (₹9,943 BOM)</company>
+        <rev>1.3.1-R4B</rev>
+        <date>2026-12-15</date>
+        <source>tendobrick_v131.kicad_sch</source>
+        <comment number="1" value="IEC 60204-1 Cat-0 E-Stop + 17-Out/4-ADC1 ESP32 + 3x 3.3V 74HC595 + 3x High-Side INA219"/>
+        <comment number="2" value="4x TB6612FNG (3.3V VCC) + Distal J3 PCA9548A (0x70) + 3.3V 74HC4053 K-DOCK Dual-Mode Bus"/>
+        <comment number="3" value="7-Wire J1 Hollow Turret (21.6% Fill) | 13-Cond J2/L2 Flex | 4-Wire J6 Hollow Barrel (29.4% Fill)"/>
+        <comment number="4" value="Zero LM358 | Zero CD4053B | Zero 5V I2C Contention | 24-Bin E24 R_id &lt;= 2.40V (R_ref=22k)"/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="C1">
+      <value>1000uF 25V Low-ESR</value>
+      <footprint>CP_Radial_D10</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>862944e2-6c50-5c27-aa6d-88b856720a82</tstamps>
+    </comp>
+    <comp ref="C2">
+      <value>1000uF 25V Low-ESR</value>
+      <footprint>CP_Radial_D10</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5dad70da-e109-50fe-8b43-4f4a7349b16d</tstamps>
+    </comp>
+    <comp ref="C3">
+      <value>100nF TSA EMI</value>
+      <footprint>C_Disc</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>750ebc68-a8e4-5cc3-b970-764b6c0d90ba</tstamps>
+    </comp>
+    <comp ref="C4">
+      <value>100nF J6 EMI</value>
+      <footprint>C_Disc</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e6091c89-9ac6-561a-b1f6-ff54e67f095c</tstamps>
+    </comp>
+    <comp ref="C5">
+      <value>22uF J3 LDO In</value>
+      <footprint>CP_22uF</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>058f5f3d-1101-5a07-997d-44cacb2eab65</tstamps>
+    </comp>
+    <comp ref="C6">
+      <value>22uF J3 LDO Out</value>
+      <footprint>CP_22uF</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d1c1a9e5-df9d-5486-9b5a-d1e8da83638b</tstamps>
+    </comp>
+    <comp ref="C7">
+      <value>100nF 5ms Soft-Start</value>
+      <footprint>C_Disc</footprint>
+      <libsource lib="Device" part="C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92b278fc-7945-5b2c-a5a5-cd55f506a126</tstamps>
+    </comp>
+    <comp ref="D1">
+      <value>1N4007 Flyback</value>
+      <footprint>DO-41</footprint>
+      <libsource lib="Device" part="D" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>69a9caa6-a359-5209-a50f-84d36565d193</tstamps>
+    </comp>
+    <comp ref="D2">
+      <value>SMBJ12A TVS</value>
+      <footprint>SMB</footprint>
+      <libsource lib="Device" part="D" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>296c0e21-0fa5-5704-9a98-088710aed45e</tstamps>
+    </comp>
+    <comp ref="D3">
+      <value>SMBJ15A K-DOCK TVS</value>
+      <footprint>SMB</footprint>
+      <libsource lib="Device" part="D" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c9c067eb-5fb7-5366-a9ae-340ab5ef652f</tstamps>
+    </comp>
+    <comp ref="D4">
+      <value>Red Fault LED</value>
+      <footprint>LED_3mm_Red</footprint>
+      <libsource lib="Device" part="D" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e3fa45f4-ffce-5bbb-ac93-f54bf28d0c6c</tstamps>
+    </comp>
+    <comp ref="D5">
+      <value>Green Ready LED</value>
+      <footprint>LED_3mm_Green</footprint>
+      <libsource lib="Device" part="D" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9aa0bbec-0013-52c5-a410-9560b267d2f8</tstamps>
+    </comp>
+    <comp ref="F1">
+      <value>5A Inline Fuse</value>
+      <footprint>FuseHolder_5A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6e3d7e2f-3149-5965-91c0-8bad8b266f20</tstamps>
+    </comp>
+    <comp ref="F2">
+      <value>1.1A PTC (J2)</value>
+      <footprint>PTC_1.1A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>47a51833-973c-5cab-ab6f-c82a3c4eaba5</tstamps>
+    </comp>
+    <comp ref="F3">
+      <value>1.1A PTC (J3)</value>
+      <footprint>PTC_1.1A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5fc9d88a-6fbd-5987-9d1b-caefa461e932</tstamps>
+    </comp>
+    <comp ref="F4">
+      <value>1.1A PTC (J4A)</value>
+      <footprint>PTC_1.1A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>5f8439aa-1967-58e8-b742-e0c9b5ae75a2</tstamps>
+    </comp>
+    <comp ref="F5">
+      <value>1.1A PTC (J4B)</value>
+      <footprint>PTC_1.1A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>83906935-c519-5dcd-8787-0a5c6574fde0</tstamps>
+    </comp>
+    <comp ref="F6">
+      <value>1.1A PTC (VM4 J1/Aux)</value>
+      <footprint>PTC_1.1A</footprint>
+      <libsource lib="Device" part="Fuse" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>158eafee-98bc-5efc-b845-e11e82c71dcb</tstamps>
+    </comp>
+    <comp ref="FB1">
+      <value>Ferrite TSA</value>
+      <footprint>ClipOn_Ferrite</footprint>
+      <libsource lib="Device" part="FerriteBead" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4387423f-b546-5880-b82c-e46d0141e80a</tstamps>
+    </comp>
+    <comp ref="FB2">
+      <value>Ferrite J6</value>
+      <footprint>ClipOn_Ferrite</footprint>
+      <libsource lib="Device" part="FerriteBead" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>85b37f2d-e7e6-5407-97cd-e9ab491464b9</tstamps>
+    </comp>
+    <comp ref="J1">
+      <value>7-Wire J1 Hollow Turret (21.6% Fill)</value>
+      <footprint>6061_Al_15x11mm_SpiralLoop</footprint>
+      <libsource lib="TendoBrick" part="CONN_7P_J1_TURRET" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bd0e881e-a640-5a74-98ec-e43ecf702dcc</tstamps>
+    </comp>
+    <comp ref="J2">
+      <value>K-DOCK 4-Pin Pogo (29.4% J6 Fill)</value>
+      <footprint>Pogo_4P_2.54mm_FMLB</footprint>
+      <libsource lib="TendoBrick" part="CONN_4P_KDOCK_POGO" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c40afc0b-5877-5762-8a12-c4ed83a8dafc</tstamps>
+    </comp>
+    <comp ref="J3">
+      <value>13-Cond J2 Flex Loom (4.8mm OD)</value>
+      <footprint>SiliconeLoom_13C_4.8mm</footprint>
+      <libsource lib="TendoBrick" part="CONN_13P_J2_LOOM" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6117d34b-371c-5a8e-b29f-a6fd2a49a7fc</tstamps>
+    </comp>
+    <comp ref="K1">
+      <value>12V 10A Safety Relay (NO)</value>
+      <footprint>Relay_SPDT_SRD-12VDC-SL-C</footprint>
+      <libsource lib="TendoBrick" part="SRD_12VDC_SL_C" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>38f4126a-8c41-57cb-9f9f-6a6313df747f</tstamps>
+    </comp>
+    <comp ref="M1">
+      <value>J2 W23 23RPM</value>
+      <footprint>JGY-370-W23</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4622aaa0-a37e-56f1-918c-65593191eca5</tstamps>
+    </comp>
+    <comp ref="M2">
+      <value>J3 W23 23RPM</value>
+      <footprint>JGY-370-W23</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d0ac0ea1-8fd0-59a0-af08-053c2f7fecf2</tstamps>
+    </comp>
+    <comp ref="M3">
+      <value>J4A W40 40RPM</value>
+      <footprint>JGY-370-W40</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d673ec06-9121-5452-b6f4-506d3003247a</tstamps>
+    </comp>
+    <comp ref="M4">
+      <value>J4B W40 40RPM</value>
+      <footprint>JGY-370-W40</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7c93e66e-7846-598c-93f1-a0722f79672f</tstamps>
+    </comp>
+    <comp ref="M5">
+      <value>P2 TSA N20 600RPM</value>
+      <footprint>N20-600RPM</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>823e0c67-f3bb-5240-b1eb-c116419f3623</tstamps>
+    </comp>
+    <comp ref="M6">
+      <value>L3 J6 N20 60RPM</value>
+      <footprint>N20-60RPM</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ba2a2c76-9c6d-519c-8adb-3f9583f03927</tstamps>
+    </comp>
+    <comp ref="M7">
+      <value>J1 MTR-QC6224 (Pedestal)</value>
+      <footprint>MTR-QC6224</footprint>
+      <libsource lib="TendoBrick" part="DC_GEARMOTOR" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4210967e-ab54-564f-9040-06ea7e7c7570</tstamps>
+    </comp>
+    <comp ref="PS1">
+      <value>12V 5A SMPS (Trim 11.8V)</value>
+      <footprint>SMPS-12V-5A-60W</footprint>
+      <libsource lib="TendoBrick" part="SMPS_12V_5A" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>623ae08c-bd70-5555-9006-466280d81e0a</tstamps>
+    </comp>
+    <comp ref="Q1">
+      <value>IRLZ44N Watchdog MOSFET</value>
+      <footprint>TO-220-3</footprint>
+      <libsource lib="Device" part="Q_NMOS" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>7ae0432f-9d22-58db-919e-18f1ad664213</tstamps>
+    </comp>
+    <comp ref="Q2">
+      <value>IRF9540N Cold-Switch</value>
+      <footprint>TO-220-3</footprint>
+      <libsource lib="Device" part="Q_PMOS" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf20d85b-d7ae-548a-9d76-97124237fd9e</tstamps>
+    </comp>
+    <comp ref="Q3">
+      <value>2N7000 T3 Touch GND</value>
+      <footprint>TO-92</footprint>
+      <libsource lib="Device" part="Q_NMOS" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>cecb2ce7-8776-54ab-bdb5-4c48e99b3c68</tstamps>
+    </comp>
+    <comp ref="Q4">
+      <value>2N2222 Gate Driver</value>
+      <footprint>TO-92</footprint>
+      <libsource lib="Device" part="Q_NPN" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>53d905e5-685e-5727-bd69-95e026a43c2f</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>10k WDT Boot PD</value>
+      <footprint>R_Axial_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>36e18e38-1990-57d3-b392-e633e30fec3c</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>100k 1% (ESTOP Div Hi)</value>
+      <footprint>R_MetalFilm_1pct</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e22ebc7b-c5b5-5d68-be78-b90f7ea21890</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>22k 1% (2.13V @ 11.8V)</value>
+      <footprint>R_MetalFilm_1pct</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f82c7971-7e47-5d99-b08b-959760d9ba29</tstamps>
+    </comp>
+    <comp ref="R4">
+      <value>10k /OE Boot PU</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>89f4209f-d65d-5032-bc9a-0256db89cd0c</tstamps>
+    </comp>
+    <comp ref="R5">
+      <value>10k TB_STBY PD</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>363d212d-a518-5686-9127-15bca764d8b9</tstamps>
+    </comp>
+    <comp ref="R6">
+      <value>10k 12V_SW PD</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3099920c-a436-5aef-9aea-55d7af2efc8d</tstamps>
+    </comp>
+    <comp ref="R7">
+      <value>10k MODE_SEL PD</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>c93012a5-a149-5c58-920e-fab492311725</tstamps>
+    </comp>
+    <comp ref="R8">
+      <value>10k T3_TOUCH PD</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3bad7b45-e38e-56e6-b946-c8b3a2346815</tstamps>
+    </comp>
+    <comp ref="R9">
+      <value>2.2k I2C1 SDA PU</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a33e6d8f-f1df-53d7-96b6-17c03eaece1a</tstamps>
+    </comp>
+    <comp ref="R10">
+      <value>2.2k I2C1 SCL PU</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3b269ef3-5f87-5906-bf3e-ce3b7a37e535</tstamps>
+    </comp>
+    <comp ref="R11">
+      <value>100R SDA Damp</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>fb439aec-9ec6-5bab-9cee-65843b3c2c25</tstamps>
+    </comp>
+    <comp ref="R12">
+      <value>100R SCL Damp</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e40e5a16-b7b9-5dfb-ac35-8eced8d6fa4b</tstamps>
+    </comp>
+    <comp ref="R13">
+      <value>10k Hall PU (3.3V!)</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2815588f-65d2-5fbd-ab0f-f7f46804760c</tstamps>
+    </comp>
+    <comp ref="R14">
+      <value>22k 1% R_ref (24-Bin &lt;=2.40V)</value>
+      <footprint>R_MetalFilm_1pct</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>b015ff56-2543-513a-89b8-8742d1f7320c</tstamps>
+    </comp>
+    <comp ref="R15">
+      <value>100k 1% Mode-Sense PU</value>
+      <footprint>R_MetalFilm_1pct</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2602e42-c8ba-5484-b282-25e74543a7c4</tstamps>
+    </comp>
+    <comp ref="R16">
+      <value>10k Gate PU</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8ca7f721-f872-5620-9df3-1356337cabec</tstamps>
+    </comp>
+    <comp ref="R17">
+      <value>4.7k Base R</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>066516be-d222-599b-96ce-600f4fe9b295</tstamps>
+    </comp>
+    <comp ref="R18">
+      <value>330R LED_R</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>828da3f2-ef74-59d3-9a71-da89a8249348</tstamps>
+    </comp>
+    <comp ref="R19">
+      <value>330R LED_G</value>
+      <footprint>R_0.25W</footprint>
+      <libsource lib="Device" part="R" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>56274461-bc3a-5718-b693-7f2d7fc9d830</tstamps>
+    </comp>
+    <comp ref="SW1">
+      <value>XB2-ES542 E-Stop NC (Cat-0)</value>
+      <footprint>PanelMount_22mm_NC</footprint>
+      <libsource lib="TendoBrick" part="SW_Push_NC_NO" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>bf913b0a-17e6-5318-8d8b-b853c1b2d9d2</tstamps>
+    </comp>
+    <comp ref="SW2">
+      <value>Green Reset PB (Latch)</value>
+      <footprint>PanelMount_NO</footprint>
+      <libsource lib="TendoBrick" part="SW_Push_NC_NO" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ed9f5fe4-16d7-5c24-b15b-9b8b38052ef1</tstamps>
+    </comp>
+    <comp ref="U1">
+      <value>ESP32-WROOM-32 38-Pin DevKit</value>
+      <footprint>ESP32-38PIN</footprint>
+      <libsource lib="TendoBrick" part="ESP32_WROOM_32_38PIN" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>ec07e2b4-be3e-5f52-9fbd-d3ce92934a0c</tstamps>
+    </comp>
+    <comp ref="U2">
+      <value>SN74HC595N #1 (TB1 &amp; TB2 Dir)</value>
+      <footprint>DIP-16</footprint>
+      <libsource lib="TendoBrick" part="SN74HC595N" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>01a083ba-2a2a-5990-908c-a2193895967e</tstamps>
+    </comp>
+    <comp ref="U3">
+      <value>SN74HC595N #2 (TB3 &amp; TB4 Dir)</value>
+      <footprint>DIP-16</footprint>
+      <libsource lib="TendoBrick" part="SN74HC595N" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>84719506-4943-545e-9083-0b624300bd99</tstamps>
+    </comp>
+    <comp ref="U4">
+      <value>SN74HC595N #3 (System Enables)</value>
+      <footprint>DIP-16</footprint>
+      <libsource lib="TendoBrick" part="SN74HC595N" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a4135ecf-724d-5136-8616-96eee6df5aba</tstamps>
+    </comp>
+    <comp ref="U5">
+      <value>INA219 #1 (0x40 VM1)</value>
+      <footprint>CJMCU-219</footprint>
+      <libsource lib="TendoBrick" part="CJMCU_219_INA219" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a36f2bc5-a16c-539d-8609-cb5e52b0d206</tstamps>
+    </comp>
+    <comp ref="U6">
+      <value>INA219 #2 (0x41 VM2)</value>
+      <footprint>CJMCU-219</footprint>
+      <libsource lib="TendoBrick" part="CJMCU_219_INA219" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>a39d357d-ca6d-581e-b436-857b64fec68e</tstamps>
+    </comp>
+    <comp ref="U7">
+      <value>INA219 #3 (0x44 VM3)</value>
+      <footprint>CJMCU-219</footprint>
+      <libsource lib="TendoBrick" part="CJMCU_219_INA219" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4fcb3bcb-babb-54ab-8a9b-562580b4bd70</tstamps>
+    </comp>
+    <comp ref="U8">
+      <value>TB6612 #1 (J2 + J3)</value>
+      <footprint>TB6612FNG-MOD</footprint>
+      <libsource lib="TendoBrick" part="TB6612FNG_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f2418e59-a556-5ecc-86ca-07f56f2cb845</tstamps>
+    </comp>
+    <comp ref="U9">
+      <value>TB6612 #2 (J4A + J4B)</value>
+      <footprint>TB6612FNG-MOD</footprint>
+      <libsource lib="TendoBrick" part="TB6612FNG_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>f1cb26cd-6e98-5c4d-a652-3459a790ba8f</tstamps>
+    </comp>
+    <comp ref="U10">
+      <value>TB6612 #3 (TSA + J6)</value>
+      <footprint>TB6612FNG-MOD</footprint>
+      <libsource lib="TendoBrick" part="TB6612FNG_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4d48597b-f24a-5807-abb8-f7eb1de273da</tstamps>
+    </comp>
+    <comp ref="U11">
+      <value>TB6612 #4 (J1 + AUX, No Shunt)</value>
+      <footprint>TB6612FNG-MOD</footprint>
+      <libsource lib="TendoBrick" part="TB6612FNG_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2b3c46af-b86b-5670-b4c9-a662a294e79f</tstamps>
+    </comp>
+    <comp ref="U12">
+      <value>J1 AS5600 (I2C0 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>afb3c887-61b4-51b7-ae54-7f378ea40b05</tstamps>
+    </comp>
+    <comp ref="U13">
+      <value>PCA9548A (0x70, J3 Mux)</value>
+      <footprint>CJMCU-9548</footprint>
+      <libsource lib="TendoBrick" part="PCA9548A_0x70" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>4064c261-3ba1-5d5d-aa86-f22447f4f89d</tstamps>
+    </comp>
+    <comp ref="U14">
+      <value>74HC4053 (3.3V, R_ON&lt;=300R)</value>
+      <footprint>DIP-16</footprint>
+      <libsource lib="TendoBrick" part="74HC4053_MUX" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bffe726-c5c1-57d6-b47a-49259ae35019</tstamps>
+    </comp>
+    <comp ref="U15">
+      <value>J2 AS5600 (ch0 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>2f27d7d9-3dad-5fa0-9fcf-1671fa8312cf</tstamps>
+    </comp>
+    <comp ref="U16">
+      <value>J3 AS5600 (ch1 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>1bf402a0-3a20-5914-9d00-c432aa774413</tstamps>
+    </comp>
+    <comp ref="U17">
+      <value>J4A AS5600 (ch2 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>d449f689-bcb2-5ed1-a164-56cfb4bb8407</tstamps>
+    </comp>
+    <comp ref="U18">
+      <value>J4B AS5600 (ch3 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>9eec67c9-bb8e-5120-895a-3f2ab79527c4</tstamps>
+    </comp>
+    <comp ref="U19">
+      <value>J6 AS5600 (ch4 0x36)</value>
+      <footprint>AS5600-MOD</footprint>
+      <libsource lib="TendoBrick" part="AS5600_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>e0d36371-e373-5a2b-8adf-da77414aca50</tstamps>
+    </comp>
+    <comp ref="U20">
+      <value>A3144E TSA Hall</value>
+      <footprint>TO-92</footprint>
+      <libsource lib="TendoBrick" part="A3144E_HALL" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>6fb43676-7a7e-54be-9e9b-6fa5ea452519</tstamps>
+    </comp>
+    <comp ref="U21">
+      <value>LM2596 3A Buck (Always-On 5V)</value>
+      <footprint>LM2596-MOD</footprint>
+      <libsource lib="TendoBrick" part="LM2596_MOD" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>8b52f8e0-9116-52d8-b74e-f61dfcb9d6ee</tstamps>
+    </comp>
+    <comp ref="U22">
+      <value>AMS1117-3.3 (Carousel 3.3V)</value>
+      <footprint>SOT-223_ESP32_Onboard</footprint>
+      <libsource lib="TendoBrick" part="AMS1117_3V3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>04315845-c253-5fce-95f2-46dc4de33fe6</tstamps>
+    </comp>
+    <comp ref="U23">
+      <value>AMS1117-3.3 (Distal J3 LDO)</value>
+      <footprint>SOT-223</footprint>
+      <libsource lib="TendoBrick" part="AMS1117_3V3" description=""/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="universal_arm/electronics/tendobrick_v131.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>910bcbbd-a2b9-548e-ba06-fc28793375fc</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="Device" part="C">
+      <fields>
+        <field name="Reference">C</field>
+        <field name="Value">C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="D">
+      <fields>
+        <field name="Reference">D</field>
+        <field name="Value">D</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="FerriteBead">
+      <fields>
+        <field name="Reference">FB</field>
+        <field name="Value">FerriteBead</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Fuse">
+      <fields>
+        <field name="Reference">F</field>
+        <field name="Value">Fuse</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_NMOS">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NMOS</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="D" type="passive"/>
+        <pin num="3" name="S" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_NPN">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_NPN</field>
+      </fields>
+      <pins>
+        <pin num="1" name="B" type="input"/>
+        <pin num="2" name="C" type="passive"/>
+        <pin num="3" name="E" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="Q_PMOS">
+      <fields>
+        <field name="Reference">Q</field>
+        <field name="Value">Q_PMOS</field>
+      </fields>
+      <pins>
+        <pin num="1" name="G" type="input"/>
+        <pin num="2" name="S" type="passive"/>
+        <pin num="3" name="D" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="Device" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+      </fields>
+      <pins>
+        <pin num="1" name="" type="passive"/>
+        <pin num="2" name="" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="74HC4053_MUX">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">74HC4053_MUX</field>
+      </fields>
+      <pins>
+        <pin num="1" name="Y2_1_I2C_SCL" type="passive"/>
+        <pin num="2" name="Y2_0_MODE_ADC" type="passive"/>
+        <pin num="6" name="~{E}_GND" type="input"/>
+        <pin num="7" name="VEE_GND" type="power_in"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="S3_GND" type="input"/>
+        <pin num="10" name="S2_SEL" type="input"/>
+        <pin num="11" name="S1_SEL" type="input"/>
+        <pin num="12" name="Y1_0_RID_ADC" type="passive"/>
+        <pin num="13" name="Y1_1_I2C_SDA" type="passive"/>
+        <pin num="14" name="Z1_KDOCK_P3" type="passive"/>
+        <pin num="15" name="Z2_KDOCK_P4" type="passive"/>
+        <pin num="16" name="VCC_3V3" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="A3144E_HALL">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">A3144E_HALL</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC_5V" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="OUT_OC" type="open_collector"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="AMS1117_3V3">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AMS1117_3V3</field>
+      </fields>
+      <pins>
+        <pin num="1" name="GND" type="power_in"/>
+        <pin num="2" name="VOUT_3V3" type="power_out"/>
+        <pin num="3" name="VIN_5V" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="AS5600_MOD">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">AS5600_MOD</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC_3V3" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SDA" type="bidirectional"/>
+        <pin num="4" name="SCL" type="input"/>
+        <pin num="5" name="DIR" type="input"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="CJMCU_219_INA219">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">CJMCU_219_INA219</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VCC_3V3" type="power_in"/>
+        <pin num="2" name="GND" type="power_in"/>
+        <pin num="3" name="SCL" type="input"/>
+        <pin num="4" name="SDA" type="bidirectional"/>
+        <pin num="5" name="VIN+" type="passive"/>
+        <pin num="6" name="VIN-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="CONN_13P_J2_LOOM">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">CONN_13P_J2_LOOM</field>
+      </fields>
+      <pins>
+        <pin num="1" name="I2C1_SDA_26AWG" type="passive"/>
+        <pin num="2" name="I2C1_SCL_26AWG" type="passive"/>
+        <pin num="3" name="5V_LOGIC_26AWG" type="passive"/>
+        <pin num="4" name="GND_20AWG" type="passive"/>
+        <pin num="5" name="TSA_M+_22AWG" type="passive"/>
+        <pin num="6" name="TSA_M-_22AWG" type="passive"/>
+        <pin num="7" name="J6_M+_22AWG" type="passive"/>
+        <pin num="8" name="J6_M-_22AWG" type="passive"/>
+        <pin num="9" name="KDOCK_12V_SW_20AWG" type="passive"/>
+        <pin num="10" name="TSA_HALL_26AWG" type="passive"/>
+        <pin num="11" name="KDOCK_RID_ADC_26AWG" type="passive"/>
+        <pin num="12" name="KDOCK_MODE_ADC_26AWG" type="passive"/>
+        <pin num="13" name="KDOCK_I2C_MODE_SEL_26AWG" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="CONN_4P_KDOCK_POGO">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">CONN_4P_KDOCK_POGO</field>
+      </fields>
+      <pins>
+        <pin num="1" name="P1_12V_SW" type="passive"/>
+        <pin num="2" name="P2_GND_FMLB" type="passive"/>
+        <pin num="3" name="P3_RID_T3_SDA" type="passive"/>
+        <pin num="4" name="P4_MODE_SCL" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="CONN_7P_J1_TURRET">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">CONN_7P_J1_TURRET</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VM_MOTOR_16AWG" type="passive"/>
+        <pin num="2" name="5V_LOGIC_20AWG" type="passive"/>
+        <pin num="3" name="GND_16AWG" type="passive"/>
+        <pin num="4" name="ESTOP_SENSE_24AWG" type="passive"/>
+        <pin num="5" name="WATCHDOG_24AWG" type="passive"/>
+        <pin num="6" name="J1_M+_20AWG" type="passive"/>
+        <pin num="7" name="J1_M-_20AWG" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="DC_GEARMOTOR">
+      <fields>
+        <field name="Reference">M</field>
+        <field name="Value">DC_GEARMOTOR</field>
+      </fields>
+      <pins>
+        <pin num="1" name="M+" type="passive"/>
+        <pin num="2" name="M-" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="ESP32_WROOM_32_38PIN">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">ESP32_WROOM_32_38PIN</field>
+      </fields>
+      <pins>
+        <pin num="1" name="3V3" type="power_out"/>
+        <pin num="2" name="EN" type="input"/>
+        <pin num="3" name="GPIO36_VP_ADC1" type="input"/>
+        <pin num="4" name="GPIO39_VN_ADC1" type="input"/>
+        <pin num="5" name="GPIO34_ADC1" type="input"/>
+        <pin num="6" name="GPIO35_ADC1" type="input"/>
+        <pin num="7" name="GPIO32" type="bidirectional"/>
+        <pin num="8" name="GPIO33" type="bidirectional"/>
+        <pin num="9" name="GPIO25" type="bidirectional"/>
+        <pin num="10" name="GPIO26" type="bidirectional"/>
+        <pin num="11" name="GPIO27" type="bidirectional"/>
+        <pin num="12" name="GPIO14" type="bidirectional"/>
+        <pin num="13" name="GPIO12_NC" type="no_connect"/>
+        <pin num="14" name="GND_14" type="power_in"/>
+        <pin num="15" name="GPIO13" type="bidirectional"/>
+        <pin num="16" name="GPIO9_NC" type="no_connect"/>
+        <pin num="17" name="GPIO10_NC" type="no_connect"/>
+        <pin num="18" name="GPIO11_NC" type="no_connect"/>
+        <pin num="19" name="VIN_5V" type="power_in"/>
+        <pin num="20" name="GPIO6_NC" type="no_connect"/>
+        <pin num="21" name="GPIO7_NC" type="no_connect"/>
+        <pin num="22" name="GPIO8_NC" type="no_connect"/>
+        <pin num="23" name="GPIO15_SPARE" type="bidirectional"/>
+        <pin num="24" name="GPIO2_WDT" type="bidirectional"/>
+        <pin num="25" name="GPIO0_NC" type="no_connect"/>
+        <pin num="26" name="GPIO4_I2C1_SDA" type="bidirectional"/>
+        <pin num="27" name="GPIO16" type="bidirectional"/>
+        <pin num="28" name="GPIO17" type="bidirectional"/>
+        <pin num="29" name="GPIO5_I2C1_SCL" type="bidirectional"/>
+        <pin num="30" name="GPIO18" type="bidirectional"/>
+        <pin num="31" name="GPIO19" type="bidirectional"/>
+        <pin num="32" name="GND_32" type="power_in"/>
+        <pin num="33" name="GPIO21_I2C0_SDA" type="bidirectional"/>
+        <pin num="34" name="GPIO3_RX0_NC" type="no_connect"/>
+        <pin num="35" name="GPIO1_TX0_NC" type="no_connect"/>
+        <pin num="36" name="GPIO22_I2C0_SCL" type="bidirectional"/>
+        <pin num="37" name="GPIO23" type="bidirectional"/>
+        <pin num="38" name="GND_38" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="LM2596_MOD">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">LM2596_MOD</field>
+      </fields>
+      <pins>
+        <pin num="1" name="IN+" type="power_in"/>
+        <pin num="2" name="IN-" type="power_in"/>
+        <pin num="3" name="OUT+5V" type="power_out"/>
+        <pin num="4" name="OUT-" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="PCA9548A_0x70">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">PCA9548A_0x70</field>
+      </fields>
+      <pins>
+        <pin num="1" name="A0_GND" type="input"/>
+        <pin num="2" name="A1_GND" type="input"/>
+        <pin num="3" name="~{RST}_3V3" type="input"/>
+        <pin num="4" name="SD0_J2" type="bidirectional"/>
+        <pin num="5" name="SC0_J2" type="bidirectional"/>
+        <pin num="6" name="SD1_J3" type="bidirectional"/>
+        <pin num="7" name="SC1_J3" type="bidirectional"/>
+        <pin num="8" name="SD2_J4A" type="bidirectional"/>
+        <pin num="9" name="SC2_J4A" type="bidirectional"/>
+        <pin num="10" name="SD3_J4B" type="bidirectional"/>
+        <pin num="11" name="SC3_J4B" type="bidirectional"/>
+        <pin num="12" name="GND" type="power_in"/>
+        <pin num="13" name="SD4_J6" type="bidirectional"/>
+        <pin num="14" name="SC4_J6" type="bidirectional"/>
+        <pin num="15" name="SD5_KDOCK" type="bidirectional"/>
+        <pin num="16" name="SC5_KDOCK" type="bidirectional"/>
+        <pin num="17" name="SD6_FREE" type="bidirectional"/>
+        <pin num="18" name="SC6_FREE" type="bidirectional"/>
+        <pin num="19" name="SD7_SPARE" type="bidirectional"/>
+        <pin num="20" name="SC7_SPARE" type="bidirectional"/>
+        <pin num="21" name="A2_GND" type="input"/>
+        <pin num="22" name="SCL_IN" type="input"/>
+        <pin num="23" name="SDA_IN" type="bidirectional"/>
+        <pin num="24" name="VCC_3V3" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="SMPS_12V_5A">
+      <fields>
+        <field name="Reference">PS</field>
+        <field name="Value">SMPS_12V_5A</field>
+      </fields>
+      <pins>
+        <pin num="1" name="AC_L" type="power_in"/>
+        <pin num="2" name="AC_N" type="power_in"/>
+        <pin num="3" name="PE" type="power_in"/>
+        <pin num="4" name="+11.8V_RAW" type="power_out"/>
+        <pin num="5" name="GND" type="power_out"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="SN74HC595N">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">SN74HC595N</field>
+      </fields>
+      <pins>
+        <pin num="1" name="QB_Q1" type="tri_state"/>
+        <pin num="2" name="QC_Q2" type="tri_state"/>
+        <pin num="3" name="QD_Q3" type="tri_state"/>
+        <pin num="4" name="QE_Q4" type="tri_state"/>
+        <pin num="5" name="QF_Q5" type="tri_state"/>
+        <pin num="6" name="QG_Q6" type="tri_state"/>
+        <pin num="7" name="QH_Q7" type="tri_state"/>
+        <pin num="8" name="GND" type="power_in"/>
+        <pin num="9" name="QH'" type="output"/>
+        <pin num="10" name="~{SRCLR}" type="input"/>
+        <pin num="11" name="SRCLK" type="input"/>
+        <pin num="12" name="RCLK" type="input"/>
+        <pin num="13" name="~{OE}" type="input"/>
+        <pin num="14" name="SER" type="input"/>
+        <pin num="15" name="QA_Q0" type="tri_state"/>
+        <pin num="16" name="VCC_3V3" type="power_in"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="SRD_12VDC_SL_C">
+      <fields>
+        <field name="Reference">K</field>
+        <field name="Value">SRD_12VDC_SL_C</field>
+      </fields>
+      <pins>
+        <pin num="1" name="COIL+" type="passive"/>
+        <pin num="2" name="COIL-" type="passive"/>
+        <pin num="3" name="COM" type="passive"/>
+        <pin num="4" name="NO" type="passive"/>
+        <pin num="5" name="NC" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="SW_Push_NC_NO">
+      <fields>
+        <field name="Reference">SW</field>
+        <field name="Value">SW_Push_NC_NO</field>
+      </fields>
+      <pins>
+        <pin num="1" name="COM" type="passive"/>
+        <pin num="2" name="OUT" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="TendoBrick" part="TB6612FNG_MOD">
+      <fields>
+        <field name="Reference">U</field>
+        <field name="Value">TB6612FNG_MOD</field>
+      </fields>
+      <pins>
+        <pin num="1" name="VM" type="power_in"/>
+        <pin num="2" name="VCC_3V3" type="power_in"/>
+        <pin num="3" name="GND" type="power_in"/>
+        <pin num="4" name="PWMA" type="input"/>
+        <pin num="5" name="AIN1" type="input"/>
+        <pin num="6" name="AIN2" type="input"/>
+        <pin num="7" name="STBY" type="input"/>
+        <pin num="8" name="BIN1" type="input"/>
+        <pin num="9" name="BIN2" type="input"/>
+        <pin num="10" name="PWMB" type="input"/>
+        <pin num="11" name="AO1" type="output"/>
+        <pin num="12" name="AO2" type="output"/>
+        <pin num="13" name="BO1" type="output"/>
+        <pin num="14" name="BO2" type="output"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries/>
+  <nets>
+    <net code="1" name="/+3V3_CAROUSEL">
+      <node ref="R14" pin="1" pintype="passive"/>
+      <node ref="R15" pin="1" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
+      <node ref="U1" pin="1" pinfunction="3V3" pintype="power_out"/>
+      <node ref="U10" pin="2" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U11" pin="2" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U12" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U2" pin="10" pinfunction="~{SRCLR}" pintype="input"/>
+      <node ref="U2" pin="16" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U22" pin="2" pinfunction="VOUT_3V3" pintype="power_out"/>
+      <node ref="U3" pin="10" pinfunction="~{SRCLR}" pintype="input"/>
+      <node ref="U3" pin="16" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U4" pin="10" pinfunction="~{SRCLR}" pintype="input"/>
+      <node ref="U4" pin="16" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U5" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U6" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U7" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U8" pin="2" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U9" pin="2" pinfunction="VCC_3V3" pintype="power_in"/>
+    </net>
+    <net code="2" name="/+3V3_DISTAL">
+      <node ref="C6" pin="1" pintype="passive"/>
+      <node ref="R10" pin="1" pintype="passive"/>
+      <node ref="R13" pin="1" pintype="passive"/>
+      <node ref="R9" pin="1" pintype="passive"/>
+      <node ref="U13" pin="24" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U13" pin="3" pinfunction="~{RST}_3V3" pintype="input"/>
+      <node ref="U14" pin="16" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U15" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U16" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U17" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U18" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U19" pin="1" pinfunction="VCC_3V3" pintype="power_in"/>
+      <node ref="U23" pin="2" pinfunction="VOUT_3V3" pintype="power_out"/>
+    </net>
+    <net code="3" name="/+5V_LOGIC">
+      <node ref="C5" pin="1" pintype="passive"/>
+      <node ref="J1" pin="2" pinfunction="5V_LOGIC_20AWG" pintype="passive"/>
+      <node ref="J3" pin="3" pinfunction="5V_LOGIC_26AWG" pintype="passive"/>
+      <node ref="U1" pin="19" pinfunction="VIN_5V" pintype="power_in"/>
+      <node ref="U20" pin="1" pinfunction="VCC_5V" pintype="power_in"/>
+      <node ref="U21" pin="3" pinfunction="OUT+5V" pintype="power_out"/>
+      <node ref="U22" pin="3" pinfunction="VIN_5V" pintype="power_in"/>
+      <node ref="U23" pin="3" pinfunction="VIN_5V" pintype="power_in"/>
+    </net>
+    <net code="4" name="/+11.8V_FUSED">
+      <node ref="F1" pin="2" pintype="passive"/>
+      <node ref="K1" pin="3" pinfunction="COM" pintype="passive"/>
+      <node ref="SW1" pin="1" pinfunction="COM" pintype="passive"/>
+      <node ref="U21" pin="1" pinfunction="IN+" pintype="power_in"/>
+    </net>
+    <net code="5" name="/+11.8V_RAW">
+      <node ref="F1" pin="1" pintype="passive"/>
+      <node ref="PS1" pin="4" pinfunction="+11.8V_RAW" pintype="power_out"/>
+    </net>
+    <net code="6" name="/AC_L">
+      <node ref="PS1" pin="1" pinfunction="AC_L" pintype="power_in"/>
+    </net>
+    <net code="7" name="/AC_N">
+      <node ref="PS1" pin="2" pinfunction="AC_N" pintype="power_in"/>
+    </net>
+    <net code="8" name="/AUX_BIN1">
+      <node ref="U11" pin="8" pinfunction="BIN1" pintype="input"/>
+      <node ref="U3" pin="6" pinfunction="QG_Q6" pintype="tri_state"/>
+    </net>
+    <net code="9" name="/AUX_BIN2">
+      <node ref="U11" pin="9" pinfunction="BIN2" pintype="input"/>
+      <node ref="U3" pin="7" pinfunction="QH_Q7" pintype="tri_state"/>
+    </net>
+    <net code="10" name="/AUX_EN">
+      <node ref="U4" pin="6" pinfunction="QG_Q6" pintype="tri_state"/>
+    </net>
+    <net code="11" name="/AUX_M+">
+      <node ref="U11" pin="13" pinfunction="BO1" pintype="output"/>
+    </net>
+    <net code="12" name="/AUX_M-">
+      <node ref="U11" pin="14" pinfunction="BO2" pintype="output"/>
+    </net>
+    <net code="13" name="/CH0_J2_SCL">
+      <node ref="U13" pin="5" pinfunction="SC0_J2" pintype="bidirectional"/>
+      <node ref="U15" pin="4" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="14" name="/CH0_J2_SDA">
+      <node ref="U13" pin="4" pinfunction="SD0_J2" pintype="bidirectional"/>
+      <node ref="U15" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="15" name="/CH1_J3_SCL">
+      <node ref="U13" pin="7" pinfunction="SC1_J3" pintype="bidirectional"/>
+      <node ref="U16" pin="4" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="16" name="/CH1_J3_SDA">
+      <node ref="U13" pin="6" pinfunction="SD1_J3" pintype="bidirectional"/>
+      <node ref="U16" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="17" name="/CH2_J4A_SCL">
+      <node ref="U13" pin="9" pinfunction="SC2_J4A" pintype="bidirectional"/>
+      <node ref="U17" pin="4" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="18" name="/CH2_J4A_SDA">
+      <node ref="U13" pin="8" pinfunction="SD2_J4A" pintype="bidirectional"/>
+      <node ref="U17" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="19" name="/CH3_J4B_SCL">
+      <node ref="U13" pin="11" pinfunction="SC3_J4B" pintype="bidirectional"/>
+      <node ref="U18" pin="4" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="20" name="/CH3_J4B_SDA">
+      <node ref="U13" pin="10" pinfunction="SD3_J4B" pintype="bidirectional"/>
+      <node ref="U18" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="21" name="/CH4_J6_SCL">
+      <node ref="U13" pin="14" pinfunction="SC4_J6" pintype="bidirectional"/>
+      <node ref="U19" pin="4" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="22" name="/CH4_J6_SDA">
+      <node ref="U13" pin="13" pinfunction="SD4_J6" pintype="bidirectional"/>
+      <node ref="U19" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="23" name="/CH5_KDOCK_SCL">
+      <node ref="U13" pin="16" pinfunction="SC5_KDOCK" pintype="bidirectional"/>
+      <node ref="U14" pin="1" pinfunction="Y2_1_I2C_SCL" pintype="passive"/>
+    </net>
+    <net code="24" name="/CH5_KDOCK_SDA">
+      <node ref="U13" pin="15" pinfunction="SD5_KDOCK" pintype="bidirectional"/>
+      <node ref="U14" pin="13" pinfunction="Y1_1_I2C_SDA" pintype="passive"/>
+    </net>
+    <net code="25" name="/EARTH">
+      <node ref="PS1" pin="3" pinfunction="PE" pintype="power_in"/>
+    </net>
+    <net code="26" name="/ESP_EN">
+      <node ref="U1" pin="2" pinfunction="EN" pintype="input"/>
+    </net>
+    <net code="27" name="/ESTOP_CHAIN">
+      <node ref="SW1" pin="2" pinfunction="OUT" pintype="passive"/>
+      <node ref="SW2" pin="1" pinfunction="COM" pintype="passive"/>
+    </net>
+    <net code="28" name="/ESTOP_SENSE">
+      <node ref="J1" pin="4" pinfunction="ESTOP_SENSE_24AWG" pintype="passive"/>
+      <node ref="R2" pin="2" pintype="passive"/>
+      <node ref="R3" pin="1" pintype="passive"/>
+      <node ref="U1" pin="5" pinfunction="GPIO34_ADC1" pintype="input"/>
+    </net>
+    <net code="29" name="/GND">
+      <node ref="C1" pin="2" pintype="passive"/>
+      <node ref="C2" pin="2" pintype="passive"/>
+      <node ref="C5" pin="2" pintype="passive"/>
+      <node ref="C6" pin="2" pintype="passive"/>
+      <node ref="D2" pin="2" pintype="passive"/>
+      <node ref="D3" pin="2" pintype="passive"/>
+      <node ref="D4" pin="2" pintype="passive"/>
+      <node ref="D5" pin="2" pintype="passive"/>
+      <node ref="J1" pin="3" pinfunction="GND_16AWG" pintype="passive"/>
+      <node ref="J2" pin="2" pinfunction="P2_GND_FMLB" pintype="passive"/>
+      <node ref="J3" pin="4" pinfunction="GND_20AWG" pintype="passive"/>
+      <node ref="PS1" pin="5" pinfunction="GND" pintype="power_out"/>
+      <node ref="Q1" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q3" pin="3" pinfunction="S" pintype="passive"/>
+      <node ref="Q4" pin="3" pinfunction="E" pintype="passive"/>
+      <node ref="R1" pin="2" pintype="passive"/>
+      <node ref="R3" pin="2" pintype="passive"/>
+      <node ref="R5" pin="2" pintype="passive"/>
+      <node ref="R6" pin="2" pintype="passive"/>
+      <node ref="R7" pin="2" pintype="passive"/>
+      <node ref="R8" pin="2" pintype="passive"/>
+      <node ref="U1" pin="14" pinfunction="GND_14" pintype="power_in"/>
+      <node ref="U1" pin="32" pinfunction="GND_32" pintype="power_in"/>
+      <node ref="U1" pin="38" pinfunction="GND_38" pintype="power_in"/>
+      <node ref="U10" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U11" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U12" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U13" pin="1" pinfunction="A0_GND" pintype="input"/>
+      <node ref="U13" pin="12" pinfunction="GND" pintype="power_in"/>
+      <node ref="U13" pin="2" pinfunction="A1_GND" pintype="input"/>
+      <node ref="U13" pin="21" pinfunction="A2_GND" pintype="input"/>
+      <node ref="U14" pin="6" pinfunction="~{E}_GND" pintype="input"/>
+      <node ref="U14" pin="7" pinfunction="VEE_GND" pintype="power_in"/>
+      <node ref="U14" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U14" pin="9" pinfunction="S3_GND" pintype="input"/>
+      <node ref="U15" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U15" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U16" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U16" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U17" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U17" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U18" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U18" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U19" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U19" pin="5" pinfunction="DIR" pintype="input"/>
+      <node ref="U2" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U20" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U21" pin="2" pinfunction="IN-" pintype="power_in"/>
+      <node ref="U21" pin="4" pinfunction="OUT-" pintype="power_out"/>
+      <node ref="U22" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U23" pin="1" pinfunction="GND" pintype="power_in"/>
+      <node ref="U3" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U4" pin="8" pinfunction="GND" pintype="power_in"/>
+      <node ref="U5" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U6" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U7" pin="2" pinfunction="GND" pintype="power_in"/>
+      <node ref="U8" pin="3" pinfunction="GND" pintype="power_in"/>
+      <node ref="U9" pin="3" pinfunction="GND" pintype="power_in"/>
+    </net>
+    <net code="30" name="/GPIO15_SPARE">
+      <node ref="U1" pin="23" pinfunction="GPIO15_SPARE" pintype="bidirectional"/>
+    </net>
+    <net code="31" name="/I2C0_SCL">
+      <node ref="U1" pin="36" pinfunction="GPIO22_I2C0_SCL" pintype="bidirectional"/>
+      <node ref="U12" pin="4" pinfunction="SCL" pintype="input"/>
+      <node ref="U5" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="U6" pin="3" pinfunction="SCL" pintype="input"/>
+      <node ref="U7" pin="3" pinfunction="SCL" pintype="input"/>
+    </net>
+    <net code="32" name="/I2C0_SDA">
+      <node ref="U1" pin="33" pinfunction="GPIO21_I2C0_SDA" pintype="bidirectional"/>
+      <node ref="U12" pin="3" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U5" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U6" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+      <node ref="U7" pin="4" pinfunction="SDA" pintype="bidirectional"/>
+    </net>
+    <net code="33" name="/I2C1_SCL">
+      <node ref="J3" pin="2" pinfunction="I2C1_SCL_26AWG" pintype="passive"/>
+      <node ref="R12" pin="1" pintype="passive"/>
+      <node ref="U1" pin="29" pinfunction="GPIO5_I2C1_SCL" pintype="bidirectional"/>
+    </net>
+    <net code="34" name="/I2C1_SCL_D">
+      <node ref="R10" pin="2" pintype="passive"/>
+      <node ref="R12" pin="2" pintype="passive"/>
+      <node ref="U13" pin="22" pinfunction="SCL_IN" pintype="input"/>
+    </net>
+    <net code="35" name="/I2C1_SDA">
+      <node ref="J3" pin="1" pinfunction="I2C1_SDA_26AWG" pintype="passive"/>
+      <node ref="R11" pin="1" pintype="passive"/>
+      <node ref="U1" pin="26" pinfunction="GPIO4_I2C1_SDA" pintype="bidirectional"/>
+    </net>
+    <net code="36" name="/I2C1_SDA_D">
+      <node ref="R11" pin="2" pintype="passive"/>
+      <node ref="R9" pin="2" pintype="passive"/>
+      <node ref="U13" pin="23" pinfunction="SDA_IN" pintype="bidirectional"/>
+    </net>
+    <net code="37" name="/J1_AIN1">
+      <node ref="U11" pin="5" pinfunction="AIN1" pintype="input"/>
+      <node ref="U3" pin="4" pinfunction="QE_Q4" pintype="tri_state"/>
+    </net>
+    <net code="38" name="/J1_AIN2">
+      <node ref="U11" pin="6" pinfunction="AIN2" pintype="input"/>
+      <node ref="U3" pin="5" pinfunction="QF_Q5" pintype="tri_state"/>
+    </net>
+    <net code="39" name="/J1_M+">
+      <node ref="J1" pin="6" pinfunction="J1_M+_20AWG" pintype="passive"/>
+      <node ref="M7" pin="1" pinfunction="M+" pintype="passive"/>
+      <node ref="U11" pin="11" pinfunction="AO1" pintype="output"/>
+    </net>
+    <net code="40" name="/J1_M-">
+      <node ref="J1" pin="7" pinfunction="J1_M-_20AWG" pintype="passive"/>
+      <node ref="M7" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U11" pin="12" pinfunction="AO2" pintype="output"/>
+    </net>
+    <net code="41" name="/J2_AIN1">
+      <node ref="U2" pin="15" pinfunction="QA_Q0" pintype="tri_state"/>
+      <node ref="U8" pin="5" pinfunction="AIN1" pintype="input"/>
+    </net>
+    <net code="42" name="/J2_AIN2">
+      <node ref="U2" pin="1" pinfunction="QB_Q1" pintype="tri_state"/>
+      <node ref="U8" pin="6" pinfunction="AIN2" pintype="input"/>
+    </net>
+    <net code="43" name="/J2_AO1">
+      <node ref="F2" pin="1" pintype="passive"/>
+      <node ref="U8" pin="11" pinfunction="AO1" pintype="output"/>
+    </net>
+    <net code="44" name="/J2_M+">
+      <node ref="F2" pin="2" pintype="passive"/>
+      <node ref="M1" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="45" name="/J2_M-">
+      <node ref="M1" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U8" pin="12" pinfunction="AO2" pintype="output"/>
+    </net>
+    <net code="46" name="/J3_BIN1">
+      <node ref="U2" pin="2" pinfunction="QC_Q2" pintype="tri_state"/>
+      <node ref="U8" pin="8" pinfunction="BIN1" pintype="input"/>
+    </net>
+    <net code="47" name="/J3_BIN2">
+      <node ref="U2" pin="3" pinfunction="QD_Q3" pintype="tri_state"/>
+      <node ref="U8" pin="9" pinfunction="BIN2" pintype="input"/>
+    </net>
+    <net code="48" name="/J3_BO1">
+      <node ref="F3" pin="1" pintype="passive"/>
+      <node ref="U8" pin="13" pinfunction="BO1" pintype="output"/>
+    </net>
+    <net code="49" name="/J3_M+">
+      <node ref="F3" pin="2" pintype="passive"/>
+      <node ref="M2" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="50" name="/J3_M-">
+      <node ref="M2" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U8" pin="14" pinfunction="BO2" pintype="output"/>
+    </net>
+    <net code="51" name="/J4A_AIN1">
+      <node ref="U2" pin="4" pinfunction="QE_Q4" pintype="tri_state"/>
+      <node ref="U9" pin="5" pinfunction="AIN1" pintype="input"/>
+    </net>
+    <net code="52" name="/J4A_AIN2">
+      <node ref="U2" pin="5" pinfunction="QF_Q5" pintype="tri_state"/>
+      <node ref="U9" pin="6" pinfunction="AIN2" pintype="input"/>
+    </net>
+    <net code="53" name="/J4A_AO1">
+      <node ref="F4" pin="1" pintype="passive"/>
+      <node ref="U9" pin="11" pinfunction="AO1" pintype="output"/>
+    </net>
+    <net code="54" name="/J4A_M+">
+      <node ref="F4" pin="2" pintype="passive"/>
+      <node ref="M3" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="55" name="/J4A_M-">
+      <node ref="M3" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U9" pin="12" pinfunction="AO2" pintype="output"/>
+    </net>
+    <net code="56" name="/J4B_BIN1">
+      <node ref="U2" pin="6" pinfunction="QG_Q6" pintype="tri_state"/>
+      <node ref="U9" pin="8" pinfunction="BIN1" pintype="input"/>
+    </net>
+    <net code="57" name="/J4B_BIN2">
+      <node ref="U2" pin="7" pinfunction="QH_Q7" pintype="tri_state"/>
+      <node ref="U9" pin="9" pinfunction="BIN2" pintype="input"/>
+    </net>
+    <net code="58" name="/J4B_BO1">
+      <node ref="F5" pin="1" pintype="passive"/>
+      <node ref="U9" pin="13" pinfunction="BO1" pintype="output"/>
+    </net>
+    <net code="59" name="/J4B_M+">
+      <node ref="F5" pin="2" pintype="passive"/>
+      <node ref="M4" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="60" name="/J4B_M-">
+      <node ref="M4" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U9" pin="14" pinfunction="BO2" pintype="output"/>
+    </net>
+    <net code="61" name="/J6_BIN1">
+      <node ref="U10" pin="8" pinfunction="BIN1" pintype="input"/>
+      <node ref="U3" pin="2" pinfunction="QC_Q2" pintype="tri_state"/>
+    </net>
+    <net code="62" name="/J6_BIN2">
+      <node ref="U10" pin="9" pinfunction="BIN2" pintype="input"/>
+      <node ref="U3" pin="3" pinfunction="QD_Q3" pintype="tri_state"/>
+    </net>
+    <net code="63" name="/J6_BO1">
+      <node ref="FB2" pin="1" pintype="passive"/>
+      <node ref="U10" pin="13" pinfunction="BO1" pintype="output"/>
+    </net>
+    <net code="64" name="/J6_M+">
+      <node ref="C4" pin="1" pintype="passive"/>
+      <node ref="FB2" pin="2" pintype="passive"/>
+      <node ref="J3" pin="7" pinfunction="J6_M+_22AWG" pintype="passive"/>
+      <node ref="M6" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="65" name="/J6_M-">
+      <node ref="C4" pin="2" pintype="passive"/>
+      <node ref="J3" pin="8" pinfunction="J6_M-_22AWG" pintype="passive"/>
+      <node ref="M6" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U10" pin="14" pinfunction="BO2" pintype="output"/>
+    </net>
+    <net code="66" name="/KDOCK_12V_SW">
+      <node ref="D3" pin="1" pintype="passive"/>
+      <node ref="J2" pin="1" pinfunction="P1_12V_SW" pintype="passive"/>
+      <node ref="J3" pin="9" pinfunction="KDOCK_12V_SW_20AWG" pintype="passive"/>
+      <node ref="Q2" pin="3" pinfunction="D" pintype="passive"/>
+    </net>
+    <net code="67" name="/KDOCK_12V_SW_B">
+      <node ref="Q4" pin="1" pinfunction="B" pintype="input"/>
+      <node ref="R17" pin="2" pintype="passive"/>
+    </net>
+    <net code="68" name="/KDOCK_12V_SW_EN">
+      <node ref="R17" pin="1" pintype="passive"/>
+      <node ref="R6" pin="1" pintype="passive"/>
+      <node ref="U4" pin="1" pinfunction="QB_Q1" pintype="tri_state"/>
+    </net>
+    <net code="69" name="/KDOCK_I2C_MODE_SEL">
+      <node ref="J3" pin="13" pinfunction="KDOCK_I2C_MODE_SEL_26AWG" pintype="passive"/>
+      <node ref="R7" pin="1" pintype="passive"/>
+      <node ref="U14" pin="10" pinfunction="S2_SEL" pintype="input"/>
+      <node ref="U14" pin="11" pinfunction="S1_SEL" pintype="input"/>
+      <node ref="U4" pin="2" pinfunction="QC_Q2" pintype="tri_state"/>
+    </net>
+    <net code="70" name="/KDOCK_MODE_ADC">
+      <node ref="J3" pin="12" pinfunction="KDOCK_MODE_ADC_26AWG" pintype="passive"/>
+      <node ref="R15" pin="2" pintype="passive"/>
+      <node ref="U1" pin="4" pinfunction="GPIO39_VN_ADC1" pintype="input"/>
+      <node ref="U14" pin="2" pinfunction="Y2_0_MODE_ADC" pintype="passive"/>
+    </net>
+    <net code="71" name="/KDOCK_P3">
+      <node ref="J2" pin="3" pinfunction="P3_RID_T3_SDA" pintype="passive"/>
+      <node ref="U14" pin="14" pinfunction="Z1_KDOCK_P3" pintype="passive"/>
+    </net>
+    <net code="72" name="/KDOCK_P4">
+      <node ref="J2" pin="4" pinfunction="P4_MODE_SCL" pintype="passive"/>
+      <node ref="U14" pin="15" pinfunction="Z2_KDOCK_P4" pintype="passive"/>
+    </net>
+    <net code="73" name="/KDOCK_PFET_G">
+      <node ref="C7" pin="2" pintype="passive"/>
+      <node ref="Q2" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="Q4" pin="2" pinfunction="C" pintype="passive"/>
+      <node ref="R16" pin="2" pintype="passive"/>
+    </net>
+    <net code="74" name="/KDOCK_RID_ADC">
+      <node ref="J3" pin="11" pinfunction="KDOCK_RID_ADC_26AWG" pintype="passive"/>
+      <node ref="Q3" pin="2" pinfunction="D" pintype="passive"/>
+      <node ref="R14" pin="2" pintype="passive"/>
+      <node ref="U1" pin="3" pinfunction="GPIO36_VP_ADC1" pintype="input"/>
+      <node ref="U14" pin="12" pinfunction="Y1_0_RID_ADC" pintype="passive"/>
+    </net>
+    <net code="75" name="/LED_G">
+      <node ref="R19" pin="1" pintype="passive"/>
+      <node ref="U4" pin="5" pinfunction="QF_Q5" pintype="tri_state"/>
+    </net>
+    <net code="76" name="/LED_G_A">
+      <node ref="D5" pin="1" pintype="passive"/>
+      <node ref="R19" pin="2" pintype="passive"/>
+    </net>
+    <net code="77" name="/LED_R">
+      <node ref="R18" pin="1" pintype="passive"/>
+      <node ref="U4" pin="4" pinfunction="QE_Q4" pintype="tri_state"/>
+    </net>
+    <net code="78" name="/LED_R_A">
+      <node ref="D4" pin="1" pintype="passive"/>
+      <node ref="R18" pin="2" pintype="passive"/>
+    </net>
+    <net code="79" name="/PWM_AUX">
+      <node ref="U1" pin="9" pinfunction="GPIO25" pintype="bidirectional"/>
+      <node ref="U11" pin="10" pinfunction="PWMB" pintype="input"/>
+    </net>
+    <net code="80" name="/PWM_J1">
+      <node ref="U1" pin="37" pinfunction="GPIO23" pintype="bidirectional"/>
+      <node ref="U11" pin="4" pinfunction="PWMA" pintype="input"/>
+    </net>
+    <net code="81" name="/PWM_J2">
+      <node ref="U1" pin="15" pinfunction="GPIO13" pintype="bidirectional"/>
+      <node ref="U8" pin="4" pinfunction="PWMA" pintype="input"/>
+    </net>
+    <net code="82" name="/PWM_J3">
+      <node ref="U1" pin="12" pinfunction="GPIO14" pintype="bidirectional"/>
+      <node ref="U8" pin="10" pinfunction="PWMB" pintype="input"/>
+    </net>
+    <net code="83" name="/PWM_J4A">
+      <node ref="U1" pin="27" pinfunction="GPIO16" pintype="bidirectional"/>
+      <node ref="U9" pin="4" pinfunction="PWMA" pintype="input"/>
+    </net>
+    <net code="84" name="/PWM_J4B">
+      <node ref="U1" pin="28" pinfunction="GPIO17" pintype="bidirectional"/>
+      <node ref="U9" pin="10" pinfunction="PWMB" pintype="input"/>
+    </net>
+    <net code="85" name="/PWM_J6">
+      <node ref="U1" pin="31" pinfunction="GPIO19" pintype="bidirectional"/>
+      <node ref="U10" pin="10" pinfunction="PWMB" pintype="input"/>
+    </net>
+    <net code="86" name="/PWM_TSA">
+      <node ref="U1" pin="30" pinfunction="GPIO18" pintype="bidirectional"/>
+      <node ref="U10" pin="4" pinfunction="PWMA" pintype="input"/>
+    </net>
+    <net code="87" name="/RLY_COIL_N">
+      <node ref="D1" pin="2" pintype="passive"/>
+      <node ref="K1" pin="2" pinfunction="COIL-" pintype="passive"/>
+      <node ref="Q1" pin="2" pinfunction="D" pintype="passive"/>
+    </net>
+    <net code="88" name="/RLY_COIL_P">
+      <node ref="D1" pin="1" pintype="passive"/>
+      <node ref="K1" pin="1" pinfunction="COIL+" pintype="passive"/>
+      <node ref="SW2" pin="2" pinfunction="OUT" pintype="passive"/>
+    </net>
+    <net code="89" name="/SAFETY_WDT_EN">
+      <node ref="J1" pin="5" pinfunction="WATCHDOG_24AWG" pintype="passive"/>
+      <node ref="Q1" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R1" pin="1" pintype="passive"/>
+      <node ref="U1" pin="24" pinfunction="GPIO2_WDT" pintype="bidirectional"/>
+    </net>
+    <net code="90" name="/SR1_QH_PRIME">
+      <node ref="U2" pin="9" pinfunction="QH'" pintype="output"/>
+      <node ref="U3" pin="14" pinfunction="SER" pintype="input"/>
+    </net>
+    <net code="91" name="/SR2_QH_PRIME">
+      <node ref="U3" pin="9" pinfunction="QH'" pintype="output"/>
+      <node ref="U4" pin="14" pinfunction="SER" pintype="input"/>
+    </net>
+    <net code="92" name="/SR3_SPARE">
+      <node ref="U4" pin="7" pinfunction="QH_Q7" pintype="tri_state"/>
+    </net>
+    <net code="93" name="/SR_RCLK">
+      <node ref="U1" pin="7" pinfunction="GPIO32" pintype="bidirectional"/>
+      <node ref="U2" pin="12" pinfunction="RCLK" pintype="input"/>
+      <node ref="U3" pin="12" pinfunction="RCLK" pintype="input"/>
+      <node ref="U4" pin="12" pinfunction="RCLK" pintype="input"/>
+    </net>
+    <net code="94" name="/SR_SER">
+      <node ref="U1" pin="10" pinfunction="GPIO26" pintype="bidirectional"/>
+      <node ref="U2" pin="14" pinfunction="SER" pintype="input"/>
+    </net>
+    <net code="95" name="/SR_SRCLK">
+      <node ref="U1" pin="11" pinfunction="GPIO27" pintype="bidirectional"/>
+      <node ref="U2" pin="11" pinfunction="SRCLK" pintype="input"/>
+      <node ref="U3" pin="11" pinfunction="SRCLK" pintype="input"/>
+      <node ref="U4" pin="11" pinfunction="SRCLK" pintype="input"/>
+    </net>
+    <net code="96" name="/SR_nOE">
+      <node ref="R4" pin="2" pintype="passive"/>
+      <node ref="U1" pin="8" pinfunction="GPIO33" pintype="bidirectional"/>
+      <node ref="U2" pin="13" pinfunction="~{OE}" pintype="input"/>
+      <node ref="U3" pin="13" pinfunction="~{OE}" pintype="input"/>
+      <node ref="U4" pin="13" pinfunction="~{OE}" pintype="input"/>
+    </net>
+    <net code="97" name="/T3_TOUCH_EN">
+      <node ref="Q3" pin="1" pinfunction="G" pintype="input"/>
+      <node ref="R8" pin="1" pintype="passive"/>
+      <node ref="U4" pin="3" pinfunction="QD_Q3" pintype="tri_state"/>
+    </net>
+    <net code="98" name="/TB_STBY">
+      <node ref="R5" pin="1" pintype="passive"/>
+      <node ref="U10" pin="7" pinfunction="STBY" pintype="input"/>
+      <node ref="U11" pin="7" pinfunction="STBY" pintype="input"/>
+      <node ref="U4" pin="15" pinfunction="QA_Q0" pintype="tri_state"/>
+      <node ref="U8" pin="7" pinfunction="STBY" pintype="input"/>
+      <node ref="U9" pin="7" pinfunction="STBY" pintype="input"/>
+    </net>
+    <net code="99" name="/TSA_AIN1">
+      <node ref="U10" pin="5" pinfunction="AIN1" pintype="input"/>
+      <node ref="U3" pin="15" pinfunction="QA_Q0" pintype="tri_state"/>
+    </net>
+    <net code="100" name="/TSA_AIN2">
+      <node ref="U10" pin="6" pinfunction="AIN2" pintype="input"/>
+      <node ref="U3" pin="1" pinfunction="QB_Q1" pintype="tri_state"/>
+    </net>
+    <net code="101" name="/TSA_AO1">
+      <node ref="FB1" pin="1" pintype="passive"/>
+      <node ref="U10" pin="11" pinfunction="AO1" pintype="output"/>
+    </net>
+    <net code="102" name="/TSA_HALL">
+      <node ref="J3" pin="10" pinfunction="TSA_HALL_26AWG" pintype="passive"/>
+      <node ref="R13" pin="2" pintype="passive"/>
+      <node ref="U1" pin="6" pinfunction="GPIO35_ADC1" pintype="input"/>
+      <node ref="U20" pin="3" pinfunction="OUT_OC" pintype="open_collector"/>
+    </net>
+    <net code="103" name="/TSA_M+">
+      <node ref="C3" pin="1" pintype="passive"/>
+      <node ref="FB1" pin="2" pintype="passive"/>
+      <node ref="J3" pin="5" pinfunction="TSA_M+_22AWG" pintype="passive"/>
+      <node ref="M5" pin="1" pinfunction="M+" pintype="passive"/>
+    </net>
+    <net code="104" name="/TSA_M-">
+      <node ref="C3" pin="2" pintype="passive"/>
+      <node ref="J3" pin="6" pinfunction="TSA_M-_22AWG" pintype="passive"/>
+      <node ref="M5" pin="2" pinfunction="M-" pintype="passive"/>
+      <node ref="U10" pin="12" pinfunction="AO2" pintype="output"/>
+    </net>
+    <net code="105" name="/VM1">
+      <node ref="U5" pin="6" pinfunction="VIN-" pintype="passive"/>
+      <node ref="U8" pin="1" pinfunction="VM" pintype="power_in"/>
+    </net>
+    <net code="106" name="/VM2">
+      <node ref="U6" pin="6" pinfunction="VIN-" pintype="passive"/>
+      <node ref="U9" pin="1" pinfunction="VM" pintype="power_in"/>
+    </net>
+    <net code="107" name="/VM3">
+      <node ref="U10" pin="1" pinfunction="VM" pintype="power_in"/>
+      <node ref="U7" pin="6" pinfunction="VIN-" pintype="passive"/>
+    </net>
+    <net code="108" name="/VM4">
+      <node ref="F6" pin="2" pintype="passive"/>
+      <node ref="U11" pin="1" pinfunction="VM" pintype="power_in"/>
+    </net>
+    <net code="109" name="/VM_MOTOR">
+      <node ref="C1" pin="1" pintype="passive"/>
+      <node ref="C2" pin="1" pintype="passive"/>
+      <node ref="C7" pin="1" pintype="passive"/>
+      <node ref="D2" pin="1" pintype="passive"/>
+      <node ref="F6" pin="1" pintype="passive"/>
+      <node ref="J1" pin="1" pinfunction="VM_MOTOR_16AWG" pintype="passive"/>
+      <node ref="K1" pin="4" pinfunction="NO" pintype="passive"/>
+      <node ref="Q2" pin="2" pinfunction="S" pintype="passive"/>
+      <node ref="R16" pin="1" pintype="passive"/>
+      <node ref="R2" pin="1" pintype="passive"/>
+      <node ref="U5" pin="5" pinfunction="VIN+" pintype="passive"/>
+      <node ref="U6" pin="5" pinfunction="VIN+" pintype="passive"/>
+      <node ref="U7" pin="5" pinfunction="VIN+" pintype="passive"/>
+    </net>
+    <net code="110" name="unconnected-(K1-NC-Pad5)">
+      <node ref="K1" pin="5" pinfunction="NC" pintype="passive"/>
+    </net>
+    <net code="111" name="unconnected-(U1-GPIO0_NC-Pad25)">
+      <node ref="U1" pin="25" pinfunction="GPIO0_NC" pintype="no_connect"/>
+    </net>
+    <net code="112" name="unconnected-(U1-GPIO1_TX0_NC-Pad35)">
+      <node ref="U1" pin="35" pinfunction="GPIO1_TX0_NC" pintype="no_connect"/>
+    </net>
+    <net code="113" name="unconnected-(U1-GPIO3_RX0_NC-Pad34)">
+      <node ref="U1" pin="34" pinfunction="GPIO3_RX0_NC" pintype="no_connect"/>
+    </net>
+    <net code="114" name="unconnected-(U1-GPIO6_NC-Pad20)">
+      <node ref="U1" pin="20" pinfunction="GPIO6_NC" pintype="no_connect"/>
+    </net>
+    <net code="115" name="unconnected-(U1-GPIO7_NC-Pad21)">
+      <node ref="U1" pin="21" pinfunction="GPIO7_NC" pintype="no_connect"/>
+    </net>
+    <net code="116" name="unconnected-(U1-GPIO8_NC-Pad22)">
+      <node ref="U1" pin="22" pinfunction="GPIO8_NC" pintype="no_connect"/>
+    </net>
+    <net code="117" name="unconnected-(U1-GPIO9_NC-Pad16)">
+      <node ref="U1" pin="16" pinfunction="GPIO9_NC" pintype="no_connect"/>
+    </net>
+    <net code="118" name="unconnected-(U1-GPIO10_NC-Pad17)">
+      <node ref="U1" pin="17" pinfunction="GPIO10_NC" pintype="no_connect"/>
+    </net>
+    <net code="119" name="unconnected-(U1-GPIO11_NC-Pad18)">
+      <node ref="U1" pin="18" pinfunction="GPIO11_NC" pintype="no_connect"/>
+    </net>
+    <net code="120" name="unconnected-(U1-GPIO12_NC-Pad13)">
+      <node ref="U1" pin="13" pinfunction="GPIO12_NC" pintype="no_connect"/>
+    </net>
+    <net code="121" name="unconnected-(U4-QH'-Pad9)">
+      <node ref="U4" pin="9" pinfunction="QH'" pintype="output"/>
+    </net>
+    <net code="122" name="unconnected-(U13-SC6_FREE-Pad18)">
+      <node ref="U13" pin="18" pinfunction="SC6_FREE" pintype="bidirectional"/>
+    </net>
+    <net code="123" name="unconnected-(U13-SC7_SPARE-Pad20)">
+      <node ref="U13" pin="20" pinfunction="SC7_SPARE" pintype="bidirectional"/>
+    </net>
+    <net code="124" name="unconnected-(U13-SD6_FREE-Pad17)">
+      <node ref="U13" pin="17" pinfunction="SD6_FREE" pintype="bidirectional"/>
+    </net>
+    <net code="125" name="unconnected-(U13-SD7_SPARE-Pad19)">
+      <node ref="U13" pin="19" pinfunction="SD7_SPARE" pintype="bidirectional"/>
+    </net>
+  </nets>
+</export>

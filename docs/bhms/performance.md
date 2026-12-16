@@ -1,5 +1,13 @@
 # BHMS performance
 
+The results below cover the earlier implementation with inline sync for an isolated request.
+Python now defaults to a worker for dispatch-mode WAL barriers in the server and gateway.
+Node now uses asynchronous file sync for action dispatch and forwarding intents. The
+historical Node throughput figures below predate this change. Other journal writes
+including lease counters, program checkpoints and gateway outcomes remain synchronous.
+See the [stop timing experiment](../validation/2026-12-12-bhms/README.md#stopping-a-measurement-during-a-journal-write)
+for the current defaults. Repeat the throughput benchmarks before applying their figures to this configuration.
+
 Measured 2026-11-13 (Task 12a, the "before" record, revised after review) against `feat/bhms` at 73974f8, and again on 2026-11-14/15
 (Task 12b, before and after its SDK changes, base `f60771b`), with the harness in [`bench/`](../../bench/README.md). Raw JSON for
 every number below is in `bench/results/`. This document states each budget (Ruling R12, revised) with its measured number, shows

@@ -1,0 +1,15 @@
+{
+  "$comment": "Delete a stored blob.",
+  "against": "#/$defs/BlobsDeleteRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "method": "blobs/delete",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2026-12-15"
+      },
+      "blobId": "blob-01"
+    }
+  }
+}

@@ -111,8 +111,9 @@ def code(text: Any) -> str:
 
 
 def cli_page() -> str:
-    import click
     import typer.main
+    from typer.core import TyperArgument, TyperOption
+    from typing import get_args, get_origin
 
     from bhms.cli.main import ONE_SHOT, app
 
@@ -127,17 +128,26 @@ def cli_page() -> str:
     for name, command in group.commands.items():
         lines.append(f"| [`bhms {name}`](#bhms-{name}) | {cell(first_paragraph(command.help))} |")
     for name, command in group.commands.items():
-        ctx = click.Context(command, info_name=f"bhms {name}")
-        usage = " ".join(command.collect_usage_pieces(ctx))
+        arguments = [p for p in command.params if isinstance(p, TyperArgument)]
+        options = [p for p in command.params if isinstance(p, TyperOption)]
+        usage_parts = ["[OPTIONS]"] if options else []
+        for p in arguments:
+            label = p.metavar or p.name.upper()
+            usage_parts.append(label if p.required or p.metavar else f"[{label}]")
+        usage = "[OPTIONS] COMMAND [ARGS]..." if hasattr(command, "commands") else " ".join(usage_parts)
         lines += ["", f"## bhms {name}", "", "```text no-run", f"bhms {name} {usage}".rstrip(), "```", "",
                   md_text(command.help), ""]
-        arguments = [p for p in command.params if isinstance(p, click.Argument)]
-        options = [p for p in command.params if isinstance(p, click.Option)]
         if arguments:
             lines += ["| Argument | Required | Help |", "|---|---|---|"]
             for p in arguments:
                 metavar = p.metavar or p.name.upper()
-                lines.append(f"| `{metavar}` | {'yes' if p.required else 'no'} | {cell(getattr(p, 'help', '') or '')} |")
+                help_text = getattr(p, "help", None)
+                if not help_text and command.callback:
+                    # Click 8.5 can overwrite the argument help set by Typer 0.20.
+                    from typing import get_type_hints
+                    annotation = get_type_hints(command.callback, include_extras=True).get(p.name)
+                    help_text = next((a.help for a in get_args(annotation)[1:] if getattr(a, "help", None)), "")
+                lines.append(f"| `{metavar}` | {'yes' if p.required else 'no'} | {cell(help_text or '')} |")
             lines.append("")
         if options:
             lines += ["| Option | Value | Default | Environment | Help |", "|---|---|---|---|---|"]
@@ -146,7 +156,16 @@ def cli_page() -> str:
                 if p.is_flag:
                     value = "flag"
                 else:
-                    value = f"`{p.metavar}`" if p.metavar else f"`{p.type.name.upper()}`"
+                    if p.metavar:
+                        kind = p.metavar
+                    elif hasattr(p, "type"):
+                        kind = p.type.name.upper()
+                    else:
+                        annotation = p.type_descriptor.annotation
+                        if get_origin(annotation) is list:
+                            annotation = get_args(annotation)[0]
+                        kind = {str: "TEXT", int: "INTEGER"}.get(annotation, annotation.__name__.upper())
+                    value = f"`{kind}`"
                     if p.multiple:
                         value += " (repeatable)"
                 default = "" if p.default in (None, False, ()) or p.is_flag and p.default is False else code(p.default)
@@ -285,13 +304,16 @@ def _field_rows(cls: type, doc_of: Callable[[str], str], skip: set[str]) -> list
 
 def gateway_config_page() -> str:
     from bhms.gateway.compact_bridge import COMPACT_KEYS
-    from bhms.gateway.config import GatewayConfig, UpstreamConfig
+    from bhms.gateway.config import DiscoveryConfig, GatewayConfig, UpstreamConfig
 
     gateway_notes = {
         "id": "Identity in the derived upstream idempotency keys (BHMS-AUTH-014); `[A-Za-z0-9._-]{1,32}`.",
         "state_dir": "Forwarding journal and fences. Relative paths are relative to the TOML file.",
         "durability": "`dispatch` (fsync before forwarding), `full` or `process`.",
-        "listen": "Any of `unix:<path>` (relative to the TOML file), `ws://127.0.0.1:<port>`, `http://127.0.0.1:<port>/<http_path>`, `stdio`. The file has no TLS options: `wss://`/`https://` and non-loopback addresses need `Gateway.listen(url, ssl=...)` (embedding) or a TLS-terminating proxy in front of a loopback listener.",
+        "async_sync": "Run dispatch-mode WAL barriers in a worker. Disabling this can delay stop during a slow sync.",
+        "listen": "Use `unix:<path>`, `stdio`, WebSocket or HTTP. For non-loopback listeners use `wss://` or `https://` with `tls_cert` and `tls_key`.",
+        "tls_cert": "PEM certificate chain for TLS listeners. Paths resolve relative to the TOML file.",
+        "tls_key": "PEM private key for the listener certificate. Configure both files together.",
         "trust_same_uid": "Unix-socket peers with the gateway's uid that no principal names get `admin`. Set `false` and list `uids` for explicit control.",
         "instructions": "Guidance served to clients and models (untrusted text).",
         "key_retention_s": "At least 86400 (BHMS-OPS-034).",
@@ -305,6 +327,7 @@ def gateway_config_page() -> str:
         "stdio": "Command line spawned (and restarted) by the gateway; `{python}` and `{config_dir}` are expanded.",
         "url": "A running server: `unix:<path>`, `ws://host:port`; give exactly one of `stdio`, `url` (or `type = \"compact\"`).",
         "timeout_ms": "Bound of every call; defaults to `[gateway] upstream_timeout_ms`.",
+        "read_only": "Allow passive reads and source streams. Block fresh transactional reads, actions, lease acquisition and sink writes. Authorized stop remains available.",
         "queue_size": "Calls waiting behind `max_inflight` before the gateway answers `BUSY`.",
         "health_interval_ms": "Liveness probe period.",
         "health_timeout_ms": "A probe not answered in time marks the upstream's devices unavailable.",
@@ -317,11 +340,57 @@ def gateway_config_page() -> str:
              "examples: [`examples/bhms/gateway.toml`](../../../examples/bhms/gateway.toml) and "
              "[`examples/bhms/compact-gateway.toml`](../../../examples/bhms/compact-gateway.toml); guide: "
              "[Deploying a gateway](../guides/gateway.md).", "", "## `[gateway]`", ""]
-    lines += _field_rows(GatewayConfig, lambda n: gateway_notes.get(n, ""), {"upstreams", "principals", "source"})
+    lines += _field_rows(GatewayConfig, lambda n: gateway_notes.get(n, ""), {"upstreams", "principals", "source", "discovery"})
+    discovery_notes = {
+        "registry": "Operator-provided JSON file containing a `servers` array of `id`, `url` and `spkiFingerprint` entries.",
+        "ca_file": "CA certificates for verifying upstream WSS servers. The default uses system trust roots.",
+        "enable_udp_mdns": "Allow bounded mDNS queries on request and during explicitly approved address recovery.",
+        "mdns_ipv4_interfaces": "Local IPv4 source addresses. With both lists empty, use the default IPv4 route.",
+        "mdns_ipv6_interfaces": "Local interface names to query over IPv6. Set both lists for dual-stack discovery.",
+        "usb_serial_dir": "Directory used for passive serial enumeration during a scan.",
+    }
+    lines += ["", "## Optional `[discovery]`", "",
+              "Enables the discovery extension. Paths are relative to the TOML file. New devices remain in quarantine "
+              "until approved. Explicitly remembered WSS, Compact serial, BLE and SCPI grants can restore on startup.", ""]
+    lines += _field_rows(DiscoveryConfig, discovery_notes.get, {"tokens_by_spki", "compact", "scpi", "ble"})
+    lines += ["", "Each `[[discovery.credentials]]` entry needs a unique `spki` public-key fingerprint "
+              "(`sha256:` and 64 lowercase hexadecimal digits) and exactly one of `token_env` or `token_file`. "
+              "The gateway resolves credentials locally.", "",
+              "For discovered WSS mounts, the gateway also checks the reported server epoch, principal, scopes and device contracts.",
+              "An explicit replacement or missing retained event history suspends the grant. Fixed-address approvals saved before",
+              "inventory checks also start suspended. Verify the equipment, remove the old grant, inspect and approve again.",
+              "See the [restart and recovery walkthrough](../../validation/2026-12-12-bhms/commissioning.md#reconnect-approved-devices-across-gateway-restarts).", "",
+              "Each `[[discovery.compact]]` entry needs a `by_id` basename or prefix ending in `*`, "
+              "a local `sidecar` JSON path and an optional integer `baud` (default 115200). Patterns cannot overlap. "
+              "Set `require_session_tag = true` to admit only boards that confirm a tagged v3 session. "
+              "Changing this setting requires fresh approval. "
+              "Only use dedicated operator-owned lines. Compact HELLO verifies layout compatibility. It does not "
+              "authenticate the board.", "",
+              "For Bluetooth LE on Linux, install the `ble` extra. In `[discovery.ble]` set `hci` to a dedicated "
+              "local controller such as `usb:0` or `serial:/dev/ttyACM0,115200`, `address` to its static random "
+              "address, `bonds` to a private directory, and `profiles` to reviewed local JSON paths. "
+              "`scan_ms` defaults to 1500 (100–5000), and `timeout_ms` to 3000 (200–10000). "
+              "See the [Bluetooth walkthrough](../../validation/2026-12-12-bhms/commissioning.md#bluetooth-le-instruments).", "",
+              "Set `scpi_profiles` in `[discovery]` to a list of reviewed local JSON files. "
+              "Each `[[discovery.scpi]]` requires an `id` and either a literal IP `host` and `port` or "
+              "an exact serial `by_id` and `baud`. Optional `timeout_ms` defaults to 1000 (50–3000). "
+              "Only assign dedicated links. An explicit inspection sends `*IDN?` to select a profile. "
+              "The response is self-reported. For TLS, set `ca_file` and the server public key `spki` in "
+              "`[discovery.scpi.tls]`. For mutual TLS also set `client_cert` and `client_key` there. "
+              "See the [commissioning walkthrough]"
+              "(../../validation/2026-12-12-bhms/commissioning.md)."]
     lines += ["", "## `[[upstream]]`", ""]
-    lines += _field_rows(UpstreamConfig, lambda n: upstream_notes.get(n, ""), {"connector", "token"})
+    lines += _field_rows(UpstreamConfig, lambda n: upstream_notes.get(n, ""),
+                         {"connector", "token", "commissioned_fingerprint", "expected_server_name"})
     lines += ["| `token_env` |  | Name of an environment variable holding the upstream's bearer token. |",
               "| `token_file` |  | File holding the upstream's bearer token (relative to the TOML file). |",
+              "", "### Modbus TCP upstreams (`type = \"modbus-tcp\"`)", "",
+              "Assign one IP address (`host`), `unit_id` (1–247) and reviewed TOML `profile` per unit. "
+              "The profile path is relative to the gateway file. `port` defaults to 502. "
+              "`reply_timeout_ms` defaults to 1000 (1–3000). The health check reads a passive register. "
+              "Every declared write needs a lease. `reconcile_setpoints` defaults to false. "
+              "Only enable it when exact register state suffices to restore an absolute setting. "
+              "See [register profiles and commissioning](../guides/wrap-an-instrument.md#modbus-tcp).",
               "", "### Compact upstreams (`type = \"compact\"`)", "",
               "A microcontroller speaking BHMS-Compact over a serial line, served by a bridge inside the gateway "
               "([guide](../guides/arduino.md)). Keys besides `name` and the common timing keys above:", "",
@@ -336,6 +405,12 @@ def gateway_config_page() -> str:
         "poll_interval_ms": "QUERY period of a running operation (default 2000).",
         "probe_interval_ms": "Liveness probe period of an idle link (default 2000).",
         "hello_timeout_ms": "Wait for one HELLO (default 1000).",
+        "prefer_v3": "Request v3 and a session tag, allowing older boards to fall back (default false).",
+        "require_session_tag": "Require a tagged v3 connection before serving this board (default false).",
+        "node_id": "Multi-drop address on channel 2. Selects Compact v3.",
+        "stop_confirm_ms": "Wait for final stop confirmation if the description omits a bound (default 5000).",
+        "probe_misses": "Unanswered probes before reconnecting (default 3).",
+        "link_allowance_ms": "Extra time for transmission and replies. The default uses baud rate and link timing.",
     }
     for key in sorted(COMPACT_KEYS):
         lines.append(f"| `{key}` | {cell(compact_notes.get(key, ''))} |")
@@ -430,8 +505,9 @@ def python_page() -> str:
     import bhms
     from bhms.bridges import core as bridge_core
     from bhms.bridges import mcp as bridge_mcp
-    from bhms.bridges import openai_tools
-    from bhms.client.client import Client, Subscription
+    from bhms.bridges import ollama_tools, openai_tools
+    from bhms.client import (Client, EventDelivery, EventGap, EventInbox, Measurement, MeasurementCatalog,
+                             MeasurementChannel, MeasurementPlan, Subscription)
     from bhms.gateway import Gateway, load_config
     from bhms.runtime import authority
     from bhms.server.context import ActionContext
@@ -459,12 +535,20 @@ def python_page() -> str:
     lines += ["", "## Clients"]
     lines += _python_class(Client, "bhms.client.Client", init=False, module_doc=True)
     lines += _python_class(Subscription, "bhms.client.Subscription", init=False)
+    lines += _python_class(EventInbox, "bhms.client.EventInbox")
+    lines += _python_class(EventDelivery, "bhms.client.EventDelivery", init=False)
+    lines += _python_class(EventGap, "bhms.client.EventGap", init=False)
+    lines += _python_class(MeasurementCatalog, "bhms.client.MeasurementCatalog", module_doc=True)
+    for cls in (MeasurementChannel, MeasurementPlan, Measurement):
+        lines += _python_class(cls, f"bhms.client.{cls.__name__}", init=False)
     lines += ["", "## Testing"]
     lines += _python_function(connect, "bhms.testing.connect")
     lines += ["", "## Agent bridges"]
     lines += _python_class(bridge_core.AgentBridge, "bhms.bridges.AgentBridge", module_doc=True)
+    lines += _python_class(bridge_core.OperationJournal, "bhms.bridges.OperationJournal")
     lines += _python_class(bridge_core.ToolResult, "bhms.bridges.ToolResult", init=False)
     lines += _python_function(bridge_core.tool_definitions, "bhms.bridges.tool_definitions")
+    lines += _python_function(ollama_tools.propose_measurements, "bhms.bridges.ollama_tools.propose_measurements")
     lines += _python_function(openai_tools.tools_for_openai, "bhms.bridges.openai_tools.tools_for_openai")
     lines += _python_function(openai_tools.run_agent, "bhms.bridges.openai_tools.run_agent")
     lines += _python_function(openai_tools.load_api_key, "bhms.bridges.openai_tools.load_api_key")
@@ -530,8 +614,18 @@ def _ts_signature(declaration: str) -> str:
                 depth -= 1
                 if depth == 0:
                     rest = head[k + 1:]
-                    body = re.search(r"\s\{", rest)
-                    return (head[:k + 1] + (rest[:body.start()] if body else rest)).rstrip(" ;{")
+                    # Keep nested object types in the return annotation, e.g. Array<{ fn: { ... } }>.
+                    for i, char in enumerate(rest):
+                        if char == "{":
+                            if not depth and not rest[:i].rstrip().endswith((":", "=>", "|", "&")):
+                                rest = rest[:i]
+                                break
+                            depth += 1
+                        elif char in "<([":
+                            depth += 1
+                        elif char in "})]" or (char == ">" and rest[i - 1] != "="):
+                            depth -= 1
+                    return (head[:k + 1] + rest).rstrip(" ;{")
     head = re.sub(r"\s*=(?!>)\s*.*$", "", head) if re.match(r"^[\w\s?!]+(?::(?:[^=]|=>)+)?=(?!>)", head) else head
     return head.rstrip(" ;")
 
@@ -562,7 +656,7 @@ def _ts_members(body: str) -> list[tuple[str, str]]:
                 signature += " " + lines[j].strip()
             private = signature.startswith("#") or re.match(
                 r"^(?:(?:static|readonly|async|override)\s+)*(?:private|protected)\b", signature)
-            if not private:
+            if not private and not doc.startswith("@internal"):
                 members.append((_ts_signature(signature), doc))
             doc = ""
             for k in range(i, j + 1):
@@ -590,6 +684,8 @@ def typescript_page() -> str:
         lines.append(f"| `{match.group(2).removesuffix('.js')}` | {cell(listed)} |")
     wanted = [("client.ts", "class", "Client"), ("client.ts", "class", "Subscription"), ("client.ts", "interface", "ClientOptions"),
               ("client.ts", "interface", "CallOptions"), ("client.ts", "interface", "InvokeOptions"),
+              ("agent/index.ts", "interface", "AgentBridgeOptions"), ("agent/index.ts", "class", "AgentBridge"),
+              ("agent/journal.ts", "class", "OperationJournal"),
               ("server/server.ts", "class", "DeviceServer"), ("server/server.ts", "interface", "DeviceServerOptions"),
               ("server/device.ts", "class", "Device"), ("server/device.ts", "interface", "DeviceOptions"),
               ("server/device.ts", "interface", "ActionOptions"), ("server/device.ts", "interface", "PropertyOptions"),

@@ -6,8 +6,8 @@ The gateway is a BHMS server, so the operations it admits are ordinary records o
 
 * :func:`upstream_key` — the deterministic key a client's ``operationKey`` becomes upstream:
   ``"g-" + lowercase base32(sha256(gateway_id "\\n" principal "\\n" client_key))[:26]`` (130 bits). It depends only on
-  the gateway's identity, the client principal and the client's key, so a restarted gateway re-sends the *same* upstream
-  key and the upstream deduplicates (BHMS-OPS-030); two principals (or two gateways) sending the same client key cannot
+  the gateway's identity, the client principal and the client's key, so the gateway can locate the original record after
+  a restart (BHMS-OPS-030); two principals (or two gateways) sending the same client key cannot
   collide.
 * :meth:`ForwardJournal.pending_put` — the intent is durable (a barrier commit; concurrent forwards share its fsync,
   see :mod:`bhms.runtime.store`) *before* anything is sent upstream (BHMS-OPS-003; kept by the Task 12b decision: without
@@ -17,7 +17,7 @@ The gateway is a BHMS server, so the operations it admits are ordinary records o
   anything (BHMS-OPS-040: refusals create no operation), promoted to the visible operation in the same transaction as the
   answer is recorded (:meth:`admit_forwarded` / :meth:`admit_in_doubt`), and converted to an ``unknown`` operation by
   :meth:`convert_pending` when a same-key retry or a restart finds it (BHMS-OPS-033, BHMS-OPS-080). So a crash between send
-  and answer leaves an operation (``unknown``, resources inhibited) that is reconciled by re-sending the same upstream key.
+  and answer leaves an operation (``unknown``, resources inhibited) that is reconciled by reading the original journal.
 * :meth:`ForwardJournal.mirror` — applies an upstream operation snapshot to the gateway's record along the legal
   transitions of §6.3 only: ``accepted`` upstream (queued) is ``accepted`` here, ``rejected`` upstream is ``rejected`` here while
   the gateway's record is still ``accepted`` (an operation the gateway already showed as ``dispatching`` can only end
@@ -33,7 +33,7 @@ leave memory and journal disagreeing (Task 12b review).
 
 Private facts kept per operation (``rec.private``): ``upstream`` (name), ``upstreamDeviceId``, ``upstreamKey``,
 ``upstreamRequest`` (params as forwarded, without ``_meta``), ``upstreamOperationId`` (once known), ``upstreamEpoch`` (the
-upstream's epoch at forward time: a re-send is only safe while it is unchanged, BHMS-OPS-081), ``resources`` (gateway
+upstream's epoch at forward time), ``upstreamIdentity`` (epoch, server, principal and commissioning pin), ``resources`` (gateway
 resource ids), ``effectClass``, ``cancelRequested``.
 
 Thread-safety: one event loop.
@@ -45,7 +45,7 @@ import base64
 import contextlib
 import hashlib
 import logging
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from typing import Any
 
 import orjson
@@ -82,6 +82,7 @@ class ForwardJournal(Journal):
     def __init__(self, *args: Any, **kw: Any) -> None:
         super().__init__(*args, **kw)
         self.on_discard: list[Any] = []  # called with each record a failed unit of work created
+        self.project_result: Callable[[OperationRecord, Any], Any] | None = None
         self._deferred = None
         self._unit_records = []
 
@@ -185,14 +186,15 @@ class ForwardJournal(Journal):
     def _record(self, *, principal: str, key: str, key_origin: str, request_digest: str, arguments: dict[str, Any],
                 device_id: str, action: str, private: dict[str, Any], require: dict[str, Any] | None,
                 lease_id: str | None, fence: int | None, deadline_ns: int | None,
-                admitted: dict[str, Any] | None, dispatch: bool = True) -> OperationRecord:
+                admitted: dict[str, Any] | None, parent_id: str | None = None,
+                dispatch: bool = True) -> OperationRecord:
         """Record a request the gateway has forwarded: ``accepted`` then, unless the upstream reports that it only queued
         it (``dispatch=False``), ``dispatching`` (the command left for the upstream). The durable intent is the pending-forward row written (with a barrier) before sending; this record
         replaces it in one transaction, so no barrier is needed here."""
         return self.create(principal=principal, key=key, key_origin=key_origin, kind="action",
                            request_digest=request_digest, arguments=arguments, private=private, device_id=device_id,
-                           action=action, admitted=admitted, require=require, lease_id=lease_id, fence=fence,
-                           deadline_ns=deadline_ns, dispatch=dispatch, barrier=False)
+                           action=action, parent_id=parent_id, admitted=admitted, require=require, lease_id=lease_id,
+                           fence=fence, deadline_ns=deadline_ns, dispatch=dispatch, barrier=False)
 
     def admit_forwarded(self, *, upstream_op: dict[str, Any], **request: Any) -> OperationRecord:
         """Record an operation the upstream admitted, in the state the upstream reports; the pending row goes away in
@@ -205,7 +207,7 @@ class ForwardJournal(Journal):
 
     def admit_in_doubt(self, *, cause: str, **request: Any) -> OperationRecord:
         """Record a forward whose answer was lost: the operation is ``unknown`` (BHMS-OPS-004) and is reconciled by
-        re-sending the same upstream key once the upstream answers."""
+        reading the original caller's upstream journal."""
         with self._unit():
             rec = self._record(**request)
             self.link_lost(rec, cause)
@@ -274,7 +276,10 @@ class ForwardJournal(Journal):
         if theirs == "running":
             self.transition(rec, "running", kind=kind, detail=detail if reconciling else None, effect=effect)
         elif theirs == "completed":
-            self.transition(rec, "completed", result=up.get("result", {}), effect=effect, evidence=evidence, kind=kind,
+            result = up.get("result", {})
+            if self.project_result is not None:
+                result = self.project_result(rec, result)
+            self.transition(rec, "completed", result=result, effect=effect, evidence=evidence, kind=kind,
                             detail=detail if reconciling else None, operator=mark)
         elif theirs in ("failed", "rejected"):
             error = dict(up.get("error") or BhmsError("INTERNAL", "the upstream reported a failure without an error",
@@ -332,11 +337,18 @@ class ForwardJournal(Journal):
     # ------------------------------------------------------------------ recovery
 
     def recover_forwarded(self) -> list[OperationRecord]:
-        """After a restart: every operation found in flight becomes ``unknown`` (BHMS-OPS-080); returns them."""
+        """After a restart: every forwarded action found in flight becomes ``unknown`` (BHMS-OPS-080), while non-resumable
+        programs settle from their step history (BHMS-PRG-017)."""
         moved = []
+        program_recs: list[OperationRecord] = []
         for row in self.store.operations_in_states(["accepted", "dispatching", "running"]):
             rec = self._load(row)
             if rec is None:
+                continue
+            if row.record.get("kind") == "program":
+                if row.private.get("resumable") and self.store.meta_get(f"prog-ckpt:{row.id}"):
+                    continue
+                program_recs.append(rec)
                 continue
             if rec.state == "accepted":
                 self.transition(rec, "dispatching", detail="found accepted after a restart; it may have been forwarded",
@@ -344,6 +356,16 @@ class ForwardJournal(Journal):
             self.link_lost(rec, f"the gateway restarted while the operation was {rec.state}; the upstream may have "
                                 "acted and is asked to reconcile")
             moved.append(rec)
+        for rec in program_recs:
+            self._settle_program_after_restart(rec)
+            moved.append(rec)
+        for row in self.store.operations_in_states(["unknown"]):
+            if row.record.get("kind") == "program":
+                parent = self.get(row.id)
+                if parent is not None and parent.state == "unknown":
+                    self._settle_parent_after_reconcile(parent.id)
+                    if parent not in moved:
+                        moved.append(parent)
         return moved
 
     def unknown_operations(self) -> list[OperationRecord]:

@@ -1,0 +1,20 @@
+{
+  "$comment": "Result of streams/open.",
+  "against": "#/$defs/StreamsOpenResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 24,
+    "result": {
+      "resultType": "complete",
+      "stream": {
+        "streamId": "str-01",
+        "deviceId": "cam-1",
+        "source": "image",
+        "delivery": "blob-ref",
+        "dropPolicy": "drop-oldest",
+        "maxBuffered": 8,
+        "mediaType": "image/png"
+      }
+    }
+  }
+}

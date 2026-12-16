@@ -1,0 +1,23 @@
+Origin,Wire,Intermediate,Destination
+EXT field contact 1,HK12 24 AWG red,HK12 WAGO 221-413 port 1,common
+HK12 WAGO port 2,HK12 24 AWG red,existing six-way lead,loader carrier J1.1
+HK12 WAGO port 3,HK12 24 AWG red,PHR-2 cavity 1,AX09 J3.1
+EXT field contact 2,HRET 24 AWG grey,HRET WAGO 221-413 port 1,common
+HRET WAGO port 2,HRET 24 AWG grey,existing six-way lead,loader carrier J1.2
+HRET WAGO port 3,HRET 24 AWG grey,PHR-2 cavity 2,AX09 J3.2
+EXT field contact 3,RS485_P,unsplit original conductor,loader carrier J1.3
+EXT field contact 4,RS485_N,unsplit original conductor,loader carrier J1.4
+EXT field contact 5,MOT12,unsplit original conductor,loader carrier J1.5
+EXT field contact 6,MRET,unsplit original conductor,loader carrier J1.6
+loader J2.1,MOT12,J1 keyed seven-way cavity 1,AX09 J1.1
+loader J2.2,MRET,J1 keyed seven-way cavity 2,AX09 J1.2
+loader J2.3,V3_PRI,J1 keyed seven-way cavity 3,AX09 J1.3
+loader J2.4,TXD,J1 keyed seven-way cavity 4,AX09 J1.4
+loader J2.5,RXD,J1 keyed seven-way cavity 5,AX09 J1.5
+loader J2.6,DIR_EN,J1 keyed seven-way cavity 6,AX09 J1.6
+loader J2.7,HARD_PERMIT,J1 keyed seven-way cavity 7,AX09 J1.7
+AX09 J2.1,LOG12,existing PHR-5 condenser field loom,pod contact 1
+AX09 J2.2,RTN isolated,existing PHR-5 condenser field loom,pod contact 2
+AX09 J2.3,RS485_P,existing PHR-5 condenser field loom,pod contact 3
+AX09 J2.4,RS485_N,existing PHR-5 condenser field loom,pod contact 4
+AX09 J2.5,VM_SW,existing PHR-5 condenser field loom,pod contact 5

@@ -212,9 +212,10 @@ export interface ConformanceOptions extends DeviceServerOptions {
 export function build(options: ConformanceOptions = {}): { server: DeviceServer; sim: Simulator } {
   const { memory, ...rest } = options;
   const sim = new Simulator();
-  if (rest.stateDir && !memory) {
-    mkdirSync(rest.stateDir, { recursive: true });
-    sim.load(join(rest.stateDir, "command-log.json"));
+  const effectiveStateDir = rest.stateDir ?? process.env.BHMS_STATE_DIR;
+  if (effectiveStateDir && !memory) {
+    mkdirSync(effectiveStateDir, { recursive: true });
+    sim.load(join(effectiveStateDir, "command-log.json"));
   }
   const server = new DeviceServer("conformance-device", {
     title: "BHMS conformance device", observationMinIntervalMs: 20, leaseMinTtlMs: 50,

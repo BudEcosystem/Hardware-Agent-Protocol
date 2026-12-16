@@ -1,0 +1,69 @@
+{
+  "native_sha256": "60ee0020c28669b9aa1c72b0c3bff1ebb67a0cbffbd3ffa771f49a1dc2c7194d",
+  "frame": 292,
+  "glass_center_mm": [
+    0.0,
+    -32.0,
+    156.0
+  ],
+  "glass_size_mm": [
+    75.0,
+    25.0,
+    1.0
+  ],
+  "register_tests": {
+    "Slide register \u2022 short edge": [
+      {
+        "holder_displacement_mm": -0.35,
+        "normal_clearance_mm": -0.3500000000000014,
+        "surface_crossing": true,
+        "intersecting_triangle_pairs": 66
+      },
+      {
+        "holder_displacement_mm": -0.1,
+        "normal_clearance_mm": -0.10000000000000142,
+        "surface_crossing": true,
+        "intersecting_triangle_pairs": 36
+      },
+      {
+        "holder_displacement_mm": 0.1,
+        "normal_clearance_mm": 0.10000000000000142,
+        "surface_crossing": false,
+        "intersecting_triangle_pairs": 0
+      },
+      {
+        "holder_displacement_mm": 0.35,
+        "normal_clearance_mm": 0.3500000000000014,
+        "surface_crossing": false,
+        "intersecting_triangle_pairs": 0
+      }
+    ],
+    "Slide register \u2022 long edge": [
+      {
+        "holder_displacement_mm": -0.35,
+        "normal_clearance_mm": -0.3500003576278701,
+        "surface_crossing": true,
+        "intersecting_triangle_pairs": 72
+      },
+      {
+        "holder_displacement_mm": -0.1,
+        "normal_clearance_mm": -0.10000035762787007,
+        "surface_crossing": true,
+        "intersecting_triangle_pairs": 40
+      },
+      {
+        "holder_displacement_mm": 0.1,
+        "normal_clearance_mm": 0.09999964237213277,
+        "surface_crossing": false,
+        "intersecting_triangle_pairs": 0
+      },
+      {
+        "holder_displacement_mm": 0.35,
+        "normal_clearance_mm": 0.34999964237213277,
+        "surface_crossing": false,
+        "intersecting_triangle_pairs": 0
+      }
+    ]
+  },
+  "qualification": "Rigid nominal world-positioned glass during fixed-loader reinsertion. Contact force, spring travel, insertion, hand interference and actual glass dimensions are unmeasured. No positive fitted XY docking range is authorized."
+}

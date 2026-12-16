@@ -1,0 +1,51 @@
+{
+  "initial": {
+    "target": "during",
+    "traceAvailable": false
+  },
+  "withTiming": {
+    "station": "feed7",
+    "target": "load-1",
+    "returnCode": 0,
+    "events": [
+      {
+        "call": "state",
+        "property": "output_enabled",
+        "elapsedMs": 553,
+        "ageMs": 764,
+        "quality": "valid"
+      },
+      {
+        "call": "state",
+        "property": "stable",
+        "elapsedMs": 831,
+        "refusal": "STALE",
+        "field": "maxAgeMs",
+        "mayHaveActed": false
+      },
+      {
+        "review": "bhms_read STALE"
+      }
+    ]
+  },
+  "profiling": {
+    "station": "feed8",
+    "target": "sample-2",
+    "returnCode": 0,
+    "events": [
+      {
+        "call": "lookup",
+        "key": "sample-1"
+      },
+      {
+        "call": "result",
+        "key": "sample-1",
+        "state": "failed",
+        "mayHaveActed": true
+      },
+      {
+        "review": "bhms_operation failed"
+      }
+    ]
+  }
+}

@@ -17,6 +17,43 @@ export function newId(prefix: string): string {
   return `${prefix}-${Date.now().toString(16)}${randomBytes(5).toString("hex")}`;
 }
 
+export interface LongTimer {
+  clear(): void;
+}
+
+const MAX_TIMEOUT_MS = 2_147_483_647;
+
+/** Schedule `fn` after `delayMs`, chunking beyond Node's 32-bit `setTimeout` limit so >24.8-day delays never fire immediately. */
+export function setLongTimeout(fn: () => void, delayMs: number, unref = true): LongTimer {
+  let active = true;
+  let timer: NodeJS.Timeout | undefined;
+  const target = mono() + Math.max(0, Number.isFinite(delayMs) ? delayMs : 0);
+  const arm = (): void => {
+    if (!active) return;
+    const rem = Math.max(0, target - mono());
+    if (rem <= MAX_TIMEOUT_MS) {
+      timer = setTimeout(() => {
+        if (!active) return;
+        active = false;
+        fn();
+      }, rem);
+    } else {
+      timer = setTimeout(arm, MAX_TIMEOUT_MS);
+    }
+    if (unref) timer.unref();
+  };
+  arm();
+  return {
+    clear(): void {
+      active = false;
+      if (timer) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
+    },
+  };
+}
+
 export const sleep = (ms: number, signal?: AbortSignal): Promise<void> =>
   new Promise((resolve) => {
     if (signal?.aborted) { resolve(); return; }

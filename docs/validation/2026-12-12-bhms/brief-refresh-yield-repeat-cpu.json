@@ -1,0 +1,611 @@
+{
+  "fps": 6,
+  "offset": 0,
+  "instruction": "Alert me when the bag is on the sofa and the door is closed, and someone picks it up.",
+  "cases": [
+    {
+      "case": "one-frame",
+      "frames": 1,
+      "first": 211,
+      "last": 211,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -3.0,
+          "queueMs": 3.0,
+          "detectorMs": 217.9,
+          "durationMs": 220.9,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 218.3,
+          "queueMs": 57.0,
+          "detectorMs": 1155.1,
+          "durationMs": 1159.2,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 7,
+          "startMs": 1377.9,
+          "queueMs": 43.3,
+          "detectorMs": 1091.6,
+          "durationMs": 1094.4,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 13,
+          "startMs": 2472.7,
+          "queueMs": 134.6,
+          "durationMs": 4.6,
+          "door": "closed",
+          "triggered": false,
+          "quiet": true
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 36,
+      "framesCoalesced": 21,
+      "motionSelections": 1,
+      "doorInterruptions": 0,
+      "quietRefreshes": 10,
+      "yieldedRefreshes": 1
+    },
+    {
+      "case": "pickup",
+      "frames": 2,
+      "first": 249,
+      "last": 250,
+      "expected": true,
+      "events": 1,
+      "notifications": 1,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -3.2,
+          "queueMs": 2.3,
+          "detectorMs": 238.6,
+          "durationMs": 241.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 239.2,
+          "queueMs": 76.4,
+          "detectorMs": 1095.5,
+          "durationMs": 1101.6,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 1,
+          "startMs": 1341.2,
+          "queueMs": 1012.2,
+          "detectorMs": 1108.3,
+          "maskPairMs": 369.0,
+          "durationMs": 1500.6,
+          "door": "closed",
+          "triggered": true,
+          "quiet": false
+        },
+        {
+          "index": 15,
+          "startMs": 2842.2,
+          "queueMs": 171.0,
+          "detectorMs": 1109.0,
+          "durationMs": 1112.3,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 46,
+      "framesCoalesced": 31,
+      "motionSelections": 2,
+      "doorInterruptions": 0,
+      "quietRefreshes": 8,
+      "yieldedRefreshes": 1,
+      "frameAgeMs": 2492.1,
+      "maskScore": 0.925,
+      "doorEvidence": "paired-reference",
+      "matchingModels": true
+    },
+    {
+      "case": "pickup",
+      "frames": 3,
+      "first": 300,
+      "last": 302,
+      "expected": true,
+      "events": 1,
+      "notifications": 1,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -4.5,
+          "queueMs": 2.4,
+          "detectorMs": 208.5,
+          "durationMs": 212.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 208.7,
+          "queueMs": 46.9,
+          "detectorMs": 1180.4,
+          "durationMs": 1184.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 2,
+          "startMs": 1394.2,
+          "queueMs": 897.8,
+          "detectorMs": 1000.0,
+          "maskPairMs": 339.3,
+          "durationMs": 1366.1,
+          "door": "closed",
+          "triggered": true,
+          "quiet": false
+        },
+        {
+          "index": 15,
+          "startMs": 2760.8,
+          "queueMs": 88.9,
+          "detectorMs": 972.6,
+          "durationMs": 975.1,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 50,
+      "framesCoalesced": 35,
+      "motionSelections": 2,
+      "doorInterruptions": 0,
+      "quietRefreshes": 8,
+      "yieldedRefreshes": 1,
+      "frameAgeMs": 2240.1,
+      "maskScore": 0.925,
+      "doorEvidence": "paired-reference",
+      "matchingModels": true
+    },
+    {
+      "case": "pickup",
+      "frames": 5,
+      "first": 350,
+      "last": 354,
+      "expected": true,
+      "events": 1,
+      "notifications": 1,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -3.8,
+          "queueMs": 2.3,
+          "detectorMs": 216.0,
+          "durationMs": 219.6,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 216.6,
+          "queueMs": 54.8,
+          "detectorMs": 1288.5,
+          "durationMs": 1294.9,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 4,
+          "startMs": 1511.9,
+          "queueMs": 678.8,
+          "detectorMs": 1070.7,
+          "maskPairMs": 337.7,
+          "durationMs": 1431.1,
+          "door": "closed",
+          "triggered": true,
+          "quiet": false
+        },
+        {
+          "index": 16,
+          "startMs": 2943.4,
+          "queueMs": 101.4,
+          "detectorMs": 988.0,
+          "durationMs": 990.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 51,
+      "framesCoalesced": 36,
+      "motionSelections": 2,
+      "doorInterruptions": 0,
+      "quietRefreshes": 8,
+      "yieldedRefreshes": 1,
+      "frameAgeMs": 2089.7,
+      "maskScore": 0.925,
+      "doorEvidence": "paired-reference",
+      "matchingModels": true
+    },
+    {
+      "case": "pickup",
+      "frames": 8,
+      "first": 400,
+      "last": 407,
+      "expected": true,
+      "events": 1,
+      "notifications": 1,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -2.8,
+          "queueMs": 2.3,
+          "detectorMs": 179.0,
+          "durationMs": 181.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 179.5,
+          "queueMs": 16.5,
+          "detectorMs": 1141.6,
+          "durationMs": 1146.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1326.5,
+          "queueMs": 159.4,
+          "detectorMs": 983.6,
+          "maskPairMs": 343.1,
+          "durationMs": 1344.1,
+          "door": "closed",
+          "triggered": true,
+          "quiet": false
+        },
+        {
+          "index": 14,
+          "startMs": 2671.2,
+          "queueMs": 165.4,
+          "detectorMs": 1010.1,
+          "durationMs": 1013.1,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 49,
+      "framesCoalesced": 34,
+      "motionSelections": 2,
+      "doorInterruptions": 0,
+      "quietRefreshes": 8,
+      "yieldedRefreshes": 1,
+      "frameAgeMs": 1488.8,
+      "maskScore": 0.925,
+      "doorEvidence": "paired-reference",
+      "matchingModels": true
+    },
+    {
+      "case": "no-person",
+      "frames": 4,
+      "first": 449,
+      "last": 452,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -3.1,
+          "queueMs": 2.1,
+          "detectorMs": 201.9,
+          "durationMs": 204.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 201.9,
+          "queueMs": 39.0,
+          "detectorMs": 1139.1,
+          "durationMs": 1143.0,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 7,
+          "startMs": 1345.3,
+          "queueMs": 10.5,
+          "detectorMs": 997.5,
+          "durationMs": 999.9,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 41,
+      "framesCoalesced": 27,
+      "motionSelections": 1,
+      "doorInterruptions": 0,
+      "quietRefreshes": 8,
+      "yieldedRefreshes": 1
+    },
+    {
+      "case": "open",
+      "frames": 5,
+      "first": 491,
+      "last": 495,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -3.1,
+          "queueMs": 2.3,
+          "detectorMs": 1191.7,
+          "durationMs": 1194.8,
+          "door": "unknown",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1192.1,
+          "queueMs": 26.6,
+          "detectorMs": 1282.6,
+          "durationMs": 1285.3,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 42,
+      "framesCoalesced": 28,
+      "motionSelections": 0,
+      "doorInterruptions": 1,
+      "quietRefreshes": 9,
+      "yieldedRefreshes": 0
+    },
+    {
+      "case": "door-pulse",
+      "frames": 20,
+      "first": 534,
+      "last": 553,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -4.1,
+          "queueMs": 2.0,
+          "detectorMs": 1123.9,
+          "durationMs": 1126.7,
+          "door": "unknown",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 5,
+          "startMs": 1123.0,
+          "queueMs": 125.1,
+          "detectorMs": 1009.4,
+          "durationMs": 1011.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 11,
+          "startMs": 2135.2,
+          "queueMs": 133.7,
+          "detectorMs": 1287.0,
+          "durationMs": 1289.3,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 19,
+          "startMs": 3424.9,
+          "queueMs": 74.0,
+          "detectorMs": 1016.1,
+          "durationMs": 1018.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 25,
+          "startMs": 4444.0,
+          "queueMs": 99.5,
+          "detectorMs": 1107.9,
+          "durationMs": 1110.2,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 62,
+      "framesCoalesced": 45,
+      "motionSelections": 0,
+      "doorInterruptions": 1,
+      "quietRefreshes": 9,
+      "yieldedRefreshes": 0
+    },
+    {
+      "case": "pickup",
+      "frames": 20,
+      "first": 596,
+      "last": 615,
+      "expected": true,
+      "events": 1,
+      "notifications": 1,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -2.6,
+          "queueMs": 2.0,
+          "detectorMs": 204.1,
+          "durationMs": 206.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false,
+          "yielded": true
+        },
+        {
+          "index": 0,
+          "startMs": 204.5,
+          "queueMs": 41.7,
+          "detectorMs": 1013.9,
+          "durationMs": 1017.9,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1223.1,
+          "queueMs": 55.0,
+          "detectorMs": 1121.1,
+          "maskPairMs": 331.5,
+          "durationMs": 1479.3,
+          "door": "closed",
+          "triggered": true,
+          "quiet": false
+        },
+        {
+          "index": 15,
+          "startMs": 2703.0,
+          "queueMs": 30.4,
+          "detectorMs": 1164.8,
+          "durationMs": 1168.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 22,
+          "startMs": 3872.2,
+          "queueMs": 28.0,
+          "detectorMs": 985.4,
+          "durationMs": 987.6,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 0,
+      "observationGaps": 0,
+      "expiredEvaluations": 0,
+      "framesReceived": 58,
+      "framesCoalesced": 41,
+      "motionSelections": 2,
+      "doorInterruptions": 0,
+      "quietRefreshes": 9,
+      "yieldedRefreshes": 1,
+      "frameAgeMs": 1510.6,
+      "maskScore": 0.925,
+      "doorEvidence": "paired-reference",
+      "matchingModels": true
+    }
+  ],
+  "models": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "profile": {
+    "name": "reduced",
+    "referenceMaxSide": 448,
+    "detectionMaxSide": 384,
+    "maskSide": 288
+  },
+  "backend": "cpu",
+  "pipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2338.8,
+      "detectionMs": 2315.3,
+      "maskPairMs": 4495.1,
+      "pickupMs": 6810.4,
+      "twoFrameEstimateMs": 9125.7,
+      "twoFrameOverBudget": true
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1306.4,
+      "detectionMs": 1099.6,
+      "maskPairMs": 410.1,
+      "pickupMs": 1509.7,
+      "twoFrameEstimateMs": 2609.2,
+      "twoFrameOverBudget": false
+    }
+  ],
+  "duringRefresh": true,
+  "externalModelCalls": 0,
+  "localNotifications": 5
+}

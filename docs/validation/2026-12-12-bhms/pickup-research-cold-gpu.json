@@ -1,0 +1,220 @@
+{
+  "plan": {
+    "required": [
+      "zero-shot-object-detection",
+      "mask-generation"
+    ],
+    "publicResearch": {
+      "queries": {
+        "zero-shot-object-detection": [
+          {
+            "repo": "IDEA-Research/grounding-dino-base",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "google/owlv2-base-patch16-ensemble",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "IDEA-Research/grounding-dino-tiny",
+            "status": "reviewed_family"
+          },
+          {
+            "repo": "omlab/omdet-turbo-swin-tiny-hf",
+            "status": "other_runtime"
+          },
+          {
+            "repo": "google/owlvit-base-patch32",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "google/owlv2-base-patch16-finetuned",
+            "status": "no_safetensors_tag"
+          },
+          {
+            "repo": "google/owlv2-large-patch14-ensemble",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "google/owlv2-base-patch16",
+            "status": "unreviewed"
+          }
+        ],
+        "LocateAnything": [
+          {
+            "repo": "nvidia/LocateAnything-3B",
+            "status": "custom_code"
+          },
+          {
+            "repo": "mudler/locate-anything.cpp-gguf",
+            "status": "other_task"
+          },
+          {
+            "repo": "yuuko-eth/LocateAnything-3B-GGUF",
+            "status": "other_task"
+          },
+          {
+            "repo": "Mungert/LocateAnything-3B-GGUF",
+            "status": "other_task"
+          },
+          {
+            "repo": "liodon-ai/LocateAnything-3B-imatrix-GGUF",
+            "status": "other_task"
+          },
+          {
+            "repo": "ShahzebKhoso/LocateAnything-3B-GGUF",
+            "status": "other_task"
+          },
+          {
+            "repo": "DhruvalLabs/LocateAnything-3B-GGUF",
+            "status": "custom_code"
+          },
+          {
+            "repo": "sabafallah/LocateAnything-3B-GGUF",
+            "status": "other_task"
+          }
+        ],
+        "mask-generation": [
+          {
+            "repo": "facebook/sam3",
+            "status": "restricted"
+          },
+          {
+            "repo": "facebook/sam-vit-base",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "Comfy-Org/BiRefNet",
+            "status": "no_safetensors_tag"
+          },
+          {
+            "repo": "facebook/sam2.1-hiera-large",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "facebook/sam-vit-huge",
+            "status": "unreviewed"
+          },
+          {
+            "repo": "facebook/sam2.1-hiera-small",
+            "status": "reviewed_family"
+          },
+          {
+            "repo": "facebook/sam2.1-hiera-tiny",
+            "status": "reviewed_family"
+          },
+          {
+            "repo": "Xenova/slimsam-77-uniform",
+            "status": "no_safetensors_tag"
+          }
+        ]
+      },
+      "pins": {
+        "grounding-dino-tiny": {
+          "source": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+          "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+          "verified": true,
+          "license": "apache-2.0",
+          "bytes": 690305545
+        },
+        "sam2.1-hiera-small": {
+          "source": "https://huggingface.co/facebook/sam2.1-hiera-small",
+          "revision": "ee5bba1d82bb8749febdf90f45e84b687142ba03",
+          "verified": true,
+          "license": "apache-2.0",
+          "bytes": 184311756
+        },
+        "sam2.1-hiera-tiny": {
+          "source": "https://huggingface.co/facebook/sam2.1-hiera-tiny",
+          "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+          "verified": true,
+          "license": "apache-2.0",
+          "bytes": 155914537
+        }
+      }
+    },
+    "agentMaxDownloadBytes": 900000000,
+    "watcherMaxBytes": 900000000,
+    "candidates": [
+      {
+        "task": "pickup",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-tiny"
+        ],
+        "digest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+        "fileBytes": 846220082,
+        "downloadBytes": 846220082,
+        "reasons": []
+      },
+      {
+        "task": "pickup_small",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-small"
+        ],
+        "digest": "sha256:d2386883d314c44222e95d99840836f56210f6bf9fb69c509def9be3f4588f1c",
+        "fileBytes": 874617301,
+        "downloadBytes": 874617301,
+        "reasons": []
+      }
+    ],
+    "selected": "pickup"
+  },
+  "activatedModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "newFiles": 12,
+  "newBytes": 846220082,
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "triggerModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "rulePipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "liftToReceiptMs": 718.1,
+  "frameAgeMs": 339.3,
+  "masks": {
+    "beforePixels": 2345,
+    "afterPixels": 2364,
+    "minPredictedMaskIoU": 0.944,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "full",
+    "referenceMaxSide": 640,
+    "detectionMaxSide": 640,
+    "maskSide": 1024
+  },
+  "streamDrops": 1,
+  "expiredEvaluations": 0,
+  "profileTrials": [],
+  "ruleChanges": [
+    "disabled",
+    "enabled"
+  ],
+  "ruleCoverage": [
+    "interrupted",
+    "verify_feed"
+  ],
+  "backend": "cuda",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0
+}

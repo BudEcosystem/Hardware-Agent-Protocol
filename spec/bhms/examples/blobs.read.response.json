@@ -1,0 +1,19 @@
+{
+  "$comment": "Result of blobs/read with descriptor and base64 bytes.",
+  "against": "#/$defs/BlobsReadResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 22,
+    "result": {
+      "resultType": "complete",
+      "blob": {
+        "blobId": "blob-01",
+        "mediaType": "application/octet-stream",
+        "byteLength": 4,
+        "digest": "sha256:9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "createdAt": "2026-12-15T10:00:00.000Z"
+      },
+      "dataBase64": "AQIDBA=="
+    }
+  }
+}

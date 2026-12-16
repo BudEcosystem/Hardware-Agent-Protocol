@@ -1,0 +1,44 @@
+{
+  "deviceId": "filter",
+  "name": "Simulated wavelength selector",
+  "description": "Native Compact optical filter for the transmission lab. Check the measured wavelength and lock after tuning.",
+  "capabilities": ["bhms.test.filter"],
+  "tags": ["simulated"],
+  "resources": ["filter/band"],
+  "identity": {"manufacturer": "Bud Labs", "model": "sim_filter", "firmwareVersion": "1.0.0"},
+  "properties": {
+    "observed": {
+      "description": "Simulated output peak in nm.",
+      "schema": {"type": "number", "x-bhms-unit": "nm", "minimum": 350, "maximum": 750, "multipleOf": 0.1},
+      "evidence": "measured", "observable": false, "readEffect": "none",
+      "compact": {"index": 0, "type": "u16", "scale": 0.1}
+    },
+    "locked": {
+      "description": "Simulated filter lock detector.",
+      "schema": {"type": "boolean"},
+      "evidence": "measured", "observable": false, "readEffect": "none",
+      "compact": {"index": 1, "type": "bool"}
+    }
+  },
+  "actions": {
+    "tune": {
+      "description": "Select a wavelength. The independent reading must be within 0.5 nm and the filter must be locked.",
+      "input": {
+        "type": "object", "additionalProperties": false,
+        "required": ["target"],
+        "properties": {"target": {"type": "number", "x-bhms-unit": "nm", "minimum": 400, "maximum": 700, "multipleOf": 0.1}}
+      },
+      "effect": "reversible", "idempotency": "absolute", "cancel": "unsupported",
+      "completionEvidence": "measured", "verifiedBy": ["observed", "locked"],
+      "maxDurationMs": 1000, "requiresLease": true, "resources": ["filter/band"], "onLeaseLoss": "finish",
+      "compact": {
+        "index": 0, "args": [{"name": "target", "type": "u16", "scale": 0.1}], "result": [],
+        "checks": [{"property": "observed", "argument": "target", "tolerance": 0.5}, {"property": "locked", "equals": true}]
+      }
+    }
+  },
+  "safety": {
+    "stop": "supported", "stopEvidence": "reported", "stopMaxDurationMs": 500,
+    "onDisconnect": "continue", "summary": "Synchronous simulated filter. Stop leaves the last selection in place."
+  }
+}

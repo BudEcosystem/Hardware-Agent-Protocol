@@ -30,15 +30,17 @@ import contextlib
 import logging
 import time
 from collections import deque
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import Any, Protocol, runtime_checkable
 
 from bhms.client.client import Client, open_transport
 from bhms.gateway.config import UpstreamConfig
 from bhms.jsonrpc.session import ClientStream
 from bhms.protocol.canonical import digest
 from bhms.protocol.errors import BhmsError
-from bhms.protocol.types import to_wire
+from bhms.protocol.stop_scope import STOP_SCOPE, supports_exact_targets
+from bhms.protocol.types import Principal, to_wire
 from bhms.protocol.schema import schema_bounds_problem
 from bhms.transport.base import Transport, TransportClosed
 
@@ -46,6 +48,26 @@ log = logging.getLogger("bhms.gateway.upstream")
 
 DESCRIBE_CONCURRENCY = 16
 _BACKOFF = (0.1, 0.2, 0.5, 1.0, 2.0, 5.0)
+
+
+def _authority(principal: Principal | None) -> tuple[str, frozenset[str]] | None:
+    return (principal.id, frozenset(principal.scopes)) if principal else None
+
+
+@runtime_checkable
+class _CommissionedConnector(Protocol):
+    """An operator-approved connector that verifies the device across sessions."""
+
+    grant: str
+    retired: bool
+
+    @property
+    def recovery_binding(self) -> str | None: ...
+
+    def retire(self) -> None: ...
+
+    async def validate_inventory(self, client: Client, descriptions: dict[str, Any],
+                                 cursor: str | None) -> str | None: ...
 
 
 class UpstreamHooks:
@@ -62,11 +84,15 @@ class UpstreamHooks:
 
 @dataclass(slots=True)
 class _Queued:
+    client: Client
     method: str
     params: dict[str, Any]
     timeout: float
     trace: dict[str, Any] | None
     future: asyncio.Future[dict[str, Any]]
+    device_id: str | None = None
+    before_send: Callable[[], None] | None = None
+    aborted: bool = False
 
 
 class Upstream:
@@ -78,12 +104,17 @@ class Upstream:
 
     def __init__(self, cfg: UpstreamConfig, hooks: UpstreamHooks, *, event_cursor: str | None = None) -> None:
         self.cfg = cfg
+        self._commissioned = cfg.connector if isinstance(cfg.connector, _CommissionedConnector) else None
         self.name = cfg.name
+        self.expected_server_name = cfg.expected_server_name
         self.hooks = hooks
         self.status = "connecting"
         self.cause = "not connected yet"
         self.client: Client | None = None
         self.epoch: str | None = None
+        self.server_name: str | None = None
+        self.principal_id: str | None = None
+        self.authorization_lost = False
         self.capabilities: dict[str, Any] = {}
         self.summaries: dict[str, dict[str, Any]] = {}
         self.descriptions: dict[str, dict[str, Any]] = {}
@@ -91,6 +122,7 @@ class Upstream:
         self.connections = 0
         self.timeouts = 0
         self._queue: asyncio.Queue[_Queued] = asyncio.Queue(cfg.queue_size)
+        self._waiting_slot: _Queued | None = None
         self._slots = asyncio.Semaphore(cfg.max_inflight)
         self._closing = False
         self._runner: asyncio.Task[None] | None = None
@@ -100,6 +132,26 @@ class Upstream:
         self._tasks: set[asyncio.Task[Any]] = set()
         self._ready = asyncio.Event()
         self.latency_ms: deque[float] = deque(maxlen=256)
+        self._ws_binary_forwards: dict[str, Callable[[bytes], Awaitable[None]]] = {}
+
+    def register_ws_binary_forward(self, stream_id: str, sender: Callable[[bytes], Awaitable[None]]) -> None:
+        """Forward incoming ``ws-binary`` frames for ``stream_id`` from this upstream to a downstream WS sender."""
+        self._ws_binary_forwards[stream_id] = sender
+        transport = getattr(getattr(self.client, "session", None), "transport", None)
+        if transport is not None and hasattr(transport, "on_binary") and transport.on_binary is None:
+            transport.on_binary = self._on_upstream_ws_binary
+
+    def unregister_ws_binary_forward(self, stream_id: str) -> None:
+        self._ws_binary_forwards.pop(stream_id, None)
+
+    async def _on_upstream_ws_binary(self, frame: bytes) -> None:
+        from bhms.transport.websocket import decode_ws_binary_frame_ex
+
+        with contextlib.suppress(Exception):
+            sid, _seq, _mime, _payload, _pts, _flags = decode_ws_binary_frame_ex(frame)
+            sender = self._ws_binary_forwards.get(sid)
+            if sender is not None:
+                await sender(frame)
 
     # ------------------------------------------------------------------ lifecycle
 
@@ -128,15 +180,47 @@ class Upstream:
         if closer is not None:
             await closer()
         while not self._queue.empty():
-            self._queue.get_nowait().future.cancel()
+            item = self._queue.get_nowait()
+            if not item.future.done():
+                item.future.set_exception(self.unavailable())
 
     @property
     def available(self) -> bool:
         return self.status == "up"
 
+    @property
+    def journal_identity(self) -> list[Any]:
+        """Bind durable references to the authenticated peer and its caller-specific journal."""
+        return [self.epoch, self.server_name, self.principal_id, self.commissioned_identity]
+
+    @property
+    def recovery_binding(self) -> str | None:
+        if self._commissioned is None or not self.principal_id or not self.event_cursor:
+            return None
+        return self._commissioned.recovery_binding
+
+    @property
+    def commissioned_identity(self) -> list[str] | None:
+        """Stable across credential rotation and restarts, independent of a reusable gateway namespace."""
+        if self.cfg.commissioned_fingerprint and self.expected_server_name:
+            identity = [self.cfg.commissioned_fingerprint, self.expected_server_name]
+            if self._commissioned is not None:
+                # Reapproval after a replacement must not inherit pending work or orphan leases.
+                identity.append(self._commissioned.grant)
+            return identity
+        return None
+
     def _set_status(self, new: str, cause: str) -> None:
         old, self.status, self.cause = self.status, new, cause
         if old != new:
+            if old == "up" and self.session_bound:
+                # Work admitted on this connection cannot wait for another one or a new lease.
+                if self._waiting_slot is not None and not self._waiting_slot.future.done():
+                    self._waiting_slot.future.set_exception(self.unavailable())
+                while not self._queue.empty():
+                    item = self._queue.get_nowait()
+                    if not item.future.done():
+                        item.future.set_exception(self.unavailable())
             try:
                 self.hooks.status_changed(self, old, new, cause)
             except Exception:  # noqa: BLE001 - a hook must not break connection supervision
@@ -151,8 +235,15 @@ class Upstream:
 
     # ------------------------------------------------------------------ calls
 
+    def require_writable(self) -> None:
+        if self.cfg.read_only:
+            raise BhmsError("UNAUTHORIZED", f"upstream {self.name!r} is commissioned for guest reads only",
+                            may_have_acted=False)
+
     async def call(self, method: str, params: dict[str, Any], *, timeout: float | None = None, priority: bool = False,
-                   trace: dict[str, Any] | None = None, queued: asyncio.Event | None = None) -> dict[str, Any]:
+                   trace: dict[str, Any] | None = None, queued: asyncio.Event | None = None,
+                   device_id: str | None = None, before_send: Callable[[], None] | None = None,
+                   exact_stop: bool = False) -> dict[str, Any]:
         """Send ``method`` upstream and return its result object.
 
         ``params`` excludes ``_meta`` (added here with the protocol version, the gateway's client info and ``trace`` —
@@ -160,19 +251,37 @@ class Upstream:
         the bounded queue is full, ``DEVICE_UNAVAILABLE`` when the upstream is not up, and ``DEADLINE_EXCEEDED``
         (``mayHaveActed: true``) when ``timeout`` (default ``timeout_ms``) passes.
         """
+        if method not in {"properties/read", "devices/describe", "devices/list", "server/discover",
+                          "manuals/read", "manuals/toc", "operations/get", "operations/wait",
+                          "events/read", "blobs/read", "streams/pull", "streams/stats", "streams/close",
+                          "stop"} and not (method == "streams/open" and params.get("direction", "source") == "source"):
+            self.require_writable()
         client = self.client
         usable = self.status == "up" or (priority and self.status in ("up", "stalled"))
         if client is None or not usable:
             raise self.unavailable()
+        if exact_stop:
+            if not supports_exact_targets(client.server):
+                raise BhmsError("UNSUPPORTED", "peer cannot preserve the caller's stop scope",
+                                may_have_acted=False, hint="use independent controls and review coupled stop permissions")
+            trace = {**(trace or {}), STOP_SCOPE: {"exactTargets": True}}
+        if method == "stop" and client.server is not None:
+            # Use the peer on this connection, including after a reconnect. Zero is a valid limit.
+            params = {**params, "waitMs": min(params.get("waitMs", 0), client.server.limits.max_wait_ms)}
         seconds = timeout if timeout is not None else self.cfg.timeout_ms / 1000
         if priority:
+            if before_send:
+                before_send()
             return await self._send(client, method, params, seconds, trace, queued)
         if not self._slots.locked() and self._queue.empty():
             async with self._slots:
+                if before_send:
+                    before_send()
                 return await self._send(client, method, params, seconds, trace)
         future: asyncio.Future[dict[str, Any]] = asyncio.get_running_loop().create_future()
         try:
-            self._queue.put_nowait(_Queued(method, params, seconds, trace, future))
+            self._queue.put_nowait(_Queued(client, method, params, seconds, trace, future,
+                                           device_id=device_id, before_send=before_send))
         except asyncio.QueueFull:
             raise BhmsError("BUSY", f"upstream {self.name!r} has {self.cfg.max_inflight} calls running and "
                             f"{self.cfg.queue_size} waiting", may_have_acted=False, retry="same-key",
@@ -180,14 +289,47 @@ class Upstream:
                             ) from None
         return await future
 
+    def abort_queued(self, device_ids: Sequence[str] | set[str]) -> int:
+        """Abort queued calls targeting ``device_ids`` before dispatch (prevents post-stop motion race)."""
+        wanted = set(device_ids)
+        kept: list[_Queued] = []
+        aborted = 0
+        waiting = self._waiting_slot
+        if waiting is not None and not waiting.aborted:
+            target_id = waiting.device_id or waiting.params.get("deviceId")
+            if waiting.method == "actions/invoke" and (not wanted or target_id in wanted):
+                waiting.aborted = True
+                if not waiting.future.done():
+                    waiting.future.set_exception(BhmsError(
+                        "DEVICE_UNAVAILABLE", f"stopped before dispatching to {target_id or self.name}",
+                        may_have_acted=False, retry="same-key",
+                        hint="nothing was sent because stop intervened before dispatch"))
+                aborted += 1
+        while not self._queue.empty():
+            item = self._queue.get_nowait()
+            target_id = item.device_id or item.params.get("deviceId")
+            if item.method == "actions/invoke" and (not wanted or target_id in wanted):
+                item.aborted = True
+                if not item.future.done():
+                    item.future.set_exception(BhmsError(
+                        "DEVICE_UNAVAILABLE", f"stopped before dispatching to {target_id or self.name}",
+                        may_have_acted=False, retry="same-key",
+                        hint="nothing was sent because stop intervened before dispatch"))
+                aborted += 1
+            else:
+                kept.append(item)
+        for item in kept:
+            self._queue.put_nowait(item)
+        return aborted
+
     async def _send(self, client: Client, method: str, params: dict[str, Any], seconds: float,
                     trace: dict[str, Any] | None, queued: asyncio.Event | None = None) -> dict[str, Any]:
-        meta = {"bhms/protocolVersion": client.version, "bhms/clientInfo": client.client_info}
+        meta = client._meta(method)
         if trace:
             meta.update(trace)
         started = time.perf_counter()
         try:
-            return await client.session.request(method, {"_meta": meta, **params}, timeout=seconds, queued=queued)
+            return await client.session.request(method, {**params, "_meta": meta}, timeout=seconds, queued=queued)
         except BhmsError as exc:
             if exc.bhms_code == "DEADLINE_EXCEEDED" and exc.may_have_acted and method != "server/discover":
                 self.timeouts += 1
@@ -200,11 +342,22 @@ class Upstream:
         """Worker of the bounded queue: start a queued call as soon as a slot is free."""
         while True:
             item = await self._queue.get()
-            if item.future.done():
+            if item.aborted or item.future.done():
                 continue
-            await self._slots.acquire()
+            self._waiting_slot = item
+            try:
+                await self._slots.acquire()
+            except asyncio.CancelledError:
+                if not item.future.done():
+                    item.future.set_exception(self.unavailable())
+                raise
+            finally:
+                self._waiting_slot = None
             client = self.client
-            if client is None or self.status != "up":
+            if item.aborted or item.future.done():
+                self._slots.release()
+                continue
+            if client is not item.client or self.status != "up":
                 self._slots.release()
                 if not item.future.done():
                     item.future.set_exception(self.unavailable())
@@ -213,14 +366,22 @@ class Upstream:
 
     async def _run_queued(self, client: Client, item: _Queued) -> None:
         try:
+            if client is not self.client or not self.available:
+                raise self.unavailable()
+            if item.before_send:
+                item.before_send()
             result = await self._send(client, item.method, item.params, item.timeout, item.trace)
             if not item.future.done():
                 item.future.set_result(result)
+        except asyncio.CancelledError:
+            # A removed upstream can cancel this worker after the peer accepted
+            # a command. Preserve its pending record for same-key reconciliation.
+            if not item.future.done():
+                item.future.set_exception(TransportClosed("upstream closed during dispatch"))
+            raise
         except BaseException as exc:  # noqa: BLE001 - delivered to the caller
             if not item.future.done():
                 item.future.set_exception(exc)
-            if isinstance(exc, asyncio.CancelledError):
-                raise
         finally:
             self._slots.release()
 
@@ -235,7 +396,7 @@ class Upstream:
         client = self.client
         if client is None or self.status != "up":
             raise self.unavailable()
-        meta = {"bhms/protocolVersion": client.version, "bhms/clientInfo": client.client_info}
+        meta = client._meta()
         return await client.session.stream("subscriptions/listen", {"_meta": meta, "notifications": notifications})
 
     # ------------------------------------------------------------------ supervision
@@ -246,15 +407,18 @@ class Upstream:
             client: Client | None = None
             try:
                 client = await self._open()
-                attempt = 0
+                if self.expected_server_name is not None and (
+                        client.server is None or client.server.server_info.name != self.expected_server_name):
+                    raise BhmsError("PRECONDITION_FAILED", "upstream server name changed since commissioning",
+                                    may_have_acted=False)
                 self.client = client
-                self.epoch = client.server.epoch if client.server else None
-                self.capabilities = to_wire(client.server.capabilities) if client.server else {}
+                monitor = await self._sync(client)
+                attempt = 0
                 self.connections += 1
-                await self._sync(client)
+                self.authorization_lost = False
                 self._set_status("up", "connected")
                 self._ready.set()
-                await self._supervise(client)
+                await self._supervise(client, monitor)
             except asyncio.CancelledError:
                 raise
             except Exception as exc:  # noqa: BLE001 - any failure to connect or load is retried
@@ -266,7 +430,7 @@ class Upstream:
                 if client is not None:
                     with contextlib.suppress(Exception):
                         await client.close()
-            if self._closing:
+            if self._closing or (self._commissioned is not None and self._commissioned.retired):
                 return
             if self.status != "down":
                 self._set_status("down", "the connection ended")
@@ -284,12 +448,16 @@ class Upstream:
             transport = await spawn_stdio(cfg.stdio, cwd=cfg.cwd, env=_child_env(cfg))
         else:
             transport = await open_transport(cfg.target, token=cfg.token)
-        return await Client.from_transport(transport, client_info={"name": "bhms-gateway", "version": "0.1.0"},
+        if self._ws_binary_forwards and hasattr(transport, "on_binary"):
+            transport.on_binary = self._on_upstream_ws_binary
+        credential = cfg.token if cfg.target.startswith(("tcp://", "tcps://")) else None
+        return await Client.from_transport(transport, credential=credential,
+                                           client_info={"name": "bhms-gateway", "version": "0.1.0"},
                                            timeout=cfg.timeout_ms / 1000)
 
-    async def _supervise(self, client: Client) -> None:
+    async def _supervise(self, client: Client, monitor: ClientStream | None) -> None:
         """Run the event stream, the health probe and the resync loop until the link breaks."""
-        tasks = [asyncio.create_task(self._listen(client), name=f"bhms-up-listen-{self.name}"),
+        tasks = [asyncio.create_task(self._listen(client, monitor), name=f"bhms-up-listen-{self.name}"),
                  asyncio.create_task(self._health(client), name=f"bhms-up-health-{self.name}"),
                  asyncio.create_task(self._resyncer(client), name=f"bhms-up-resync-{self.name}"),
                  asyncio.create_task(client.session.wait_closed(), name=f"bhms-up-closed-{self.name}")]
@@ -311,30 +479,101 @@ class Upstream:
                 await asyncio.wait_for(self._probe.wait(), interval)
             self._probe.clear()
             try:
-                await asyncio.wait_for(client.session.request(
-                    "server/discover", {"_meta": {"bhms/protocolVersion": client.version}}, timeout=limit), limit + 0.5)
+                if self._commissioned is None:
+                    peer = await asyncio.wait_for(client.session.request(
+                        "server/discover", {"_meta": client._meta()}, timeout=limit), limit + 0.5)
+                    if (peer.get("epoch") != self.epoch or peer["serverInfo"]["name"] != self.server_name
+                            or (peer.get("principal") or {}).get("id") != self.principal_id):
+                        self._set_status("down", "the upstream journal identity changed")
+                        return
+                else:
+                    previous = client.server
+                    current = await asyncio.wait_for(client.discover(timeout=limit), limit + 0.5)
+                    if (not previous or current.epoch != previous.epoch
+                            or current.server_info.name != previous.server_info.name
+                            or _authority(current.principal) != _authority(previous.principal)
+                            or bool(current.capabilities.events) != bool(previous.capabilities.events)):
+                        self._set_status("down", "the commissioned server identity or authority changed")
+                        return
             except (BhmsError, asyncio.TimeoutError, TransportClosed) as exc:
                 if client.session.closed:
                     return
                 if self.status == "up":
                     self._set_status("stalled", f"no answer to a liveness probe within {limit:g} s ({type(exc).__name__})")
+                elif self.status == "stalled" and self.session_bound:
+                    return  # a half-open connection cannot follow the device to a new address
                 continue
             if self.status == "stalled":
-                with contextlib.suppress(Exception):
+                try:
                     await self._sync(client)
+                except (BhmsError, TransportClosed, asyncio.TimeoutError):
+                    continue
                 self._set_status("up", "the upstream answers again")
 
-    async def _listen(self, client: Client) -> None:
+    async def _catch_up(self, client: Client) -> None:
+        """Restore the event log of a fixed mount before publishing it as reachable.
+
+        A newly connected instrument may never have emitted an event. Save its current
+        position anyway, or a first stop during an outage is lost at the next startup.
+        """
+        replay = self.event_cursor is not None
+        after = self.event_cursor
+        limit = min(250, client.server.capabilities.events.max_page_size)
+        while True:
+            page = await client.events_read(after=after, limit=limit, timeout=self.cfg.timeout_ms / 1000,
+                                            types=None if replay else ["device.replaced"])
+            if not page.cursor or (page.events and page.cursor == after):
+                raise ValueError("invalid upstream event cursor")
+            if page.gap:
+                self.hooks.events_gap(self)
+            if replay:
+                for event in page.events:
+                    self.hooks.notification(self, "notifications/event", {"event": to_wire(event)})
+                    self.event_cursor = event.cursor
+            after = page.cursor
+            # A short page can stay nonempty on a busy connection. The subscription
+            # replays anything that follows this cursor, including the handoff interval.
+            if len(page.events) < limit:
+                self.event_cursor = after
+                return
+
+    async def _subscribe(self, client: Client) -> ClientStream:
         notifications: dict[str, Any] = {"devicesListChanged": True, "operations": {"all": True},
                                          "events": {"after": self.event_cursor} if self.event_cursor else {}}
-        stream = await client.session.stream("subscriptions/listen", {"_meta": {
-            "bhms/protocolVersion": client.version, "bhms/clientInfo": client.client_info},
+        return await client.session.stream("subscriptions/listen", {"_meta": client._meta(),
             "notifications": notifications})
+
+    async def _monitor_before_admission(self, client: Client) -> ClientStream:
+        """Check continuity again after the server has started queuing live events."""
+        assert self._commissioned is not None and self.event_cursor
+        stream = await self._subscribe(client)
+        try:
+            first = await asyncio.wait_for(anext(stream), self.cfg.timeout_ms / 1000)
+            ack = first.get("params") or {}
+            if (first.get("method") != "notifications/subscriptions/acknowledged"
+                    or (ack.get("notifications") or {}).get("events") != {"after": self.event_cursor}):
+                raise ValueError("the commissioned server did not accept the replacement monitor")
+            page = await client.events_read(after=self.event_cursor, types=["device.replaced"], limit=1, timeout=3)
+            if ack.get("eventsGap") or page.gap or page.events:
+                self._commissioned.retire()
+                raise ValueError("device replacement or missing history during connection setup")
+            self._resync.set()
+            return stream
+        except BaseException:
+            await stream.cancel()
+            raise
+
+    async def _listen(self, client: Client, monitor: ClientStream | None = None) -> None:
+        stream = monitor or await self._subscribe(client)
         try:
             async for message in stream:
                 method, params = message["method"], message.get("params") or {}
                 if method == "notifications/subscriptions/acknowledged":
                     if params.get("eventsGap"):
+                        if self._commissioned is not None:
+                            self._set_status("down", "lost the approved server's event history")
+                            self._commissioned.retire()
+                            return
                         self.hooks.events_gap(self)
                     # A device that appeared (or changed) between the initial sync and this subscription (a board saying
                     # HELLO late) was never announced to us: load the list again now that changes will be.
@@ -344,6 +583,12 @@ class Upstream:
                     self._resync.set()
                     continue
                 if method == "notifications/event":
+                    if self._commissioned is not None and (params.get("event") or {}).get("type") == "policy.changed":
+                        self._probe.set()
+                    if self._commissioned is not None and (params.get("event") or {}).get("type") == "device.replaced":
+                        self._set_status("down", "a commissioned device was replaced")
+                        self._commissioned.retire()
+                        return
                     cursor = (params.get("event") or {}).get("cursor")
                     if cursor:
                         self.event_cursor = cursor
@@ -352,6 +597,13 @@ class Upstream:
                 self.hooks.notification(self, method, params)
         finally:
             await stream.cancel()
+        if (stream.result or {}).get("endReason") == "unauthorized":
+            # Refuse new work immediately. A command sent just before the change
+            # can still have a definitive refusal in flight on the same socket.
+            self.authorization_lost = True
+            self._set_status("down", "the upstream revoked subscription access")
+            await client.session.drain_replies(min(1.0, self.cfg.timeout_ms / 1000))
+            return
         # the server ended the subscription (overflow, shutdown): resubscribing is the supervisor's job
         raise TransportClosed("the upstream ended the subscription")
 
@@ -368,10 +620,24 @@ class Upstream:
 
     # ------------------------------------------------------------------ device catalog of this upstream
 
-    async def _sync(self, client: Client) -> None:
+    @property
+    def session_bound(self) -> bool:
+        return self._commissioned is not None or getattr(self.cfg.connector, "session_bound", False) is True
+
+    async def _sync(self, client: Client) -> ClientStream | None:
         """Load the device list and the descriptions that are new or changed; tell the hooks when it differs."""
+        # Account changes also close the old subscription. An automatic reconnect
+        # must not silently adopt the replacement account (a different key space).
+        principal_id = client.server.principal.id if client.server and client.server.principal else None
+        # Commissioned connections validate the complete contract (including
+        # the principal) below before accepting any address or catalog change.
+        if self._commissioned is None and self.connections and principal_id != self.principal_id:
+            self.authorization_lost = True
+            raise BhmsError("UNAUTHORIZED", "the upstream principal changed since this mount connected",
+                            hint="restore the original account or review and remount the upstream")
         summaries: dict[str, dict[str, Any]] = {}
         cursor: str | None = None
+        cursors: set[str] = set()
         while True:
             params: dict[str, Any] = {"limit": 500}
             if cursor:
@@ -380,12 +646,19 @@ class Upstream:
             for summary in page["devices"]:
                 if isinstance(summary, dict) and isinstance(summary.get("deviceId"), str) and \
                         isinstance(summary.get("digest"), str):
+                    if summary["deviceId"] in summaries:
+                        raise ValueError("duplicate device in upstream inventory")
                     summaries[summary["deviceId"]] = summary
+                elif self._commissioned is not None:
+                    raise ValueError("malformed commissioned device summary")
                 else:
                     log.error("upstream %s: ignoring a malformed device summary", self.name)
             cursor = page.get("nextCursor")
             if not cursor:
                 break
+            if not isinstance(cursor, str) or cursor in cursors or len(cursors) >= 4096:
+                raise ValueError("invalid upstream inventory pagination")
+            cursors.add(cursor)
         by_digest = {d["digest"]: d for d in self.descriptions.values()}
         wanted = {uid: s for uid, s in summaries.items()
                   if uid not in self.descriptions or self.descriptions[uid]["digest"] != s["digest"]}
@@ -410,11 +683,27 @@ class Upstream:
         await asyncio.gather(*(describe(uid, s) for uid, s in wanted.items()))
         descriptions = {uid: fresh.get(uid) or self.descriptions[uid] for uid in summaries
                         if uid in fresh or uid in self.descriptions}
+        monitor = None
+        if self._commissioned is not None:
+            if any(descriptions.get(uid, {}).get("digest") != s["digest"] for uid, s in summaries.items()):
+                raise ValueError("cannot verify a commissioned device description")
+            self.event_cursor = await self._commissioned.validate_inventory(client, descriptions, self.event_cursor)
+            if self.status == "connecting" and self.event_cursor:
+                monitor = await self._monitor_before_admission(client)
+        # A rejected endpoint must not contribute its advertised extensions to the gateway.
+        self.capabilities = to_wire(client.server.capabilities) if client.server else {}
+        self.epoch = client.server.epoch if client.server else None
+        self.server_name = client.server.server_info.name if client.server else None
+        self.principal_id = principal_id
         summaries = {uid: s for uid, s in summaries.items() if uid in descriptions}
         changed = descriptions != self.descriptions or summaries != self.summaries
         self.summaries, self.descriptions = summaries, descriptions
-        if changed:
+        if self.status == "connecting" and self._commissioned is None and client.server and client.server.capabilities.events:
+            async with asyncio.timeout(self.cfg.timeout_ms / 1000):
+                await self._catch_up(client)
+        if changed or self.status == "connecting":
             self.hooks.catalog_changed(self)
+        return monitor
 
 
 def _description_problem(description: dict[str, Any], expected_id: str) -> str | None:

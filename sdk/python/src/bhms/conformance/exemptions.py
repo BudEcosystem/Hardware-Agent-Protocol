@@ -46,8 +46,6 @@ EXEMPT: dict[str, tuple[str, str]] = {
     "BHMS-SEC-007": (INSPECTION, "refusing to start a TLS-scheme listener without TLS is start-up behaviour (tests/test_gateway_tls.py, "
                      "tests/test_carrier.py)"),
     "BHMS-CNF-007": (INSPECTION, "a property of the report the runner writes (tests/test_conformance_versions.py), not of the target"),
-    "BHMS-CMP-036": (INSPECTION, "the reference endpoints declare no measured action; the gateway's mapping is shown by "
-                     "tests/test_compact_v02.py::test_a_measured_result_is_verified_by_a_fresh_verified_by_reading"),
     "BHMS-CMP-052": (INSPECTION, "the reference endpoints cannot be made to finish after their bound but within the link allowance on the "
                      "fixture's links without starving the bridge's silence detector; shown by tests/test_compact_v02.py"),
     "BHMS-CMP-053": (INSPECTION, "a token wrap needs 255 unconfirmed stops in one session; shown by tests/test_compact_v02.py"),

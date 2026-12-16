@@ -48,6 +48,9 @@ async def test_the_unbroken_bridge_passes_the_agent_profile():
     import bhms.conformance.checks  # noqa: F401
 
     report = await run(RunOptions(target="agent-bridge", profiles=("agent",), seed=9))
+    assert report.meta["deviceServer"]["name"] == "conformance-device"
+    assert report.meta["implementation"]["name"] and report.meta["implementation"]["name"] != "conformance-device"
     assert [c.name for c in report.checks if c.status is Status.FAILED] == []
     assert sum(c.status is Status.PASSED for c in report.checks) == 12 and not report.must_failed  # + agent.describe-shows-budgets
-    assert report.exit_code == 0 and report.claims["agent"]["claimable"] and not report.unproven_must
+    assert report.exit_code == 0 and report.claims["agent"]["automatedMustPassed"] and not report.unproven_must
+    assert not report.claims["agent"]["claimable"] and report.claims["agent"]["outstanding"] == ["BHMS-AGT-033"]

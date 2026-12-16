@@ -1,0 +1,1667 @@
+{
+  "records": [
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "lost",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spare",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "python",
+      "mode": "stop",
+      "rack": "python",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "restore",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "python",
+      "mode": "both",
+      "rack": "python",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "gap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "returned",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "quiet",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "quietGap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareGap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "lost",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spare",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "python",
+      "mode": "stop",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "restore",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "python",
+      "mode": "both",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 3,
+      "error": "DEVICE_UNAVAILABLE",
+      "lab": "python",
+      "mode": "gap",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 8
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "returned",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "python",
+      "mode": "quiet",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 3,
+      "error": "DEVICE_UNAVAILABLE",
+      "lab": "python",
+      "mode": "quietGap",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 8
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareGap",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "lost",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spare",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "python",
+      "mode": "stop",
+      "rack": "static",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "restore",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "both",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "gap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "quiet",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "quietGap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareGap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "lost",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spare",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "node",
+      "mode": "stop",
+      "rack": "python",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "restore",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "node",
+      "mode": "both",
+      "rack": "python",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "gap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "returned",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "quiet",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "quietGap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareGap",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "lost",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spare",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "node",
+      "mode": "stop",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "restore",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "node",
+      "mode": "both",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "node",
+      "mode": "gap",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "returned",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "node",
+      "mode": "quiet",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": "INTERNAL",
+      "lab": "node",
+      "mode": "quietGap",
+      "rack": "node",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareGap",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "lost",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spare",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 2,
+      "error": null,
+      "lab": "node",
+      "mode": "stop",
+      "rack": "static",
+      "replayed": true,
+      "result": null,
+      "state": "canceled",
+      "steps": 5
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "restore",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "both",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "gap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "quiet",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [
+        "control"
+      ],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "quietGap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareGap",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    }
+  ],
+  "simulated": true
+}

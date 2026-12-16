@@ -1,0 +1,62 @@
+{
+  "simulated": true,
+  "limitMs": 250,
+  "results": {
+    "python": [
+      {
+        "delayMs": 10,
+        "state": "completed",
+        "error": null,
+        "acted": null,
+        "trace": [
+          "reference",
+          "check",
+          "set 40",
+          "measure"
+        ],
+        "children": 1,
+        "replayed": true
+      },
+      {
+        "delayMs": 450,
+        "state": "failed",
+        "error": "DEADLINE_EXCEEDED",
+        "acted": false,
+        "trace": [
+          "reference",
+          "check"
+        ],
+        "children": 0,
+        "replayed": true
+      }
+    ],
+    "node": [
+      {
+        "delayMs": 10,
+        "state": "completed",
+        "error": null,
+        "acted": null,
+        "trace": [
+          "reference",
+          "check",
+          "set 40",
+          "measure"
+        ],
+        "children": 1,
+        "replayed": true
+      },
+      {
+        "delayMs": 450,
+        "state": "failed",
+        "error": "DEADLINE_EXCEEDED",
+        "acted": false,
+        "trace": [
+          "reference",
+          "check"
+        ],
+        "children": 0,
+        "replayed": true
+      }
+    ]
+  }
+}

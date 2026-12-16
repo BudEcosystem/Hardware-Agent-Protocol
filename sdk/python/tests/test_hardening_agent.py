@@ -223,9 +223,13 @@ def test_the_tool_texts_point_at_the_describe_topic_and_stay_within_the_token_bu
 
 
 async def test_a_malformed_program_refusal_names_the_describe_topic(rig):
+    from bhms.bridges.grammar import PROGRAM_GRAMMAR
+
     _, _, _, bridge = rig
     refused = await bridge.call("bhms_run_program", {"program": {"steps": "nope"}, "arguments": {}})
     assert refused.error["bhmsCode"] == "INVALID_ARGUMENT" and 'bhms_describe {"topic":"program-grammar"}' in refused.error["hint"]
+    assert refused.block == PROGRAM_GRAMMAR and len(refused.error["hint"]) < 2000
+    assert '"convertTo":"uW"' in refused.block
 
 
 async def test_the_topic_is_unsupported_where_programs_are_not_offered(tmp_path):

@@ -1,0 +1,18 @@
+{
+  "$comment": "PRECONDITION_FAILED when an operator declines an elicitation or a delegation cycle is detected.",
+  "against": "#/$defs/JSONRPCErrorResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 104,
+    "error": {
+      "code": -32018,
+      "message": "user declined elicitation: confirm commissioning discovered LAN device",
+      "data": {
+        "bhmsCode": "PRECONDITION_FAILED",
+        "mayHaveActed": false,
+        "retry": "never",
+        "hint": "do not retry without user consent"
+      }
+    }
+  }
+}

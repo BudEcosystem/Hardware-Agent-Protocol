@@ -1,0 +1,27 @@
+{
+  "$comment": "streams/push response (v0.4).",
+  "against": "#/$defs/StreamsPushResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 33,
+    "result": {
+      "resultType": "complete",
+      "frame": {
+        "streamId": "str-01",
+        "deviceId": "screen",
+        "source": "video",
+        "sequence": 1,
+        "acquiredAt": "2026-12-12T12:00:00Z",
+        "mediaType": "application/octet-stream",
+        "byteLength": 3,
+        "digest": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+        "delivery": "inline-base64",
+        "direction": "sink"
+      },
+      "creditsRemaining": 7,
+      "accepted": true,
+      "sequence": 1,
+      "creditsAvailable": 7
+    }
+  }
+}

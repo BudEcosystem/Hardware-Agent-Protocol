@@ -16,7 +16,7 @@ set(FRAME_DIR "${REPO}/protocol/serial")
 
 # The endpoint library is used as is; BHMS_* bounds are the defaults.
 add_library(bhms STATIC
-  ${SDK_C}/src/bhms_codec.c ${SDK_C}/src/bhms_tx.c ${SDK_C}/src/bhms_endpoint.c
+  ${SDK_C}/src/bhms_codec.c ${SDK_C}/src/bhms_tx.c ${SDK_C}/src/bhms_endpoint.c ${SDK_C}/src/bhms_epoch.c
   ${FRAME_DIR}/frame.c)
 target_include_directories(bhms PUBLIC ${SDK_C}/include ${FRAME_DIR})
 target_compile_options(bhms PRIVATE -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Werror)
@@ -51,7 +51,7 @@ target_link_libraries(dump_tables PRIVATE arm_core)
 
 enable_testing()
 find_package(Python3 COMPONENTS Interpreter)
-foreach(t test_sts test_limits test_power test_tool_id test_epoch test_arm test_device)
+foreach(t test_sts test_limits test_power test_tool_id test_epoch test_arm test_device test_arm_p0)
   add_executable(${t} tests/${t}.c)
   target_link_libraries(${t} PRIVATE arm_sim ${CMAKE_THREAD_LIBS_INIT})
   target_include_directories(${t} PRIVATE tests ${SDK_C}/tests ${SDK_C}/hal/host)
@@ -59,6 +59,7 @@ foreach(t test_sts test_limits test_power test_tool_id test_epoch test_arm test_
   add_test(NAME ${t} COMMAND ${t})
 endforeach()
 target_sources(test_device PRIVATE ${SDK_C}/hal/host/bhms_hal_host.c)
+target_sources(test_arm_p0 PRIVATE ${SDK_C}/hal/host/bhms_hal_host.c)
 
 if(Python3_FOUND)
   add_test(NAME sidecar_up_to_date

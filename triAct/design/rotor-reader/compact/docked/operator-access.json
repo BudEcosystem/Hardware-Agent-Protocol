@@ -1,0 +1,411 @@
+{
+  "native_sha256": "a28b8ed6c9afd7738d3928cd62032bd2aa502df5e48feca874a70ba0336ac42c",
+  "frame": 350,
+  "hand": {
+    "native_sha256": "a28b8ed6c9afd7738d3928cd62032bd2aa502df5e48feca874a70ba0336ac42c",
+    "frame": 350,
+    "pad_radius_mm": 8.0,
+    "approach_length_mm": 80.0,
+    "pad_center_sample_max_spacing_mm": 0.6,
+    "wheel_face_contact_radius_mm": 18,
+    "wheel_manual_rotation_deg": 90,
+    "clutch_travel_mm": 2.35,
+    "desktop_z_mm": -0.18000000715255737,
+    "considered_geometry_count": 6417,
+    "stations": {
+      "Focus \u2022 fine": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.444,
+          "nearest": "Focus \u2022 fine / Housing \u2022 dial reveal",
+          "approach_unit_local": [
+            0.45452,
+            0.45452,
+            0.76604
+          ],
+          "approach_unit_world": [
+            0.76604,
+            0.45452,
+            0.45452
+          ],
+          "starting_azimuth_deg": 0
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.752,
+          "nearest": "Focus \u2022 fine / Release \u2022 recessed escutcheon",
+          "approach_unit_local": [
+            0.76604,
+            0.45452,
+            -0.45452
+          ],
+          "approach_unit_world": [
+            -0.45452,
+            0.76604,
+            0.45452
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.0354,
+            6.0,
+            31.3
+          ]
+        }
+      },
+      "Focus \u2022 coarse": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.05,
+          "nearest": "Cover | vented lift-off shell",
+          "approach_unit_local": [
+            0.64086,
+            0.64086,
+            0.42262
+          ],
+          "approach_unit_world": [
+            -0.42262,
+            -0.64086,
+            0.64086
+          ],
+          "starting_azimuth_deg": 30
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Focus \u2022 coarse / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            0.76604,
+            0.0,
+            0.64279
+          ],
+          "approach_unit_world": [
+            -0.64279,
+            -0.76604,
+            -0.0
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            0.0,
+            31.3
+          ]
+        }
+      },
+      "Stage X": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 0.207,
+          "nearest": "Illumination level \u2022 nut carrier",
+          "approach_unit_local": [
+            0.98481,
+            0.0,
+            0.17365
+          ],
+          "approach_unit_world": [
+            -0.0,
+            0.98481,
+            -0.17365
+          ],
+          "starting_azimuth_deg": 240
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.752,
+          "nearest": "Stage X / Release \u2022 recessed escutcheon",
+          "approach_unit_local": [
+            0.17365,
+            0.89254,
+            -0.4162
+          ],
+          "approach_unit_world": [
+            0.89254,
+            0.17365,
+            0.4162
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.0354,
+            6.0,
+            31.3
+          ]
+        }
+      },
+      "Stage Y": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 1.758,
+          "nearest": "Desktop",
+          "approach_unit_local": [
+            -0.64086,
+            0.64086,
+            0.42262
+          ],
+          "approach_unit_world": [
+            0.38302,
+            -0.82139,
+            -0.42262
+          ],
+          "starting_azimuth_deg": 180
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Stage Y / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach_unit_world": [
+            0.34202,
+            0.93969,
+            0.0
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            -0.0,
+            31.3
+          ]
+        }
+      },
+      "Nosepiece index": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 4.59,
+          "nearest": "DR | beam | Photo arm bridge cradle and reference rail",
+          "approach_unit_local": [
+            -0.64086,
+            0.64086,
+            0.42262
+          ],
+          "approach_unit_world": [
+            0.64086,
+            -0.75909,
+            0.11437
+          ],
+          "starting_azimuth_deg": 90
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.789,
+          "nearest": "Nosepiece index / Release \u2022 recessed escutcheon",
+          "approach_unit_local": [
+            0.76604,
+            -0.64279,
+            0.0
+          ],
+          "approach_unit_world": [
+            -0.76604,
+            0.58334,
+            0.26998
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.4212,
+            -4.0,
+            27.3
+          ]
+        }
+      },
+      "Illumination level": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.444,
+          "nearest": "Illumination level / Housing \u2022 dial reveal",
+          "approach_unit_local": [
+            0.45452,
+            0.45452,
+            0.76604
+          ],
+          "approach_unit_world": [
+            0.76604,
+            -0.53909,
+            0.35009
+          ],
+          "starting_azimuth_deg": 0
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Illumination level / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach_unit_world": [
+            -0.0,
+            -0.20791,
+            0.97815
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            0.0,
+            31.3
+          ]
+        }
+      },
+      "Aperture iris": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.444,
+          "nearest": "Aperture iris / Housing \u2022 dial reveal",
+          "approach_unit_local": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "approach_unit_world": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "starting_azimuth_deg": 90
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Aperture iris / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach_unit_world": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            -0.0,
+            31.3
+          ]
+        }
+      },
+      "Optical path selector": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.444,
+          "nearest": "Optical path selector / Housing \u2022 dial reveal",
+          "approach_unit_local": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "approach_unit_world": [
+            0.0,
+            1.0,
+            -0.0
+          ],
+          "starting_azimuth_deg": 0
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Optical path selector / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "approach_unit_world": [
+            -1.0,
+            0.0,
+            0.0
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            -0.0,
+            31.3
+          ]
+        }
+      },
+      "Condenser height": {
+        "wheel_quarter_turn": {
+          "clear": true,
+          "gap_mm": 5.444,
+          "nearest": "Condenser height / Housing \u2022 dial reveal",
+          "approach_unit_local": [
+            -0.64086,
+            -0.64086,
+            0.42262
+          ],
+          "approach_unit_world": [
+            -0.42262,
+            0.29734,
+            0.85614
+          ],
+          "starting_azimuth_deg": 0
+        },
+        "clutch_full_stroke": {
+          "clear": true,
+          "gap_mm": 0.938,
+          "nearest": "Condenser height / Spindle | 03 Tapped selector fork",
+          "approach_unit_local": [
+            0.76604,
+            0.0,
+            0.64279
+          ],
+          "approach_unit_world": [
+            -0.64279,
+            0.33398,
+            -0.68941
+          ],
+          "moving_button_contact": "thumb cap",
+          "pad_center_local_mm": [
+            35.795,
+            -0.0,
+            31.3
+          ]
+        }
+      }
+    },
+    "method": "Straight insertion and withdrawal to each end of a continuous pad path. Clear gaps subtract the pad radius and half the sample interval. A blocked route reports its first interference. The model represents a single spherical pad and gives no hand, grip-force or comfort qualification."
+  },
+  "ocular": {
+    "frame": 350,
+    "ipd_mm": 63.0,
+    "axis_divergence_rad": 0.0,
+    "cylinder_radius_mm": 18,
+    "distances_from_lens_face_mm": [
+      12,
+      92
+    ],
+    "eyes": {
+      "left": {
+        "probe_radius_mm": 18,
+        "nearest_part": "USB camera body",
+        "sampled_surface_gap_mm": 49.14,
+        "conservative_gap_mm": 48.82
+      },
+      "right": {
+        "probe_radius_mm": 18,
+        "nearest_part": "DR | beam | Photo arm bridge cradle and reference rail",
+        "sampled_surface_gap_mm": 24.38,
+        "conservative_gap_mm": 24.06
+      }
+    }
+  },
+  "reader_optics": {
+    "frame": 350,
+    "complete_optical_quiet_zone_blockers": {
+      "iris tag 10": [],
+      "iris tag 11": [],
+      "iris tag 12": [],
+      "iris tag 13": [],
+      "beam tag 20": [],
+      "beam tag 21": [],
+      "beam tag 22": [],
+      "beam tag 23": []
+    },
+    "seated_specimen_label_camera": {
+      "tested_instances": 5968,
+      "occluders": []
+    }
+  }
+}

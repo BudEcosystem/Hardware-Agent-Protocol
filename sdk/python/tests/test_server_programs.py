@@ -46,6 +46,13 @@ def build(state_dir, **kw):
         state["pos"] = position
         return {"position": position}
 
+    @focus.action(effect="reversible", idempotency="absolute", max_duration_ms=2000,
+                  completion_evidence="measured", verified_by=["position"])
+    async def measured_move(ctx, position: Range(0, 5000, unit="um")) -> None:
+        state["calls"].append(("measured_move", position))
+        state["pos"] = position + state.get("drift", 0)
+        await ctx.verify("position", lambda actual: actual == position)
+
     @focus.action(effect="reversible", idempotency="relative", max_duration_ms=2000)
     async def move_by(ctx, distance: Range(-100, 100, unit="um")) -> {"position": "um"}:  # noqa: F821
         state["calls"].append(("move_by", distance))
@@ -322,15 +329,17 @@ async def test_a_cancel_during_the_first_childs_intent_sync_cancels_that_child(e
     gate, held = threading.Event(), threading.Event()
     real = os.fdatasync
 
-    def held_sync(fd):  # deferred barriers (the store's sync thread) wait for the test; the loop's own barriers do not
-        if threading.current_thread().name.startswith("bhms-store-sync"):
+    calls = 0
+
+    def held_sync(fd):
+        nonlocal calls
+        calls += 1
+        if calls == 3:  # parent admission, parent dispatch, then the first child's intent
             held.set()
             gate.wait(10)
         real(fd)
 
     monkeypatch.setattr(store_module.os, "fdatasync", held_sync)
-    shared = srv.store.wait_synced  # as on a busy server: intents are synced in the sync thread, never inline
-    monkeypatch.setattr(srv.store, "wait_synced", lambda ticket, inline=False: shared(ticket))
     prog = program(steps=[{"kind": "invoke", "deviceId": "focus-1", "action": "creep", "arguments": {}},
                           {"kind": "invoke", "deviceId": "focus-1", "action": "mark", "arguments": {}}],
                    input={"type": "object", "additionalProperties": False, "properties": {}})
@@ -353,7 +362,7 @@ async def test_a_cancel_during_the_first_childs_intent_sync_cancels_that_child(e
 
 
 async def test_a_program_whose_creation_cannot_be_made_durable_ends_rejected(env, monkeypatch):  # fix round 3
-    """The program's accepted record is a synchronous barrier; when its sync fails the row is committed all the same. It
+    """The program's accepted record is a barrier; when its sync fails the row is committed all the same. It
     must end rejected (nothing ran), so that a same-key retry does not replay an accepted program that never runs."""
     import errno
 
@@ -373,3 +382,66 @@ async def test_a_program_whose_creation_cannot_be_made_durable_ends_rejected(env
     again = await c["admin"].programs_run(program=prog, arguments={}, operation_key="p-eio")
     assert again.replayed is True and again.operation.state == "rejected"
     assert state["calls"] == []
+
+
+@pytest.mark.parametrize("drift", [0, 3])
+async def test_verified_step_survives_registration_nested_execution_and_key_replay(env, drift):
+    _, state, clients = await env()
+    state["drift"] = drift
+    c = clients["admin"]
+    required = {"effect": "verified"}
+    motion = {"kind": "invoke", "deviceId": "focus-1", "action": "measured_move",
+              "arguments": {"position": "${start}"}, "require": required}
+    mark = {"kind": "invoke", "deviceId": "focus-1", "action": "mark", "arguments": {}}
+    scan = program(bhmsProgram="2027-01-15", output={}, steps=[
+        {"kind": "repeat", "times": 1, "steps": [motion, mark]}])
+    args = {"start": 480, "steps": 1}
+    assert (await c.programs_validate(scan, arguments=args)).valid
+    info = (await c.programs_register(scan)).info
+    assert info.digest == digest(scan)
+    result = (await c.programs_run(digest=info.digest, arguments=args, operation_key="scan", wait_ms=5000)).operation
+    replay = await c.programs_run(program=scan, arguments=args, operation_key="scan", wait_ms=5000)
+    assert replay.replayed and replay.operation.operation_id == result.operation_id
+    children = (await c.operations_list(parent_operation_id=result.operation_id)).operations
+    child = next(op for op in children if op.action == "measured_move")
+    assert child.require.effect == "verified"
+    assert child.request_digest == digest({"method": "actions/invoke", "deviceId": "focus-1",
+                                           "action": "measured_move", "arguments": {"position": 480},
+                                           "require": required})
+    assert child.evidence.observations["position"].value == 480 + drift
+    if drift:
+        assert len(children) == 1 and state["calls"] == [("measured_move", 480)]
+        assert child.state == result.state == "failed" and result.effect == "unverified"
+        assert child.error.bhms_code == result.error.bhms_code == "UNVERIFIED"
+        assert result.error.may_have_acted and result.result is None
+    else:
+        assert child.effect == "verified" and result.state == "completed"
+        assert state["calls"] == [("measured_move", 480), ("mark",)]
+    unguarded = copy.deepcopy(scan)
+    del unguarded["steps"][0]["steps"][0]["require"]
+    error = await refused(c.programs_run(program=unguarded, arguments=args, operation_key="scan"))
+    assert error.bhms_code == "KEY_CONFLICT"
+
+
+@pytest.mark.parametrize("version,action,requirement,code", [
+    ("2027-01-15", "move_to", {"effect": "verified"}, "UNSUPPORTED"),
+    ("2026-12-15", "measured_move", {"effect": "verified"}, "INVALID_ARGUMENT"),
+    ("2027-01-15", "measured_move", {"effect": "reported"}, "INVALID_ARGUMENT"),
+    ("2027-01-15", "measured_move", {"effect": "${start}"}, "INVALID_ARGUMENT"),
+    ("2027-01-15", "measured_move", None, "INVALID_ARGUMENT"),
+])
+async def test_invalid_later_verification_is_refused_before_any_effect(env, version, action, requirement, code):
+    _, state, clients = await env()
+    c = clients["admin"]
+    scan = program(bhmsProgram=version, output={}, steps=[
+        {"kind": "invoke", "deviceId": "focus-1", "action": "mark", "arguments": {}},
+        {"kind": "invoke", "deviceId": "focus-1", "action": action, "arguments": {"position": 5},
+         "require": requirement}])
+    args = {"start": 480, "steps": 1}
+    assert not (await c.programs_validate(scan, arguments=args)).valid
+    for request in [c.programs_register, lambda p: c.programs_run(program=p, arguments=args)]:
+        error = await refused(request(scan))
+        assert error.bhms_code == code and not error.may_have_acted
+        if code == "UNSUPPORTED":
+            assert error.field == "program.steps[1].require"
+    assert not state["calls"] and not (await c.operations_list()).operations

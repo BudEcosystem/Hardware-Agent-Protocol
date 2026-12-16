@@ -1,0 +1,274 @@
+{
+  "gateway": "node",
+  "records": {
+    "s01": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "match",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s02": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "adjacent-high",
+      "code": null,
+      "finalTicks": 21,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1050,
+      "samples": [
+        21
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s03": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "adjacent-low",
+      "code": null,
+      "finalTicks": 19,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 950,
+      "samples": [
+        19
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s04": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "between",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10.25,
+      "writes": [
+        20
+      ]
+    },
+    "s05": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "wrong-value",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s06": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "wrong-address",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s07": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "wrong-tid",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s08": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "wrong-function",
+      "code": null,
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "completed",
+        "unverified"
+      ],
+      "photons": 1000,
+      "samples": [
+        20
+      ],
+      "state": "completed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s09": {
+      "afterReconcile": [
+        "failed",
+        "none"
+      ],
+      "case": "refused",
+      "code": "DEVICE_FAULT",
+      "finalTicks": 12,
+      "incrementMs": null,
+      "initialAction": [
+        "failed",
+        "none"
+      ],
+      "photons": null,
+      "samples": [],
+      "state": "failed",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s10": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "lost-on-target",
+      "code": "DEADLINE_EXCEEDED",
+      "finalTicks": 20,
+      "incrementMs": null,
+      "initialAction": [
+        "unknown",
+        "unknown"
+      ],
+      "photons": null,
+      "samples": [],
+      "state": "unknown",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s11": {
+      "afterReconcile": [
+        "completed",
+        "unverified"
+      ],
+      "case": "lost-adjacent",
+      "code": "DEADLINE_EXCEEDED",
+      "finalTicks": 19,
+      "incrementMs": null,
+      "initialAction": [
+        "unknown",
+        "unknown"
+      ],
+      "photons": null,
+      "samples": [],
+      "state": "unknown",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    },
+    "s12": {
+      "afterReconcile": [
+        "unknown",
+        "unknown"
+      ],
+      "case": "lost-far",
+      "code": "DEADLINE_EXCEEDED",
+      "finalTicks": 16,
+      "incrementMs": null,
+      "initialAction": [
+        "unknown",
+        "unknown"
+      ],
+      "photons": null,
+      "samples": [],
+      "state": "unknown",
+      "targetMs": 10,
+      "writes": [
+        20
+      ]
+    }
+  },
+  "simulated": true
+}

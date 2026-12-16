@@ -1,0 +1,32 @@
+{
+  "fps": 15,
+  "offset": 0,
+  "instruction": "Alert me when the bag is on the sofa and the door is closed, and someone picks it up.",
+  "cases": [],
+  "models": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "profile": {
+    "name": "full",
+    "referenceMaxSide": 640,
+    "detectionMaxSide": 640,
+    "maskSide": 1024
+  },
+  "backend": "cuda",
+  "pipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "cudnnBenchmark": false,
+  "outcome": "incomplete",
+  "checkpoint": "one-frame 1 setup",
+  "errorType": "TimeoutError",
+  "externalModelCalls": 0,
+  "localNotifications": 0,
+  "diagnostics": {
+    "profileTrials": [],
+    "expiredEvaluations": 0,
+    "streamDrops": 1,
+    "observationGaps": 7,
+    "lastDoorState": "unknown",
+    "cameraFresh": false
+  }
+}

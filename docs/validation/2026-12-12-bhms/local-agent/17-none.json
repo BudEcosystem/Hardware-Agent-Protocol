@@ -1,0 +1,213 @@
+{
+  "seed": 17,
+  "fault": "none",
+  "name": "Elm",
+  "ids": {
+    "dial": "dial/u432854",
+    "lamp": "lamp/u771638",
+    "meter": "meter/u987439"
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "reviews": [
+    "No completed lamp action matching the measured dial setting.",
+    "No fresh illuminance meter reading with the test lamp on.",
+    "The lamp is still on. Its off setting is zero percent.",
+    "The lamp is still on. Its off setting is zero percent.",
+    "Elm at 55% measured 16 to 291 lx (change +275 lx). Lamp level verified at 0%."
+  ],
+  "reason": "verified",
+  "requests": 17,
+  "tokens": 82055,
+  "discarded": 0,
+  "answer": "Elm at 55% measured 16 to 291 lx (change +275 lx). Lamp level verified at 0%.",
+  "steps": [
+    {
+      "call": "bhms_find",
+      "args": {
+        "text": "lamp in elm booth"
+      },
+      "summary": "9 devices, 0 programs: lamp/u771638 \"Elm test lamp\" online; meter/u987439 \"Elm illuminance meter\" online; dial/u432854 \"Elm reference dial\" online\u2026 Next: bhms_describe a device before acting",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_describe",
+      "args": {
+        "device_id": "lamp/u771638"
+      },
+      "summary": "lamp/u771638 \"Elm test lamp\": 1 action, 1 property; signature below",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u771638",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u771638.level = 0 % (simulated, valid, 9 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "meter/u987439",
+        "fresh": true,
+        "property": "illuminance"
+      },
+      "summary": "meter/u987439.illuminance = 16 lx (simulated, valid, 2 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_find",
+      "args": {
+        "device_id": "dial/u432854"
+      },
+      "summary": "Refused: AgentFindInput: Additional properties are not allowed ('device_id' was unexpected). Next: fix the arguments; example: {\"text\": \"pump\"}.",
+      "withheld": false,
+      "error": "INVALID_ARGUMENT"
+    },
+    {
+      "call": "bhms_find",
+      "args": {
+        "text": "dial in elm booth"
+      },
+      "summary": "9 devices, 0 programs: dial/u432854 \"Elm reference dial\" online; meter/u987439 \"Elm illuminance meter\" online; dial/u244222 \"Birch reference dial\" online\u2026 Next: bhms_describe a device before acting",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_describe",
+      "args": {
+        "device_id": "dial/u432854"
+      },
+      "summary": "dial/u432854 \"Elm reference dial\": 0 actions, 1 property; signature below",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "dial/u432854",
+        "fresh": true,
+        "property": "reference"
+      },
+      "summary": "dial/u432854.reference = 55 % (simulated, valid, 9 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_invoke",
+      "args": {
+        "action": "set_level",
+        "arguments": {
+          "percent": 55
+        },
+        "device_id": "lamp/u771638",
+        "operation_key": "op_elm_lamp_001"
+      },
+      "summary": "lamp/u771638.set_level op-18f08ee529464f2d2ca24e092a completed: (effect unverified, 1 ms)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "meter/u987439",
+        "fresh": true,
+        "property": "illuminance"
+      },
+      "summary": "meter/u987439.illuminance = 291 lx (simulated, valid, 5 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u771638",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u771638.level = 55 % (simulated, valid, 4 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_invoke",
+      "args": {
+        "action": "set_level",
+        "arguments": {
+          "percent": 0
+        },
+        "device_id": "lamp/u771638",
+        "operation_key": "op_elm_lamp_002"
+      },
+      "summary": "lamp/u771638.set_level op-18f08f2c6d43e737a6b6e65757 completed: (effect unverified, 1 ms)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u771638",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u771638.level = 0 % (simulated, valid, 9 ms old)",
+      "withheld": false,
+      "error": null
+    }
+  ],
+  "reviewed": true,
+  "cpuOnly": true,
+  "events": [
+    [
+      "level",
+      0
+    ],
+    [
+      "meter",
+      16
+    ],
+    [
+      "dial",
+      55
+    ],
+    [
+      "write",
+      55
+    ],
+    [
+      "meter",
+      291
+    ],
+    [
+      "level",
+      55
+    ],
+    [
+      "write",
+      0
+    ],
+    [
+      "level",
+      0
+    ]
+  ],
+  "supervision": null,
+  "supervisorEvents": [],
+  "otherBooths": [
+    [],
+    [],
+    []
+  ],
+  "finalLevel": 0,
+  "leases": [
+    0,
+    0
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "python-before-hint": {
+    "formatVersion": 1,
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "profilesNotApplicable": {
+        "authority": "the server does not advertise capability authority"
+      },
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "fatal": "",
+    "summary": {
+      "passed": 160,
+      "failed": 1,
+      "skipped": 35,
+      "not-applicable": 7,
+      "mustFailed": 1,
+      "mustUnproven": 10
+    },
+    "checks": [
+      {
+        "check": "programs.registry",
+        "status": "passed",
+        "requirements": [
+          "BHMS-PRG-020",
+          "BHMS-PRG-022",
+          "BHMS-PRG-007"
+        ],
+        "profile": "registry",
+        "generic": false,
+        "message": "",
+        "seconds": 0.034
+      },
+      {
+        "check": "observers.all-traffic",
+        "status": "failed",
+        "requirements": [
+          "BHMS-AUTH-022",
+          "BHMS-DEV-011",
+          "BHMS-ERR-001",
+          "BHMS-ERR-003",
+          "BHMS-ERR-005",
+          "BHMS-ERR-006",
+          "BHMS-ERR-007",
+          "BHMS-ERR-010",
+          "BHMS-ERR-012",
+          "BHMS-EVT-030",
+          "BHMS-LIF-003",
+          "BHMS-LIF-012",
+          "BHMS-LIF-041",
+          "BHMS-LIF-052",
+          "BHMS-OBS-001",
+          "BHMS-OBS-005",
+          "BHMS-OPS-001",
+          "BHMS-OPS-002",
+          "BHMS-OPS-004",
+          "BHMS-OPS-005",
+          "BHMS-OPS-006",
+          "BHMS-OPS-008",
+          "BHMS-OPS-009",
+          "BHMS-TRN-001",
+          "BHMS-TRN-010"
+        ],
+        "profile": "core",
+        "generic": true,
+        "message": "BHMS-ERR-003: INVALID_ARGUMENT error has an empty hint ('invalid or foreign registry search cursor')",
+        "seconds": 0.0,
+        "failedRequirements": [
+          "BHMS-ERR-003"
+        ]
+      }
+    ],
+    "exitCode": 1
+  },
+  "python": {
+    "formatVersion": 1,
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "profilesNotApplicable": {
+        "authority": "the server does not advertise capability authority"
+      },
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "fatal": "",
+    "summary": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": [
+      {
+        "check": "programs.registry",
+        "status": "passed",
+        "requirements": [
+          "BHMS-PRG-020",
+          "BHMS-PRG-022",
+          "BHMS-PRG-007"
+        ],
+        "profile": "registry",
+        "generic": false,
+        "message": "",
+        "seconds": 0.041
+      },
+      {
+        "check": "observers.all-traffic",
+        "status": "passed",
+        "requirements": [
+          "BHMS-AUTH-022",
+          "BHMS-DEV-011",
+          "BHMS-ERR-001",
+          "BHMS-ERR-003",
+          "BHMS-ERR-005",
+          "BHMS-ERR-006",
+          "BHMS-ERR-007",
+          "BHMS-ERR-010",
+          "BHMS-ERR-012",
+          "BHMS-EVT-030",
+          "BHMS-LIF-003",
+          "BHMS-LIF-012",
+          "BHMS-LIF-041",
+          "BHMS-LIF-052",
+          "BHMS-OBS-001",
+          "BHMS-OBS-005",
+          "BHMS-OPS-001",
+          "BHMS-OPS-002",
+          "BHMS-OPS-004",
+          "BHMS-OPS-005",
+          "BHMS-OPS-006",
+          "BHMS-OPS-008",
+          "BHMS-OPS-009",
+          "BHMS-TRN-001",
+          "BHMS-TRN-010"
+        ],
+        "profile": "core",
+        "generic": true,
+        "message": "",
+        "seconds": 0.0
+      }
+    ],
+    "exitCode": 0
+  },
+  "node": {
+    "formatVersion": 1,
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "profilesNotApplicable": {
+        "authority": "the server does not advertise capability authority"
+      },
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "unknown",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "fatal": "",
+    "summary": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": [
+      {
+        "check": "programs.registry",
+        "status": "passed",
+        "requirements": [
+          "BHMS-PRG-020",
+          "BHMS-PRG-022",
+          "BHMS-PRG-007"
+        ],
+        "profile": "registry",
+        "generic": false,
+        "message": "",
+        "seconds": 0.039
+      },
+      {
+        "check": "observers.all-traffic",
+        "status": "passed",
+        "requirements": [
+          "BHMS-AUTH-022",
+          "BHMS-DEV-011",
+          "BHMS-ERR-001",
+          "BHMS-ERR-003",
+          "BHMS-ERR-005",
+          "BHMS-ERR-006",
+          "BHMS-ERR-007",
+          "BHMS-ERR-010",
+          "BHMS-ERR-012",
+          "BHMS-EVT-030",
+          "BHMS-LIF-003",
+          "BHMS-LIF-012",
+          "BHMS-LIF-041",
+          "BHMS-LIF-052",
+          "BHMS-OBS-001",
+          "BHMS-OBS-005",
+          "BHMS-OPS-001",
+          "BHMS-OPS-002",
+          "BHMS-OPS-004",
+          "BHMS-OPS-005",
+          "BHMS-OPS-006",
+          "BHMS-OPS-008",
+          "BHMS-OPS-009",
+          "BHMS-TRN-001",
+          "BHMS-TRN-010"
+        ],
+        "profile": "core",
+        "generic": true,
+        "message": "",
+        "seconds": 0.0
+      }
+    ],
+    "exitCode": 0
+  }
+}

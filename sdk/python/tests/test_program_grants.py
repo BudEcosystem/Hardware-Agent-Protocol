@@ -86,6 +86,10 @@ async def refused(coro) -> BhmsError:
 
 async def test_a_grant_runs_exactly_the_reviewed_program(env):  # BHMS-PRG-023
     srv, pump, client = env
+    checked = await client.programs_validate(program(), arguments={})
+    assert checked.valid and checked.digest == digest(program())
+    assert not (await client.programs_validate(program(volume=60))).valid
+    assert pump.calls == 0
     op = (await client.programs_run(program=program(), arguments={}, operation_key="grant-ok", wait_ms=5000)).operation
     assert op.state == "completed" and op.result == {"dispensed": 50} and pump.calls == 1
     # by digest, once registered by someone allowed to register (registration grants nothing, BHMS-PRG-021)

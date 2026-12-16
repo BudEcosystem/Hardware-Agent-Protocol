@@ -11,7 +11,7 @@
 import { BhmsError } from "../errors.js";
 import type { Event } from "../generated/types.js";
 import { iso } from "./time.js";
-import type { Store } from "./store.js";
+import type { EventCheckpoint, Store } from "./store.js";
 
 const CURSOR = /^ev-(\d{6,12})$/;
 
@@ -32,6 +32,7 @@ export class EventLog {
 
   constructor(private readonly store: Store, readonly retentionS: number, loaded: Event[]) {
     this.events = loaded;
+    this.counter = Number(CURSOR.exec(store.metaGet?.("events.lastPruned") ?? "")?.[1] ?? 0);
     for (const e of loaded) this.counter = Math.max(this.counter, Number(CURSOR.exec(e.cursor)?.[1] ?? 0));
   }
 
@@ -41,14 +42,14 @@ export class EventLog {
 
   get head(): string { return EventLog.cursorOf(this.counter); }
 
-  append(type: string, o: NewEvent = {}): Event {
+  append(type: string, o: NewEvent = {}, checkpoint?: EventCheckpoint): Event {
     const ev: Event = { cursor: EventLog.cursorOf(++this.counter), time: iso(Date.now()), type, severity: o.severity ?? "info" };
     if (o.deviceId !== undefined) ev.deviceId = o.deviceId;
     if (o.operationId !== undefined) ev.operationId = o.operationId;
     if (o.message !== undefined) ev.message = o.message.slice(0, 1000);
     if (o.data !== undefined) ev.data = o.data;
     this.events.push(ev);
-    this.store.writeEvent(ev);
+    this.store.writeEvent(ev, checkpoint);
     if (++this.sincePrune >= 256) this.prune(Date.now()); // bounded memory and journal even on a long-running server
     for (const l of [...this.listeners]) {
       try { l(ev); } catch { /* a listener must not break event recording */ }

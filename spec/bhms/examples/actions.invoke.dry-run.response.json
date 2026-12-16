@@ -1,0 +1,22 @@
+{
+  "$comment": "Check a proposed stage position without dispatch.",
+  "against": "#/$defs/ActionsInvokeResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 67,
+    "result": {
+      "resultType": "complete",
+      "admitted": true,
+      "deviceId": "stage-1",
+      "action": "move_x",
+      "admittedArguments": {
+        "x": 12
+      },
+      "requiredResources": [
+        "stage-1/motion"
+      ],
+      "requiresLease": false,
+      "projectedCharges": []
+    }
+  }
+}

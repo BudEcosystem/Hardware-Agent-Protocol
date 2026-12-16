@@ -1,6 +1,6 @@
 # 14. Conformance
 
-This chapter lists every normative requirement of BHMS v0.2 (and of v0.1, §14.6) with how it is
+This chapter indexes requirements from BHMS v0.1 through v0.4 (§14.6) with how it is
 tested. The conformance suite (`bhms conformance`, Task 7) implements the
 `wire`, `fault`, `transport`, `compact` and `agent` checks against a server,
 gateway, endpoint or bridge under test; `schema` checks run against the schema
@@ -37,7 +37,7 @@ not advertise it is single-principal: every authenticated caller has full author
 | `transport` | Binding-level checks (framing, headers, cancellation by stream close) |
 | `compact` | Byte-level vectors and a simulated endpoint or gateway on a BHMS-Compact link |
 | `agent` | Tool listing and tool-call checks against a bridge, including model-free scripted calls |
-| `inspection` | Review of code, configuration or documentation; recorded as evidence, never as an automated pass |
+| `inspection` | Review of code, configuration or documentation. A failed supplementary test disproves the requirement. Passing tests supply evidence and leave the inspection open. |
 
 The `wire` and `fault` methods rely on the **conformance device**: a device
 server fixture (Task 7) that counts every physical command it receives, so a
@@ -128,6 +128,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-LIF-062 | MUST | core | List order MUST be deterministic: devices by `deviceId` ascending (Unicode code point), operations by `createdAt` descending then `operationId` ascending, programs by… (03) | wire | List twice; order identical and as specified. |
 | BHMS-LIF-070 | MUST | core | An extension MUST be identified by a `_meta`-style key with a non-`bhms/` prefix, MUST be advertised under `capabilities.extensions`, and MUST name its methods `<prefi… (03) | wire | Advertised extension ids match the pattern; core suite passes with no extension use. |
 | BHMS-LIF-071 | MUST | core | An extension MUST NOT weaken a core guarantee: it cannot make a lost reply into success, make `stop` wait on a lease, or grant authority from an argument. (03) | inspection | Review each extension against the core guarantees. |
+| BHMS-LIF-072 | MUST | core | A server supporting both versions MUST omit manuals and elicitation from a discovery response requested at 2026-12-15. (03) | wire | Request discovery at the earlier version and inspect its capabilities. |
 
 ### TRN
 
@@ -173,7 +174,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-DEV-031 | MUST | core | `completionEvidence: "measured"` MUST be declared only when the server obtains an independent measurement (for example an encoder, a scale, a flow meter) that confirms… (04) | inspection | Review each measured action's evidence path; conformance device asserts verification uses the verifiedBy property. |
 | BHMS-DEV-032 | MUST | core | An action's `resources` MUST be a subset of the device's `resources`. (04) | wire | Static check of every description: action resources subset of device resources; lease actions declare resources. |
 | BHMS-DEV-033 | MUST | core | An action with `effect: "hazardous"` MUST declare `requiresLease: true` (and therefore at least one resource, BHMS-DEV-032): a hazardous effect is never started by a caller t… (04) | wire | Describe every device: every hazardous action declares requiresLease (the schema rejects a description without it). |
-| BHMS-DEV-034 | MUST | core | Every `requiresFresh[i].property` MUST name a property of the same device, and the list MUST NOT name a property twice. (04) | wire | Static check: requiresFresh names existing properties of the device, each once. |
+| BHMS-DEV-034 | MUST | core | Each `requiresFresh` entry MUST reference an existing property on the selected device. The list MUST NOT repeat a (device, property) pair. (04) | wire | Check each pair against the inventory. Only local references are available before 2027-01-15. |
 | BHMS-DEV-035 | SHOULD | core | An action whose result carries a measurement (a value computed from a sensor acquisition: a focus score, a mean intensity, a mass, an absorbance) SHOULD return with it a validity indicator that says… (04) | inspection | Review each measurement-like action output: it declares `quality` or `valid`; provoke "nothing to measure" and see the indicator, not a plausible number. |
 | BHMS-DEV-036 | MUST | core | An action's `maxDurationMs` MUST be at most 86 400 000 (one day), the bound of a program's `maxDurationMs` and of `stopMaxDurationMs` (schema `maximum`): a server must ho… (04) | schema | Every served action's maxDurationMs is at most 86400000 (descriptions.duration-bounds); the schema refuses invalid-action-max-duration-above-a-day.json. |
 | BHMS-DEV-040 | MUST | core | An action `input` MUST be `{"type": "object", …}` with `additionalProperties: false`. (04) | wire | Static check: inputs closed; no remote $ref; server never fetches (network sandbox). |
@@ -186,6 +187,8 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-DEV-060 | MUST | core | A device with any action whose `effect` is `irreversible` or `hazardous` SHOULD declare `stop: "supported"`. (04) | wire | Report irreversible/hazardous devices without stop support; onDisconnect claims verified on a compact endpoint by cutting the link. |
 | BHMS-DEV-070 | MUST | compact | The `args` of a compact layout MUST map every member of the action's `input` exactly once (a fixed-width frame cannot omit a member), and every mapped member MUST be e… (04) | schema | Static check of compact layouts: args map every input member once, each mapped member required or with a default, result fields name output members, unique indices. |
 | BHMS-DEV-071 | MUST | compact | A compact field with `scale` MUST be mirrored in the description: the corresponding `input` member (and, for result fields, the `output` member; for properties, the pr… (04) | compact | Static check that every scaled field is mirrored by multipleOf and in-range bounds; send 50.05 uL to a scale-0.1 field: refused by the description validator (tolerant multipleOf) before the gateway, and 50.1 accepted. |
+| BHMS-DEV-072 | MUST | core | When present, schemaDigest and effectiveDigest MUST be SHA-256 digests and topology relations MUST be maps. (17) | wire | Inspect digest formats and relation types in device descriptions. |
+| BHMS-DEV-073 | MUST | core | When requested, servers MUST project selected description sections and return batch observations keyed by property name. (04) | wire | Request only safety and read a batch of available non-transactional properties. |
 
 ### OBS
 
@@ -204,6 +207,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-OBS-021 | MUST | core | A server MUST deliver an observation notification when a new acquisition occurs and the rate floor permits, and MUST deliver one when `quality` changes (for example `v… (05) | fault | Within the rate floor, flip sensor validity; a quality-change notification is delivered immediately. |
 | BHMS-OBS-022 | MUST | core | A subscription MUST NOT by itself start device transactions on a `readEffect: "transaction"` property unless the subscribing principal is authorized for that effect. (05) | wire | Subscribe to a transaction property without invoke scope; no device transactions occur (device counter). |
 | BHMS-OBS-030 | MUST | core | For every entry `{property, maxAgeMs}` of an action's `requiresFresh` (§4.4), the server MUST, at admission and again immediately before dispatch (BHMS-OPS-041), hold… (05) | fault | Make pressure stale/invalid for pump-1.dispense (requiresFresh pressure 1000 ms): invoke refused with STALE field requiresFresh[0]; stale it between acceptance and dispatch: operation rejected, no device command. |
+| BHMS-OBS-031 | MUST | core | A successful challenged property read MUST echo the challenge in the returned observation. (17) | wire | Read a non-transactional property with a distinct nonce. |
 
 ### OPS
 
@@ -267,6 +271,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-LSE-012 | MUST | leases | When a lease expires or is revoked while an operation admitted under it is running, the server MUST apply the action's `onLeaseLoss`: `finish` — let it complete and re… (07) | fault | Expire the lease mid-operation for each onLeaseLoss value (finish, cancel, hold); behaviour as declared, no new program step starts. |
 | BHMS-LSE-013 | MUST | gateway | A gateway granting a lease that spans upstream servers MUST acquire the upstream leases in ascending resource-id order, MUST grant its own lease only after all of them… (07) | wire | Cross-device lease on two upstreams; upstream leases acquired in resource order, released together. |
 | BHMS-LSE-014 | MUST | leases | While a lease is `active` on a resource, the server MUST refuse every action that declares that resource in `resources` unless the request presents that lease, whether o… (07) | wire | Hold a lease on a resource; invoke an action on it that does not declare requiresLease with no lease, a fabricated lease and a lease on another resource (LEASE_CONFLICT, LEASE_EXPIRED, LEASE_CONFLICT); the device counter is unchanged; with the lease it runs. |
+| BHMS-LSE-015 | MUST | leases | A lease holder MUST be able to list active grants and delegate a restricted child with the parent fence and no longer lifetime. (07) | wire | Acquire, list and delegate an empty action set, then verify lineage, fence and expiry. |
 
 ### AUTH
 
@@ -307,18 +312,20 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-PRG-005 | MUST | programs | For every literal argument the server MUST check the action `input` and the caller's effective envelope at validation time. (08) | wire | Literal out of range and an input whose bounds exceed the action envelope are refused before any step. |
 | BHMS-PRG-006 | MUST | authority | Before the first step, the server MUST verify that the caller has `programs:run` and an `invoke` scope for every `invoke` step and every fresh `transaction` read, and… (08) | wire | Run without programs:run, without a step's invoke scope, without a covering lease; refused before step 1. |
 | BHMS-PRG-007 | MUST | programs | The program `digest` MUST be the BHMS digest of the program object. (08) | schema | Program digests in results equal the JCS digest of the program. |
-| BHMS-PRG-010 | MUST | programs | Steps MUST execute strictly in order, one at a time. (08) | wire | Child operations appear in order with parentOperationId and derived keys matching the formula. |
-| BHMS-PRG-011 | MUST | programs | When a step fails, the program MUST start no further step. (08) | fault | Fail step 3 of 5 after an irreversible step 2; steps 4-5 never start; effects of 1-2 recorded (HMS PLAN-01). |
+| BHMS-PRG-010 | MUST | programs | Steps within each sequence MUST execute in order, including inside parallel branches. (08) | wire | Child operations appear in order with parentOperationId and derived keys matching the formula. |
+| BHMS-PRG-011 | MUST | programs | When a step fails, the program MUST start no further main step. (08) | fault | Fail step 3 of 5 after an irreversible step 2; steps 4-5 never start; effects of 1-2 recorded (HMS PLAN-01). |
 | BHMS-PRG-012 | MUST | programs | A server MUST enforce the declared `maxDurationMs` at run time: when it elapses, no further step starts, a running step is cancelled where supported, and the program e… (08) | fault | Slow a device so the run exceeds maxDurationMs; no further step, failed DEADLINE_EXCEEDED. |
 | BHMS-PRG-013 | MUST | programs | A `waitUntil` step MUST evaluate its predicate only on observations with `quality: "valid"`, and MUST fail the program with `DEADLINE_EXCEEDED` (`mayHaveActed` per ear… (08) | fault | waitUntil with an invalid sensor times out (invalid samples never satisfy); a false assert fails with STALE and its message. |
-| BHMS-PRG-014 | MUST | programs | `operations/cancel` on a program operation MUST stop further steps and forward the cancellation to the running child. (08) | wire | Cancel a program mid-step and stop its device; no further steps; child cancelled. |
+| BHMS-PRG-014 | MUST | programs | `operations/cancel` MUST stop further main steps and forward cancellation to all running children. (08) | wire | Cancel mid-step and check child cancellation. Stop a device and check that no further step runs, including cleanup. |
 | BHMS-PRG-015 | MUST | programs | The program operation's `history` MUST contain a `step` entry for every started step (with `stepIndex` and, for `invoke`, `childOperationId`), and `progress` MUST repo… (08) | wire | History has one step entry per started step; progress counts match. |
 | BHMS-PRG-016 | MUST | programs | The program operation's `effect` MUST be `none` if no effectful child was dispatched, `unknown` if any child is `unknown`, `verified` if every effectful child is `veri… (08) | wire | Aggregate effect for programs with no effects, all verified, mixed and one unknown child. |
-| BHMS-PRG-017 | MUST | programs | A server MUST NOT resume a program after a restart. (08) | fault | SIGKILL between steps (program ends failed INTERNAL with the last completed step), before any step (rejected), and during a step whose child becomes unknown (program unknown; settles failed once the child is reconciled); never resumes. |
+| BHMS-PRG-017 | MUST | programs | A server MUST NOT resume a program after a restart without a valid v0.3 or later opt-in checkpoint. (08) | fault | Without opt-in, SIGKILL between steps (failed INTERNAL with last completed step), before any step (rejected), and during a step with an unknown child (unknown until reconciliation, then failed). None resumes. With parallel branches, interrupt while the first branch sleeps and the second has finished a read. Verify the reported step index and count. For advertised opt-in recovery, kill during a pause after a saved measurement. Check the original result, completed children and command count after retrying the same key. |
 | BHMS-PRG-020 | MUST | registry | A `digest` that is not registered MUST be refused with `INVALID_ARGUMENT`, `field: "digest"`. (08) | wire | programs/get and run with an unregistered digest; INVALID_ARGUMENT field digest. |
 | BHMS-PRG-021 | MUST | authority | Registration MUST NOT grant authority: running a registered program re-checks the runner's scopes, envelope and lease (BHMS-PRG-005, BHMS-PRG-006) at each run. (08) | wire | Register as an admin, run as a principal lacking a step scope; UNAUTHORIZED. |
 | BHMS-PRG-022 | MAY | programs | Idempotency for `programs/run` follows §6.4 with the intent `{method, digest, arguments, deadlineMs?}`; an inline program and its registered digest with the same argum… (08) | wire | Run inline then by digest with the same key and arguments; replayed true. |
 | BHMS-PRG-023 | MUST | authority | A **program-scoped grant** `programs:run:<digest>` (since 2026-11-15) authorizes running exactly the program with that digest, inline or by registered digest, without `pr… (08) | wire | Role programmer runs the reviewed program; its step's action invoked directly and a modified program are UNAUTHORIZED; the device counts one step (authority.program-grant). |
+| BHMS-PRG-024 | MUST | programs | Servers advertising programs.v3 MUST preserve branch selection, loop termination and append order in bounded control flow. (08) | wire | Run let, if, repeat, parallel, breakIf and appendTo together. Check the order of appended values and the last saved value. |
+| BHMS-PRG-025 | MUST | programs | A server advertising programs MUST report an invalid program as invalid during preflight without starting an operation. (08) | wire | Submit an incomplete program to programs/validate and check the refusal details. |
 
 ### EVT
 
@@ -333,6 +340,9 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-EVT-013 | MUST | authority | Event visibility MUST follow device read authority: an event about a device the principal cannot read MUST be skipped, without affecting cursor continuity (`gap` stays… (09) | wire | Events of unreadable devices are skipped without gap. |
 | BHMS-EVT-020 | MUST | events | With `subscriptions/listen` `events.after`, the server MUST first deliver retained events after that cursor, then live events, with no duplicate and no omission betwee… (09) | fault | Listen with events.after while events are produced concurrently; no duplicate or missing cursor across the replay/live seam. |
 | BHMS-EVT-030 | MUST | core | Observation notifications MUST NOT carry values larger than 64 KiB of canonical JSON; larger data MUST be returned by reference. (09) | wire | Observation notifications above 64 KiB never occur (size check on the stream). |
+| BHMS-EVT-031 | MUST | core | Servers advertising blobs MUST preserve bytes and SHA-256 digests, support byte slices and refuse deleted IDs and malformed base64. (16) | wire | Write, read, slice, delete and retry a blob. |
+| BHMS-EVT-032 | MUST | core | Servers advertising streams MUST expose open, pull, stats and close for a supported source and refuse unknown stream IDs. (16) | wire | Exercise a bounded source and check counters and unknown IDs. |
+| BHMS-EVT-033 | MUST | core | Servers advertising streams MUST return frame metadata and remaining credits on push, and close an identified pipe through streams/close. (16) | wire | Use a simulated sink and a separate pipe, check the acknowledged bytes and close both. |
 
 ### ERR
 
@@ -353,13 +363,13 @@ sentence of the requirement; the chapter text is normative.
 
 | ID | Level | Profile | Requirement | Method | Test |
 |---|---|---|---|---|---|
-| BHMS-CMP-001 | MUST | compact | Endpoints and gateways MUST use the `HM` frame of `protocol/serial/frame.h` unchanged, `channel = 0x01`, and MUST discard frames with another channel without effect. (11) | compact | Feed frames on channel 0 and 2; endpoint ignores them without effect. |
+| BHMS-CMP-001 | MUST | compact | Endpoints and gateways MUST use the `HM` frame of `protocol/serial/frame.h` unchanged and MUST discard frames outside channel 1 or configured multi-drop channel 2 without effect. (11) | compact | Check that a point-to-point endpoint ignores channels 0 and 2. Check configured multi-drop addressing separately. |
 | BHMS-CMP-002 | MUST | compact | A receiver MUST reject (with `ERROR MALFORMED` for control frames, by discarding for others) any payload whose length differs from the exact length its type and layout… (11) | compact | Every message type with length +/- 1; control frames get ERROR MALFORMED, others are discarded. |
 | BHMS-CMP-003 | MUST | compact | Encoders MUST NOT pad payloads: a frame's wire length MUST be exactly 24 + payload length + the number of stuffed octets (20-byte header, 2-byte FCS, 2 flags). (11) | compact | Encode reference INVOKE vectors; wire length equals 24 + payload + stuffed octets; typical invoke <= 64 bytes. |
 | BHMS-CMP-010 | MUST | compact | A gateway MUST refuse, with `INVALID_ARGUMENT` before sending anything (normally already caught by the mirrored `multipleOf` and bounds of BHMS-DEV-071), a value whose… (11) | compact | Gateway refuses non-integral scaled values, out-of-type integers and lossy f32 values before sending. |
 | BHMS-CMP-011 | MUST | compact | Action and property indices are those of the layouts; a gateway MUST NOT derive them from name order. (11) | compact | Reorder action names in a description; gateway still uses layout indices. |
 | BHMS-CMP-020 | MUST | compact | An endpoint SHOULD derive its non-zero boot epoch from a persistent boot counter incremented before any effect is possible, and then MUST set `PERSISTENT_EPOCH`. (11) | fault | Reboot a persistent endpoint 100 times: epochs strictly increase. Reboot a non-persistent endpoint to the same epoch: gateway still treats it as a reset (operations unknown). |
-| BHMS-CMP-021 | MUST | compact | An endpoint MUST refuse every control frame except `HELLO_REQ` and `STOP` whose session differs from its current epoch with `SESSION_MISMATCH` and without effect. (11) | compact | Send INVOKE/READ/CANCEL with a wrong session; SESSION_MISMATCH, no effect; STOP with a wrong session still stops. |
+| BHMS-CMP-021 | MUST | compact | An endpoint MUST refuse every control frame except `HELLO_REQ` and `STOP` whose frame session differs from its current session (§11.13) with `SESSION_MISMATCH` and without effect. (11) | compact | Use a wrong session for INVOKE, READ and CANCEL. Check SESSION_MISMATCH, zero effects and unconditional STOP. Check delayed commands after reboot if tagged. |
 | BHMS-CMP-022 | MUST | compact | When the epoch changes (or, for an endpoint without `PERSISTENT_EPOCH`, on every HELLO), the gateway MUST mark every operation dispatched before it and not yet termina… (11) | fault | Reset the endpoint mid-operation (persistent: new epoch; non-persistent: same epoch); gateway marks the operation unknown, emits device.epoch, never resends. |
 | BHMS-CMP-023 | MUST | compact | `NEW_SESSION` MUST increment the epoch (persistently when `PERSISTENT_EPOCH`), clear the ring and reset `lastHandle` to 0; an endpoint with an active operation MUST ig… (11) | compact | NEW_SESSION while idle increments the epoch and clears the ring (accepted new session); while active it is ignored and the epoch is unchanged. |
 | BHMS-CMP-030 | MUST | compact | Within an epoch, the gateway MUST assign operation handles in strictly increasing order starting at 1, MUST map each durably to its `operationId` before sending the IN… (11) | compact | Gateway handle sequence is strictly increasing per epoch and journaled before send; new session before 65535. |
@@ -368,7 +378,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-CMP-033 | MUST | compact | A gateway MAY retransmit an INVOKE (same handle, identical payload) after a missing reply **only to an endpoint with `PERSISTENT_EPOCH`** and only while no HELLO has r… (11) | fault | Drop the RESULT: to a persistent endpoint the gateway retransmits the same handle and payload; to a non-persistent endpoint it never retransmits (QUERY only); reboot the non-persistent endpoint before the retransmit window: actuator counter shows one execution. |
 | BHMS-CMP-034 | MUST | compact | After a gateway restart the gateway MUST send `HELLO_REQ`; if the epoch is unchanged it MUST `QUERY` each operation recorded as `dispatching`, `running` or `unknown` a… (11) | fault | Restart the gateway mid-operation; it re-HELLOs and QUERYs, reconciling from RESULT; QUERY of a handle above lastHandle answers HANDLE_UNKNOWN without acting. |
 | BHMS-CMP-035 | MUST | compact | An endpoint MUST send RESULT exactly once per handle unprompted, and again in answer to QUERY or a retransmitted INVOKE. (11) | compact | RESULT sent once unprompted, again on QUERY and on retransmit. |
-| BHMS-CMP-036 | MUST | compact | A RESULT's `evidence` byte is the endpoint's own claim. (11) | inspection | A RESULT completed/measured is verified only through fresh valid measured verifiedBy VALUEs (tests/test_compact_v02.py). |
+| BHMS-CMP-036 | MUST | compact | A RESULT's `evidence` byte is the endpoint's own claim. (11) | inspection | Review the independent sensor and comparison for each measured action. Replay contradictory, stale and missing readings with `compact.gateway-measured-effect`. |
 | BHMS-CMP-040 | MUST | compact | An endpoint advertising `FENCING` MUST keep a fence floor (reset to 0 on each new epoch), MUST refuse an INVOKE whose non-zero fence is below the floor with `FENCED`,… (11) | compact | INVOKE with fence below floor (FENCED), fence 0 on a lease action (LEASE_REQUIRED), higher fence raises the floor. |
 | BHMS-CMP-041 | MUST | compact | The gateway MUST map its lease fences to the u32 fence field monotonically per endpoint epoch. (11) | compact | Gateway fence mapping is monotonic per epoch. |
 | BHMS-CMP-050 | MUST | compact | An endpoint MUST accept STOP with any session value, MUST process it before any queued work, MUST reply STOP_ACK immediately (`initiated` or `confirmed`), and MUST sen… (11) | compact | STOP with any session is answered before queued work; STOP_ACK initiated then confirmed. |
@@ -389,7 +399,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-AGT-012 | MUST | agent | Device-provided text (names, descriptions, messages) MUST appear in summaries only quoted and truncated to 60 characters, and MUST NOT be presented as instructions (BH… (12) | agent | Inject an instruction-like device description; summaries quote and truncate it. |
 | BHMS-AGT-013 | MUST | agent | `bhms_describe`'s signature block MUST list every action with its argument names, types, units, bounds, `effect`, `idempotency`, `requiresLease`, `cancel`, `completion… (12) | agent | bhms_describe block lists every action/property with required metadata within 400 tokens; elision is announced. |
 | BHMS-AGT-014 | SHOULD | agent | `bhms_read` without `max_age_ms` and `fresh` SHOULD NOT hand a model a retained observation older than 1000 ms as if it were the current state: for a property with `readEffect: "none"` the bridge asks for `maxAgeMs: 1000`… (12) | agent | Move then read through the bridge: the value is the post-move reading; a push-only property falls back to the retained observation with its age in the summary; transaction properties are not acquired by a default read. |
-| BHMS-AGT-015 | MUST | agent | When a `bhms_find` filter matches no device, the bridge MUST NOT leave the model to conclude that there are no devices: the structured result MUST carry `totalDevices` (the number of devices an… (12) | agent | bhms_find with words that match nothing: not an error, `devices` empty, `totalDevices` equals the unfiltered count, the summary states the count and "no arguments"; bhms_find by a device id finds it. |
+| BHMS-AGT-015 | MUST | agent | When a `bhms_find` filter matches no device, the bridge MUST NOT leave the model to conclude that there are no devices: the structured result MUST carry `totalDevices` (the number of devices an… (12) | agent | bhms_find with words that match nothing: not an error, `devices` empty, `totalDevices` equals the unfiltered count, the summary states the count and "no arguments". Find a device by id. Validate AgentFindData and inspect a visible saved program by digest if present. |
 | BHMS-AGT-016 | MUST | agent | A bridge that exposes `bhms_run_program` MUST answer `bhms_describe {"topic": "program-grammar"}` with the program grammar as text: after the summary line (MCP), as `signature` in a function result,… (12) | agent | bhms_describe with topic program-grammar: not an error, the text names the step kinds; with both device_id and topic: INVALID_ARGUMENT; the bhms_run_program description names the call. |
 | BHMS-AGT-017 | MUST | agent | When the bridge's principal has budgets (§7.4.1, `server/discover` `principal.budgets`), `bhms_describe` MUST list after the signature block every budget that counts an a… (12) | agent | bhms_describe of pump-1 through the agent-bridge fixture, whose principal has a budget, lists it with what remains (agent.describe-shows-budgets). |
 | BHMS-AGT-020 | MUST | agent | Every BHMS error MUST be turned into a refusal carrying `bhmsCode`, `message`, `field`, `bound`, `mayHaveActed`, `retry` and `hint` unchanged, and the summary MUST inc… (12) | agent | Map every BHMS error to a refusal; unknown and mayHaveActed errors say 'outcome unknown — check before retrying' (HMS AGENT-02). |
@@ -402,6 +412,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-AGT-041 | MUST | agent | When the model supplies `operation_key`, the bridge MUST first send `actions/invoke` (or `programs/run`) **without** `leaseId`. (12) | agent | With operation_key: the bridge sends invoke without leaseId first; a retry while the original still runs and holds the bridge lease returns replayed true (no LEASE_CONFLICT); on LEASE_REQUIRED it acquires and resends with the same key. |
 | BHMS-AGT-050 | MUST | agent | A function-tool adapter MUST emit the same names, descriptions and input schemas as the MCP bridge. (12) | agent | Function-tool definitions equal the MCP tool definitions and are not declared strict. |
 | BHMS-AGT-051 | MUST | agent | The published input schema of a tool is the `x-bhms-agent-tools` schema made self-contained: `$ref`s are inlined (a definition used more than once or a recursive one stays once under `$defs`) and a top-le… (12) | agent | Tool schemas have no top-level oneOf and no dangling $ref; a program published as a bare object is still validated by the bridge and refused with the failing step path; bhms_stop and bhms_run_program refuse none-or-both selectors before any request; MCP and function schemas are identical. |
+| BHMS-AGT-052 | MUST | core | A server advertising manuals MUST list machine-synthesized enforced_constraints and return the requested section on read. (12) | wire | Inspect the server table of contents, read one section and inspect a device manual. |
 
 ### SEC
 
@@ -441,7 +452,7 @@ sentence of the requirement; the chapter text is normative.
 | BHMS-CNF-006 | MUST | core | An implementation's message validator MUST accept every valid example in `spec/bhms/examples/` and reject every `invalid-*` example. (14) | inspection | Run the example corpus through the implementation's validator: valid accepted, invalid rejected. The validator is a library of the implementation and cannot be driven over the wire, so this row needs review evidence (the SDK's own test suite) and is never an automated pass. |
 | BHMS-CNF-007 | MUST | core | A conformance run MUST test one protocol version and say which: by default the newest version both the runner and the target serve (BHMS-LIF-019), or the one asked for. (14) | inspection | The report names the tested version; rows added later are not-applicable (tests/test_conformance_versions.py). |
 
-Total: 285 requirements — agent 22, compact 17, fault 53, inspection 31, schema 11, transport 16, wire 135.
+The index contains 296 requirements — agent 22, compact 17, fault 53, inspection 31, schema 11, transport 16, wire 146.
 
 ## 14.5 The reference runner
 
@@ -482,3 +493,11 @@ Every requirement dates from 2026-11-13 (v0.1) except those listed here (BHMS-CN
 Without a new identifier (the text says what changed; a check of the earlier
 behaviour still passes against a v0.1 implementation): BHMS-LIF-024, BHMS-OPS-004, BHMS-OPS-071, BHMS-AUTH-010,
 BHMS-PRG-006, BHMS-TRN-021, BHMS-TRN-031, BHMS-SEC-004, BHMS-SEC-021, BHMS-AGT-011, BHMS-AGT-015.
+
+### Added in 2026-12-15
+
+`BHMS-EVT-031`, `BHMS-EVT-032`, `BHMS-OBS-031`, `BHMS-DEV-072`, `BHMS-PRG-024`.
+
+### Added in 2027-01-15
+
+`BHMS-LIF-072`, `BHMS-DEV-073`, `BHMS-AGT-052`, `BHMS-LSE-015`, `BHMS-PRG-025`, `BHMS-EVT-033`.

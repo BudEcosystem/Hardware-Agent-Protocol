@@ -1,0 +1,10 @@
+{
+  "revision": "TA90-A",
+  "modules": [
+    ["joint", 0], ["elbow", 0], ["link", 0], ["elbow", 2],
+    ["joint", 0], ["elbow", 2], ["link", 0], ["elbow", 0],
+    ["joint", 0], ["elbow", 2], ["joint", 0]
+  ],
+  "payload_kg": 0.25,
+  "payload_offset_mm": 25
+}

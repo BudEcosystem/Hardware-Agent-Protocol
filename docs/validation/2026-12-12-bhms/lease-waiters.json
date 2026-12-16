@@ -1,0 +1,102 @@
+{
+  "before": {
+    "node": "24.22.1",
+    "missingRejection": [
+      "server stop invalidates a queued request including its other resources",
+      "server stop invalidates a released request including its other resources",
+      "gateway stop invalidates a queued request including its other resources",
+      "gateway stop invalidates a released request including its other resources",
+      "withdrawing lease permission interrupts an owner that has only pending requests"
+    ]
+  },
+  "after": {
+    "20.20.1": [
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1226.582683
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1227.387324
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1229.400107
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1222.272908
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1276.373001
+      }
+    ],
+    "24.22.1": [
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1320.248928
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1285.506634
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1393.48887
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1277.326858
+      },
+      {
+        "passed": 12,
+        "skipped": 0,
+        "failed": 0,
+        "cancelled": 0,
+        "durationMs": 1267.480277
+      }
+    ]
+  },
+  "checks": [
+    "server stop invalidates a queued request including its other resources",
+    "server stop invalidates a released request including its other resources",
+    "server unrelated stop preserves handoff, overlapping waiters all end",
+    "gateway stop invalidates a queued request including its other resources",
+    "gateway stop invalidates a released request including its other resources",
+    "gateway unrelated stop preserves handoff, overlapping waiters all end",
+    "withdrawing lease permission interrupts an owner that has only pending requests",
+    "a stop via RPC fences both holder and queued principal, gateway=false",
+    "a stop via RPC fences both holder and queued principal, gateway=true",
+    "aborting a queued gateway request prevents a later upstream acquisition",
+    "losing the selected waiter after release wakes the next eligible principal immediately",
+    "gateway discards a late upstream grant on cancellation before contacting the next server"
+  ]
+}

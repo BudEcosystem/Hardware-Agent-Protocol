@@ -141,6 +141,36 @@ async def test_a_policy_that_widens_a_device_bound_is_rejected(tmp_path):  # BHM
             await Gateway(broken, memory=True).start()
 
 
+@pytest.mark.parametrize("http", [False, True])
+async def test_disallowed_subscriptions_never_register_gateway_callbacks(tmp_path, http):
+    async with rig(tmp_path, names=("a",), principals_doc=principals(agent_scopes=["stop"])) as r:
+        client = await r.client(token=TOKENS["stopper"] if http else None, http=http)
+        sub = await client.subscribe(devices_list_changed=True, operations={"all": True}, events={},
+                                     observations=[{"deviceId": "a/axis-1", "property": "position"}])
+        assert {part.path: part.bhms_code for part in sub.acknowledged.refused} == {
+            f"notifications.{key}": "UNAUTHORIZED" for key in ("devicesListChanged", "operations", "events", "observations")}
+        assert not r.gateway.subscriptions._list_changed
+        with pytest.raises(StopAsyncIteration):
+            await asyncio.wait_for(anext(sub), 2)
+        assert sub.end_reason == "unauthorized"
+
+
+@pytest.mark.parametrize("http", [False, True])
+async def test_gateway_downgrade_discards_queued_notifications(tmp_path, http):
+    doc = principals(agent_scopes=["read", "operations:read"])
+    doc["agent"]["tokens"] = [token_digest("reader")]
+    async with rig(tmp_path, names=("a",), principals_doc=doc) as r:
+        client = await r.client(token="reader" if http else None, http=http)
+        sub = await client.subscribe(events={}, operations={"all": True})
+        r.gateway.record("device.degraded", device_id="a/axis-1", message="fixture")
+        doc["agent"]["scopes"] = ["read"]
+        r.gateway.set_policy(Policy(doc))
+        with pytest.raises(StopAsyncIteration):
+            await asyncio.wait_for(anext(sub), 2)
+        assert sub.end_reason == "unauthorized"
+        assert (await client.devices_list()).devices
+
+
 async def test_policy_change_applies_to_new_admissions_and_is_recorded(tmp_path):  # BHMS-SEC-012
     async with rig(tmp_path, names=("a",)) as r:
         client = await r.client()

@@ -1,0 +1,254 @@
+{
+  "fps": 6,
+  "offset": 0,
+  "instruction": "Alert me when the bag is on the sofa and the door is closed, and someone picks it up.",
+  "models": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "profile": {
+    "name": "reduced",
+    "referenceMaxSide": 448,
+    "detectionMaxSide": 384,
+    "maskSide": 288
+  },
+  "backend": "cpu",
+  "pipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "cases": [
+    {
+      "case": "one-frame",
+      "frames": 1,
+      "first": 214,
+      "last": 214,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -4.9,
+          "queueMs": 76.1,
+          "durationMs": 1641.4,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 9,
+          "startMs": 1638.7,
+          "queueMs": 42.5,
+          "durationMs": 1040.8,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 32,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "pickup",
+      "frames": 2,
+      "first": 249,
+      "last": 250,
+      "expected": true,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -4.0,
+          "queueMs": 114.0,
+          "durationMs": 1172.0,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1169.5,
+          "queueMs": 115.6,
+          "durationMs": 1202.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 22,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "pickup",
+      "frames": 3,
+      "first": 289,
+      "last": 291,
+      "expected": true,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -2.1,
+          "queueMs": 114.1,
+          "durationMs": 1100.4,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1100.6,
+          "queueMs": 45.8,
+          "durationMs": 1182.4,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 34,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "pickup",
+      "frames": 5,
+      "first": 333,
+      "last": 337,
+      "expected": true,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -5.5,
+          "queueMs": 67.1,
+          "durationMs": 985.2,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 5,
+          "startMs": 981.1,
+          "queueMs": 50.4,
+          "durationMs": 953.2,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 31,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "pickup",
+      "frames": 8,
+      "first": 363,
+      "last": 370,
+      "expected": true,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -5.1,
+          "queueMs": 68.7,
+          "durationMs": 1203.2,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 6,
+          "startMs": 1200.0,
+          "queueMs": 100.5,
+          "durationMs": 1125.4,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 13,
+          "startMs": 2327.6,
+          "queueMs": 55.9,
+          "durationMs": 1016.3,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 27,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "no-person",
+      "frames": 4,
+      "first": 409,
+      "last": 412,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -2.7,
+          "queueMs": 54.2,
+          "durationMs": 1076.5,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 5,
+          "startMs": 1075.4,
+          "queueMs": 128.1,
+          "durationMs": 1340.0,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 34,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    },
+    {
+      "case": "open",
+      "frames": 5,
+      "first": 454,
+      "last": 458,
+      "expected": false,
+      "events": 0,
+      "notifications": 0,
+      "trace": [
+        {
+          "index": -1,
+          "startMs": -2.0,
+          "queueMs": 123.8,
+          "durationMs": 1372.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        },
+        {
+          "index": 7,
+          "startMs": 1373.1,
+          "queueMs": 160.8,
+          "durationMs": 1873.7,
+          "door": "closed",
+          "triggered": false,
+          "quiet": false
+        }
+      ],
+      "streamDrops": 34,
+      "observationGaps": 0,
+      "expiredEvaluations": 0
+    }
+  ],
+  "externalModelCalls": 0,
+  "localNotifications": 0
+}

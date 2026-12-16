@@ -8,6 +8,14 @@ and [spec 13](../../../spec/bhms/13-security.md). Every block below is executed 
 
 ## What a gateway is for
 
+For devices that come and go, the optional discovery extension can commission pinned WSS servers, Linux
+USB serial devices with preinstalled Compact sidecars, instruments with operator-installed SCPI profiles
+and [bonded Bluetooth LE instruments](../../validation/2026-12-12-bhms/commissioning.md#bluetooth-le-instruments)
+with reviewed GATT profiles.
+An operator can opt into IPv4 or IPv6 mDNS discovery and approve address changes for individual servers.
+The [commissioning walkthrough](../../validation/2026-12-12-bhms/commissioning.md) covers the CLI, agent
+visibility, authority, replacement checks and restart behavior.
+
 - One endpoint for many device servers, each in its own namespace (`pump/pump-1`, `thermo/thermo-1`). It spawns stdio
   upstreams (and restarts them), connects to running ones, and bridges BHMS-Compact microcontrollers.
 - **Authority**: principals by token (WebSocket, HTTP) or uid (Unix socket), scopes per principal, and bounds that narrow
@@ -70,7 +78,7 @@ the one safe action an agent has, and a principal that can start motion but not 
 | `invoke:cap:<capabilityGlob>` | invoking any action of devices with a matching capability (never a hazardous one) |
 | `lease` | `leases/acquire`, `renew`, `release` |
 | `stop`, `stop:<deviceGlob>` | `stop` on all, or matching, devices |
-| `programs:run`, `programs:register` | running and registering programs (on a device server: a gateway does not offer programs) |
+| `programs:run`, `programs:register` | running and registering [programs](programs.md) across mounted devices |
 | `operations:read` | seeing other principals' operations (never cancelling them) |
 | `operations:resolve` | `operations/resolve`: asking a device again about an unknown operation, and recording an operator's resolution |
 | `admin` | everything, including other principals' operations |
@@ -198,6 +206,43 @@ op-... pump/pump-1.dispense completed unverified ...
 "operationId": "op-..."
 ```
 
+## Read an image through the Python gateway
+
+When a camera returns `blobId` and `mediaType` in an observation, a completed action
+result or a pulled frame, keep the ID the gateway returned. Call
+`await client.blobs_read(blob_id)` with the same principal. The gateway checks the
+original server, epoch, commissioning identity and upstream principal before forwarding
+the read. The recipient and an administrator can retrieve that forwarded reference.
+A full read verifies the digest. A slice verifies the descriptor and byte count.
+
+To send an input to a device, supply `target_device_id` to `client.blobs_write` and
+pass the returned ID as `blobId` in the device action. A gateway-local upload has
+no upstream destination. Raw upstream IDs and references from another namespace
+are rejected. Only an administrator can delete a camera's output. The uploader
+can delete their own targeted input.
+
+Observation, stream and upload routes are temporary. The gateway caches up to
+4,096 routes. For action results it also records the original mapping in the
+operation journal. A keyed replay can recover the same reference after a gateway
+restart, subject to retention, expiry and the source still holding the bytes.
+An expired image requires a new observation. Check a transaction property's
+`readEffect` before acquiring another sample. When upgrading from a gateway that
+passed through upstream IDs, old IDs without a recorded mapping cannot be recovered.
+
+## Open a private stream
+
+Use the `stream_id` returned by `streams_open` for that feed. A gateway assigns a
+different ID to each forwarded stream. The ID appears on frames, including binary
+WebSocket packets. Use the same principal on the RPC connection and HTTP media
+listener. Another principal can open its own feed with the appropriate grant.
+Passing a stream ID to another operator does not transfer ownership. This applies
+to sink writes, statistics, pulls and closing streams or pipes.
+
+Explicitly close a stream when finished. A close discards queued camera frames.
+A final sink frame marked `eos` can still be drained by its consumer. The Python
+device server keeps the most recent 64 closed stream records for local statistics.
+Forwarded routes end at close. Reopen feeds after a gateway restart or source change.
+
 ## Change the policy without a restart
 
 `SIGHUP` re-reads `[principals]` and applies it to new requests at once; admitted operations continue under the authority
@@ -218,6 +263,41 @@ BHMS_TOKEN=lab-viewer-token bhms read ws://127.0.0.1:8765 thermo/thermo-1 temper
 ```text output
 thermo/thermo-1.temperature = ... Cel (simulated, valid, ... old)
 ```
+
+## Recover a subscription
+
+Save the last event cursor **after** processing the event. Check the
+`subscriptions/listen` acknowledgement for refused filters and `eventsGap`
+before using the feed to trigger a dependent action. The gateway can accept
+some observations and refuse others. A stop-only account cannot subscribe.
+
+If the stream ends with `overflow`, pause dependent actions. Use
+`operations/get` to check outstanding commands and `events/read` to recover
+events from the saved cursor. Subscribe again with `events.after` set to the
+last processed cursor. If there is a gap in retained history, verify device
+identity and current state before proceeding. An absent notification cannot
+tell you whether a command ran.
+
+In a chain of gateways, also check `device.fault` events with code
+`UPSTREAM_EVENTS_GAP`. A local page can say `gap: false` even though a meter
+behind a second gateway lost history. Look at the full `deviceId` to locate
+the instrument. A later online status confirms reachability only. Inspect
+the participating meters and the parent operation before starting a new
+experiment. The [relay trials](../../validation/2026-12-12-bhms/README.md#recovering-a-program-through-two-gateways)
+show how a sample can be consumed even when its parent reports failure.
+
+When access changes, the gateway can end a running subscription with
+`unauthorized`, including when an auditor loses access to other operators'
+records. Check the account and its current permissions before opening a new
+stream. Revocation can stop queued updates, but it cannot recall data already
+handed to a transport or proxy.
+
+The Python gateway remembers the upstream principal for the lifetime of a
+mount. If the same address starts resolving to another account, the mount
+stays offline. Restore the original account or review the new identity and
+permissions before remounting. A new mount starts a new identity check.
+An outstanding operation may still require reconciliation on the original
+account.
 
 ## Before it runs for real
 

@@ -1,0 +1,82 @@
+{
+  "runs": {
+    "binary": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": false,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 0
+    },
+    "open": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": false,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 252
+    },
+    "early": {
+      "provider_messages": 5,
+      "operator_report": {
+        "passed": false,
+        "last_station": "A"
+      },
+      "moves": [
+        -15
+      ],
+      "optical_pose_valid": true,
+      "inspected_positions": [
+        "park",
+        "A"
+      ],
+      "adc_codes_replayed": 168
+    },
+    "healthy": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": true,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 252
+    }
+  },
+  "step_response": {
+    "traces": 1632,
+    "false_stable_dark_samples_from_light": 0,
+    "max_ms_until_rolling_window_loses_previous_state": {
+      "light": 13.1,
+      "dark": 13.7
+    }
+  }
+}

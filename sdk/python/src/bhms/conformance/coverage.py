@@ -53,6 +53,9 @@ def rows(results: list[CheckResult], profiles: list[str], unavailable: dict[str,
         rid = row["id"]
         entries = by_id.get(rid, [])
         base = dict(id=rid, level=row["level"], profile=row["profile"], method=row["method"])
+        if row["profile"] in ("http", "ws") and row["profile"] in unavailable:
+            out.append(RequirementRow(status=Status.NOT_APPLICABLE, reason=unavailable[row["profile"]], **base))
+            continue
         if row.get("since", tested) > tested:  # a requirement of a later version than the one tested (BHMS-CNF-001)
             out.append(RequirementRow(status=Status.NOT_APPLICABLE, reason=f"introduced in {row['since']}; this run tests "
                                       f"{tested}", **base))
@@ -62,6 +65,10 @@ def rows(results: list[CheckResult], profiles: list[str], unavailable: dict[str,
         if failed:
             out.append(RequirementRow(status=Status.FAILED, reason=failed[0][0].message[:400],
                                       checks=tuple(r.name for r, _ in failed), **base))
+        elif passed and row["method"] == INSPECTION:
+            # Supplementary wire evidence can disprove a requirement. It cannot replace driver review.
+            out.append(RequirementRow(status=Status.SKIPPED, checks=tuple(r.name for r in passed), **base,
+                                      reason=f"inspection: {row['test']}"))
         elif passed:
             out.append(RequirementRow(status=Status.PASSED, checks=tuple(r.name for r in passed), **base))
         elif entries and all(r.status is Status.FAILED for r, _ in entries):

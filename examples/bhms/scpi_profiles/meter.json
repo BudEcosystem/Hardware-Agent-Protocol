@@ -1,0 +1,19 @@
+{
+  "manufacturer": "BUD-INSTRUMENTS",
+  "model": "SMU-2450-SIM",
+  "device_id": "meter",
+  "name": "Simulated resistor meter",
+  "description": "Resistance measurement in the HiFi lab simulator. Check output state before sampling.",
+  "capabilities": ["bhms.meter.resistance"],
+  "properties": [
+    {
+      "name": "output_enabled", "description": "Whether the source is enabled.",
+      "query": "OUTP?", "value": "boolean", "passive": true, "evidence": "simulated"
+    },
+    {
+      "name": "resistance", "description": "Take one new noisy measurement.",
+      "query": "MEAS:RES?", "value": {"unit": "Ohm", "minimum": 0, "maximum": 10000},
+      "evidence": "simulated"
+    }
+  ]
+}

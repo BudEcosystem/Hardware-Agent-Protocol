@@ -60,8 +60,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from bhms.gateway.ble import BleSettings
+from bhms.gateway.scpi import Endpoint as ScpiEndpoint
+from bhms.gateway.serial_discovery import CompactProfile
 from bhms.protocol import types
 from bhms.transport.base import Transport
+from bhms.transport.mdns import interfaces
 
 NAME = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,31}$")
 Connector = Callable[[], Awaitable[Transport]]
@@ -97,11 +101,16 @@ class UpstreamConfig:
     health_timeout_ms: int = 2_000
     env: dict[str, str] = field(default_factory=dict)
     cwd: str | None = None
+    read_only: bool = False
+    expected_server_name: str | None = None
+    commissioned_fingerprint: str | None = None
 
     def __post_init__(self) -> None:
         if not NAME.match(self.name):
             raise ConfigError(f"upstream name {self.name!r} must be 1-32 characters of [A-Za-z0-9._-] "
                               "(it prefixes device ids and cannot contain '/')")
+        if not isinstance(self.read_only, bool):
+            raise ConfigError(f"upstream {self.name!r}: read_only must be a boolean")
         if sum(x is not None for x in (self.stdio, self.url, self.connector)) != 1:
             raise ConfigError(f"upstream {self.name!r}: give exactly one of stdio, url or connector")
         for key in ("timeout_ms", "queue_size", "max_inflight", "health_interval_ms", "health_timeout_ms"):
@@ -112,6 +121,78 @@ class UpstreamConfig:
     def target(self) -> str:
         """What ``bhms.client.client.open_transport`` connects to (``stdio:<cmd>`` or the url)."""
         return f"stdio:{self.stdio}" if self.stdio is not None else (self.url or "")
+
+
+@dataclass(frozen=True)
+class DiscoveryConfig:
+    """Operator-provided sources and credentials for the optional discovery extension."""
+
+    registry: Path | None = None
+    ca_file: Path | None = None
+    usb_serial_dir: Path = Path("/dev/serial/by-id")
+    enable_udp_mdns: bool = False
+    tokens_by_spki: dict[str, str] = field(default_factory=dict, repr=False)
+    scpi: tuple[ScpiEndpoint, ...] = field(default_factory=tuple, repr=False)
+    compact: tuple[CompactProfile, ...] = field(default_factory=tuple, repr=False)
+    mdns_ipv4_interfaces: tuple[str, ...] = ()
+    mdns_ipv6_interfaces: tuple[str, ...] = ()
+    ble: BleSettings | None = None
+
+    @classmethod
+    def from_dict(cls, raw: Any, base: Path) -> DiscoveryConfig:
+        known = {"registry", "ca_file", "usb_serial_dir", "enable_udp_mdns", "credentials", "compact",
+                 "mdns_ipv4_interfaces", "mdns_ipv6_interfaces", "scpi_profiles", "scpi", "ble"}
+        if not isinstance(raw, dict) or set(raw) - known:
+            raise ConfigError(f"expected [discovery] with keys from {sorted(known)}")
+        try:
+            ble = BleSettings.load(raw["ble"], base) if "ble" in raw else None
+        except (OSError, ValueError, TypeError) as exc:
+            raise ConfigError(f"invalid [discovery.ble]: {exc}") from None
+        try:
+            compact = CompactProfile.load(raw.get("compact", []), base)
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ConfigError(f"invalid [[discovery.compact]]: {exc}") from None
+        mdns = raw.get("enable_udp_mdns", False)
+        if not isinstance(mdns, bool):
+            raise ConfigError("discovery.enable_udp_mdns must be a boolean")
+        v4, v6 = raw.get("mdns_ipv4_interfaces", []), raw.get("mdns_ipv6_interfaces", [])
+        try:
+            interfaces(v4, v6)
+        except ValueError as exc:
+            raise ConfigError(f"invalid discovery mDNS interface selection: {exc}") from None
+        paths = {}
+        for name in ("registry", "ca_file", "usb_serial_dir"):
+            if name in raw:
+                if not isinstance(raw[name], str) or not raw[name]:
+                    raise ConfigError(f"discovery.{name} must be a path")
+                paths[name] = _path(raw[name], base)
+        try:
+            scpi = ScpiEndpoint.load(raw.get("scpi", []), raw.get("scpi_profiles", []), base,
+                                     paths.get("usb_serial_dir", Path("/dev/serial/by-id")), compact)
+        except (OSError, ValueError, TypeError, ImportError) as exc:
+            raise ConfigError(f"invalid [[discovery.scpi]]: {exc}") from None
+        credentials = raw.get("credentials", [])
+        if not isinstance(credentials, list):
+            raise ConfigError("expected [[discovery.credentials]]")
+        tokens: dict[str, str] = {}
+        for item in credentials:
+            if not isinstance(item, dict) or set(item) not in ({"spki", "token_env"}, {"spki", "token_file"}):
+                raise ConfigError("each discovery credential requires spki and exactly one of token_env or token_file")
+            pin = item["spki"]
+            if not isinstance(pin, str) or not re.fullmatch(r"sha256:[0-9a-f]{64}", pin) or pin in tokens:
+                raise ConfigError("invalid or duplicate discovery credential SPKI pin")
+            source = item.get("token_env", item.get("token_file"))
+            if not isinstance(source, str) or not source:
+                raise ConfigError("invalid discovery credential source")
+            try:
+                value = os.environ.get(source) if "token_env" in item else _path(source, base).read_text().strip()
+            except (OSError, ValueError):
+                raise ConfigError("could not read discovery credential") from None
+            if not value or any(c.isspace() for c in value):
+                raise ConfigError("missing or invalid discovery credential")
+            tokens[pin] = value
+        return cls(enable_udp_mdns=mdns, tokens_by_spki=tokens, compact=compact, scpi=scpi, ble=ble,
+                   mdns_ipv4_interfaces=tuple(v4), mdns_ipv6_interfaces=tuple(v6), **paths)
 
 
 @dataclass(frozen=True)
@@ -131,12 +212,15 @@ class GatewayConfig:
     listen: tuple[str, ...] = ()
     upstreams: tuple[UpstreamConfig, ...] = ()
     principals: dict[str, dict[str, Any]] = field(default_factory=dict)
+    topology: dict[str, Any] = field(default_factory=dict)
     trust_same_uid: bool = True
     instructions: str | None = None
     key_retention_s: int = 7 * 86400
     event_retention_s: int = 7 * 86400
     max_wait_ms: int = 60_000
     max_page_size: int = 500
+    max_blob_bytes: int | None = None
+    max_concurrent_streams: int | None = None
     lease_min_ttl_ms: int = 1000
     lease_max_ttl_ms: int = 600_000
     lease_max_wait_ms: int = 30_000
@@ -145,29 +229,49 @@ class GatewayConfig:
     upstream_timeout_ms: int = 10_000
     observation_min_interval_ms: int = 50
     http_path: str = "/bhms"
+    http_octet: str | None = None
     tls_cert: Path | None = None
     tls_key: Path | None = None
     source: Path | None = field(default=None, compare=False)
+    discovery: DiscoveryConfig | None = None
+    async_sync: bool = True
 
     def __post_init__(self) -> None:
         if not NAME.match(self.id):
             raise ConfigError(f"gateway id {self.id!r} must be 1-32 characters of [A-Za-z0-9._-]")
+        if type(self.async_sync) is not bool:
+            raise ConfigError("async_sync must be a boolean")
         if self.durability not in ("dispatch", "full", "process"):
             raise ConfigError(f"durability {self.durability!r} must be dispatch, full or process")
         names = [u.name for u in self.upstreams]
         if len(set(names)) != len(names):
             raise ConfigError(f"upstream names must be unique, got {sorted(n for n in names if names.count(n) > 1)}")
+        assigned = [u.connector.modbus_endpoint for u in self.upstreams if hasattr(u.connector, "modbus_endpoint")]
+        if len(assigned) != len(set(assigned)):
+            raise ConfigError("a Modbus TCP endpoint and unit can be assigned only once")
         if self.key_retention_s < 86_400:
             raise ConfigError("key_retention_s must be at least 86400 (BHMS-OPS-034)")
         if (self.tls_cert is None) != (self.tls_key is None):
             raise ConfigError("tls_cert and tls_key go together: the certificate chain (PEM) and its private key (PEM)")
-        tls_listeners = [u for u in self.listen if u.startswith(("wss://", "https://"))]
+        tls_listeners = [u for u in (*self.listen, *( (self.http_octet,) if self.http_octet else () ))
+                         if u.startswith(("wss://", "https://"))]
         if tls_listeners and self.tls_cert is None:
             raise ConfigError(f"{tls_listeners[0]} promises TLS but [gateway] has no tls_cert/tls_key (BHMS-SEC-007); add "
                               "them, or listen on ws:// or http:// on a loopback address behind a TLS-terminating proxy")
         if self.tls_cert is not None and not tls_listeners:
             raise ConfigError("tls_cert/tls_key are set but no listener uses wss:// or https://: the plain listeners would "
                               "not use them (BHMS-SEC-007)")
+        if self.max_blob_bytes is not None and self.max_blob_bytes < 1:
+            raise ConfigError("max_blob_bytes must be at least 1")
+        if self.max_concurrent_streams is not None and self.max_concurrent_streams < 1:
+            raise ConfigError("max_concurrent_streams must be at least 1")
+        if self.topology:
+            from bhms.runtime.topology import ResourceTopology
+
+            try:
+                ResourceTopology.from_wire(self.topology)
+            except Exception as exc:
+                raise ConfigError(f"[topology] is invalid: {exc}") from None
         try:
             types.GatewayPolicy.model_validate({"principals": {
                 n: {k: v for k, v in p.items() if k != "gateway"} for n, p in self.principals.items()}})
@@ -192,12 +296,12 @@ class GatewayConfig:
                   source: Path | None = None) -> GatewayConfig:
         """Build from a parsed TOML table; relative ``state_dir``/``cwd`` resolve against ``base_dir``."""
         base = base_dir or Path.cwd()
-        unknown = set(document) - {"gateway", "upstream", "principals"}
+        unknown = set(document) - {"gateway", "upstream", "principals", "topology", "discovery"}
         if unknown:
             raise ConfigError(f"unknown top-level table(s) {sorted(unknown)}; expected [gateway], [[upstream]], "
-                              "[principals.<name>]")
+                              "[principals.<name>], [topology], [discovery]")
         section = dict(document.get("gateway", {}))
-        known = set(cls.__dataclass_fields__) - {"upstreams", "principals", "source"}
+        known = set(cls.__dataclass_fields__) - {"upstreams", "principals", "topology", "source", "discovery"}
         bad = set(section) - known
         if bad:
             raise ConfigError(f"unknown [gateway] key(s) {sorted(bad)}; known: {sorted(known)}")
@@ -214,7 +318,9 @@ class GatewayConfig:
             section["listen"] = tuple(_listen(item, base) for item in section["listen"])
         timeout = int(section.get("upstream_timeout_ms", 10_000))
         upstreams = tuple(_upstream(entry, base, timeout, section["state_dir"]) for entry in document.get("upstream", []))
-        return cls(upstreams=upstreams, principals=dict(document.get("principals", {})), source=source, **section)
+        discovery = DiscoveryConfig.from_dict(document["discovery"], base) if "discovery" in document else None
+        return cls(upstreams=upstreams, discovery=discovery, principals=dict(document.get("principals", {})),
+                   topology=dict(document.get("topology", {})), source=source, **section)
 
 
 def _path(value: str, base: Path) -> Path:
@@ -239,12 +345,16 @@ def _upstream(entry: dict[str, Any], base: Path, default_timeout_ms: int, state_
     entry = {"timeout_ms": default_timeout_ms, **entry}
     where = f"upstream {entry.get('name', '?')!r}"
     known = {"name", "stdio", "url", "token_env", "token_file", "timeout_ms", "queue_size", "max_inflight",
-             "health_interval_ms", "health_timeout_ms", "env", "cwd"}
+             "health_interval_ms", "health_timeout_ms", "env", "cwd", "read_only"}
+    if entry.get("type") == "modbus-tcp":
+        from bhms.gateway.modbus import upstream_from_config as modbus_upstream
+
+        return modbus_upstream(entry, base, state_dir)
     if "type" in entry:
         from bhms.gateway.compact_bridge import COMPACT_KEYS, upstream_from_config
 
         if entry["type"] != "compact":
-            raise ConfigError(f"{where}: type must be \"compact\" (stdio and url upstreams need no type), got {entry['type']!r}")
+            raise ConfigError(f"{where}: type must be \"compact\" or \"modbus-tcp\" (stdio and url upstreams need no type), got {entry['type']!r}")
         known |= COMPACT_KEYS
     bad = set(entry) - known
     if bad:
@@ -283,4 +393,4 @@ def load_config(path: str | os.PathLike[str]) -> GatewayConfig:
     return GatewayConfig.from_dict(document, base_dir=file.parent, source=file)
 
 
-__all__ = ["ConfigError", "Connector", "GatewayConfig", "UpstreamConfig", "load_config"]
+__all__ = ["ConfigError", "Connector", "DiscoveryConfig", "GatewayConfig", "UpstreamConfig", "load_config"]

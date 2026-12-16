@@ -174,7 +174,13 @@ def test_exit_status_and_claims_distinguish_failed_unproven_and_outside_automati
 
     meta = {"profiles": ["core"]}
     passed = Report(meta, [], [row("BHMS-LIF-001", Status.PASSED), row("BHMS-TRN-021", Status.SKIPPED)])  # inspection: outside automation
-    assert passed.exit_code == 0 and passed.claims["core"]["claimable"] and passed.claims["core"]["needsReview"] == ["BHMS-TRN-021"]
+    assert passed.exit_code == 0 and passed.claims["core"]["automatedMustPassed"]
+    assert not passed.claims["core"]["claimable"] and passed.claims["core"]["needsReview"] == ["BHMS-TRN-021"]
+    partial = Report(meta, [], passed.rows[:1]).claims["core"]
+    assert not partial["claimable"] and not partial["completeIndex"]
+    assert not Report(meta, [], []).claims["core"]["claimable"]
+    assert not Report(meta, [], passed.rows[:1], fatal="interrupted").claims["core"]["claimable"]
+    assert not Report(meta, [], [row("BHMS-LIF-001", Status.NOT_APPLICABLE)]).claims["core"]["claimable"]
     unproven = Report(meta, [], [row("BHMS-LIF-001", Status.PASSED), row("BHMS-OPS-030", Status.SKIPPED, unproven=True)])
     assert unproven.exit_code == 3 and not unproven.claims["core"]["claimable"] and unproven.claims["core"]["unproven"] == ["BHMS-OPS-030"]
     assert Report({**meta, "allowUnproven": True}, [], unproven.rows).exit_code == 0
@@ -182,6 +188,7 @@ def test_exit_status_and_claims_distinguish_failed_unproven_and_outside_automati
     assert failed.exit_code == 1 and failed.claims["core"]["failed"] == ["BHMS-LIF-001"]
     should = Report(meta, [], [row("BHMS-DEV-033", Status.FAILED, level="SHOULD")])
     assert should.exit_code == 0  # a SHOULD finding does not fail the run
+    assert not should.claims["core"]["claimable"] and should.claims["core"]["outstanding"] == ["BHMS-DEV-033"]
     assert Report(meta, [], [], fatal="x").exit_code == 2
 
 
@@ -197,7 +204,8 @@ def test_a_row_no_check_can_prove_yet_blocks_the_claim_and_a_generic_report_neve
     blocked = Report({"profiles": ["events"]}, [], [passed, untestable, inspected])
     assert not blocked.claims["events"]["claimable"] and blocked.claims["events"]["unproven"] == ["BHMS-EVT-013"] and blocked.exit_code == 3
     review = Report({"profiles": ["events"]}, [], [passed, inspected])
-    assert review.claims["events"]["claimable"] and review.claims["events"]["needsReview"] == ["BHMS-SEC-004"]
+    assert not review.claims["events"]["claimable"] and review.claims["events"]["needsReview"] == ["BHMS-SEC-004"]
+    assert review.claims["events"]["blockedBy"] == ["core"]
     generic = Report({"profiles": ["events"], "reportKind": "generic"}, [], [passed])
     assert not generic.claims["events"]["claimable"] and "generic report" in generic.claims["events"]["reason"]
 

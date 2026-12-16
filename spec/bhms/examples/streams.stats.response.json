@@ -1,0 +1,18 @@
+{
+  "$comment": "Result of streams/stats.",
+  "against": "#/$defs/StreamsStatsResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 26,
+    "result": {
+      "resultType": "complete",
+      "stats": {
+        "produced": 10,
+        "delivered": 9,
+        "dropped": 1,
+        "buffered": 0,
+        "closed": false
+      }
+    }
+  }
+}

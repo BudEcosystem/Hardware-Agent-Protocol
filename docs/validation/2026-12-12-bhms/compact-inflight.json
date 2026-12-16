@@ -1,0 +1,80 @@
+[
+  {
+    "mode": "stable",
+    "delayed": "read",
+    "tagged": true,
+    "mismatch": false,
+    "epochChanged": false,
+    "accepted": true,
+    "sequence": 2,
+    "error": null,
+    "mayHaveActed": null,
+    "writes": 0,
+    "readback": 0
+  },
+  {
+    "mode": "stable",
+    "delayed": "write",
+    "tagged": true,
+    "mismatch": false,
+    "epochChanged": false,
+    "accepted": true,
+    "sequence": null,
+    "error": null,
+    "mayHaveActed": null,
+    "writes": 1,
+    "readback": 317
+  },
+  {
+    "mode": "persistent",
+    "delayed": "read",
+    "tagged": true,
+    "mismatch": true,
+    "epochChanged": true,
+    "accepted": false,
+    "sequence": null,
+    "error": "STALE",
+    "mayHaveActed": false,
+    "writes": 0,
+    "readback": 0
+  },
+  {
+    "mode": "persistent",
+    "delayed": "write",
+    "tagged": true,
+    "mismatch": true,
+    "epochChanged": true,
+    "accepted": false,
+    "sequence": null,
+    "error": "STALE",
+    "mayHaveActed": false,
+    "writes": 0,
+    "readback": 0
+  },
+  {
+    "mode": "volatile",
+    "delayed": "read",
+    "tagged": true,
+    "mismatch": true,
+    "epochChanged": true,
+    "accepted": false,
+    "sequence": null,
+    "error": "STALE",
+    "mayHaveActed": false,
+    "writes": 0,
+    "readback": 0
+  },
+  {
+    "mode": "volatile",
+    "delayed": "write",
+    "tagged": true,
+    "mismatch": true,
+    "epochChanged": true,
+    "accepted": false,
+    "sequence": null,
+    "error": "STALE",
+    "mayHaveActed": false,
+    "writes": 0,
+    "readback": 0
+  }
+]

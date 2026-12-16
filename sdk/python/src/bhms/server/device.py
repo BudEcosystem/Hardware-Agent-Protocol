@@ -34,6 +34,7 @@ event loop.
 from __future__ import annotations
 
 import builtins
+import inspect
 import re
 import sys
 import time
@@ -43,8 +44,9 @@ from typing import TYPE_CHECKING, Any
 from bhms.protocol import schema as schema_module
 from bhms.protocol.canonical import canonical, digest
 from bhms.protocol.errors import BhmsError
-from bhms.server.decorators import (ActionSpec, DescriptionError, PropertySpec, build_action, build_property,
-                                    schema_for)
+from bhms.protocol.stream_support import STREAM_EXTENSION
+from bhms.server.decorators import (ActionSpec, DescriptionError, FreshnessRequirement, PropertySpec, build_action,
+                                    build_property, schema_for)
 from bhms.server.validation import ArgumentValidator, check_units
 
 if TYPE_CHECKING:
@@ -85,7 +87,11 @@ class Device:
                  tags: list[str] | tuple[str, ...] = (), resources: list[str] | tuple[str, ...] = (),
                  identity: dict[str, str] | None = None, on_disconnect: str = "unknown",
                  safety_summary: str | None = None, liveness_s: float = 60.0,
-                 extensions: dict[str, Any] | None = None) -> None:
+                 extensions: dict[str, Any] | None = None, topology: Any = None, bus: str | None = None,
+                 include_digests: bool = False, device_kind: str = "native",
+                 mediation: dict[str, Any] | None = None, stop_lockout: bool = False) -> None:
+        from bhms.runtime.topology import ResourceTopology
+
         if not DEVICE_ID.match(device_id):
             raise DescriptionError(f"device id {device_id!r} must match {DEVICE_ID.pattern} (BHMS §4.1)")
         if on_disconnect not in ("continue", "hold", "stop", "unknown"):
@@ -106,6 +112,23 @@ class Device:
         """Added to each action's ``maxDurationMs`` when the server bounds an operation: a bridge whose link adds latency
         (a BHMS-Compact link, BHMS-CMP-052) sets it; the description is unchanged."""
         self.extensions = extensions
+        if isinstance(topology, ResourceTopology):
+            self.topology = topology
+        elif isinstance(topology, dict):
+            self.topology = ResourceTopology.from_wire(topology)
+        else:
+            self.topology = ResourceTopology()
+        self.bus = bus
+        if device_kind not in ("native", "passive-mediated", "coupled-bhms", "coupled-mediated", "composite", "virtual"):
+            raise DescriptionError(
+                "device_kind must be native, passive-mediated, coupled-bhms, coupled-mediated, composite or virtual, "
+                f"got {device_kind!r}"
+            )
+        self.device_kind = device_kind
+        self.mediation = dict(mediation) if mediation is not None else None
+        self.stop_lockout = bool(stop_lockout)
+        self._stop_latched = False
+        self.include_digests = include_digests or (self.topology.wire() is not None)
         self.properties: dict[str, PropertySpec] = {}
         self.actions: dict[str, ActionSpec] = {}
         self.events: dict[str, dict[str, Any]] = {}
@@ -113,6 +136,10 @@ class Device:
         self.hold_handler: Callable[..., Any] | None = None
         self.reconcile_handler: Callable[..., Any] | None = None
         self.liveness_handler: Callable[..., Any] | None = None
+        self.stream_sources: dict[str, dict[str, Any]] = {}
+        self.stream_sinks: dict[str, dict[str, Any]] = {}
+        self._sink_callbacks: dict[str, Callable[..., Any]] = {}
+        self._manual_doc: Any = None
         self._description: dict[str, Any] | None = None
         self._fixed: dict[str, Any] | None = None
         self._validators: dict[str, ArgumentValidator] = {}
@@ -168,7 +195,8 @@ class Device:
         Options: ``effect`` and ``idempotency`` (required), ``max_duration_ms`` (required unless ``effect="none"``),
         ``requires_lease``, ``completion_evidence`` (default ``reported``), ``cancel`` (default ``unsupported``; declare
         ``supported`` only when the handler honours ``ctx.cancelled``), ``resources`` (default: the device's resources
-        for effectful actions), ``on_lease_loss``, ``requires_fresh`` (``{"pressure": 1000}``), ``verified_by``,
+        for effectful actions), ``on_lease_loss``, ``requires_fresh`` (``{"pressure": 1000}`` or
+        ``[{"deviceId": "meter", "property": "level", "maxAgeMs": 200}]``), ``verified_by``,
         ``typical_duration_ms``, ``preconditions``, ``description``, ``name``, ``output``, ``blocking``.
         """
         localns = sys._getframe(1).f_locals  # where the decorator is applied: resolves local annotation names
@@ -200,6 +228,85 @@ class Device:
             entry["data"] = schema_for(data, where=f"event {event_type!r} data")
         self.events[event_type] = entry
         self.invalidate()
+
+    def stream(self, name: str | None = None, *, media_type: str = "application/octet-stream",
+               direction: str = "source", description: str = "") -> Any:
+        """Declare a binary frame stream source or sink on this device (``streams/open``)."""
+        def register(source_name: str, obj: Any = None) -> Any:
+            if direction not in ("source", "sink", "duplex"):
+                raise DescriptionError(f"unsupported stream direction {direction!r}")
+            if not NAME.fullmatch(source_name):
+                raise DescriptionError(f"stream {source_name!r} must be snake_case ({NAME.pattern})")
+            entry = {"mediaType": media_type, "direction": direction, "description": description}
+            if direction in ("sink", "duplex"):
+                self.stream_sinks[source_name] = entry
+                if callable(obj):
+                    self._sink_callbacks[source_name] = obj
+                    if self.server is not None and getattr(self.server, "streams", None) is not None:
+                        self.server.streams.register_sink(self.device_id, source_name, obj)
+            if direction in ("source", "duplex"):
+                self.stream_sources[source_name] = entry
+            self.invalidate()
+            return obj
+
+        if callable(name):
+            return register(name.__name__, name)
+        if name is not None:
+            register(name)
+            return lambda fn: register(name, fn)
+        return lambda fn: register(fn.__name__, fn)
+
+    def sink(self, name: str | None = None, *, media_type: str = "application/octet-stream",
+             description: str = "") -> Any:
+        """Declare an incoming binary stream sink handler ``async def on_frame(frame_hdr, raw_bytes)``."""
+        return self.stream(name, media_type=media_type, direction="sink", description=description)
+
+    def load_device_md(self, path: Any, *, provenance: str = "operator-commissioned",
+                       pinned_schema_digest: str | None = None) -> Any:
+        """Load a standardized ``device.md`` Agent Manual file and attach it to this device."""
+        from bhms.runtime.manuals import ManualDocument
+
+        doc = ManualDocument.from_file(path, provenance=provenance, pinned_schema_digest=pinned_schema_digest)
+        self.set_manual(doc, provenance=doc.provenance, pinned_schema_digest=doc.pinned_schema_digest)
+        return doc
+
+    def generate_device_md(self) -> str:
+        """Render a starter ``device.md`` v1.0 Agent Manual from this device's live description."""
+        from bhms.runtime.manuals import render_device_md
+
+        return render_device_md(self.description())
+
+    @builtins.property
+    def is_stop_latched(self) -> bool:
+        return self._stop_latched
+
+    def latch_stop(self) -> None:
+        if self.stop_lockout:
+            self._stop_latched = True
+
+    def rearm(self) -> None:
+        """Clear a post-stop safety lockout after physical conditions are verified safe."""
+        self._stop_latched = False
+
+    def set_manual(self, manual: Any, *, provenance: str = "operator-commissioned",
+                   pinned_schema_digest: str | None = None) -> None:
+        """Attach an authored Agent Manual (Markdown string or :class:`ManualDocument`) to this device."""
+        self._manual_doc = (manual, provenance, pinned_schema_digest)
+        if self.server is not None and hasattr(self.server, "manuals"):
+            self.server.manuals.set_device_manual(
+                self.device_id, manual, provenance=provenance, pinned_schema_digest=pinned_schema_digest
+            )
+
+    async def push_frame(self, source: str, payload: bytes, *, media_type: str | None = None,
+                         width: int | None = None, height: int | None = None,
+                         metadata: dict[str, Any] | None = None) -> int:
+        """Push one frame from a driver/device source to any active subscribers on this device stream."""
+        if self.server is None or getattr(self.server, "streams", None) is None:
+            return 0
+        mt = media_type or self.stream_sources.get(source, {}).get("mediaType") or "application/octet-stream"
+        return await self.server.streams.push(
+            self.device_id, source, payload, media_type=mt, width=width, height=height, metadata=metadata,
+        )
 
     def on_stop(self, fn: Callable[..., Any] | None = None, *, evidence: str = "reported",
                 max_duration_ms: int | None = None) -> Any:
@@ -274,6 +381,8 @@ class Device:
         else:
             out = {"stop": "unsupported", "stopEvidence": "none"}
         out["onDisconnect"] = self.on_disconnect
+        if self.stop_lockout:
+            out["stopLockout"] = True
         out["summary"] = self.safety_summary or (
             "stop runs the device's commissioned stop procedure, cancels its operations and revokes its leases"
             if self.stop_spec is not None else
@@ -293,7 +402,7 @@ class Device:
         property, ``stop`` the commissioned stop procedure (required exactly when ``safety.stop`` is ``supported``) and
         ``hold`` the ``onLeaseLoss: hold`` command. ``read_timeout_ms`` bounds one acquisition.
         """
-        from bhms.server.decorators import ActionSpec, PropertySpec
+        from bhms.server.decorators import ActionSpec, PropertySpec, device_parameter
 
         body = {k: v for k, v in description.items() if k != "digest"}
         for member in ("deviceId", "actions", "properties", "safety", "resources", "capabilities"):
@@ -303,18 +412,26 @@ class Device:
         dev = cls(server, body["deviceId"], name=body.get("name"), description=body.get("description", ""),
                   capabilities=body["capabilities"], tags=body.get("tags", ()), resources=body["resources"],
                   identity=body.get("identity"), on_disconnect=safety.get("onDisconnect", "unknown"),
-                  safety_summary=safety.get("summary"), extensions=body.get("extensions"))
+                  safety_summary=safety.get("summary"), extensions=body.get("extensions"),
+                  topology=body.get("topology"), device_kind=body.get("deviceKind", "native"),
+                  mediation=body.get("mediation"), stop_lockout=bool(safety.get("stopLockout", False)))
+        if isinstance(body.get("events"), dict):
+            dev.events = dict(body["events"])
         for name, a in body["actions"].items():
             dev.actions[name] = ActionSpec(
                 name, run(name), a["input"], a.get("output"), a["effect"], a["idempotency"], a["cancel"],
                 a["completionEvidence"], a["maxDurationMs"], a["requiresLease"], tuple(a["resources"]),
                 a.get("description", ""), tuple(a["input"].get("properties") or {}), "ctx",
                 tuple(a.get("verifiedBy", ())), a.get("typicalDurationMs"), a.get("onLeaseLoss"),
-                tuple((f["property"], f["maxAgeMs"]) for f in a.get("requiresFresh", ())), a.get("preconditions"))
+                tuple(FreshnessRequirement.from_wire(f) for f in a.get("requiresFresh", ())), a.get("preconditions"))
         for name, p in body["properties"].items():
+            getter = read(name)
+            device_param, challenge_param = (device_parameter(inspect.signature(getter), name)
+                                             if getter is not None else (None, None))
             dev.properties[name] = PropertySpec(
-                name, read(name), p["schema"], p["evidence"], p["observable"], p["readEffect"], p.get("description", ""),
-                p.get("maxRateHz"), p.get("requiresLease", False), tuple(p.get("resources", ())), None, read_timeout_ms)
+                name, getter, p["schema"], p["evidence"], p["observable"], p["readEffect"], p.get("description", ""),
+                p.get("maxRateHz"), p.get("requiresLease", False), tuple(p.get("resources", ())), None, read_timeout_ms,
+                device_param=device_param, challenge_param=challenge_param)
         dev.hold_handler = hold
         if (safety.get("stop") == "supported") != (stop is not None):
             raise DescriptionError(f"device {dev.device_id!r}: safety.stop is {safety.get('stop')!r} but "
@@ -350,9 +467,28 @@ class Device:
             body["identity"] = dict(self.identity)
         if self.events:
             body["events"] = dict(sorted(self.events.items()))
-        if self.extensions:
-            body["extensions"] = self.extensions
+        extensions = dict(self.extensions or {})
+        if self.stream_sources or self.stream_sinks:
+            def channels(entries: dict[str, dict[str, Any]]) -> dict[str, Any]:
+                return {name: {"mediaType": meta["mediaType"], "description": meta["description"]}
+                        for name, meta in sorted(entries.items())}
+
+            extensions[STREAM_EXTENSION] = {"sources": channels(self.stream_sources), "sinks": channels(self.stream_sinks)}
+        if extensions:
+            body["extensions"] = extensions
+        if self.device_kind != "native":
+            body["deviceKind"] = self.device_kind
+        if self.mediation:
+            body["mediation"] = dict(self.mediation)
+        topo_wire = self.topology.wire()
+        if topo_wire is not None:
+            body["topology"] = topo_wire
         self._check(body)
+        if self.include_digests:
+            from bhms.runtime.topology import effective_digest, schema_digest
+
+            body["schemaDigest"] = schema_digest(body)
+            body["effectiveDigest"] = effective_digest(body)
         body["digest"] = digest(body)
         try:
             schema_module.validate("DeviceDescription", body)
@@ -377,10 +513,17 @@ class Device:
             for prop in action.get("verifiedBy", []):
                 if prop not in body["properties"]:
                     raise DescriptionError(f"{where} action {name}: verified_by names unknown property {prop!r}")
+            seen = set()
             for index, fresh in enumerate(action.get("requiresFresh", [])):
-                if fresh["property"] not in body["properties"]:
+                source, prop = fresh.get("deviceId", self.device_id), fresh["property"]
+                peer = self.server.devices.get(source) if self.server else None
+                props = body["properties"] if source == self.device_id else (peer.properties if peer else {})
+                if prop not in props:
                     raise DescriptionError(f"{where} action {name}: requires_fresh[{index}] names unknown property "
-                                           f"{fresh['property']!r} (BHMS-DEV-034)")
+                                           f"{source}.{prop} (BHMS-DEV-034)")
+                if (source, prop) in seen:
+                    raise DescriptionError(f"{where} action {name}: requires_fresh names {source}.{prop} twice (BHMS-DEV-034)")
+                seen.add((source, prop))
             if action.get("onLeaseLoss") == "hold" and self.hold_handler is None:
                 raise DescriptionError(f"{where} action {name}: on_lease_loss='hold' needs a @device.on_hold handler")
         for event_type, entry in body.get("events", {}).items():
@@ -390,6 +533,24 @@ class Device:
     @builtins.property  # the class defines a property() decorator method
     def digest(self) -> str:
         return self.description()["digest"]
+
+    def schema_digest(self) -> str:
+        from bhms.runtime.topology import schema_digest
+
+        desc = self.description()
+        return desc.get("schemaDigest") or schema_digest(desc)
+
+    def effective_digest(self, principal: Any = None) -> str:
+        from bhms.runtime.topology import effective_digest
+
+        desc = self.description()
+        if principal is None:
+            return desc.get("effectiveDigest") or effective_digest(desc)
+        allowed = [name for name, act in self.actions.items()
+                   if principal.can_invoke(self.device_id, name, self.capabilities, act.effect == "hazardous")]
+        bounds = {name: principal.bounds_for(self.device_id, name)
+                  for name in allowed if principal.bounds_for(self.device_id, name)}
+        return effective_digest(desc, allowed_actions=allowed, bounds=bounds)
 
     def summary(self, status: str, body: dict[str, Any] | None = None) -> dict[str, Any]:
         """The ``DeviceSummary`` for ``devices/list`` (BHMS-DEV-011)."""
@@ -469,9 +630,10 @@ class Device:
     # ------------------------------------------------------------------ runtime helpers
 
     async def publish(self, property: str, value: Any, *, quality: str = "valid", uncertainty: float | None = None,
-                      source: str | None = None, latency_ms: float = 0.0) -> dict[str, Any]:
+                      source: str | None = None, latency_ms: float | None = 0.0) -> dict[str, Any]:
         """Record a new acquisition the device pushed (for subscriptions and later reads) and return its
-        ``Observation``. ``latency_ms`` is the bounded acquisition latency added to the age (BHMS-OBS-003)."""
+        ``Observation``. ``latency_ms`` is the bounded acquisition latency added to the age, or ``None`` when
+        the acquisition time is unknown (BHMS-OBS-003)."""
         return await self.server.observations.publish(self, property, value, quality=quality,
                                                       uncertainty=uncertainty, source=source,
                                                       latency_ms=latency_ms)

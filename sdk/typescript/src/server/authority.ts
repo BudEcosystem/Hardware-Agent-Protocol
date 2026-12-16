@@ -112,7 +112,7 @@ export function tokenDigest(token: string): string {
 }
 
 /** One principal of a policy document (the `GatewayPolicy` of the schema). */
-export interface PolicyPrincipalDocument { budgets?: Budget[]; tokens?: string[]; uids?: number[]; scopes: string[]; bounds?: Record<string, Record<string, PolicyBound>> }
+export interface PolicyPrincipalDocument { budgets?: Budget[]; tokens?: string[]; uids?: number[]; scopes: string[]; bounds?: Record<string, Record<string, PolicyBound>>; gateway?: boolean }
 /** A policy document: `{"principals": {name: {tokens?, uids?, scopes, bounds?}}}` (`GatewayPolicy` of the schema). */
 export interface PolicyDocument { principals: Record<string, PolicyPrincipalDocument> }
 
@@ -154,7 +154,7 @@ export class PolicyTable {
       for (const [key, members] of Object.entries(spec.bounds ?? {})) {
         if (typeof members !== "object" || members === null || key.lastIndexOf("/") < 1) throw invalidPolicy(`principal ${JSON.stringify(name)}: bounds key ${JSON.stringify(key)} is "<deviceId>/<action>"`);
       }
-      return { principal: new Principal(name, spec.scopes, structuredClone(spec.bounds ?? {}), false, spec.budgets ?? []), digests: tokens.map((t) => Buffer.from(t)) };
+      return { principal: new Principal(name, spec.scopes, structuredClone(spec.bounds ?? {}), Boolean(spec.gateway), spec.budgets ?? []), digests: tokens.map((t) => Buffer.from(t)) };
     });
   }
 
@@ -176,7 +176,7 @@ export class PolicyTable {
 
   /** The principal of `peer` under this table (see the class docs). */
   principalFor(peer: Peer): Principal {
-    if (peer.kind === "ws") {
+    if (peer.kind === "ws" || peer.kind === "tcp") {
       const held = this.byToken(peer.token);
       if (held) return held;
       return new Principal(peer.principal, peer.scopes ?? ["read"]);
@@ -217,4 +217,15 @@ export class PolicyTable {
 /** An `UNAUTHORIZED` for a policy that leaves no allowed value for an argument (BHMS-AUTH-011). */
 export function emptyEnvelope(deviceId: string, action: string, member: string, field: string): BhmsError {
   return new BhmsError("UNAUTHORIZED", `your policy leaves no allowed value for ${member}`, { field, hint: `${deviceId}/${action} is unavailable to you (BHMS-AUTH-011)` });
+}
+
+/** Unqualified caller fields are server-assigned. Leave namespaced application metadata alone. */
+export function checkCallerMeta(meta: object): void {
+  for (const key of ["principal", "scopes"]) {
+    if (Object.hasOwn(meta, key)) {
+      throw new BhmsError("INVALID_ARGUMENT", `${key} is assigned by the server`, {
+        field: `_meta.${key}`, hint: "omit this field and check the caller returned by server/discover",
+      });
+    }
+  }
 }

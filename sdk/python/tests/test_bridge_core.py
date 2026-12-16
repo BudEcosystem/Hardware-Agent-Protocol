@@ -13,7 +13,7 @@ from bhms.bridges.core import input_schema_for
 from bhms.client.client import Client
 from bhms.protocol import schema
 from bhms.protocol.errors import BhmsError
-from bhms.testing.conformance_device import build
+from bhms.testing.conformance_device import Simulator, build
 from bhms.testing.memory import connect_in_process
 
 RESULT_DEFS = {"bhms_describe": "DevicesDescribeResult", "bhms_read": "PropertiesReadResult", "bhms_find": "AgentFindData",
@@ -26,7 +26,7 @@ async def rig(tmp_path):
     srv, sim = build(state_dir=str(tmp_path))
     await srv.start()
     client = await Client.from_transport(await connect_in_process(srv.rpc), strict=True)
-    bridge = AgentBridge(client, lease_ttl_ms=200)
+    bridge = AgentBridge(client, lease_ttl_ms=1200)
     yield srv, sim, client, bridge
     await bridge.aclose()
     await client.close()
@@ -280,6 +280,48 @@ async def test_running_operations_tell_the_model_how_to_keep_waiting_and_cancel_
     assert final.data["operation"]["state"] == "canceled" and "canceled" in final.summary and not final.is_error
 
 
+@pytest.mark.parametrize(("maximum", "expected"), [(250, 250), (60000, 5000)])
+async def test_stop_confirmation_is_bounded_and_pending_stops_have_readback_guidance(tmp_path, maximum, expected):
+    server = DeviceServer("delayed", state_dir=tmp_path, max_wait_ms=maximum)
+    light = server.device("light", resources=["light"])
+    light.report_alive()
+    release = asyncio.Event()
+    stops = []
+
+    @light.on_stop(evidence="reported", max_duration_ms=3000)
+    async def off(ctx):
+        stops.append(True)
+        if len(stops) == 1:
+            await asyncio.sleep(0.025)
+        else:
+            await release.wait()
+
+    await server.start()
+    try:
+        async with await Client.from_transport(await connect_in_process(server.rpc), strict=True) as client:
+            original = client.stop
+            waits = []
+
+            async def spy(*args, **kw):
+                waits.append(kw["wait_ms"])
+                return await original(*args, **kw)
+
+            client.stop = spy
+            bridge = AgentBridge(client)
+            args = {"device_ids": ["light"], "reason": "end of test"}
+            result = await bridge.call("bhms_stop", args)
+            assert "light confirmed" in result.summary and waits == [expected]
+            if maximum == 250:
+                pending = await bridge.call("bhms_stop", args)
+                assert "light initiated" in pending.summary and "bhms_read" in pending.summary
+                assert "stopped" not in pending.summary and waits == [expected, expected]
+            release.set()
+            await bridge.aclose()
+    finally:
+        release.set()
+        await server.close()
+
+
 async def test_stop_reports_each_device_and_only_claims_confirmed(rig):
     srv, sim, client, bridge = rig
     stop = await bridge.call("bhms_stop", {"all": True, "reason": "test"})
@@ -289,6 +331,53 @@ async def test_stop_reports_each_device_and_only_claims_confirmed(rig):
     assert one.summary.startswith("stop: 1 confirmed") and "axis-1 confirmed" in one.summary
     missing = await bridge.call("bhms_stop", {"device_ids": ["ghost"], "reason": "x"})
     assert missing.is_error
+
+
+async def test_one_confirmed_stop_cannot_cover_missing_devices(rig):
+    _, _, client, bridge = rig
+    original = client.stop
+
+    async def partial(reason, **kwargs):
+        return await original(reason, device_ids=["axis-1"], wait_ms=kwargs["wait_ms"])
+
+    client.stop = partial
+    result = await bridge.call("bhms_stop", {"device_ids": ["axis-1", "pump-1"], "reason": "end test"})
+    assert result.failed and "Incomplete stop" in result.summary and "bhms_read" in result.summary
+    assert len(result.data["stops"]) == 1 and result.data["stops"][0]["outcome"] == "confirmed"
+
+
+async def test_projection_budget_shared_by_all_readings_and_checks_blob_contents(rig):
+    server, _, client, bridge = rig
+    bridge.image_projection_max_bytes = 3
+    raw = {"mediaType": "image/png", "dataBase64": "YWI="}
+    stored = server.blobs.write(b"abc", "image/png")
+    other = server.blobs.write(b"abc", "text/plain")
+    request = client.request
+    calls = []
+
+    async def batch(method, params, **kwargs):
+        if method == "properties/read":
+            return {"resultType": "complete", "observations": {
+                prop: {"value": raw, "quality": "valid", "evidence": "simulated", "ageMs": 0}
+                for prop in params["properties"]}}
+        return await request(method, params, **kwargs)
+
+    blobs = client.blobs_read
+
+    async def observe(blob_id, **kwargs):
+        calls.append((blob_id, kwargs.get("length")))
+        return await blobs(blob_id, **kwargs)
+
+    client.request = batch
+    client.blobs_read = observe
+    result = await bridge.call("bhms_read", {"device_id": "axis-1", "properties": ["left", "right"], "fresh": True})
+    assert result.images == (("YWI=", "image/png"),) and len(result.data["observations"]) == 2
+    assert not await bridge._extract_images([{"mediaType": "image/png", "blobId": other["blobId"]},
+                                             {**raw, "byteLength": 1}, {**raw, "dataBase64": "%%%%"}])
+    assert await bridge._extract_images(stored) == (("YWJj", "image/png"),)
+    assert calls == [(other["blobId"], 3), (stored["blobId"], 3)]
+    bridge.image_projection_max_bytes = 0
+    assert not await bridge._extract_images(stored) and len(calls) == 2
 
 
 async def test_transport_loss_is_a_refusal_not_an_exception(rig):
@@ -310,6 +399,15 @@ async def test_a_lost_result_is_recoverable_with_the_same_key(rig):  # AGT-031
     args = {"device_id": "axis-1", "action": "pulse", "arguments": {"count": 7}, "operation_key": "lost-1"}
     result = await bridge.call("bhms_invoke", args)
     assert "outcome unknown" in result.summary and 'same operation_key "lost-1"' in result.error["hint"]
+    assert "bhms_operation" in result.error["hint"] and result.error["retry"] == "after-reconcile"
+    read = await bridge.call("bhms_operation", {"operation_key": "lost-1"})
+    check_result("bhms_operation", read)
+    assert read.data["operation"]["state"] == "completed"
+    for bad in ({}, {"operation_key": "lost-1", "operation_id": read.data["operation"]["operationId"]}):
+        assert (await bridge.call("bhms_operation", bad)).error["bhmsCode"] == "INVALID_ARGUMENT"
+    missing = await bridge.call("bhms_operation", {"operation_key": "missing"})
+    assert missing.error["mayHaveActed"] and missing.error["retry"] == "after-reconcile"
+    assert (await client.request("x-conformance/counters"))["pulses"] == 7
     client.actions_invoke = real
     again = await bridge.call("bhms_invoke", args)
     assert again.data["replayed"] is True and (await client.request("x-conformance/counters"))["pulses"] == 7
@@ -330,6 +428,30 @@ async def _keyless_lost(bridge, client, real):
 
 # ---------------------------------------------------------------------------------------------- leases
 
+@pytest.mark.parametrize("case", ["value", "transaction", "action"])
+async def test_a_late_refusal_cannot_trigger_freshness_or_lease_fallback(rig, monkeypatch, case):
+    _, _, client, bridge = rig
+    sent = []
+
+    async def refuse(*args, **kwargs):
+        sent.append((args, kwargs))
+        if case == "value":
+            raise BhmsError("STALE", "late refusal", field="maxAgeMs", may_have_acted=True, retry="never")
+        raise BhmsError("LEASE_REQUIRED", "late refusal", bound=["axis-1/clamp"], may_have_acted=True, retry="never")
+
+    monkeypatch.setattr(client, "properties_read", refuse)
+    monkeypatch.setattr(client, "actions_invoke", refuse)
+    if case == "action":
+        result = await bridge.call("bhms_invoke", {"device_id": "axis-1", "action": "clamp",
+                                   "arguments": {"force": 10}, "operation_key": "late-refusal"})
+    elif case == "transaction":
+        result = await bridge.call("bhms_read", {"device_id": "axis-1", "property": "fifo", "fresh": True})
+    else:
+        result = await bridge.call("bhms_read", {"device_id": "pump-1", "property": "pressure"})
+    assert result.error["mayHaveActed"] and result.error["retry"] == "never"
+    assert len(sent) == 1 and bridge.stats.leases_acquired == 0
+
+
 async def test_a_lease_is_acquired_on_exactly_the_needed_resources_and_released_when_settled(rig):  # AGT-040
     srv, sim, client, bridge = rig
     acquired = []
@@ -348,6 +470,29 @@ async def test_a_lease_is_acquired_on_exactly_the_needed_resources_and_released_
     await client.leases_release(lease.lease_id)
 
 
+async def test_canceling_a_hung_handler_joins_both_waiters():
+    waiting = set()
+    ready = asyncio.Event()
+
+    class Signal(asyncio.Event):
+        async def wait(self):
+            waiting.add(self)
+            if len(waiting) == 2:
+                ready.set()
+            try:
+                return await super().wait()
+            finally:
+                waiting.remove(self)
+
+    sim = Simulator(armed={"hang_next"}, halt=Signal())
+    handler = asyncio.create_task(sim.end("test", {}, Signal()))
+    await asyncio.wait_for(ready.wait(), 2)
+    handler.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await handler
+    assert not waiting
+
+
 async def test_the_lease_is_renewed_while_the_operation_runs_then_released(rig):  # AGT-040
     srv, sim, client, bridge = rig
     await client.request("x-conformance/inject", {"fault": "hang_next"})
@@ -355,20 +500,26 @@ async def test_the_lease_is_renewed_while_the_operation_runs_then_released(rig):
     real = client.leases_renew
 
     async def spy(lease_id, ttl, **kw):
+        result = await real(lease_id, ttl, **kw)
         renewals.append(lease_id)
-        return await real(lease_id, ttl, **kw)
+        return result
 
     client.leases_renew = spy
     result = await bridge.call("bhms_invoke", {"device_id": "pump-1", "action": "dispense", "arguments": {"volume": 10},
                                                "operation_key": "hang", "wait_ms": 10})
     assert result.data["operation"]["state"] in ("dispatching", "running")
-    await asyncio.sleep(0.7)  # several TTLs (200 ms): without renewal the lease would have expired
-    assert len(renewals) >= 2 and bridge._held
+    await asyncio.sleep(bridge.lease_ttl_ms / 1000)  # the original lease would have expired
+    async with asyncio.timeout(4):
+        while len(renewals) < 2:
+            await asyncio.sleep(0.01)
+    assert len(set(renewals)) == 1 and renewals[0] in bridge._held
     op_id = result.data["operation"]["operationId"]
     state = (await client.operations_get(op_id)).operation
     assert state.state in ("running", "dispatching") and state.lease_id
     await client.operations_cancel(op_id)
-    await asyncio.sleep(0.5)
+    async with asyncio.timeout(4):
+        while not bridge.stats.leases_released:
+            await asyncio.sleep(0.01)
     assert not bridge._held and bridge.stats.leases_released == 1
 
 
@@ -459,6 +610,9 @@ async def test_describe_and_programs_through_a_registered_program(rig):
     run = await bridge.call("bhms_run_program", {"program_digest": digest, "arguments": {}, "operation_key": "prog-1"})
     check_result("bhms_run_program", run)
     assert run.data["operation"]["state"] == "completed" and "program" in run.summary
+    found = await bridge.call("bhms_operation", {"operation_key": "prog-1"})
+    check_result("bhms_operation", found)
+    assert found.data["operation"]["operationId"] == run.data["operation"]["operationId"]
     # regression (found by this test): a program of verified steps carries the children's measured evidence (OPS-006)
     assert run.data["operation"]["effect"] == "verified" and set(run.data["operation"]["evidence"]["observations"]) == {
         "s1_position", "s2_position"}
@@ -545,6 +699,27 @@ async def test_a_default_read_asks_for_a_recent_value_except_for_transaction_pro
     assert "at most 1000 ms old" in next(t for t in bridge.tool_definitions() if t.name == "bhms_read").description
 
 
+async def test_batch_defaults_never_refresh_transaction_properties(rig):
+    _, _, client, bridge = rig
+    sent = []
+    real = client.request
+
+    async def spy(method, params=None, *args, **kwargs):
+        if method == "properties/read":
+            sent.append(params.copy())
+        return await real(method, params, *args, **kwargs)
+
+    client.request = spy
+    passive = {"device_id": "pump-1", "properties": ["pressure"]}
+    first = await bridge.call("bhms_read", passive)
+    assert not first.is_error and "kPa" in first.summary and " old)" in first.summary
+    await bridge.call("bhms_read", {**passive, "max_age_ms": 2000})
+    await bridge.call("bhms_read", {"device_id": "axis-1", "properties": ["counter", "fifo"]})
+    assert [request.get("maxAgeMs") for request in sent] == [1000, 2000, None]
+    assert "fresh" not in sent[-1] and "leaseId" not in sent[-1]
+    assert await counter_of(client, "fifo_reads") == 0
+
+
 async def test_a_push_only_property_falls_back_to_its_retained_observation_with_its_age(tmp_path):  # BHMS-AGT-014
     srv = DeviceServer("push-only", state_dir=tmp_path)
     dev = srv.device("d-1", resources=["d-1"])
@@ -560,6 +735,11 @@ async def test_a_push_only_property_falls_back_to_its_retained_observation_with_
         assert read.error is None and read.summary.startswith("d-1.level = 40 % (reported,") and " s old)" in read.summary
         explicit = await bridge.call("bhms_read", {"device_id": "d-1", "property": "level", "max_age_ms": 100})
         assert explicit.error["bhmsCode"] == "STALE"  # an explicit requirement is never silently relaxed
+        batch = {"device_id": "d-1", "properties": ["level"]}
+        result = await bridge.call("bhms_read", batch)
+        assert not result.is_error and "level=40 % (reported," in result.summary and " s old)" in result.summary
+        explicit = await bridge.call("bhms_read", {**batch, "max_age_ms": 100})
+        assert explicit.error["bhmsCode"] == "STALE"
     finally:
         await client.close()
         await srv.close()
@@ -653,3 +833,38 @@ async def test_a_malformed_program_is_refused_with_the_failing_step_path_and_the
     ok = await bridge.call("bhms_run_program", {"program": good, "arguments": {}, "operation_key": "inline-1"})
     assert ok.error is None and ok.data["operation"]["state"] == "completed"
     assert (await client.request("x-conformance/counters"))["counter"] == before + 1  # only the valid one acted
+
+
+async def test_challenge_alone_acquires_a_lease_for_one_transaction_and_never_repeats(rig):
+    _, sim, client, bridge = rig
+    result = await bridge.call("bhms_read", {"device_id": "axis-1", "property": "fifo", "challenge": "single"})
+    assert not result.is_error, result.summary
+    obs = result.data["observation"]
+    assert obs["value"] == 1 and obs["challenge"] == "single" and sim.fifo_reads == 1
+    assert bridge.stats.leases_acquired == 1 and not (await client.leases_list()).leases
+    current = await bridge.call("bhms_read", {"device_id": "axis-1", "property": "fifo"})
+    assert current.data["observation"]["value"] == 1 and "challenge" not in current.data["observation"]
+    assert sim.fifo_reads == 1
+
+
+async def test_agent_schema_advertises_challenged_batches_and_matches_the_wire(rig):
+    from bhms.protocol.types import AgentReadInput
+
+    _, sim, _, bridge = rig
+    tool = next(t for t in bridge.tool_definitions() if t.name == "bhms_read")
+    assert "exactly one of property or properties" in tool.description
+    assert tool.annotations["readOnlyHint"] is False and tool.annotations["idempotentHint"] is False
+    assert tool.input_schema["required"] == ["device_id"]
+    batch = {"device_id": "axis-1", "properties": ["position", "counter"], "challenge": "batch"}
+    schema.validate("AgentReadInput", batch)
+    assert AgentReadInput.model_validate(batch).properties == batch["properties"]
+    result = await bridge.call("bhms_read", batch)
+    assert not result.is_error and set(result.data["observations"]) == set(batch["properties"])
+    assert all(o["challenge"] == "batch" for o in result.data["observations"].values())
+    for bad in [{"property": "fifo"}, {"challenge": ""}, {"challenge": "x" * 65},
+                {"properties": []}, {"properties": ["fifo"] * 65}]:
+        with pytest.raises(ValueError):
+            AgentReadInput.model_validate({**batch, **bad})
+        refusal = await bridge.call("bhms_read", {**batch, **bad})
+        assert refusal.error["bhmsCode"] == "INVALID_ARGUMENT"
+    assert sim.fifo_reads == 0

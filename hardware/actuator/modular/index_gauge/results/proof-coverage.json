@@ -1,0 +1,258 @@
+{
+  "angle_samples": 7200,
+  "angle_step_deg": 0.05,
+  "servo_allowance_deg": 0.1,
+  "optical_setups": 45,
+  "resistance_samples": 2001,
+  "resistance_step_ohms": 10,
+  "healthy_setup_signature": [
+    "light",
+    "dark"
+  ],
+  "cases": [
+    {
+      "light_reads": "light",
+      "dark_reads": "dark",
+      "swapped": false,
+      "resistance_ranges_ohms": [
+        [
+          0,
+          1150
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [
+          [
+            -1.45,
+            1.45
+          ]
+        ],
+        "single_A": [
+          [
+            -1.45,
+            1.45
+          ]
+        ],
+        "single_B": [
+          [
+            -1.45,
+            1.45
+          ]
+        ],
+        "paired": [
+          [
+            -1.45,
+            1.45
+          ]
+        ]
+      }
+    },
+    {
+      "light_reads": "light",
+      "dark_reads": "dark",
+      "swapped": true,
+      "resistance_ranges_ohms": [
+        [
+          0,
+          1150
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [
+          [
+            -5.1,
+            -0.6
+          ],
+          [
+            0.6,
+            5.1
+          ]
+        ],
+        "single_A": [
+          [
+            -4.25,
+            -1.35
+          ]
+        ],
+        "single_B": [
+          [
+            1.35,
+            4.25
+          ]
+        ],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "fault",
+      "dark_reads": "dark",
+      "swapped": false,
+      "resistance_ranges_ohms": [
+        [
+          1160,
+          2030
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [
+          [
+            -1.45,
+            1.45
+          ]
+        ],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "fault",
+      "dark_reads": "dark",
+      "swapped": true,
+      "resistance_ranges_ohms": [
+        [
+          1160,
+          2030
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "dark",
+      "dark_reads": "dark",
+      "swapped": false,
+      "resistance_ranges_ohms": [
+        [
+          2040,
+          2150
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [
+          [
+            -180.0,
+            -4.1
+          ],
+          [
+            -1.45,
+            1.45
+          ],
+          [
+            4.1,
+            179.95
+          ]
+        ],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "dark",
+      "dark_reads": "dark",
+      "swapped": true,
+      "resistance_ranges_ohms": [
+        [
+          2040,
+          2150
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "dark",
+      "dark_reads": "fault",
+      "swapped": false,
+      "resistance_ranges_ohms": [
+        [
+          2160,
+          5710
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [
+          [
+            -180.0,
+            -4.1
+          ],
+          [
+            -1.45,
+            -0.6
+          ],
+          [
+            0.6,
+            1.45
+          ],
+          [
+            4.1,
+            179.95
+          ]
+        ],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "dark",
+      "dark_reads": "fault",
+      "swapped": true,
+      "resistance_ranges_ohms": [
+        [
+          2160,
+          5710
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "fault",
+      "dark_reads": "fault",
+      "swapped": false,
+      "resistance_ranges_ohms": [
+        [
+          5720,
+          20000
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    },
+    {
+      "light_reads": "fault",
+      "dark_reads": "fault",
+      "swapped": true,
+      "resistance_ranges_ohms": [
+        [
+          5720,
+          20000
+        ]
+      ],
+      "possible_offsets_deg": {
+        "point": [],
+        "single_A": [],
+        "single_B": [],
+        "paired": []
+      }
+    }
+  ]
+}

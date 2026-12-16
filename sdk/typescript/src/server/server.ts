@@ -1,3 +1,11 @@
+import { REGISTRY_EXTENSION, SEARCH_METHOD } from "../registry.js";
+import { CATALOG_EXTENSION, CATALOG_METHOD } from "../catalog-search.js";
+import { STREAM_EXTENSION, streamBinding } from "../stream-support.js";
+import { CatalogSearch } from "./catalog-search.js";
+import { summaryMatches } from "./word-score.js";
+export { summaryMatches, textScore, wordScore } from "./word-score.js";
+import { STOP_SCOPE, exactTargets } from "../stop-scope.js";
+import { LOOKUP_EXTENSION, LOOKUP_METHOD, checkJournal, lookupOperation } from "../operation-lookup.js";
 /**
  * `DeviceServer`: a complete, honest BHMS server for devices declared with plain method calls.
  *
@@ -36,27 +44,34 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { BhmsError, JsonRpcError } from "../errors.js";
-import type { ActionsInvokeParams, DeviceStop, DevicesListFilter, Event } from "../generated/types.js";
+import type { ActionsInvokeParams, DeviceDescription, DeviceStop, DevicesListFilter, Event } from "../generated/types.js";
 import { METHODS } from "../generated/types.js";
 import { SDK_PROTOCOL_VERSION as PROTOCOL_VERSION, SUPPORTED_VERSIONS } from "../version.js";
 import { Session, type RequestContext, type Transport, type HandlerResult, METHOD_NOT_FOUND } from "../jsonrpc/session.js";
 import { loadSchema, validateDef } from "../schema.js";
 import { listenUnix, type Listener } from "../transport/socket.js";
 import { stdioServerTransport } from "../transport/stdio.js";
-import { listenWebSocket, type WsListener } from "../transport/websocket.js";
+import { listenTls, type TlsServerOptions } from "../transport/tls.js";
+import { listenWebSocket, WsTransport, type WsListener } from "../transport/websocket.js";
+import { listenHttp, type HttpListener } from "../transport/http.js";
 import { BudgetLedger, budgetMatches, budgetUnit } from "./budgets.js";
-import { Principal, PolicyTable, defaultPolicy, tokenDigest, type Policy, type PolicyDocument } from "./authority.js";
+import { Principal, PolicyTable, checkCallerMeta, defaultPolicy, tokenDigest, type Policy, type PolicyDocument } from "./authority.js";
 import { Device, DescriptionError, type DeviceOptions } from "./device.js";
+import { ElicitationManager } from "./elicitation.js";
 import { EventLog } from "./events.js";
 import { Executor } from "./executor.js";
 import { LeaseManager, leaseWire, type Lease } from "./leases.js";
 import { listen } from "./listen.js";
+import { ManualStore, type ManualDocument } from "./manuals.js";
+import { readBatch } from "./observationAge.js";
 import { ObservationHub } from "./observations.js";
 import { DEFAULT_PROGRAM_LIMITS, ProgramRunner, type ProgramLimits } from "./programs.js";
 import { Journal, type OperationRecord } from "./operations.js";
 import type { OperatorResolution } from "./resolution.js";
 import { JournalStore, MemoryStore, StoreError, type Store } from "./store.js";
+import { BlobStore, encodeWsBinaryFrame, StreamManager, type StreamDirection } from "./streams.js";
 import { sleep } from "./time.js";
+import { ResourceTopology } from "./topology.js";
 
 export type ExtensionHandler = (params: Record<string, unknown>, ctx: RequestContext) => Promise<Record<string, unknown>>;
 
@@ -105,6 +120,11 @@ export interface DeviceServerOptions {
   livenessIntervalS?: number;
   /** Bound in seconds of one call of a device's reconcile hook (default 10); no answer leaves the operation `unknown`. */
   reconcileTimeoutS?: number;
+  maxBlobBytes?: number;
+  blobDefaultTtlMs?: number;
+  maxConcurrentStreams?: number;
+  tls?: TlsServerOptions;
+  oauthResourceMetadata?: Record<string, unknown>;
   log?: (message: string) => void;
 }
 
@@ -113,7 +133,31 @@ function defaultStateDir(): string {
   return join(process.env.XDG_STATE_HOME || join(homedir(), ".local", "state"), "bhms");
 }
 
-const EXTENSION_NAME = /^(x-[a-z0-9-]+\/[a-z0-9_-]+|[a-z0-9.-]+\/[a-z0-9-]+\/[a-z0-9_-]+)$/;
+const EXTENSION_NAME = /^(x-[a-z0-9-]+\/[a-z0-9_.-]+|[a-z][a-z0-9-]*\.[a-z0-9.-]+(?:\/[a-z0-9_.-]+){1,3})$/;
+/** Preserve the required descriptor fields and the full digest for later admission. */
+export function projectDescription(description: DeviceDescription, params: Record<string, unknown>): DeviceDescription {
+  if (!Array.isArray(params.sections) || !params.sections.length) return description;
+  const wanted = new Set(params.sections.map(String));
+  const names = Array.isArray(params.names) ? new Set(params.names.map(String)) : undefined;
+  const out = { ...description };
+  for (const section of ["properties", "actions"] as const) {
+    const entries = Object.entries(description[section]);
+    out[section] = wanted.has(section)
+      ? Object.fromEntries(entries.filter(([name]) => !names || names.has(name))) : {};
+  }
+  for (const key of ["events", "mediation", "topology"] as const) if (!wanted.has(key)) delete out[key];
+  return out;
+}
+
+export const V04_METHODS = new Set([
+  "manuals/toc",
+  "manuals/read",
+  "streams/push",
+  "streams/pipe",
+  "leases/delegate",
+  "leases/list",
+  "programs/validate",
+]);
 
 function limit(requested: number | undefined, max: number, def = 100): number {
   return Math.min(requested ?? Math.min(def, max), max);
@@ -129,40 +173,6 @@ function decodeCursor(kind: string, cursor: string): string {
     throw new BhmsError("INVALID_ARGUMENT", "malformed or foreign cursor", { field: "cursor", hint: "pass the nextCursor of the previous call unchanged" });
   }
   return text.slice(kind.length + 1);
-}
-
-function capabilityMatches(pattern: string, caps: readonly string[]): boolean {
-  if (pattern === "*") return true;
-  return pattern.endsWith(".*") ? caps.some((c) => c.startsWith(pattern.slice(0, -1))) : caps.includes(pattern);
-}
-
-/**
- * How many words of `text` occur, ignoring case, in one of the strings of `haystack` (the word search of BHMS-DEV-013): the
- * text is split at whitespace; one-character words are dropped when a longer word is present.
- */
-export function wordScore(text: string, haystack: readonly string[]): number {
-  let words = [...new Set(text.toLowerCase().split(/\s+/).filter(Boolean))];
-  if (words.some((w) => [...w].length > 1)) words = words.filter((w) => [...w].length > 1);
-  const folded = haystack.map((h) => h.toLowerCase());
-  return words.filter((w) => folded.some((h) => h.includes(w))).length;
-}
-
-/**
- * How many words of a `devices/list` `text` filter a device matches (§4.2, BHMS-DEV-013): {@link wordScore} over the device's
- * id, name, summary, tags and capability ids. A device passes the filter when at least one word matches (any-word, OR); the
- * count lets a client list the best match first.
- */
-export function textScore(text: string, s: { deviceId: string; name: string; summary: string; tags: readonly string[]; capabilities: readonly string[] }): number {
-  return wordScore(text, [s.deviceId, s.name, s.summary, ...s.tags, ...s.capabilities]);
-}
-
-/** Whether a `DeviceSummary` satisfies a `devices/list` filter (BHMS §4.2: capability, tag, status, free text; AND). */
-export function summaryMatches(f: DevicesListFilter | undefined, s: { deviceId: string; capabilities: string[]; tags: string[]; name: string; summary: string }, status: string): boolean {
-  if (!f) return true;
-  if (f.capability !== undefined && !capabilityMatches(f.capability, s.capabilities)) return false;
-  if (f.tag !== undefined && !s.tags.includes(f.tag)) return false;
-  if (f.status !== undefined && f.status !== status) return false;
-  return f.text === undefined || textScore(f.text, s) > 0;
 }
 
 /**
@@ -192,9 +202,12 @@ export class DeviceServer {
   readonly sessions = new Set<Session>();
   readonly deviceListeners = new Set<() => void>();
   readonly closingController = new AbortController();
+  private readonly catalogSearch = new CatalogSearch();
   private readonly extensionInfo: Record<string, Record<string, unknown>> = {};
   private readonly extensionMethods = new Map<string, ExtensionHandler>();
-  private listeners: Array<Listener | WsListener> = [];
+  private readonly stopHooks: Array<(deviceIds: string[], reason: string) => Promise<void> | void> = [];
+  private readonly leaseEndHooks: Array<(lease: Lease, reason: "expired" | "revoked" | "released") => void> = [];
+  private listeners: Array<Listener | WsListener | HttpListener> = [];
   private started = false;
   /** `start()` finished: a device that returns from now on triggers its reconcile hook (BHMS-OPS-082). */
   private ready = false;
@@ -214,7 +227,12 @@ export class DeviceServer {
   executor!: Executor;
   programs?: ProgramRunner;
   budgets!: BudgetLedger;
+  readonly blobs: BlobStore;
+  readonly streams: StreamManager;
+  readonly manuals: ManualStore;
+  readonly elicitation: ElicitationManager;
   readonly programLimits: ProgramLimits;
+  private readonly busQueues = new Map<string, Promise<unknown>>();
 
   constructor(readonly name: string, options: DeviceServerOptions = {}) {
     if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(name)) throw new RangeError(`server name ${JSON.stringify(name)} must be 1-128 characters of [A-Za-z0-9._-]`);
@@ -226,6 +244,16 @@ export class DeviceServer {
       leaseMaxTtlMs: 600_000, leaseMaxWaitMs: 30_000, queueLimit: 64, observationMinIntervalMs: 50, cancelGraceMs: 1000,
       maxMessageBytes: 4_194_304, strict: false, reconcileTimeoutS: 10, ...options,
     };
+    this.blobs = new BlobStore({ maxBytes: options.maxBlobBytes, defaultTtlMs: options.blobDefaultTtlMs });
+    this.streams = new StreamManager(this.blobs, {
+      maxConcurrent: options.maxConcurrentStreams,
+      admitLease: (principal, deviceId, source, leaseId) => {
+        const dev = this.visibleDevice(principal, deviceId);
+        this.leases.admit(principal.id, leaseId, dev.resources, false, deviceId + "/" + source);
+      },
+    });
+    this.manuals = new ManualStore(name);
+    this.elicitation = new ElicitationManager();
     this.programLimits = { ...DEFAULT_PROGRAM_LIMITS, ...options.programLimits };
     const token = options.token ?? process.env.BHMS_TOKEN;
     this.opts.token = token;
@@ -285,6 +313,22 @@ export class DeviceServer {
     return dev;
   }
 
+  /** Attach a server-level Agent Manual (Markdown string or ManualDocument, v0.4). */
+  setManual(manual: ManualDocument | string): this {
+    this.manuals.setServerManual(manual);
+    return this;
+  }
+
+  /** Register a hook notified whenever `stop` runs (used by media/stream/realtime extensions). */
+  registerStopHook(hook: (deviceIds: string[], reason: string) => Promise<void> | void): void {
+    this.stopHooks.push(hook);
+  }
+
+  /** Register a hook notified whenever a lease expires, is revoked, or is released. */
+  registerLeaseEndHook(hook: (lease: Lease, reason: "expired" | "revoked" | "released") => void): void {
+    this.leaseEndHooks.push(hook);
+  }
+
   /**
    * Advertise extension `key` (`"<prefix>/<name>"`, BHMS-LIF-070) under `capabilities.extensions` and register its methods
    * (`x-<name>/<method>` or `<prefix>/<name>/<method>`; handlers get the raw params). Declare before `start()`. Extensions
@@ -301,6 +345,25 @@ export class DeviceServer {
 
   resources(): ReadonlySet<string> {
     return new Set([...this.devices.values()].flatMap((d) => d.resources));
+  }
+
+  /** Merged ResourceTopology across all declared devices on this server. */
+  topology(): ResourceTopology {
+    return ResourceTopology.merge([...this.devices.values()].map((d) => d.topology));
+  }
+
+  /** Serialize concurrent acquisitions/actions sharing a physical bus (e.g. `i2c-1`, `ttyUSB0`). */
+  async withBusLock<T>(bus: string | undefined, fn: () => Promise<T>): Promise<T> {
+    if (!bus) return fn();
+    const prev = this.busQueues.get(bus) ?? Promise.resolve();
+    const next = prev.catch(() => undefined).then(fn);
+    const tail = next.then(() => undefined, () => undefined);
+    this.busQueues.set(bus, tail);
+    try {
+      return await next;
+    } finally {
+      if (this.busQueues.get(bus) === tail) this.busQueues.delete(bus);
+    }
   }
 
   log(message: string): void {
@@ -335,7 +398,7 @@ export class DeviceServer {
     this.journal.adopt(loaded.ops);
     this.events = new EventLog(this.store, this.opts.eventRetentionS, loaded.events);
     this.observations = new ObservationHub(this, this.opts.observationMinIntervalMs);
-    this.leases = new LeaseManager(this.store, { minTtlMs: this.opts.leaseMinTtlMs, maxTtlMs: this.opts.leaseMaxTtlMs, maxWaitMs: this.opts.leaseMaxWaitMs }, () => this.resources(), loaded.fence, (l, reason) => this.leaseEnded(l, reason));
+    this.leases = new LeaseManager(this.store, { minTtlMs: this.opts.leaseMinTtlMs, maxTtlMs: this.opts.leaseMaxTtlMs, maxWaitMs: this.opts.leaseMaxWaitMs }, () => this.resources(), loaded.fence, (l, reason) => this.leaseEnded(l, reason), () => this.topology());
     this.executor = new Executor(this, this.opts.queueLimit, this.opts.cancelGraceMs);
     if (this.opts.programs !== false) this.programs = new ProgramRunner(this, loaded.programs);
     this.started = true;
@@ -427,7 +490,10 @@ export class DeviceServer {
     if (!this.started) throw new Error("call start() before serve()");
     const session = new Session(transport, { role: "server", handler: (ctx) => this.dispatch(ctx), log: (m) => this.log(m) });
     this.sessions.add(session);
-    session.onClose = () => { this.sessions.delete(session); };
+    session.onClose = () => {
+      this.sessions.delete(session);
+      this.streams.closeSession(session);
+    };
     return session.start();
   }
 
@@ -436,12 +502,13 @@ export class DeviceServer {
    * (BHMS-TRN-011); `unix:<path>` and `ws://127.0.0.1:<port>` listen (TCP has no credential and is refused). Resolves when stdio ends;
    * for listeners resolves with the address once listening (call `close()` to stop).
    */
-  async run(url?: string): Promise<string | undefined> {
-    if (url && /^(wss|https|tcps):/.test(url)) {
-      throw new RangeError("TLS listeners require TLS configuration; this SDK has no native TLS listener (BHMS-SEC-007)");
+  async run(url?: string, options: { tls?: TlsServerOptions } = {}): Promise<string | undefined> {
+    const tls = options.tls ?? this.opts.tls;
+    if (url && /^(wss|https|tcps):/.test(url) && !tls) {
+      throw new RangeError("TLS listeners require TLS configuration; pass { tls } or set DeviceServerOptions.tls (BHMS-SEC-007)");
     }
     if (url?.startsWith("tcp://")) {
-      throw new RangeError("TCP carries no credential, so a server will not serve it (BHMS-SEC-001); use unix:<path> or ws://127.0.0.1:<port> with a bearer token");
+      throw new RangeError("TCP carries no credential, so a server will not serve it (BHMS-SEC-001); use unix:<path>, tcps://host:port or ws://127.0.0.1:<port> with a bearer token");
     }
     await this.start();
     if (url === undefined || url === "stdio") {
@@ -450,19 +517,48 @@ export class DeviceServer {
       await this.close();
       return undefined;
     }
-    let listener: Listener | WsListener;
+    let listener: Listener | WsListener | HttpListener;
     if (url.startsWith("unix:")) {
       listener = await listenUnix(url.slice(5), (t) => { this.serve(t); }, this.opts.maxMessageBytes);
-    } else if (url.startsWith("tcp://")) {
-      throw new RangeError("TCP carries no credential, so a server will not serve it (BHMS-SEC-001); use unix:<path> or ws://127.0.0.1:<port> with a bearer token");
-    } else if (url.startsWith("ws://")) {
+    } else if (url.startsWith("tcps://")) {
+      const u = new URL(url.replace(/^tcps:/, "https:"));
+      if (!this.table && !tls?.requestCert) this.ensureToken();
+      listener = await listenTls(u.hostname.replace(/^\[|\]$/g, ""), Number(u.port || 8443), (t) => { this.serve(t); }, {
+        ...tls!, token: this.opts.token, maxMessageBytes: this.opts.maxMessageBytes,
+      });
+    } else if (url.startsWith("ws://") || url.startsWith("wss://")) {
       const u = new URL(url);
-      if (!this.table) this.ensureToken();
-      listener = await listenWebSocket(u.hostname.replace(/^\[|\]$/g, ""), Number(u.port || 80), (t) => { this.serve(t); },
-        this.table ? { allowAnonymousLoopback: true, verifyToken: (token) => this.table!.byToken(token) !== undefined, maxMessageBytes: this.opts.maxMessageBytes }
-          : { allowAnonymousLoopback: true, token: this.opts.token, maxMessageBytes: this.opts.maxMessageBytes });
+      if (!this.table && !tls?.requestCert) this.ensureToken();
+      listener = await listenWebSocket(u.hostname.replace(/^\[|\]$/g, ""), Number(u.port || (url.startsWith("wss://") ? 443 : 80)), (t) => { this.serve(t); },
+        this.table ? {
+          allowAnonymousLoopback: true,
+          verifyToken: (token) => {
+            const p = this.table!.byToken(token);
+            return p ? { principal: p.id, scopes: [...p.scopes] } : false;
+          },
+          maxMessageBytes: this.opts.maxMessageBytes,
+          tls,
+        }
+          : { allowAnonymousLoopback: true, token: this.opts.token, maxMessageBytes: this.opts.maxMessageBytes, tls });
+    } else if (url.startsWith("http://") || url.startsWith("https://")) {
+      const u = new URL(url);
+      if (!this.table && !tls?.requestCert) this.ensureToken();
+      listener = await listenHttp(u.hostname.replace(/^\[|\]$/g, ""), Number(u.port || (url.startsWith("https://") ? 443 : 80)), (ctx) => this.dispatch(ctx),
+        this.table
+          ? {
+            allowAnonymousLoopback: true,
+            verifyToken: (token) => {
+              const p = this.table!.byToken(token);
+              return p ? { principal: p.id, scopes: [...p.scopes] } : false;
+            },
+            maxMessageBytes: this.opts.maxMessageBytes,
+            tls,
+            oauthResourceMetadata: this.opts.oauthResourceMetadata,
+            path: u.pathname && u.pathname !== "/" ? u.pathname : "/bhms",
+          }
+          : { allowAnonymousLoopback: true, token: this.opts.token, maxMessageBytes: this.opts.maxMessageBytes, tls, oauthResourceMetadata: this.opts.oauthResourceMetadata, path: u.pathname && u.pathname !== "/" ? u.pathname : "/bhms" });
     } else {
-      throw new RangeError(`unsupported url ${JSON.stringify(url)}; use stdio, unix:<path> or ws://127.0.0.1:<port>`);
+      throw new RangeError(`unsupported url ${JSON.stringify(url)}; use stdio, unix:<path>, tcps://host:port, ws[s]://host:port or http[s]://host:port`);
     }
     this.listeners.push(listener);
     return listener.address;
@@ -499,6 +595,8 @@ export class DeviceServer {
       if (this.returning.size > 0) await Promise.race([Promise.allSettled([...this.returning.values()]), sleep(drainMs)]);
       await this.programs?.close();
       await this.executor.idle(drainMs);
+      this.streams.closeAll();
+      this.elicitation.cancelAllFor();
       this.leases.close();
       this.observations.close();
       await this.store.close();
@@ -529,7 +627,7 @@ export class DeviceServer {
       }
       throw new BhmsError("UNAUTHORIZED", "the request credential is not valid", { hint: "supply a valid Bearer credential" });
     }
-    if (ctx.peer.kind === "ws" && !ctx.peer.token && !ctx.peer.scopes?.length) {
+    if (ctx.peer.kind === "ws" && !ctx.peer.token && !ctx.peer.certFingerprint && !ctx.peer.scopes?.length) {
       throw new BhmsError("UNAUTHORIZED", "this connection needs a request credential", { hint: 'send _meta["bhms/authorization"] with a valid Bearer credential' });
     }
     if (ctx.peer.kind === "ws" && ctx.peer.token && this.table && !this.table.byToken(ctx.peer.token)) {
@@ -559,8 +657,14 @@ export class DeviceServer {
     if (s === "online") this.deviceReturned(dev);
   }
 
-  private leaseEnded(lease: Lease, reason: "expired" | "revoked"): void {
-    this.events.append(reason === "expired" ? "lease.expired" : "lease.revoked", { severity: "warning", data: { leaseId: lease.leaseId } });
+  private leaseEnded(lease: Lease, reason: "expired" | "revoked" | "released"): void {
+    if (reason === "expired" || reason === "revoked") {
+      this.events.append(`lease.${reason}`, { severity: "warning", data: { leaseId: lease.leaseId } });
+    }
+    for (const hook of this.leaseEndHooks) {
+      try { hook(lease, reason); } catch { /* extension hooks must never break core lease cleanup */ }
+    }
+    this.streams.onLeaseEnded(lease.leaseId);
     this.executor.onLeaseEnded(lease, reason);
     this.programs?.onLeaseEnd(lease);
   }
@@ -623,8 +727,18 @@ export class DeviceServer {
 
   // ------------------------------------------------------------------------------------------------ discovery
 
-  private capabilities(): Record<string, unknown> {
+  private capabilities(version?: string, persistent = false): Record<string, unknown> {
     const o = this.opts;
+    const isV04 = version === undefined || version === PROTOCOL_VERSION;
+    const isV03Plus = isV04 || version === "2026-12-15";
+    const programsCap: Record<string, unknown> | undefined = this.programs
+      ? {
+          registry: true,
+          limits: this.programLimits,
+          ...(version !== "2026-11-13" ? { grants: true } : {}),
+          ...(isV03Plus ? { v3: true, resumable: !!(this.store.durable && this.store.metaGet && this.store.metaSet) } : {}),
+        }
+      : undefined;
     return {
       devices: { listChanged: true },
       observations: { subscribe: true, minIntervalMs: o.observationMinIntervalMs },
@@ -633,9 +747,15 @@ export class DeviceServer {
       subscriptions: { maxObservations: 256, maxOperationIds: 256 },
       leases: { minTtlMs: o.leaseMinTtlMs, maxTtlMs: o.leaseMaxTtlMs, maxWaitMs: o.leaseMaxWaitMs },
       events: { retentionS: o.eventRetentionS, maxPageSize: o.maxPageSize },
-      ...(this.programs ? { programs: { registry: true, limits: this.programLimits } } : {}),
+      ...(programsCap ? { programs: programsCap } : {}),
+      ...(isV03Plus ? { blobs: this.blobs.capability, streams: this.streams.capability, topology: true } : {}),
+      ...(isV04 ? { manuals: { scopes: ["server", "device"] }, elicitation: this.elicitation.capability } : {}),
       ...(this.table?.authorityCapability() ? { authority: this.table.authorityCapability() } : {}),
-      ...(Object.keys(this.extensionInfo).length > 0 ? { extensions: this.extensionInfo } : {}),
+      extensions: { ...this.extensionInfo, [STOP_SCOPE]: { exactTargets: true, ownerEpoch: this.epoch },
+        [LOOKUP_EXTENSION]: { lookup: true, bindIdentity: true },
+        ...(isV04 && persistent ? { [STREAM_EXTENSION]: { closeOnDisconnect: true, ownerEpoch: this.epoch } } : {}),
+        [CATALOG_EXTENSION]: { search: true, ownerEpoch: this.epoch },
+        ...(programsCap ? { [REGISTRY_EXTENSION]: { search: true, ownerEpoch: this.epoch } } : {}) },
     };
   }
 
@@ -653,14 +773,15 @@ export class DeviceServer {
     const method = ctx.method;
     const spec = (METHODS as Record<string, { tier: string; capability?: string }>)[method];
     const ext = this.extensionMethods.get(method);
-    if (method !== "server/discover" && spec === undefined && ext === undefined) throw new JsonRpcError(METHOD_NOT_FOUND, `Method not found: ${method}`);
+    const isV04Method = V04_METHODS.has(method);
+    if (method !== "server/discover" && spec === undefined && ext === undefined && !isV04Method && method !== LOOKUP_METHOD && method !== SEARCH_METHOD && method !== CATALOG_METHOD) throw new JsonRpcError(METHOD_NOT_FOUND, `Method not found: ${method}`);
     const params = ctx.params;
     const metaError = (field: string, message: string): BhmsError => new BhmsError("INVALID_ARGUMENT", message, { field, hint: `send params._meta with "bhms/protocolVersion": "${PROTOCOL_VERSION}" (BHMS-LIF-011)` });
     if (typeof params !== "object" || params === null || Array.isArray(params)) throw metaError("_meta.bhms/protocolVersion", "params must be an object carrying _meta.bhms/protocolVersion");
     const meta = (params as Record<string, unknown>)._meta;
     if (typeof meta !== "object" || meta === null || !("bhms/protocolVersion" in meta)) throw metaError("_meta.bhms/protocolVersion", "missing _meta.bhms/protocolVersion");
     // Authenticate before schema diagnostics: they include invalid values and must never echo credentials.
-    this.authenticate(ctx);
+    const caller = this.authenticate(ctx);
     const version = (meta as Record<string, unknown>)["bhms/protocolVersion"];
     if (typeof version !== "string" || !SUPPORTED_VERSIONS.includes(version)) {
       throw new BhmsError("UNSUPPORTED_VERSION", `protocol version ${JSON.stringify(version)} is not served`, {
@@ -672,40 +793,62 @@ export class DeviceServer {
         hint: `check server/discover capabilities.${spec.capability} before calling ${method}`,
       });
     }
+    checkCallerMeta(meta);
+    checkJournal(method, meta as Record<string, unknown>, this.name, this.epoch, caller.id);
+    if (method === CATALOG_METHOD) {
+      return this.catalogSearch.search(caller, params as Record<string, unknown>, this.opts.maxPageSize,
+        () => [...this.devices.values()].sort((a, b) => a.deviceId < b.deviceId ? -1 : a.deviceId > b.deviceId ? 1 : 0),
+        dev => dev.summary(dev.status));
+    }
+    if (method === SEARCH_METHOD) {
+      if (!this.programs) throw new BhmsError("UNSUPPORTED", "no program registry");
+      return this.programs.search(caller, params as Record<string, unknown>);
+    }
+    if (method === LOOKUP_METHOD) {
+      return lookupOperation(params as Record<string, unknown>, this.name, this.epoch, caller.id,
+        (key) => this.journal.visibleByKey(caller.id, key)?.wire(true));
+    }
     if (ext) {
       const safeParams = { ...(params as Record<string, unknown>), _meta: { ...(meta as Record<string, unknown>) } };
       delete safeParams._meta["bhms/authorization"];
       const safeContext = { ...ctx, params: safeParams };
       this.originalAuthContext.set(safeContext, ctx);
       const out = await ext(safeParams, safeContext);
+      if (out && typeof out === "object" && "resultType" in out) return out;
       return { resultType: "complete", ...out };
     }
     const defs = loadSchema()["x-bhms-methods"] as Record<string, { params: string; result: string }>;
-    validateDef(defs[method].params.replace("#/$defs/", ""), params);
-    const result = await this.handle(method, params as never, ctx);
-    if (!(Symbol.asyncIterator in Object(result)) && this.opts.strict) {
-      validateDef(defs[method].result.replace("#/$defs/", ""), result);
+    if (isV04Method && version < "2027-01-15") {
+      throw new BhmsError("UNSUPPORTED", method + " requires protocol 2027-01-15");
+    }
+    const dryRun = method === "actions/invoke" && (params as Record<string, unknown>).dryRun === true;
+    if (defs[method]) {
+      validateDef(defs[method].params.replace("#/$defs/", ""), params);
+    }
+    const result = await this.handle(method, params as never, ctx, caller);
+    if (!(Symbol.asyncIterator in Object(result)) && this.opts.strict && defs[method]) {
+      validateDef(dryRun ? "ActionsDryRunResult" : defs[method].result.replace("#/$defs/", ""), result);
     }
     return result;
   }
 
-  private async handle(method: string, p: Record<string, unknown> & { _meta: unknown }, ctx: RequestContext): Promise<HandlerResult> {
-    const principal = this.authenticate(ctx);
+  private async handle(method: string, p: Record<string, unknown> & { _meta: unknown }, ctx: RequestContext,
+                       principal: Principal): Promise<HandlerResult> {
     const complete = (r: Record<string, unknown>): Record<string, unknown> => ({ resultType: "complete", ...r });
     const max = this.opts.maxPageSize;
     switch (method) {
       case "server/discover": {
+        const pv = (p._meta as Record<string, unknown>)["bhms/protocolVersion"] as string;
         const result: Record<string, unknown> = {
           resultType: "complete", supportedVersions: [...SUPPORTED_VERSIONS],
           serverInfo: { name: this.name, version: this.opts.version, ...(this.opts.title ? { title: this.opts.title } : {}) },
-          capabilities: this.capabilities(), epoch: this.epoch,
+          capabilities: this.capabilities(pv, !!ctx.session.transport), epoch: this.epoch,
           limits: { maxMessageBytes: ctx.session.maxMessageBytes, maxPageSize: max, maxWaitMs: this.opts.maxWaitMs },
-          principal: principal.wire((p._meta as Record<string, unknown>)["bhms/protocolVersion"] as string),
+          principal: principal.wire(pv),
         };
-        if ((p._meta as Record<string, unknown>)["bhms/protocolVersion"] !== "2026-11-13") {
+        if (pv !== "2026-11-13") {
           const caps = result.capabilities as Record<string, unknown>;
           if (caps.authority || principal.budgets.length) caps.authority = { budgets: true };
-          if (this.programs) (caps.programs as Record<string, unknown>).grants = true;
           if (principal.budgets.length) (result.principal as Record<string, unknown>).budgets = principal.budgets.map((b) => this.budgets.state(principal.id, b));
         }
         if (this.opts.instructions) result.instructions = this.opts.instructions;
@@ -734,15 +877,26 @@ export class DeviceServer {
         if (p.digest !== undefined && p.digest !== description.digest) {
           throw new BhmsError("STALE", `${dev.deviceId}'s description changed`, { field: "digest", bound: description.digest, hint: "describe again without digest and update your cached copy (BHMS-DEV-022)" });
         }
-        return complete({ description });
+        return complete({ description: projectDescription(description, p) });
       }
       case "properties/read": {
         const dev = this.visibleDevice(principal, p.deviceId as string);
-        const observation = await this.observations.read(dev, p.property as string, { maxAgeMs: p.maxAgeMs as number | undefined, fresh: p.fresh as boolean | undefined, principal });
-        return complete({ observation });
+        const read = (name: string) => this.observations.read(dev, name, {
+          maxAgeMs: p.maxAgeMs as number | undefined,
+          fresh: p.fresh as boolean | undefined,
+          leaseId: p.leaseId as string | undefined,
+          challenge: p.challenge as string | undefined,
+          principal,
+        });
+        if (!Array.isArray(p.properties)) return complete({ observation: await read(p.property as string) });
+        const batch = await readBatch(p.properties, p.maxAgeMs as number | undefined, read, name => dev.properties.get(name));
+        return complete({ deviceId: dev.deviceId, ...batch });
       }
       case "actions/invoke": {
         const params = p as unknown as ActionsInvokeParams;
+        if (p.dryRun === true) {
+          return complete(await this.executor.dryRun(principal, params));
+        }
         const { rec, replayed } = await this.executor.invoke(principal, params); // key lookup first (BHMS-OPS-033)
         if (params.waitMs) await this.journal.wait(rec, Math.min(params.waitMs, this.opts.maxWaitMs), ctx.signal);
         return complete({ operation: rec.wire(), replayed });
@@ -785,14 +939,92 @@ export class DeviceServer {
         return listen(this, principal, ctx.peer, p.notifications as never, ctx.signal, () => this.authenticate(ctx));
       case "leases/acquire":
       case "leases/renew":
-      case "leases/release": {
+      case "leases/release":
+      case "leases/delegate":
+      case "leases/list": {
+        if (method === "leases/list") {
+          if (!principal.canRead && !principal.has("lease")) throw new BhmsError("UNAUTHORIZED", "leases/list needs read or lease scope");
+          const list = this.leases.listLeases(principal.id, principal.admin, p.resource as string | undefined);
+          return complete({ leases: list.map(leaseWire) });
+        }
         if (!principal.has("lease")) throw new BhmsError("UNAUTHORIZED", "leases need the lease scope", { hint: "missing scope lease" });
         if (method === "leases/acquire") {
-          const lease = await this.leases.acquire(principal.id, p.resources as string[], p.ttlMs as number, p.waitMs as number | undefined, ctx.signal);
+          const lease = await this.leases.acquire(
+            principal.id, p.resources as string[], p.ttlMs as number, p.waitMs as number | undefined, ctx.signal,
+            typeof p.priority === "number" ? p.priority : 0,
+          );
+          return complete({ lease: leaseWire(lease) });
+        }
+        if (method === "leases/delegate") {
+          const lease = this.leases.delegate(
+            principal.id,
+            p.parentLeaseId as string,
+            p.delegateTo as string,
+            {
+              resources: p.resources as string[] | undefined,
+              ttlMs: p.ttlMs as number | undefined,
+              allowedActions: p.allowedActions as string[] | undefined,
+            },
+          );
           return complete({ lease: leaseWire(lease) });
         }
         const lease = method === "leases/renew" ? this.leases.renew(principal.id, p.leaseId as string, p.ttlMs as number) : this.leases.release(principal.id, p.leaseId as string);
         return complete({ lease: leaseWire(lease) });
+      }
+      case "programs/validate": {
+        if (!this.programs) throw new BhmsError("UNSUPPORTED", "programs capability is disabled");
+        try {
+          const plan = this.programs.validateOnly(principal, p.program as Record<string, unknown>,
+            p.arguments as Record<string, unknown> | undefined);
+          return complete({ valid: true, digest: plan.digest, info: plan.info });
+        } catch (e) {
+          if (e instanceof BhmsError) return complete({ valid: false, error: e.toOperationError() });
+          throw e;
+        }
+      }
+      case "manuals/toc":
+      case "manuals/read": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", `${method} needs the read scope`, { hint: "missing scope read" });
+        const budgets = principal.budgets.map((b) => this.budgets.state(principal.id, b) as unknown as Record<string, unknown>);
+        const topo = this.topology().toWire() as Record<string, unknown>;
+        const deviceId = p.deviceId as string | undefined;
+        if (deviceId) {
+          const dev = this.visibleDevice(principal, deviceId);
+          const fullDesc = structuredClone(dev.description()) as unknown as Record<string, unknown>;
+          const allActions = new Set(Object.keys((fullDesc.actions as Record<string, unknown>) ?? {}));
+          const allowedActions: Record<string, unknown> = {};
+          for (const [aname, aspec] of Object.entries((fullDesc.actions as Record<string, Record<string, unknown>>) ?? {})) {
+            if (principal.canInvoke(dev.deviceId, aname, dev.capabilities, String(aspec.effect ?? "reversible"))) {
+              const pbounds = principal.boundsFor(dev.deviceId, aname);
+              if (pbounds && aspec.input && typeof aspec.input === "object") {
+                const props = (aspec.input as Record<string, unknown>).properties as Record<string, Record<string, unknown>> | undefined;
+                if (props) {
+                  for (const [m, b] of Object.entries(pbounds)) {
+                    const node = props[m];
+                    if (!node) continue;
+                    if (typeof b.minimum === "number") node.minimum = typeof node.minimum === "number" ? Math.max(node.minimum, b.minimum) : b.minimum;
+                    if (typeof b.maximum === "number") node.maximum = typeof node.maximum === "number" ? Math.min(node.maximum, b.maximum) : b.maximum;
+                    if (Array.isArray(b.enum)) node.enum = [...b.enum];
+                  }
+                }
+              }
+              allowedActions[aname] = aspec;
+            }
+          }
+          fullDesc.actions = allowedActions;
+          const mctx = { principalId: principal.id, scopes: principal.scopes, budgets, topology: topo, allActionNames: allActions };
+          if (method === "manuals/toc") return complete(this.manuals.tocDevice(fullDesc, mctx));
+          const sections = Array.isArray(p.sections) ? p.sections.map(String) : ["enforced_constraints"];
+          return complete(this.manuals.readDevice(fullDesc, sections, mctx));
+        }
+        const visibleDevs = [...this.devices.values()].sort((a, b) => a.deviceId.localeCompare(b.deviceId)).map((d) => ({
+          ...d.summary(d.status),
+          ...(d.description().deviceKind ? { deviceKind: d.description().deviceKind } : {}),
+        })) as unknown as Array<Record<string, unknown>>;
+        const sctx = { principalId: principal.id, scopes: principal.scopes, budgets, topology: topo, instructions: this.opts.instructions };
+        if (method === "manuals/toc") return complete(this.manuals.tocServer(visibleDevs, sctx));
+        const sections = Array.isArray(p.sections) ? p.sections.map(String) : ["enforced_constraints"];
+        return complete(this.manuals.readServer(visibleDevs, sections, sctx));
       }
       case "programs/run": {
         const { rec, replayed } = await this.programs!.run(principal, p);
@@ -814,6 +1046,131 @@ export class DeviceServer {
         if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "events/read needs the read scope", { hint: "missing scope read" });
         const r = this.events.read({ after: p.after as string | undefined, limit: limit(p.limit as number | undefined, max), deviceId: p.deviceId as string | undefined, types: p.types as string[] | undefined });
         return complete({ events: r.events, cursor: r.cursor, gap: r.gap });
+      }
+      case "blobs/write": {
+        const canWriteBlob = principal.admin || principal.has("blobs:write") || principal.scopes.some((s) => s.startsWith("invoke:"));
+        if (!canWriteBlob) throw new BhmsError("UNAUTHORIZED", "blobs/write needs blobs:write, invoke, or admin scope", { hint: "missing scope blobs:write" });
+        const cleaned = String(p.dataBase64).replace(/\s+/g, "");
+        if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
+          throw new BhmsError("INVALID_ARGUMENT", "invalid base64 payload", { field: "dataBase64", hint: "pass standard base64-encoded bytes" });
+        }
+        const blob = this.blobs.write(Buffer.from(cleaned, "base64"), p.mediaType as string, p.ttlMs as number | undefined, principal.id);
+        return complete({ blob });
+      }
+      case "blobs/read": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "blobs/read needs the read scope", { hint: "missing scope read" });
+        const { blob, data } = this.blobs.read(p.blobId as string, p.offset as number | undefined, p.length as number | undefined);
+        return complete({ blob, dataBase64: data.toString("base64") });
+      }
+      case "blobs/delete": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "blobs/delete needs the read scope", { hint: "missing scope read" });
+        return complete({ deleted: this.blobs.delete(p.blobId as string, { principalId: principal.id, isAdmin: principal.admin }) });
+      }
+      case "streams/open": {
+        const bound = streamBinding(ctx, p);
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "streams/open needs the read scope", { hint: "missing scope read" });
+        const dev = this.visibleDevice(principal, p.deviceId as string);
+        const direction = (p.direction as StreamDirection | undefined) ?? "source";
+        if (direction !== "source") {
+          const canPush = principal.has("streams:write") || principal.canInvoke(dev.deviceId, p.source as string, []);
+          if (!canPush) throw new BhmsError("UNAUTHORIZED", "opening a sink/duplex stream requires invoke, streams:write, or admin scope");
+          this.leases.admit(principal.id, p.leaseId as string | undefined, dev.resources, false, dev.deviceId + "/" + p.source);
+        }
+        const transport = ctx.session.transport;
+        if (p.delivery === "ws-binary" && (!(transport instanceof WsTransport) || direction !== "source")) {
+          throw new BhmsError("UNSUPPORTED", "binary delivery requires a WebSocket source", {
+            field: "delivery", hint: "use inline-base64 with streams/push for sinks",
+          });
+        }
+        const onFrame = p.delivery === "ws-binary" && transport instanceof WsTransport
+          ? (frame: { streamId: string; sequence: number; mediaType: string; ptsNs?: number }, raw: Buffer) => {
+              try {
+                const active = this.authenticate(ctx);
+                if (!active.canRead || active.id !== principal.id || ctx.session.closed) {
+                  this.streams.close(frame.streamId);
+                  return;
+                }
+                const packet = encodeWsBinaryFrame(frame.streamId, frame.sequence, frame.mediaType, raw, frame.ptsNs);
+                void transport.sendBinary(packet).catch(() => this.streams.close(frame.streamId));
+              } catch { this.streams.close(frame.streamId); }
+            }
+          : undefined;
+        const stream = this.streams.open({
+          deviceId: dev.deviceId,
+          owner: principal.id,
+          source: p.source as string,
+          delivery: p.delivery as never,
+          maxBuffered: p.maxBuffered as number | undefined,
+          dropPolicy: p.dropPolicy as never,
+          mimeType: p.mimeType as string | undefined,
+          direction,
+          leaseId: p.leaseId as string | undefined,
+        }, onFrame, onFrame || bound ? ctx.session : undefined);
+        if (bound) stream.closeOnDisconnect = true;
+        return complete({ stream });
+      }
+      case "streams/push": {
+        this.streams.admitSink(p.streamId as string, principal);
+        let raw: Buffer;
+        let mediaType = p.mediaType as string | undefined;
+        if (typeof p.blobId === "string") {
+          if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "reading a blob requires read scope");
+          const rd = this.blobs.read(p.blobId);
+          raw = rd.data;
+          mediaType ??= rd.blob.mediaType;
+        } else if (typeof p.dataBase64 === "string") {
+          raw = Buffer.from(p.dataBase64, "base64");
+          if (raw.toString("base64") !== p.dataBase64) throw new BhmsError("INVALID_ARGUMENT", "invalid dataBase64");
+        } else {
+          throw new BhmsError("INVALID_ARGUMENT", "streams/push requires dataBase64 or blobId", { field: "dataBase64" });
+        }
+        const pushed = await this.streams.pushSink(p.streamId as string, raw, {
+          mediaType,
+          eos: p.eos === true,
+          ptsNs: typeof p.ptsNs === "number" ? p.ptsNs : undefined,
+          metadata: p.metadata as Record<string, unknown> | undefined,
+        });
+        return complete(pushed);
+      }
+      case "streams/pipe": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "streams/pipe needs read scope on the source");
+        const src = p.source as { deviceId: string; stream?: string; source?: string };
+        const snk = p.sink as { deviceId: string; stream?: string; source?: string };
+        const srcDev = this.visibleDevice(principal, src.deviceId, "source.deviceId");
+        const snkDev = this.visibleDevice(principal, snk.deviceId, "sink.deviceId");
+        const sinkName = snk.stream ?? snk.source ?? "default";
+        if (!principal.has("streams:write") && !principal.canInvoke(snkDev.deviceId, sinkName, [])) {
+          throw new BhmsError("UNAUTHORIZED", "streams/pipe requires write access to its sink");
+        }
+        this.leases.admit(principal.id, p.leaseId as string | undefined, snkDev.resources, false, snkDev.deviceId + "/" + sinkName);
+        const pipe = this.streams.pipe(
+          srcDev.deviceId,
+          src.stream ?? src.source ?? "default",
+          snkDev.deviceId,
+          snk.stream ?? snk.source ?? "default",
+          { maxBuffered: p.maxBuffered as number | undefined, leaseId: p.leaseId as string | undefined, owner: principal.id },
+        );
+        return complete({ pipe });
+      }
+      case "streams/pull": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "streams/pull needs the read scope", { hint: "missing scope read" });
+        this.streams.requireOwner(p.streamId as string, principal.id);
+        const pulled = await this.streams.pull(p.streamId as string, (p.maxFrames as number | undefined) ?? 16, (p.timeoutMs as number | undefined) ?? 0);
+        return complete(pulled);
+      }
+      case "streams/stats": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "streams/stats needs the read scope", { hint: "missing scope read" });
+        this.streams.requireOwner(p.streamId as string, principal.id);
+        return complete({ stats: this.streams.stats(p.streamId as string) });
+      }
+      case "streams/close": {
+        if (!principal.canRead) throw new BhmsError("UNAUTHORIZED", "streams/close needs the read scope", { hint: "missing scope read" });
+        if (typeof p.pipeId === "string") {
+          this.streams.requireOwner(p.pipeId, principal.id, true);
+          return complete({ closed: this.streams.closePipe(p.pipeId) });
+        }
+        this.streams.requireOwner(p.streamId as string, principal.id);
+        return complete({ closed: this.streams.close(p.streamId as string) });
       }
       default:
         throw new JsonRpcError(METHOD_NOT_FOUND, `Method not found: ${method}`);
@@ -839,10 +1196,19 @@ export class DeviceServer {
    */
   async stop(principal: Principal, p: { deviceIds?: string[]; scope?: "all"; reason: string; waitMs?: number }): Promise<DeviceStop[]> {
     if (!principal.hasAnyStop) throw new BhmsError("UNAUTHORIZED", "stop needs the stop scope", { hint: "missing scope stop (or stop:<deviceGlob>)" });
-    // scope "all" is every device the principal may stop (a `stop:<glob>` holder stops the devices it names)
-    const ids = p.scope === "all" ? [...this.devices.keys()].sort().filter((id) => principal.canStop(id)) : [...new Set(p.deviceIds ?? [])];
+    // scope "all" is every device the principal may stop; expand stopCoupledWith edges for named deviceIds.
+    let ids = p.scope === "all" ? [...this.devices.keys()].sort().filter((id) => principal.canStop(id)) : [...new Set(p.deviceIds ?? [])];
+    if (!exactTargets(principal.gateway, p) && p.scope !== "all" && ids.length > 0) {
+      const coupled = this.topology().stopCoupledDevices(ids);
+      const expanded = new Set(ids);
+      for (const cid of coupled) {
+        if (this.devices.has(cid) && principal.canStop(cid)) expanded.add(cid);
+      }
+      ids = [...expanded];
+    }
     const degraded = !this.journalHealthy;
-    type Pending = { id: string; dev?: Device; done?: Promise<"done" | "failed">; stop: DeviceStop; failure?: unknown };
+    type StopOutcome = "done" | "failed" | "bound_exceeded";
+    type Pending = { id: string; dev?: Device; done?: Promise<StopOutcome>; stop: DeviceStop; failure?: unknown };
     const pending: Pending[] = [];
     for (const id of ids) {
       const dev = this.devices.get(id);
@@ -855,53 +1221,107 @@ export class DeviceServer {
         pending.push({ id, stop: { deviceId: id, outcome: "failed", evidence: "none", canceledOperations: [], revokedLeases: [], error: refusal.toOperationError() } });
         continue;
       }
-      // 1. dispatch the stop procedure (its first step runs now, before any bookkeeping)
-      let done: Promise<"done" | "failed"> | undefined;
+      // Dispatch every authorized device before any journal writes, sink callbacks or extension hooks.
+      dev.latchStop();
+      this.observations.interrupt(dev);
+      let done: Promise<StopOutcome> | undefined;
       const entry: Pending = { id, dev, stop: { deviceId: id, outcome: "unsupported", evidence: "none", canceledOperations: [], revokedLeases: [] } };
       if (dev.stopSpec) {
+        const spec = dev.stopSpec;
         try {
-          done = Promise.resolve(dev.stopSpec.handler()).then(() => "done" as const, (e: unknown) => { entry.failure = e; return "failed" as const; });
+          const raw = spec.handler();
+          if (raw && typeof (raw as PromiseLike<void>).then === "function") {
+            done = new Promise<StopOutcome>((resolve) => {
+              let settled = false;
+              let boundTimer: NodeJS.Timeout | undefined;
+              const finish = (status: StopOutcome, err?: unknown) => {
+                if (settled) return;
+                settled = true;
+                if (boundTimer) clearTimeout(boundTimer);
+                if (err !== undefined) entry.failure = err;
+                resolve(status);
+              };
+              if (spec.maxDurationMs !== undefined) {
+                boundTimer = setTimeout(() => {
+                  finish("bound_exceeded", new Error(`stop procedure exceeded stopMaxDurationMs (${spec.maxDurationMs} ms)`));
+                }, spec.maxDurationMs);
+                boundTimer.unref();
+              }
+              Promise.resolve(raw).then(
+                () => finish("done"),
+                (err: unknown) => finish("failed", err),
+              );
+            });
+          } else {
+            done = Promise.resolve("done");
+          }
         } catch (e) {
           entry.failure = e;
-          done = Promise.resolve("failed" as const);
+          done = Promise.resolve("failed");
         }
         entry.stop.outcome = "initiated";
       }
-      // 2-5. bookkeeping
+      entry.done = done;
+      pending.push(entry);
+    }
+    const authorized: string[] = [];
+    for (const entry of pending) {
+      const { id, dev } = entry;
+      if (!dev) continue;
+      authorized.push(id);
       entry.stop.canceledOperations = this.executor.cancelAccepted(id, p.reason);
       const requested = this.executor.requestCancelOn(id, p.reason);
       if (requested.length > 0) entry.stop.cancelRequestedOperations = requested;
       this.programs?.stopDevice(id, p.reason);
+      this.elicitation.cancelAllFor(id);
       entry.stop.revokedLeases = this.leases.revokeCovering(dev.resources).map((l) => l.leaseId);
       this.events.append("stop", { deviceId: id, severity: "critical", message: p.reason, data: { outcome: dev.stopSpec ? "initiated" : "unsupported", reason: p.reason } });
-      entry.done = done;
-      pending.push(entry);
     }
     // 6. wait up to waitMs for the procedures (stop returns within waitMs plus the time to dispatch, BHMS-AUTH-024)
     const waitMs = Math.min(p.waitMs ?? 0, this.opts.maxWaitMs);
-    await Promise.all(pending.map(async (e) => {
-      if (!e.done || !e.dev?.stopSpec) return;
-      const timer = new Promise<"timeout">((resolve) => { const t = setTimeout(() => resolve("timeout"), waitMs); t.unref(); });
-      const r = await Promise.race([e.done, timer]);
-      const spec = e.dev.stopSpec;
-      if (r === "done") {
-        e.stop.outcome = "confirmed";
-        e.stop.evidence = spec.evidence;
-        this.executor.confirmStop(e.id);
-        this.events.append("stop", { deviceId: e.id, severity: "info", data: { outcome: "confirmed", reason: p.reason } });
-      } else if (r === "failed") {
-        e.stop.outcome = "failed";
-        e.stop.error = new BhmsError("INTERNAL", `the stop procedure of ${e.id} failed`, { mayHaveActed: true, hint: "treat the device as not stopped; use its hardware emergency stop" }).toOperationError();
-        this.log(`stop procedure of ${e.id} failed: ${String(e.failure)}`);
-        this.events.append("stop", { deviceId: e.id, severity: "error", data: { outcome: "failed", reason: p.reason } });
-      } else {
-        // not finished within waitMs: report initiated now, and record the outcome when it becomes known (BHMS-AUTH-024)
-        void e.done.then((v) => {
-          if (v === "done") { this.executor.confirmStop(e.id); this.events.append("stop", { deviceId: e.id, severity: "info", data: { outcome: "confirmed", reason: p.reason } }); }
-          else this.events.append("stop", { deviceId: e.id, severity: "error", data: { outcome: "failed", reason: p.reason } });
-        });
-      }
-    }));
+    // Start all cleanup concurrently. A slow sink or throwing extension must not block another
+    // device or hold the stop response indefinitely. Only the device procedure supplies evidence.
+    const cleanup = authorized.map(id => this.streams.stopDevice(id));
+    if (authorized.length) {
+      for (const hook of this.stopHooks) cleanup.push(Promise.resolve().then(() => hook([...authorized], p.reason)));
+    }
+    const cleaning = Promise.allSettled(cleanup);
+    let timer: NodeJS.Timeout | undefined;
+    const timeout = new Promise<"timeout">(resolve => {
+      timer = setTimeout(() => resolve("timeout"), waitMs);
+      timer.unref();
+    });
+    try {
+      await Promise.all([Promise.race([cleaning, timeout]), ...pending.map(async (e) => {
+        if (!e.done || !e.dev?.stopSpec) return;
+        const r = await Promise.race([e.done, timeout]);
+        const spec = e.dev.stopSpec;
+        if (r === "done") {
+          e.stop.outcome = "confirmed";
+          e.stop.evidence = spec.evidence;
+          this.executor.confirmStop(e.id);
+          this.events.append("stop", { deviceId: e.id, severity: "info", data: { outcome: "confirmed", reason: p.reason, phase: "outcome" } });
+        } else if (r === "bound_exceeded") {
+          e.stop.outcome = "failed";
+          e.stop.error = new BhmsError("DEADLINE_EXCEEDED", `the stop procedure of ${e.id} exceeded stopMaxDurationMs (${spec.maxDurationMs} ms)`, { mayHaveActed: true, hint: "treat the device as not stopped; use its hardware emergency stop" }).toOperationError();
+          this.log(`stop procedure of ${e.id} exceeded stopMaxDurationMs (${spec.maxDurationMs} ms)`);
+          this.events.append("stop", { deviceId: e.id, severity: "error", data: { outcome: "failed", reason: p.reason, phase: "outcome" } });
+        } else if (r === "failed") {
+          e.stop.outcome = "failed";
+          e.stop.error = new BhmsError("INTERNAL", `the stop procedure of ${e.id} failed`, { mayHaveActed: true, hint: "treat the device as not stopped; use its hardware emergency stop" }).toOperationError();
+          this.log(`stop procedure of ${e.id} failed: ${String(e.failure)}`);
+          this.events.append("stop", { deviceId: e.id, severity: "error", data: { outcome: "failed", reason: p.reason, phase: "outcome" } });
+        } else {
+          // not finished within waitMs: report initiated now, and record the outcome when it becomes known (BHMS-AUTH-024)
+          void e.done.then((v) => {
+            if (v === "done") { this.executor.confirmStop(e.id); this.events.append("stop", { deviceId: e.id, severity: "info", data: { outcome: "confirmed", reason: p.reason, phase: "outcome" } }); }
+            else this.events.append("stop", { deviceId: e.id, severity: "error", data: { outcome: "failed", reason: p.reason, phase: "outcome" } });
+          });
+        }
+      })]);
+    } finally {
+      clearTimeout(timer);
+    }
     return pending.map((e) => {
       if (degraded || !this.journalHealthy) e.stop.detail = "degraded-audit";
       return e.stop;

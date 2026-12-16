@@ -12,13 +12,16 @@ Every key of the gateway TOML file read by `bhms gateway <file>` (and `python -m
 | `id` | `"gateway"` | Identity in the derived upstream idempotency keys (BHMS-AUTH-014); `[A-Za-z0-9._-]{1,32}`. |
 | `state_dir` | `"state"` | Forwarding journal and fences. Relative paths are relative to the TOML file. |
 | `durability` | `"dispatch"` | `dispatch` (fsync before forwarding), `full` or `process`. |
-| `listen` | `[]` | Any of `unix:<path>` (relative to the TOML file), `ws://127.0.0.1:<port>`, `http://127.0.0.1:<port>/<http_path>`, `stdio`. The file has no TLS options: `wss://`/`https://` and non-loopback addresses need `Gateway.listen(url, ssl=...)` (embedding) or a TLS-terminating proxy in front of a loopback listener. |
+| `listen` | `[]` | Use `unix:<path>`, `stdio`, WebSocket or HTTP. For non-loopback listeners use `wss://` or `https://` with `tls_cert` and `tls_key`. |
+| `topology` | `{}` |  |
 | `trust_same_uid` | `true` | Unix-socket peers with the gateway's uid that no principal names get `admin`. Set `false` and list `uids` for explicit control. |
 | `instructions` |  | Guidance served to clients and models (untrusted text). |
 | `key_retention_s` | `604800` | At least 86400 (BHMS-OPS-034). |
 | `event_retention_s` | `604800` |  |
 | `max_wait_ms` | `60000` |  |
 | `max_page_size` | `500` |  |
+| `max_blob_bytes` |  |  |
+| `max_concurrent_streams` |  |  |
 | `lease_min_ttl_ms` | `1000` |  |
 | `lease_max_ttl_ms` | `600000` |  |
 | `lease_max_wait_ms` | `30000` |  |
@@ -27,8 +30,36 @@ Every key of the gateway TOML file read by `bhms gateway <file>` (and `python -m
 | `upstream_timeout_ms` | `10000` | Default bound of every call to an upstream (BHMS-SEC-061). |
 | `observation_min_interval_ms` | `50` |  |
 | `http_path` | `"/bhms"` | Path of the Streamable HTTP listener. |
-| `tls_cert` |  |  |
-| `tls_key` |  |  |
+| `http_octet` |  |  |
+| `tls_cert` |  | PEM certificate chain for TLS listeners. Paths resolve relative to the TOML file. |
+| `tls_key` |  | PEM private key for the listener certificate. Configure both files together. |
+| `async_sync` | `true` | Run dispatch-mode WAL barriers in a worker. Disabling this can delay stop during a slow sync. |
+
+## Optional `[discovery]`
+
+Enables the discovery extension. Paths are relative to the TOML file. New devices remain in quarantine until approved. Explicitly remembered WSS, Compact serial, BLE and SCPI grants can restore on startup.
+
+| Key | Default | Notes |
+|---|---|---|
+| `registry` |  | Operator-provided JSON file containing a `servers` array of `id`, `url` and `spkiFingerprint` entries. |
+| `ca_file` |  | CA certificates for verifying upstream WSS servers. The default uses system trust roots. |
+| `usb_serial_dir` | `"/dev/serial/by-id"` | Directory used for passive serial enumeration during a scan. |
+| `enable_udp_mdns` | `false` | Allow bounded mDNS queries on request and during explicitly approved address recovery. |
+| `mdns_ipv4_interfaces` | `[]` | Local IPv4 source addresses. With both lists empty, use the default IPv4 route. |
+| `mdns_ipv6_interfaces` | `[]` | Local interface names to query over IPv6. Set both lists for dual-stack discovery. |
+
+Each `[[discovery.credentials]]` entry needs a unique `spki` public-key fingerprint (`sha256:` and 64 lowercase hexadecimal digits) and exactly one of `token_env` or `token_file`. The gateway resolves credentials locally.
+
+For discovered WSS mounts, the gateway also checks the reported server epoch, principal, scopes and device contracts.
+An explicit replacement or missing retained event history suspends the grant. Fixed-address approvals saved before
+inventory checks also start suspended. Verify the equipment, remove the old grant, inspect and approve again.
+See the [restart and recovery walkthrough](../../validation/2026-12-12-bhms/commissioning.md#reconnect-approved-devices-across-gateway-restarts).
+
+Each `[[discovery.compact]]` entry needs a `by_id` basename or prefix ending in `*`, a local `sidecar` JSON path and an optional integer `baud` (default 115200). Patterns cannot overlap. Set `require_session_tag = true` to admit only boards that confirm a tagged v3 session. Changing this setting requires fresh approval. Only use dedicated operator-owned lines. Compact HELLO verifies layout compatibility. It does not authenticate the board.
+
+For Bluetooth LE on Linux, install the `ble` extra. In `[discovery.ble]` set `hci` to a dedicated local controller such as `usb:0` or `serial:/dev/ttyACM0,115200`, `address` to its static random address, `bonds` to a private directory, and `profiles` to reviewed local JSON paths. `scan_ms` defaults to 1500 (100–5000), and `timeout_ms` to 3000 (200–10000). See the [Bluetooth walkthrough](../../validation/2026-12-12-bhms/commissioning.md#bluetooth-le-instruments).
+
+Set `scpi_profiles` in `[discovery]` to a list of reviewed local JSON files. Each `[[discovery.scpi]]` requires an `id` and either a literal IP `host` and `port` or an exact serial `by_id` and `baud`. Optional `timeout_ms` defaults to 1000 (50–3000). Only assign dedicated links. An explicit inspection sends `*IDN?` to select a profile. The response is self-reported. For TLS, set `ca_file` and the server public key `spki` in `[discovery.scpi.tls]`. For mutual TLS also set `client_cert` and `client_key` there. See the [commissioning walkthrough](../../validation/2026-12-12-bhms/commissioning.md).
 
 ## `[[upstream]]`
 
@@ -44,8 +75,13 @@ Every key of the gateway TOML file read by `bhms gateway <file>` (and `python -m
 | `health_timeout_ms` | `2000` | A probe not answered in time marks the upstream's devices unavailable. |
 | `env` | `{}` | Environment of a `stdio` upstream (values expand `{config_dir}` and `{python}`). |
 | `cwd` |  | Working directory of a `stdio` upstream (default: the TOML file's directory). |
+| `read_only` | `false` | Allow passive reads and source streams. Block fresh transactional reads, actions, lease acquisition and sink writes. Authorized stop remains available. |
 | `token_env` |  | Name of an environment variable holding the upstream's bearer token. |
 | `token_file` |  | File holding the upstream's bearer token (relative to the TOML file). |
+
+### Modbus TCP upstreams (`type = "modbus-tcp"`)
+
+Assign one IP address (`host`), `unit_id` (1–247) and reviewed TOML `profile` per unit. The profile path is relative to the gateway file. `port` defaults to 502. `reply_timeout_ms` defaults to 1000 (1–3000). The health check reads a passive register. Every declared write needs a lease. `reconcile_setpoints` defaults to false. Only enable it when exact register state suffices to restore an absolute setting. See [register profiles and commissioning](../guides/wrap-an-instrument.md#modbus-tcp).
 
 ### Compact upstreams (`type = "compact"`)
 
@@ -55,15 +91,18 @@ A microcontroller speaking BHMS-Compact over a serial line, served by a bridge i
 |---|---|
 | `baud` | Serial speed (default 115200, 8N1, raw). |
 | `hello_timeout_ms` | Wait for one HELLO (default 1000). |
-| `link_allowance_ms` |  |
+| `link_allowance_ms` | Extra time for transmission and replies. The default uses baud rate and link timing. |
+| `node_id` | Multi-drop address on channel 2. Selects Compact v3. |
 | `poll_interval_ms` | QUERY period of a running operation (default 2000). |
 | `port` | `/dev/ttyACM0` (USB CDC or UART), `pty:/dev/pts/N` or `unix:<path>`; networked links are refused (BHMS-SEC-050). |
+| `prefer_v3` | Request v3 and a session tag, allowing older boards to fall back (default false). |
 | `probe_interval_ms` | Liveness probe period of an idle link (default 2000). |
-| `probe_misses` |  |
+| `probe_misses` | Unanswered probes before reconnecting (default 3). |
 | `reply_timeout_ms` | Wait for one reply before retransmitting or querying (default 1000). |
+| `require_session_tag` | Require a tagged v3 connection before serving this board (default false). |
 | `retries` | Further tries before an operation is recorded `unknown` (default 3). |
 | `sidecar` | The device's full DeviceDescription with `compact` layouts (relative to the TOML file); its digest must match the board's HELLO. |
-| `stop_confirm_ms` |  |
+| `stop_confirm_ms` | Wait for final stop confirmation if the description omits a bound (default 5000). |
 | `type` | `"compact"`. |
 
 ## `[principals.<name>]`

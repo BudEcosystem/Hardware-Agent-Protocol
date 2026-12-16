@@ -1,0 +1,9 @@
+Item,Quantity,Part or drawing,Disposition
+Terminal carrier and clamp,1 set,camera-wrist-bom.csv,Reuse terminal fitting and grip with two liners and four M3 screws
+Camera support,1,generated/camera-head/bracket.step,Machine integral windowed double-rib support in 6061-T6
+Support foot screws,3,ISO 4762 M4 x 12,6 mm nominal engagement in existing terminal M4 taps
+Camera screws,3,ISO 4762 M3 x 8,5.5 mm plate and 2.5 mm engagement in Basler 3 mm blind holes; verify actual effective thread length
+Camera,1,Basler acA1300-60gm C-mount,90 g catalog allowance; mass distribution estimated from mechanical envelope
+Field plug,1,Telegaertner 100023040 / J00026A2003 T568B,25 g assumed; fit and acceptance for high-flex conductor stranding open
+Tail,1 integral run,igus CFROBOT8.PLUS.045,Inherits the continuous arm lead; do not splice at the flange
+Optical relay,installation specific,Open interface at C-mount Z182,Needs optical prescription and mechanical registration to selected microscope port

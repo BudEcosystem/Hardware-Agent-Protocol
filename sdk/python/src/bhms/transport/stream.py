@@ -15,6 +15,7 @@ import socket
 import ssl as ssl_module
 import stat
 import struct
+import sys
 from collections import deque
 from collections.abc import Awaitable, Callable
 from ipaddress import ip_address
@@ -215,13 +216,41 @@ async def serve_unix(path: str, on_transport: OnTransport, *, mode: int = 0o600,
             os.unlink(path)
     except FileNotFoundError:
         pass
-    old_umask = os.umask(0o777 & ~mode)  # the socket file is created with `mode` atomically
+    sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+    bound = False
     try:
+        if sys.platform.startswith("linux"):
+            # Linux takes the permission ceiling for the new pathname from the socket
+            # inode. A restrictive caller umask can only narrow it further at bind.
+            os.fchmod(sock.fileno(), mode & 0o777)
+            sock.bind(path)
+        else:
+            # Set the exact creation mask in a helper process, isolated from the
+            # permissions of unrelated files created by other threads in this server.
+            import subprocess
+            bind = (
+                "import os,socket,sys\n"
+                "s=socket.socket(fileno=int(sys.argv[1]))\n"
+                "try: s.bind(sys.argv[2])\n"
+                "except OSError as e: sys.exit(e.errno or 22)\n"
+            )
+            fd = sock.fileno()
+            result = subprocess.run([sys.executable, "-I", "-S", "-c", bind, str(fd), path],
+                                    pass_fds=(fd,), umask=0o777 & ~mode)
+            if result.returncode:
+                raise OSError(result.returncode, os.strerror(result.returncode), path)
+        bound = True
+        os.chmod(path, mode & 0o777)  # apply the requested policy before accepting connections
+        sock.setblocking(False)
         server = await asyncio.start_unix_server(
             _accept(lambda r, w: StreamTransport(r, w, unix_peer(w, path), max_message_bytes), on_transport),
-            path=path, limit=_CHUNK)
-    finally:
-        os.umask(old_umask)
+            sock=sock, limit=_CHUNK)
+    except BaseException:
+        sock.close()
+        if bound:
+            with contextlib.suppress(FileNotFoundError):
+                os.unlink(path)
+        raise
     return Listener(server, path, path)
 
 

@@ -1,0 +1,28 @@
+scope,item,quantity,unit,part_or_drawing,installation
+incremental,Magnetic pickup PCB,2,board,rotor-head 7.70x12.48x0.60mm 2L,One per X/Y cartridge
+incremental,RP2040 interface PCB,2,board,rotor-bridge 60x26x1.60mm 2L,One per permanent independent bridge
+incremental,Dual-die 12-bit Hall sensor,2,each,AS5200L-AMFM,U1 per head; no exposed-pad landing
+incremental,Factory EUI-48,2,each,24AA02E48T-I/OT,U2 per head SOT-23-5
+incremental,Ceramic 100nF 0402,6,each,GRM155R71C104KA88D,Head C1-C3
+incremental,Original RP2040 Pico without headers,2,module,SC0915,Bridge U1
+incremental,I2C 2.2k 1% 0603 pull-up,8,each,RC0603FR-072K2L,Bridge R1-R4
+incremental,GH6 horizontal SMT header,2,each,SM06B-GHS-TB(LF)(SN),Bridge J1
+incremental,GH6 plug housing,2,each,GHR-06V-S,One numbered per axis
+incremental,GH double-ended precrimp jumper,6,each,AGHGH28K152,Split each in two; provides twelve SSHL-002T-P0.2 already crimped to 28 AWG. No extra loose contacts.
+incremental,20-position 2.54mm solder strip,4,each,TSW-120-07-G-S,Two per Pico. Trim protrusions after solder; qualify with carrier guide.
+incremental,Six small ETFE conductors per axis,12,continuous runs,TE 55A0111-30-x,30AWG; dress inside approved <=3mm outer jacket to stationary splices. Mark both ends by net.
+incremental,Flexible jacket or sleeving,2,individual cuts,Qualified buy-to-envelope material / open SKU,Installed <=3.0mm OD. Check bend radius and I2C line capacitance.
+incremental,Staggered insulated wire-to-wire joints,12,each,Field-qualified stranded 30-to-28AWG splice procedure and sleeve,Fixed rack-side transition to factory crimp tails; secure independently.
+incremental,USB data cables for rotor bridges,2,each,StarTech UUSBHAUB1M USB 2.0 A-to-Micro-B data 1m,Two simultaneous dedicated host device paths; no motor return.
+incremental,Nonmagnetic rotor retention parts,2,sets,RR02 + RR03 + RR04,Two of each named STEP; assemble around actual rotor shaft and inspect.
+incremental,Extended custom cross-drilled D-shaft,2,each,RR01,Motor OEM/shaft supplier approval and proof required
+incremental,Axially magnetized cubes,8,each,K&J B111 N42,Four 1.5875mm cubes per rotor in opposed pairs; verify pole order
+incremental,Magnet bed shims,8,each,SH1-SH4 in mechanical schedule,One per cube; measure final height
+incremental,Cassette and cord grommet,2,sets,RR05 + RR06,Two of each; compatible modified deck/shell per axis
+incremental,Head cassette fasteners,4,sets,M1.4 screw and captive nut matched to RR05,Two per axis; fit actual length and tool access
+shared-route,Stationary rear card rack and two cord guides,1,set,Mechanical rack + RR07 + RR08,Populate positions 7 and 8 counting from 1; one of each guide. Empty slots need no electrical parts.
+stage-observer prerequisite,Separate stage camera,1,each,Arducam UB0240,One camera and its USB lead per instrument. Preserve existing objective camera and both distal cameras.
+stage-observer prerequisite,Complete fixed/XY metrology fitting set,1,set,Stage datum fittings.step with superseding Fixed 21 rear target.step and Stage datum marks.svg,Use the XY21B standoff and bondline for ID-21. Four fixed marks and two on keyed carriage shoe. Two M2 camera mounts; two M5 fixture attachments; two M1.6 set screws; film/adhesive and strain relief.
+base included,Monitored Rev D motor boards and optical heads,9,pairs,Nine-guarded dry build,All nine inherited including 18 Sharp forks; no additional clutch pickups for X/Y
+base included,Stand power tiles + dual-input AX09 loader card,1,set,8x original TMR 6-1212 tiles + 1x dual-input AX09 tile,All nine 6W converters plus one separate AX09 TMR 1212 already included
+base included,Desktop hub carrier and module,1,assembly,Original hub-controller with Pico H,Replace programming image only

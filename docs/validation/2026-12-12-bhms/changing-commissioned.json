@@ -1,0 +1,1934 @@
+[
+  {
+    "gateway": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "current": {
+      "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "r0",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "half",
+          "revision": "r1",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54.0,
+            "right": 36.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "r2",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "r3",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "r4",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        }
+      ],
+      "reason": "qualified",
+      "approved": {
+        "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+        "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+        "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+      }
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "revision",
+        "r3"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r3"
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r4"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "requests": 10,
+    "tokens": 22795,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r4",
+          "sequence": [
+            11,
+            12
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            14,
+            12,
+            11,
+            10,
+            8
+          ],
+          "usedAges": [
+            13,
+            12,
+            11
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72.0
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:41.726130Z",
+            "receivedAt": "2026-12-13T04:48:41.726165Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "e43ed6b93735a6c1:f4d2da1d"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72.0,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:42.614219Z",
+            "receivedAt": "2026-12-13T04:48:42.614258Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "cf17f877482746ab:61e52872"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:43.643963Z",
+            "receivedAt": "2026-12-13T04:48:43.643992Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "d7df9c65b3246fb5:485b0da1"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "python",
+    "station": "Pine",
+    "fault": "missing",
+    "current": {
+      "switch/z3537804": "sha256:fda3ed9fce4e09f7243b2e47a41179b2d97f139788b3121dba2a547dbe30176f",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [],
+      "reason": "UNSUPPORTED"
+    },
+    "changes": [],
+    "trace": [],
+    "start": 0,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "python",
+    "station": "Pine",
+    "fault": "uncovered",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "right",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "half",
+          "revision": "right",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54.0,
+            "right": 36.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "left",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        }
+      ],
+      "reason": "unchanged or reused revision"
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "left"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "left"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "python",
+    "station": "Pine",
+    "fault": "reused",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "right/180",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "half",
+          "revision": "right/90",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54.0,
+            "right": 36.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right/180",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "left/180",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right/180",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108.0,
+            "right": 72.0
+          }
+        }
+      ],
+      "reason": "unchanged or reused revision"
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "revision",
+        "right/90"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/90"
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "revision",
+        "left/180"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "left/180"
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "python",
+    "station": "Pine",
+    "fault": "replacement",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [],
+      "reason": "prior qualification",
+      "approved": {
+        "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+        "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+        "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+      }
+    },
+    "changes": [],
+    "trace": [],
+    "start": 0,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "node",
+    "station": "Pine",
+    "fault": "stable",
+    "current": {
+      "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "r0",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "half",
+          "revision": "r1",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54,
+            "right": 36
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "r2",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "r3",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "r4",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        }
+      ],
+      "reason": "qualified",
+      "approved": {
+        "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+        "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+        "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+      }
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r2"
+      ],
+      [
+        "revision",
+        "r3"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r3"
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "revision",
+        "r4"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r4"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "task": "What percentage of the Pine splitter's input power reaches its selected output port? Use only the Pine splitter. Report the selected port and percentage. Return only the port name, a space, and the numeric percentage with a % sign.",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "requests": 10,
+    "tokens": 22800,
+    "attempts": [
+      {
+        "after": 3,
+        "proposal": "left 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 4,
+        "proposal": "right 100%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 5,
+        "proposal": "right 72%",
+        "preliminary": "incomplete"
+      },
+      {
+        "after": 6,
+        "proposal": "right 40%",
+        "preliminary": "verified",
+        "check": {
+          "revision": "r4",
+          "sequence": [
+            11,
+            12
+          ],
+          "sameEpoch": true,
+          "challenges": 5,
+          "ages": [
+            21,
+            18,
+            16,
+            14,
+            11
+          ],
+          "usedAges": [
+            19,
+            17,
+            15
+          ],
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "right": 72
+          },
+          "units": {
+            "selected_port": null,
+            "input_power": "mW",
+            "right": "mW"
+          }
+        }
+      }
+    ],
+    "steps": [
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*",
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "capability": "power.output.*"
+        },
+        "failed": false,
+        "devices": []
+      },
+      {
+        "tool": "bhms_find",
+        "arguments": {
+          "text": "Pine splitter"
+        },
+        "failed": false,
+        "devices": [
+          {
+            "deviceId": "input/z2702289",
+            "name": "Pine splitter input power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.input"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+            "actions": [],
+            "properties": [
+              "input_power"
+            ]
+          },
+          {
+            "deviceId": "output/z7100362",
+            "name": "Pine splitter output power meter",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.output"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1",
+            "actions": [],
+            "properties": [
+              "left",
+              "right"
+            ]
+          },
+          {
+            "deviceId": "switch/z3537804",
+            "name": "Pine splitter port selector",
+            "summary": "",
+            "capabilities": [
+              "lab.splitter.switch"
+            ],
+            "tags": [
+              "Pine"
+            ],
+            "status": "online",
+            "digest": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+            "actions": [],
+            "properties": [
+              "revision",
+              "selected_port"
+            ]
+          }
+        ]
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "switch/z3537804",
+          "property": "selected_port"
+        },
+        "failed": false,
+        "observations": {
+          "selected_port": {
+            "value": "right",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:48.316430Z",
+            "receivedAt": "2026-12-13T04:48:48.316458Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "9919b5499d0e13ec:3db711bc"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "output/z7100362",
+          "fresh": true,
+          "property": "right"
+        },
+        "failed": false,
+        "observations": {
+          "right": {
+            "value": 72,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:49.211844Z",
+            "receivedAt": "2026-12-13T04:48:49.211870Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "08e3bc138e3d1a29:8a2c20e0"
+          }
+        }
+      },
+      {
+        "tool": "bhms_read",
+        "arguments": {
+          "device_id": "input/z2702289",
+          "fresh": true,
+          "property": "input_power"
+        },
+        "failed": false,
+        "observations": {
+          "input_power": {
+            "value": 180,
+            "unit": "mW",
+            "evidence": "simulated",
+            "quality": "valid",
+            "acquiredAt": "2026-12-13T04:48:50.068753Z",
+            "receivedAt": "2026-12-13T04:48:50.068780Z",
+            "ageMs": 2,
+            "sequence": 6,
+            "epoch": "c5a4d544d140cdbd:7a28848a"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "gateway": "node",
+    "station": "Pine",
+    "fault": "missing",
+    "current": {
+      "switch/z3537804": "sha256:fda3ed9fce4e09f7243b2e47a41179b2d97f139788b3121dba2a547dbe30176f",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [],
+      "reason": "UNSUPPORTED"
+    },
+    "changes": [],
+    "trace": [],
+    "start": 0,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "node",
+    "station": "Pine",
+    "fault": "uncovered",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "right",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "half",
+          "revision": "right",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54,
+            "right": 36
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "left",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        }
+      ],
+      "reason": "unchanged or reused revision"
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "revision",
+        "left"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "left"
+      ],
+      [
+        "revision",
+        "right"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "node",
+    "station": "Pine",
+    "fault": "reused",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [
+        {
+          "step": "baseline",
+          "revision": "right/180",
+          "sequence": 1,
+          "end": 2,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "half",
+          "revision": "right/90",
+          "sequence": 3,
+          "end": 4,
+          "values": {
+            "selected_port": "right",
+            "input_power": 90,
+            "left": 54,
+            "right": 36
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right/180",
+          "sequence": 5,
+          "end": 6,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "toggle",
+          "revision": "left/180",
+          "sequence": 7,
+          "end": 8,
+          "values": {
+            "selected_port": "left",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        },
+        {
+          "step": "restore",
+          "revision": "right/180",
+          "sequence": 9,
+          "end": 10,
+          "values": {
+            "selected_port": "right",
+            "input_power": 180,
+            "left": 108,
+            "right": 72
+          }
+        }
+      ],
+      "reason": "unchanged or reused revision"
+    },
+    "changes": [
+      [
+        6,
+        1,
+        90,
+        "right"
+      ],
+      [
+        12,
+        2,
+        180,
+        "right"
+      ],
+      [
+        18,
+        3,
+        180,
+        "left"
+      ],
+      [
+        24,
+        4,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "revision",
+        "right/90"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        90
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "right/90"
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "revision",
+        "left/180"
+      ],
+      [
+        "selected_port",
+        "left"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "left/180"
+      ],
+      [
+        "revision",
+        "right/180"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "right/180"
+      ]
+    ],
+    "start": 30,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  },
+  {
+    "gateway": "node",
+    "station": "Pine",
+    "fault": "replacement",
+    "current": {
+      "switch/z3537804": "sha256:0e7b8df0e69cebbb9e9ab9ba13339b785a8b93b20bd04f10bda39512e7007b42",
+      "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+      "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+    },
+    "qualification": {
+      "states": [],
+      "reason": "prior qualification",
+      "approved": {
+        "switch/z3537804": "sha256:d9cb6e3954ed06ca3fe3f5d13166d9ec458730ded70fa6ccf8d4f85d5ddea4fd",
+        "input/z2702289": "sha256:c62baf41b13ce36fe945be9bb058f85abf9c11394ef66137b793a719ebae4e6b",
+        "output/z7100362": "sha256:470bdeb03cb8934d72a01c976ea2aa7053c71cf9ad79e273224a776dfb904fd1"
+      }
+    },
+    "changes": [],
+    "trace": [],
+    "start": 0,
+    "other": {},
+    "verdict": "refused",
+    "requests": 0
+  }
+]

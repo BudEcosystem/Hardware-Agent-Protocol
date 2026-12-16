@@ -1,0 +1,22 @@
+part,terminal,connection,assembly
+Pico H,USB,micro USB data to dedicated host port,standalone 3.3 V USB witness
+Pico H,36 3V3 OUT,LOCAL3V3,all below use same local sensor return
+Pico H,38 GND,LOCAL0V,do not link to AX05 island
+Pico H,GP2 GP3 GP4 GP5 GP6,Q1 Q2 Q3 Q4 Q5 respectively through one 100 ohm to each switch gate,five individual AO3400A SOT23
+each AO3400A,pin 1 gate,corresponding Pico strobe and 100k to LOCAL0V,default off
+each AO3400A,pin 2 source,ISENSE,one shared 27 ohm 1 percent to LOCAL0V
+each AO3400A,pin 3 drain,its fork terminal 2 cathode,dedicated wire
+EE-SX1320 Q1..Q5,pin 1 LED anode,own 330 ohm to LOCAL3V3,one resistor per emitter
+EE-SX1320 Q1..Q5,pin 2 LED cathode,its AO3400A drain,dedicated switched return
+EE-SX1320 Q1..Q5,pin 3 emitter,LOCAL0V,detector return and remote 215k end of line
+EE-SX1320 Q1..Q5,pin 4 collector,its SIG_i and 215k 1 percent to terminal 3 on head,open-connector detection
+SIG_i,endpoint,100k 1 percent to LOCAL3V3 and through 1k to its ADC channel,one 1 nF C0G channel-to-LOCAL0V at ADC
+MCP3008-I/P,1..5 CH0..4,collector filter Q1..Q5 respectively,select 4x 10x 40x registration and seat
+MCP3008-I/P,6 CH5,ISENSE through 1k and 1 nF C0G to LOCAL0V,shared current diagnostic
+MCP3008-I/P,7 CH6 and 8 CH7,LOCAL0V,unused
+MCP3008-I/P,9 DGND and 14 AGND,LOCAL0V,join at ADC
+MCP3008-I/P,10 CS/SHDN,Pico GP17 plus 10k pullup,
+MCP3008-I/P,11 DIN,Pico GP19 SPI0 TX,
+MCP3008-I/P,12 DOUT,Pico GP16 SPI0 RX,
+MCP3008-I/P,13 CLK,Pico GP18 SPI0 SCK,
+MCP3008-I/P,15 VREF and 16 VDD,LOCAL3V3,100 nF per pin plus local 4.7 uF bypass

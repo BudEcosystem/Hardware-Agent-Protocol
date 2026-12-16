@@ -1,0 +1,221 @@
+{
+  "stallMs": 350,
+  "trials": [
+    {
+      "target": "server",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "active",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 361.047,
+      "replyMs": 365.863,
+      "releasedMs": 360.507
+    },
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 354.098,
+      "replyMs": 360.1,
+      "releasedMs": 352.861
+    },
+    {
+      "target": "server",
+      "phase": "accept",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 378.817,
+      "replyMs": 383.893,
+      "releasedMs": 360.223
+    },
+    {
+      "target": "server",
+      "phase": "initial",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 374.825,
+      "replyMs": 379.77,
+      "releasedMs": 360.063
+    },
+    {
+      "target": "server",
+      "phase": "dispatch",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 370.685,
+      "replyMs": 371.784,
+      "releasedMs": 352.918
+    },
+    {
+      "target": "server",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 371.967,
+      "replyMs": 374.009,
+      "releasedMs": 360.273
+    },
+    {
+      "target": "server",
+      "phase": "child",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 367.853,
+      "replyMs": 369.551,
+      "releasedMs": 360.189
+    },
+    {
+      "target": "gateway",
+      "phase": "lease",
+      "events": [
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "active",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 359.049,
+      "replyMs": 368.313,
+      "releasedMs": 352.961
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 358.052,
+      "replyMs": 367.076,
+      "releasedMs": 353.025
+    },
+    {
+      "target": "gateway",
+      "phase": "accept",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 361.036,
+      "replyMs": 367.374,
+      "releasedMs": 353.059
+    },
+    {
+      "target": "gateway",
+      "phase": "initial",
+      "events": [
+        "reference",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 364.912,
+      "replyMs": 375.89,
+      "releasedMs": 360.069
+    },
+    {
+      "target": "gateway",
+      "phase": "dispatch",
+      "events": [
+        "reference",
+        "stop",
+        "expose"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 355.432,
+      "replyMs": 369.024,
+      "releasedMs": 354.328
+    },
+    {
+      "target": "gateway",
+      "phase": "checkpoint",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 362.417,
+      "replyMs": 368.781,
+      "releasedMs": 353.818
+    },
+    {
+      "target": "gateway",
+      "phase": "child",
+      "events": [
+        "reference",
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "canceled",
+      "revoked": 0,
+      "remaining": 0,
+      "handlerMs": 360.347,
+      "replyMs": 367.066,
+      "releasedMs": 355.51
+    }
+  ]
+}

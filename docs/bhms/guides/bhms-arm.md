@@ -1,5 +1,7 @@
 # The BHMS Arm as a worked device
 
+For a reconfigurable arm, the [TriAct modular kit](../../../hardware/actuator/modular/README.md) includes a six-axis Cartesian simulator. Each arrangement publishes its assembly digest, joint count and motion resource through BHMS discovery.
+
 This guide walks through a complete physical device built for BHMS: the BHMS Arm, a 5-axis desktop arm with a
 quick-change tool flange, an RP2040 controller running the C library, and a hardware E-stop. It shows how its description
 expresses joints, tools, hazards and stop; how a gateway policy gives an agent motion but not power; and it drives the

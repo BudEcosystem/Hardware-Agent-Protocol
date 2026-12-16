@@ -89,9 +89,17 @@ function walk(root: JsonSchema, schema: JsonSchema, value: unknown, path: string
   const s = resolveRef(root, schema);
   const types = typesOf(s);
   const unit = typeof s["x-bhms-unit"] === "string" ? (s["x-bhms-unit"] as string) : undefined;
+  const expectedFrame = typeof s["x-bhms-frame"] === "string" ? (s["x-bhms-frame"] as string) : undefined;
+
+  // coordinate-frame check (BHMS v0.4: x-bhms-frame -> FRAME_MISMATCH)
+  if (expectedFrame !== undefined && isObj(value) && typeof value.frame === "string" && value.frame !== expectedFrame) {
+    throw new BhmsError("FRAME_MISMATCH", `${path}: coordinate frame ${fmt(value.frame)} does not match expected frame ${fmt(expectedFrame)}`, {
+      field: join(path, "frame"), bound: expectedFrame, hint: `transform coordinates into frame ${expectedFrame} before invoking (nothing is transformed silently)`,
+    });
+  }
 
   // quantity objects are unwrapped before the type check (BHMS-DEV-043)
-  if (types && isNumericType(types) && unit !== undefined && isObj(value) && "value" in value && "unit" in value) {
+  if (types && isNumericType(types) && unit !== undefined && isObj(value) && Object.hasOwn(value, "value") && Object.hasOwn(value, "unit")) {
     const extra = Object.keys(value).filter((k) => k !== "value" && k !== "unit");
     if (extra.length > 0) throw new BhmsError("INVALID_ARGUMENT", `${path}: a quantity object has only value and unit, not ${extra.join(", ")}`, { field: join(path, extra[0]), hint: 'send {"value": <number>, "unit": "<unit>"} or a bare number' });
     if (value.unit !== unit) {
@@ -139,16 +147,16 @@ function walk(root: JsonSchema, schema: JsonSchema, value: unknown, path: string
     const props = isObj(s.properties) ? (s.properties as Record<string, JsonSchema>) : {};
     const out: Obj = {};
     for (const [k, v] of Object.entries(value)) {
-      if (k in props) out[k] = walk(root, props[k], v, join(path, k));
+      if (Object.hasOwn(props, k)) out[k] = walk(root, props[k], v, join(path, k));
       else if (s.additionalProperties === false) {
         throw new BhmsError("INVALID_ARGUMENT", `${join(path, k)}: unknown member`, { field: join(path, k), bound: Object.keys(props), hint: `the allowed members are ${Object.keys(props).join(", ") || "(none)"}` });
       } else out[k] = isObj(s.additionalProperties) ? walk(root, s.additionalProperties as JsonSchema, v, join(path, k)) : v;
     }
     for (const [k, sub] of Object.entries(props)) {
-      if (!(k in out) && isObj(sub) && "default" in sub) out[k] = structuredClone(sub.default);
+      if (!Object.hasOwn(out, k) && isObj(sub) && Object.hasOwn(sub, "default")) out[k] = structuredClone(sub.default);
     }
     for (const r of Array.isArray(s.required) ? (s.required as string[]) : []) {
-      if (!(r in out)) throw new BhmsError("INVALID_ARGUMENT", `${join(path, r)}: required member is missing`, { field: join(path, r), hint: `add ${r}` });
+      if (!Object.hasOwn(out, r)) throw new BhmsError("INVALID_ARGUMENT", `${join(path, r)}: required member is missing`, { field: join(path, r), hint: `add ${r}` });
     }
     return out;
   }
@@ -221,7 +229,7 @@ export function emptyEnvelopeMember(input: JsonSchema, bounds: Readonly<Record<s
 export function checkEnvelope(input: JsonSchema, admitted: Obj, bounds: Readonly<Record<string, MemberBound>>, rootPath = "arguments"): void {
   const props = isObj(input) && isObj(input.properties) ? (input.properties as Record<string, unknown>) : {};
   for (const [member, limits] of Object.entries(bounds)) {
-    if (!(member in admitted)) continue;
+    if (!Object.hasOwn(admitted, member)) continue;
     const value = admitted[member];
     const node = isObj(props[member]) ? (props[member] as Obj) : {};
     const unit = typeof node["x-bhms-unit"] === "string" && node["x-bhms-unit"] !== "1" ? ` ${node["x-bhms-unit"]}` : "";

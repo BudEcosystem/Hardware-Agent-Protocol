@@ -1,0 +1,2201 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "6e0e4ff0-7f5f-565a-8af6-8d450a98ad99")
+	(paper "A4")
+	(title_block
+		(title "TriAct | Passive rear I/O")
+		(rev "A")
+		(company "TriAct")
+		(comment 1 "Eight independent axis circuits and two independently supervised focus limits")
+	)
+	(lib_symbols
+		(symbol "TriAct:HD44_Panel"
+			(pin_names
+				(offset 0.4)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 73.66 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Value" "180-M44-113R001"
+				(at 0 70.54 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Footprint" "TriAct:HD44_Panel"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://content.norcomp.net/rohspdfs/Connectors/18Y/180-M/180-MYY-11YRYYY.pdf"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Description" "NorComp through-hole connector"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(symbol "HD44_Panel_0_1"
+				(rectangle
+					(start -6.35 68.04)
+					(end 6.35 -68.04)
+					(stroke
+						(width 0.15)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "HD44_Panel_1_1"
+				(pin passive line
+					(at 11.43 66.04 180)
+					(length 5.08)
+					(name "AX01_LOG12" (effects (font (size 0.9 0.9))))
+					(number "1" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 63.5 180)
+					(length 5.08)
+					(name "AX01_RTN" (effects (font (size 0.9 0.9))))
+					(number "2" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 60.96 180)
+					(length 5.08)
+					(name "AX01_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "3" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 58.42 180)
+					(length 5.08)
+					(name "AX01_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "4" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 55.88 180)
+					(length 5.08)
+					(name "AX01_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "5" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 50.8 180)
+					(length 5.08)
+					(name "AX02_LOG12" (effects (font (size 0.9 0.9))))
+					(number "6" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 48.26 180)
+					(length 5.08)
+					(name "AX02_RTN" (effects (font (size 0.9 0.9))))
+					(number "7" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 45.72 180)
+					(length 5.08)
+					(name "AX02_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "8" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 43.18 180)
+					(length 5.08)
+					(name "AX02_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "9" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 40.64 180)
+					(length 5.08)
+					(name "AX02_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "10" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 35.56 180)
+					(length 5.08)
+					(name "AX03_LOG12" (effects (font (size 0.9 0.9))))
+					(number "11" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 33.02 180)
+					(length 5.08)
+					(name "AX03_RTN" (effects (font (size 0.9 0.9))))
+					(number "12" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 30.48 180)
+					(length 5.08)
+					(name "AX03_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "13" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 27.94 180)
+					(length 5.08)
+					(name "AX03_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "14" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 25.4 180)
+					(length 5.08)
+					(name "AX03_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "15" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 20.32 180)
+					(length 5.08)
+					(name "AX04_LOG12" (effects (font (size 0.9 0.9))))
+					(number "16" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 17.78 180)
+					(length 5.08)
+					(name "AX04_RTN" (effects (font (size 0.9 0.9))))
+					(number "17" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 15.24 180)
+					(length 5.08)
+					(name "AX04_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "18" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 12.7 180)
+					(length 5.08)
+					(name "AX04_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "19" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 10.16 180)
+					(length 5.08)
+					(name "AX04_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "20" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 5.08 180)
+					(length 5.08)
+					(name "AX05_LOG12" (effects (font (size 0.9 0.9))))
+					(number "21" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 2.54 180)
+					(length 5.08)
+					(name "AX05_RTN" (effects (font (size 0.9 0.9))))
+					(number "22" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 0 180)
+					(length 5.08)
+					(name "AX05_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "23" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -2.54 180)
+					(length 5.08)
+					(name "AX05_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "24" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -5.08 180)
+					(length 5.08)
+					(name "AX05_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "25" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -10.16 180)
+					(length 5.08)
+					(name "AX06_LOG12" (effects (font (size 0.9 0.9))))
+					(number "26" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -12.7 180)
+					(length 5.08)
+					(name "AX06_RTN" (effects (font (size 0.9 0.9))))
+					(number "27" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -15.24 180)
+					(length 5.08)
+					(name "AX06_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "28" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -17.78 180)
+					(length 5.08)
+					(name "AX06_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "29" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -20.32 180)
+					(length 5.08)
+					(name "AX06_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "30" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -25.4 180)
+					(length 5.08)
+					(name "AX07_LOG12" (effects (font (size 0.9 0.9))))
+					(number "31" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -27.94 180)
+					(length 5.08)
+					(name "AX07_RTN" (effects (font (size 0.9 0.9))))
+					(number "32" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -30.48 180)
+					(length 5.08)
+					(name "AX07_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "33" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -33.02 180)
+					(length 5.08)
+					(name "AX07_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "34" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -35.56 180)
+					(length 5.08)
+					(name "AX07_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "35" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -40.64 180)
+					(length 5.08)
+					(name "AX08_LOG12" (effects (font (size 0.9 0.9))))
+					(number "36" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -43.18 180)
+					(length 5.08)
+					(name "AX08_RTN" (effects (font (size 0.9 0.9))))
+					(number "37" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -45.72 180)
+					(length 5.08)
+					(name "AX08_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "38" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -48.26 180)
+					(length 5.08)
+					(name "AX08_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "39" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -50.8 180)
+					(length 5.08)
+					(name "AX08_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "40" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -55.88 180)
+					(length 5.08)
+					(name "DATUM_SEND" (effects (font (size 0.9 0.9))))
+					(number "41" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -58.42 180)
+					(length 5.08)
+					(name "DATUM_RETURN" (effects (font (size 0.9 0.9))))
+					(number "42" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -63.5 180)
+					(length 5.08)
+					(name "CEILING_SEND" (effects (font (size 0.9 0.9))))
+					(number "43" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at 11.43 -66.04 180)
+					(length 5.08)
+					(name "CEILING_RETURN" (effects (font (size 0.9 0.9))))
+					(number "44" (effects (font (size 1 1))))
+				)
+			)
+		)
+		(symbol "TriAct:Carrier_2x22"
+			(pin_names
+				(offset 0.4)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 73.66 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Value" "TMM-122-01-G-D"
+				(at 0 70.54 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Footprint" "TriAct:Carrier_2x22"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.samtec.com/products/tmm-122-01-g-d"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Description" "Samtec through-hole connector"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(symbol "Carrier_2x22_0_1"
+				(rectangle
+					(start -6.35 68.04)
+					(end 6.35 -68.04)
+					(stroke
+						(width 0.15)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Carrier_2x22_1_1"
+				(pin passive line
+					(at -11.43 66.04 0)
+					(length 5.08)
+					(name "AX01_LOG12" (effects (font (size 0.9 0.9))))
+					(number "1" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 63.5 0)
+					(length 5.08)
+					(name "AX01_RTN" (effects (font (size 0.9 0.9))))
+					(number "2" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 60.96 0)
+					(length 5.08)
+					(name "AX01_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "3" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 58.42 0)
+					(length 5.08)
+					(name "AX01_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "4" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 55.88 0)
+					(length 5.08)
+					(name "AX01_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "5" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 50.8 0)
+					(length 5.08)
+					(name "AX02_LOG12" (effects (font (size 0.9 0.9))))
+					(number "6" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 48.26 0)
+					(length 5.08)
+					(name "AX02_RTN" (effects (font (size 0.9 0.9))))
+					(number "7" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 45.72 0)
+					(length 5.08)
+					(name "AX02_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "8" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 43.18 0)
+					(length 5.08)
+					(name "AX02_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "9" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 40.64 0)
+					(length 5.08)
+					(name "AX02_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "10" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 35.56 0)
+					(length 5.08)
+					(name "AX03_LOG12" (effects (font (size 0.9 0.9))))
+					(number "11" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 33.02 0)
+					(length 5.08)
+					(name "AX03_RTN" (effects (font (size 0.9 0.9))))
+					(number "12" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 30.48 0)
+					(length 5.08)
+					(name "AX03_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "13" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 27.94 0)
+					(length 5.08)
+					(name "AX03_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "14" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 25.4 0)
+					(length 5.08)
+					(name "AX03_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "15" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 20.32 0)
+					(length 5.08)
+					(name "AX04_LOG12" (effects (font (size 0.9 0.9))))
+					(number "16" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 17.78 0)
+					(length 5.08)
+					(name "AX04_RTN" (effects (font (size 0.9 0.9))))
+					(number "17" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 15.24 0)
+					(length 5.08)
+					(name "AX04_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "18" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 12.7 0)
+					(length 5.08)
+					(name "AX04_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "19" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 10.16 0)
+					(length 5.08)
+					(name "AX04_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "20" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 5.08 0)
+					(length 5.08)
+					(name "AX05_LOG12" (effects (font (size 0.9 0.9))))
+					(number "21" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 2.54 0)
+					(length 5.08)
+					(name "AX05_RTN" (effects (font (size 0.9 0.9))))
+					(number "22" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 0 0)
+					(length 5.08)
+					(name "AX05_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "23" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -2.54 0)
+					(length 5.08)
+					(name "AX05_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "24" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -5.08 0)
+					(length 5.08)
+					(name "AX05_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "25" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -10.16 0)
+					(length 5.08)
+					(name "AX06_LOG12" (effects (font (size 0.9 0.9))))
+					(number "26" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -12.7 0)
+					(length 5.08)
+					(name "AX06_RTN" (effects (font (size 0.9 0.9))))
+					(number "27" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -15.24 0)
+					(length 5.08)
+					(name "AX06_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "28" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -17.78 0)
+					(length 5.08)
+					(name "AX06_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "29" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -20.32 0)
+					(length 5.08)
+					(name "AX06_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "30" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -25.4 0)
+					(length 5.08)
+					(name "AX07_LOG12" (effects (font (size 0.9 0.9))))
+					(number "31" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -27.94 0)
+					(length 5.08)
+					(name "AX07_RTN" (effects (font (size 0.9 0.9))))
+					(number "32" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -30.48 0)
+					(length 5.08)
+					(name "AX07_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "33" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -33.02 0)
+					(length 5.08)
+					(name "AX07_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "34" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -35.56 0)
+					(length 5.08)
+					(name "AX07_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "35" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -40.64 0)
+					(length 5.08)
+					(name "AX08_LOG12" (effects (font (size 0.9 0.9))))
+					(number "36" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -43.18 0)
+					(length 5.08)
+					(name "AX08_RTN" (effects (font (size 0.9 0.9))))
+					(number "37" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -45.72 0)
+					(length 5.08)
+					(name "AX08_RS485_P" (effects (font (size 0.9 0.9))))
+					(number "38" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -48.26 0)
+					(length 5.08)
+					(name "AX08_RS485_N" (effects (font (size 0.9 0.9))))
+					(number "39" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -50.8 0)
+					(length 5.08)
+					(name "AX08_VM_SW" (effects (font (size 0.9 0.9))))
+					(number "40" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -55.88 0)
+					(length 5.08)
+					(name "DATUM_SEND" (effects (font (size 0.9 0.9))))
+					(number "41" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -58.42 0)
+					(length 5.08)
+					(name "DATUM_RETURN" (effects (font (size 0.9 0.9))))
+					(number "42" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -63.5 0)
+					(length 5.08)
+					(name "CEILING_SEND" (effects (font (size 0.9 0.9))))
+					(number "43" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -11.43 -66.04 0)
+					(length 5.08)
+					(name "CEILING_RETURN" (effects (font (size 0.9 0.9))))
+					(number "44" (effects (font (size 1 1))))
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TriAct:HD44_Panel")
+		(at 60.96 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cf468132-b320-5355-93fc-dbfddd4497ba")
+		(property "Reference" "J1"
+			(at 60.96 21.48 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "180-M44-113R001"
+			(at 60.96 25.18 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" "TriAct:HD44_Panel"
+			(at 60.96 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://content.norcomp.net/rohspdfs/Connectors/18Y/180-M/180-MYY-11YRYYY.pdf"
+			(at 60.96 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "NorComp"
+			(at 60.96 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "45a9d70a-f23e-5c92-bad5-0b63f20906d4"))
+		(pin "2" (uuid "1a51bfb6-fd28-5cbf-8d49-004285b95313"))
+		(pin "3" (uuid "9c43b3e9-79e0-589c-9a6b-0ba12c812b8a"))
+		(pin "4" (uuid "8e918056-9135-5d54-90fb-e16b7195eb75"))
+		(pin "5" (uuid "bbf1e884-85d7-5707-9d1b-d23c5ec70356"))
+		(pin "6" (uuid "5abc33cd-b16d-510a-b162-ccd6ef377d92"))
+		(pin "7" (uuid "f7ad2d9c-1300-54ac-9da8-beff6f89cf97"))
+		(pin "8" (uuid "864159c1-a57b-5546-a060-651316498807"))
+		(pin "9" (uuid "6b3f0b5d-c488-5b76-abb5-ee54a8028074"))
+		(pin "10" (uuid "99f2acf3-b6ec-5bc9-925c-f872f156fed2"))
+		(pin "11" (uuid "249353c9-a27e-56c3-836a-d1ddfe2cfd23"))
+		(pin "12" (uuid "8dade5a4-85e1-5298-a4b2-112aeca7069b"))
+		(pin "13" (uuid "0c96a011-b113-553f-b0a4-aa22bb82a560"))
+		(pin "14" (uuid "b85b99e9-5213-5218-9e0c-2d98ec5f46e0"))
+		(pin "15" (uuid "00b1556f-8762-5a48-82ce-9adcaf266928"))
+		(pin "16" (uuid "7f5215d8-a4a2-5ca7-a598-e8f5f93a4fa9"))
+		(pin "17" (uuid "e453a0ea-4764-5239-9ec7-7e8ac4fd3912"))
+		(pin "18" (uuid "6cdafbd3-059d-5837-a0ff-8326bf498d7c"))
+		(pin "19" (uuid "b3ab3926-2420-52c5-acce-3390530a2c09"))
+		(pin "20" (uuid "2edbe48c-a379-5ef9-82ba-20e6a14fe8f1"))
+		(pin "21" (uuid "1664bccb-19d0-5dbb-9eb1-b8cd9e49bd1a"))
+		(pin "22" (uuid "3846f0a1-d25d-518c-950b-05e64f558722"))
+		(pin "23" (uuid "6f844dea-0e62-584d-bad4-01be81075ee1"))
+		(pin "24" (uuid "98dfbcfd-4699-5dbc-b331-2a8e6ee682da"))
+		(pin "25" (uuid "a52c8a5e-59ae-5d74-8a6a-49481d03442c"))
+		(pin "26" (uuid "d23368c9-5154-55ea-aaa4-20441bd42b8b"))
+		(pin "27" (uuid "9e2fad37-0b8d-5774-85b6-ef0d1fed58dc"))
+		(pin "28" (uuid "5c7ce7e1-814d-5d33-98e4-8a10b0a5b081"))
+		(pin "29" (uuid "79df304e-f1eb-5535-be6a-7f9b960ca99f"))
+		(pin "30" (uuid "f5009549-c576-5204-9f94-0724077213a5"))
+		(pin "31" (uuid "0ac0007b-bbab-5530-af86-4dbd5c0547e8"))
+		(pin "32" (uuid "cc0f2c05-3cf0-5015-be80-9ca952e826a5"))
+		(pin "33" (uuid "6db9ca8a-59f4-52af-9cf6-b93d1884e663"))
+		(pin "34" (uuid "ae3f3f29-287e-553a-8c12-ba0d124c9706"))
+		(pin "35" (uuid "56e88c41-d064-5342-bd6c-0f3162b95367"))
+		(pin "36" (uuid "ea382b65-114c-5ac1-86b6-bb9e375b081c"))
+		(pin "37" (uuid "e5edb772-4ef7-5a2e-8d7b-c0974d9d9404"))
+		(pin "38" (uuid "9c44384d-17ab-56cd-8db0-bea68eb795dd"))
+		(pin "39" (uuid "32faa172-dd10-5a29-83cd-964a6da6b393"))
+		(pin "40" (uuid "8185700a-f894-533d-a67e-57c288f02f1b"))
+		(pin "41" (uuid "bda62047-5684-5f91-aafe-bc4d7ce06f0b"))
+		(pin "42" (uuid "65dbf9d2-84a3-5d58-80ac-8fd8dbd253a2"))
+		(pin "43" (uuid "7305b668-ee7c-5fa1-9150-be477ff8299d"))
+		(pin "44" (uuid "49a525fe-f7ac-553f-abc0-fdb2951ebfb9"))
+		(instances
+			(project "hub-interface"
+				(path "/6e0e4ff0-7f5f-565a-8af6-8d450a98ad99"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "TriAct:Carrier_2x22")
+		(at 180.34 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb697924-2d6a-5d11-bb47-a8dce9ca9539")
+		(property "Reference" "J2"
+			(at 180.34 21.48 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "TMM-122-01-G-D"
+			(at 180.34 25.18 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" "TriAct:Carrier_2x22"
+			(at 180.34 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.samtec.com/products/tmm-122-01-g-d"
+			(at 180.34 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Samtec"
+			(at 180.34 96.52 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "8be88006-6619-5793-83a2-b320da583649"))
+		(pin "2" (uuid "a8441b31-6f0e-5ae4-8a2d-6f7cb92a5067"))
+		(pin "3" (uuid "0645c2bb-b0d3-5494-a2bb-71c69ab3e9b4"))
+		(pin "4" (uuid "d7ab17b4-28e4-5d65-bd4d-6806615cf8cf"))
+		(pin "5" (uuid "22c5224f-525d-5a21-861e-5f3411519cb0"))
+		(pin "6" (uuid "e934e33c-7ea4-541f-87d3-d6f9f2fc52de"))
+		(pin "7" (uuid "0ae25919-5f4a-5872-88fc-e5a5aec3046d"))
+		(pin "8" (uuid "ef8ab79c-29e1-5cef-a8a1-c7982e4be3e6"))
+		(pin "9" (uuid "ae3ece73-b714-55d5-a922-4d13f773128e"))
+		(pin "10" (uuid "b3f4a312-34a1-5d05-8725-596192e2a6d9"))
+		(pin "11" (uuid "d3ef29c7-89a9-5a43-8948-771e9ecf9790"))
+		(pin "12" (uuid "f9d9ea6c-6b66-5507-8e59-688c412f0e1a"))
+		(pin "13" (uuid "012ac96c-8d9a-5518-bf29-cb5bda9566c5"))
+		(pin "14" (uuid "7778c28f-7b9b-5fb3-9d0b-8cbd5699136d"))
+		(pin "15" (uuid "a88ec822-fa51-589a-ad94-118524f4b177"))
+		(pin "16" (uuid "40711f11-f3cc-5653-9637-0f3d98a4b8ba"))
+		(pin "17" (uuid "5a5e7f5f-9750-57da-90a3-66e60b31335a"))
+		(pin "18" (uuid "b116a61b-699b-5505-9e52-33cb1d44945b"))
+		(pin "19" (uuid "af5a67a6-eb3d-5f0b-bb3e-cc8a1b26b6c5"))
+		(pin "20" (uuid "2f239fb1-09c2-52d9-968f-f0ec1bd7a2ae"))
+		(pin "21" (uuid "dfe69fa8-a624-5954-9938-d84e47eecf0f"))
+		(pin "22" (uuid "f63f80c9-813c-53a5-b479-7c6693d9a370"))
+		(pin "23" (uuid "c66f583c-f96f-5dcb-b1a4-9cac95d952ac"))
+		(pin "24" (uuid "4f535dbc-8f40-57d0-a606-05f191f97ef7"))
+		(pin "25" (uuid "5c651ea4-67e5-5ddb-abab-1daece59e219"))
+		(pin "26" (uuid "59625b88-e003-5451-b297-83dc37ab9bdd"))
+		(pin "27" (uuid "6134cbba-64c3-55fa-80f6-c61858367654"))
+		(pin "28" (uuid "f6e8dd85-a5bb-5820-9e35-b7ea758789d9"))
+		(pin "29" (uuid "f257eea4-c88e-5695-9803-bcb9ee8d0d8a"))
+		(pin "30" (uuid "f33ee8f6-0fcc-5a06-aaf0-6a367faaaef9"))
+		(pin "31" (uuid "13ea33a3-6a3a-5708-9fce-75b50a9a680e"))
+		(pin "32" (uuid "5c66e253-4bb8-57ba-a5e8-0c527cc36cfa"))
+		(pin "33" (uuid "14ed0a95-ba50-5e34-999c-37bb4698072a"))
+		(pin "34" (uuid "b86cb039-ff86-5d50-a294-aae59beb3459"))
+		(pin "35" (uuid "14773704-6d4d-580d-882a-c78259e7e536"))
+		(pin "36" (uuid "6ab0847f-dee7-50cb-9e8e-9868548c8eeb"))
+		(pin "37" (uuid "a91a6727-077f-5d6d-8490-4dd19c347b8e"))
+		(pin "38" (uuid "fc539554-43d7-561d-ac1f-4024a0b81936"))
+		(pin "39" (uuid "f2a5dec0-7bd1-5e13-816b-782ded3d32a5"))
+		(pin "40" (uuid "ee6ba56e-7bd8-576c-b9a2-f456b80dbb2e"))
+		(pin "41" (uuid "3c81f3bf-4795-5467-919d-32a678044009"))
+		(pin "42" (uuid "4b474597-3ea1-5371-98db-875bab3d537e"))
+		(pin "43" (uuid "2b7c9f3e-452f-51f1-bc1e-772938d8b0d1"))
+		(pin "44" (uuid "25553e57-031d-5c7d-9716-c928a0d9f5bc"))
+		(instances
+			(project "hub-interface"
+				(path "/6e0e4ff0-7f5f-565a-8af6-8d450a98ad99"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 72.39 30.48)
+			(xy 106.68 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08f4877d-1c17-5308-b8de-74e0291f8b9a")
+	)
+	(wire
+		(pts
+			(xy 106.68 30.48)
+			(xy 168.91 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f51306f8-badc-5733-83fe-d632acb47294")
+	)
+	(label "AX01_LOG12"
+		(at 106.68 30.48 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "2b56f223-b9b0-5d42-a73f-1dcd28af074e")
+	)
+	(wire
+		(pts
+			(xy 72.39 33.02)
+			(xy 106.68 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5e9edfc-c45d-53ac-b57e-ca26a30d153f")
+	)
+	(wire
+		(pts
+			(xy 106.68 33.02)
+			(xy 168.91 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "95691240-e1de-5b03-9011-143c6ade4603")
+	)
+	(label "AX01_RTN"
+		(at 106.68 33.02 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "adf099e8-4512-51c4-baeb-72e97f2c036f")
+	)
+	(wire
+		(pts
+			(xy 72.39 35.56)
+			(xy 106.68 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a730a8c-21b7-50c9-9df4-d9fa1e3b8a50")
+	)
+	(wire
+		(pts
+			(xy 106.68 35.56)
+			(xy 168.91 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cda89bfc-0729-525f-b563-7597fbc62f2d")
+	)
+	(label "AX01_RS485_P"
+		(at 106.68 35.56 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "71aacf47-8e0e-5e4a-a8cb-8dbc125c6cff")
+	)
+	(wire
+		(pts
+			(xy 72.39 38.1)
+			(xy 106.68 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e496c900-1f6e-5dd6-ba29-90715c5bbe49")
+	)
+	(wire
+		(pts
+			(xy 106.68 38.1)
+			(xy 168.91 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff280eff-c194-55a5-95e1-67ff630f2126")
+	)
+	(label "AX01_RS485_N"
+		(at 106.68 38.1 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "eb2b41e9-8bf4-596b-bec4-56b1878c7e31")
+	)
+	(wire
+		(pts
+			(xy 72.39 40.64)
+			(xy 106.68 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e905cfc8-ed33-5b0a-ad4d-56425cc86b19")
+	)
+	(wire
+		(pts
+			(xy 106.68 40.64)
+			(xy 168.91 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "94ad103a-0d46-59ab-aebb-34e2ddb086ae")
+	)
+	(label "AX01_VM_SW"
+		(at 106.68 40.64 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "443dfbae-030e-586f-a591-b921d62616ab")
+	)
+	(wire
+		(pts
+			(xy 72.39 45.72)
+			(xy 106.68 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e9717e3-182e-526f-9ec0-3dd6da8eeee3")
+	)
+	(wire
+		(pts
+			(xy 106.68 45.72)
+			(xy 168.91 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2df26329-d67b-5dbc-9afe-ca0c7438477a")
+	)
+	(label "AX02_LOG12"
+		(at 106.68 45.72 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "49ce4418-e36e-5da2-b960-3315f2a02975")
+	)
+	(wire
+		(pts
+			(xy 72.39 48.26)
+			(xy 106.68 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba18fa1e-ffee-5c35-9932-999e38aeeb70")
+	)
+	(wire
+		(pts
+			(xy 106.68 48.26)
+			(xy 168.91 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "648c6f81-ea5b-5b2a-8508-77152a5a1682")
+	)
+	(label "AX02_RTN"
+		(at 106.68 48.26 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "073b4d41-9622-5ee5-b1fc-613eed2c8135")
+	)
+	(wire
+		(pts
+			(xy 72.39 50.8)
+			(xy 106.68 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53a9b0a2-0dba-5782-8d52-e556b078500d")
+	)
+	(wire
+		(pts
+			(xy 106.68 50.8)
+			(xy 168.91 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03955883-f129-5611-89cb-362deccf6924")
+	)
+	(label "AX02_RS485_P"
+		(at 106.68 50.8 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "015f316b-bd85-5376-84bb-b6f244fdd6c7")
+	)
+	(wire
+		(pts
+			(xy 72.39 53.34)
+			(xy 106.68 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bc0be94-0027-52a2-b810-0e3806cb271e")
+	)
+	(wire
+		(pts
+			(xy 106.68 53.34)
+			(xy 168.91 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8afeea1f-8204-5ea4-bee8-71c00d6c64cf")
+	)
+	(label "AX02_RS485_N"
+		(at 106.68 53.34 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "36ade032-e0ae-5598-a4f5-e9d7365e9b29")
+	)
+	(wire
+		(pts
+			(xy 72.39 55.88)
+			(xy 106.68 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2d98160-23c0-52b4-8634-e9f25311bc02")
+	)
+	(wire
+		(pts
+			(xy 106.68 55.88)
+			(xy 168.91 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "848fccf9-1ac7-544a-bfd0-5c0a74c8820e")
+	)
+	(label "AX02_VM_SW"
+		(at 106.68 55.88 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "3c62b047-06c2-59e8-9fca-a62b6ef512a3")
+	)
+	(wire
+		(pts
+			(xy 72.39 60.96)
+			(xy 106.68 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "40e360fb-04fb-5b72-b32b-25acb9d8cb42")
+	)
+	(wire
+		(pts
+			(xy 106.68 60.96)
+			(xy 168.91 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3dad4fd-aac3-5e2a-819a-f2b659ecfbfa")
+	)
+	(label "AX03_LOG12"
+		(at 106.68 60.96 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "8508fd6f-a14a-54ea-9128-30b2b0662c89")
+	)
+	(wire
+		(pts
+			(xy 72.39 63.5)
+			(xy 106.68 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c15bc70-3dd1-5acd-ba14-833e88bb58c6")
+	)
+	(wire
+		(pts
+			(xy 106.68 63.5)
+			(xy 168.91 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6c403e1-7923-5333-81f6-c11152541284")
+	)
+	(label "AX03_RTN"
+		(at 106.68 63.5 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "936b4d11-6099-559a-87ca-e80192513d53")
+	)
+	(wire
+		(pts
+			(xy 72.39 66.04)
+			(xy 106.68 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e9b832d-5274-5c9a-9899-ef32709a930e")
+	)
+	(wire
+		(pts
+			(xy 106.68 66.04)
+			(xy 168.91 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9e78dfb-91d1-5750-92ac-fe0eea73b0c1")
+	)
+	(label "AX03_RS485_P"
+		(at 106.68 66.04 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "008fb374-5c9c-5d81-a8e8-fd3c2d0cfc6f")
+	)
+	(wire
+		(pts
+			(xy 72.39 68.58)
+			(xy 106.68 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1585160-ce8e-5eb3-9bc4-6ddb194adeb1")
+	)
+	(wire
+		(pts
+			(xy 106.68 68.58)
+			(xy 168.91 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc906abe-95b1-5e60-9450-a7162b059ba3")
+	)
+	(label "AX03_RS485_N"
+		(at 106.68 68.58 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "e0ada345-a287-51e0-bc98-77c83b243f06")
+	)
+	(wire
+		(pts
+			(xy 72.39 71.12)
+			(xy 106.68 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31cd0bd0-0bb9-5c75-bde9-5218b09f2aa9")
+	)
+	(wire
+		(pts
+			(xy 106.68 71.12)
+			(xy 168.91 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c34cb6a-1c1e-508c-b960-59901de99fef")
+	)
+	(label "AX03_VM_SW"
+		(at 106.68 71.12 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "98247557-8b5a-5541-88dd-fb2453bdb30f")
+	)
+	(wire
+		(pts
+			(xy 72.39 76.2)
+			(xy 106.68 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cab2b2e-0ed4-5865-ac77-0dc1ac31f1ef")
+	)
+	(wire
+		(pts
+			(xy 106.68 76.2)
+			(xy 168.91 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c6a6a57-0eab-534d-b01a-c36c484121f4")
+	)
+	(label "AX04_LOG12"
+		(at 106.68 76.2 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "2e07a5d2-04a3-50bf-9e1d-14e9ffd69e81")
+	)
+	(wire
+		(pts
+			(xy 72.39 78.74)
+			(xy 106.68 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57bb7d7d-4e27-528a-8691-00b4837b5992")
+	)
+	(wire
+		(pts
+			(xy 106.68 78.74)
+			(xy 168.91 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3995c9e-6eb0-529d-9d39-d45e03027348")
+	)
+	(label "AX04_RTN"
+		(at 106.68 78.74 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "a9367684-e9c2-5d1e-ae6e-402e00622d11")
+	)
+	(wire
+		(pts
+			(xy 72.39 81.28)
+			(xy 106.68 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f022480e-8f62-546b-8539-f82c8f88a26e")
+	)
+	(wire
+		(pts
+			(xy 106.68 81.28)
+			(xy 168.91 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e15e595d-ef29-56b9-a193-06ddfc91f5f4")
+	)
+	(label "AX04_RS485_P"
+		(at 106.68 81.28 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "218485de-7c23-5a00-b2c8-c31083c44405")
+	)
+	(wire
+		(pts
+			(xy 72.39 83.82)
+			(xy 106.68 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "734906a3-ff6d-59eb-960f-789fa38d929d")
+	)
+	(wire
+		(pts
+			(xy 106.68 83.82)
+			(xy 168.91 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c38396e6-51b2-576f-af1a-99028d64bce3")
+	)
+	(label "AX04_RS485_N"
+		(at 106.68 83.82 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "0d8d4d0c-a1ff-52ff-9a45-67ed7f0e071c")
+	)
+	(wire
+		(pts
+			(xy 72.39 86.36)
+			(xy 106.68 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d98e936-dd7e-5ef9-9eed-abd702835071")
+	)
+	(wire
+		(pts
+			(xy 106.68 86.36)
+			(xy 168.91 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46b64c5a-5585-5754-b7f5-523972355e1c")
+	)
+	(label "AX04_VM_SW"
+		(at 106.68 86.36 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "5e12fe1c-cd10-58b9-ad59-69a2f22c655c")
+	)
+	(wire
+		(pts
+			(xy 72.39 91.44)
+			(xy 106.68 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "600dcd61-995e-59d1-9f11-3beee5cd9c40")
+	)
+	(wire
+		(pts
+			(xy 106.68 91.44)
+			(xy 168.91 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b1516b22-7542-5e04-a0fd-1fc141c243ce")
+	)
+	(label "AX05_LOG12"
+		(at 106.68 91.44 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "ae645f56-1359-591d-b3cf-09d51a2d52e0")
+	)
+	(wire
+		(pts
+			(xy 72.39 93.98)
+			(xy 106.68 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3160d44f-bc7e-5779-83b1-84f02ed68402")
+	)
+	(wire
+		(pts
+			(xy 106.68 93.98)
+			(xy 168.91 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea061976-8900-59a2-9ea6-866001e8d809")
+	)
+	(label "AX05_RTN"
+		(at 106.68 93.98 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "b7c1b232-9270-5033-8770-85671be9f28f")
+	)
+	(wire
+		(pts
+			(xy 72.39 96.52)
+			(xy 106.68 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7db8b973-4da8-5151-bbd6-9d2939594283")
+	)
+	(wire
+		(pts
+			(xy 106.68 96.52)
+			(xy 168.91 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "114ca386-eaa3-515f-a849-85748ac08415")
+	)
+	(label "AX05_RS485_P"
+		(at 106.68 96.52 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "5e8f942e-3828-59fe-8372-621ed495a9e4")
+	)
+	(wire
+		(pts
+			(xy 72.39 99.06)
+			(xy 106.68 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04538fde-3416-5d0b-b21b-d06a95388a01")
+	)
+	(wire
+		(pts
+			(xy 106.68 99.06)
+			(xy 168.91 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2667b8f-dd1b-5cda-a096-95838ac2efb0")
+	)
+	(label "AX05_RS485_N"
+		(at 106.68 99.06 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "af26a61e-791d-5c61-bfa7-147177aa4650")
+	)
+	(wire
+		(pts
+			(xy 72.39 101.6)
+			(xy 106.68 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebccddce-b1de-57bf-ad04-9734e11c36b7")
+	)
+	(wire
+		(pts
+			(xy 106.68 101.6)
+			(xy 168.91 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b687607c-32f7-5d9e-9b5a-0e51948ccc83")
+	)
+	(label "AX05_VM_SW"
+		(at 106.68 101.6 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "9487b973-5410-5380-9b34-4e0d4be22f6a")
+	)
+	(wire
+		(pts
+			(xy 72.39 106.68)
+			(xy 106.68 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f588890-5dac-5c1c-bb4c-cda164699f6d")
+	)
+	(wire
+		(pts
+			(xy 106.68 106.68)
+			(xy 168.91 106.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2eb99622-ce55-501d-9eb2-8593787952a4")
+	)
+	(label "AX06_LOG12"
+		(at 106.68 106.68 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "24bee5fe-0b36-5b29-abd1-776d1cb2c855")
+	)
+	(wire
+		(pts
+			(xy 72.39 109.22)
+			(xy 106.68 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38ea2a49-694a-5ecf-b64e-84264c7eb4b4")
+	)
+	(wire
+		(pts
+			(xy 106.68 109.22)
+			(xy 168.91 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e495a04-0082-5b41-89e3-d67428235e29")
+	)
+	(label "AX06_RTN"
+		(at 106.68 109.22 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "1c275a84-5954-59ff-b3b4-c36d69d72846")
+	)
+	(wire
+		(pts
+			(xy 72.39 111.76)
+			(xy 106.68 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dd0741a-f8f3-57a1-9b70-175d38b528bd")
+	)
+	(wire
+		(pts
+			(xy 106.68 111.76)
+			(xy 168.91 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0635a47-f775-532e-9b16-bfb147f2034f")
+	)
+	(label "AX06_RS485_P"
+		(at 106.68 111.76 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "c7763ad1-2dd7-5ca1-ae24-a0cc1bcf981f")
+	)
+	(wire
+		(pts
+			(xy 72.39 114.3)
+			(xy 106.68 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "669f8f9d-c881-56b0-89a9-b6cc8a56aba8")
+	)
+	(wire
+		(pts
+			(xy 106.68 114.3)
+			(xy 168.91 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e75a741e-d820-5394-aebc-50b54d02c4c8")
+	)
+	(label "AX06_RS485_N"
+		(at 106.68 114.3 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "76c702b7-c2b3-5aca-99f2-32b4b9ede37a")
+	)
+	(wire
+		(pts
+			(xy 72.39 116.84)
+			(xy 106.68 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d36ed846-4c85-534b-adfc-67d8b65676d9")
+	)
+	(wire
+		(pts
+			(xy 106.68 116.84)
+			(xy 168.91 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50fed76e-5e2a-5d8b-a969-bbf3dbc61fb5")
+	)
+	(label "AX06_VM_SW"
+		(at 106.68 116.84 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "8ffc931b-18e0-5463-a823-822efbc1d71e")
+	)
+	(wire
+		(pts
+			(xy 72.39 121.92)
+			(xy 106.68 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3dfa798c-deb2-51ce-94cc-13a006137964")
+	)
+	(wire
+		(pts
+			(xy 106.68 121.92)
+			(xy 168.91 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b6a1ab2-8dfd-5d10-9523-1999544c41b8")
+	)
+	(label "AX07_LOG12"
+		(at 106.68 121.92 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "2e5d5d57-5045-5c3e-9564-a4305d69bd8a")
+	)
+	(wire
+		(pts
+			(xy 72.39 124.46)
+			(xy 106.68 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78c54cea-500c-5aa9-a4e9-1b29fe953113")
+	)
+	(wire
+		(pts
+			(xy 106.68 124.46)
+			(xy 168.91 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dacbc22d-2ce3-558b-ba80-0f0d8a08a790")
+	)
+	(label "AX07_RTN"
+		(at 106.68 124.46 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "804aca45-0cf8-5722-b228-f856725e69b6")
+	)
+	(wire
+		(pts
+			(xy 72.39 127)
+			(xy 106.68 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a23cf770-3f38-5e96-921b-9ffabd357cf0")
+	)
+	(wire
+		(pts
+			(xy 106.68 127)
+			(xy 168.91 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c81a718-1366-51dc-adff-37ff892c4383")
+	)
+	(label "AX07_RS485_P"
+		(at 106.68 127 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "e7eca283-94a3-524f-96ef-7bf29f8c8193")
+	)
+	(wire
+		(pts
+			(xy 72.39 129.54)
+			(xy 106.68 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9c04841-2997-573c-be06-77c575daeb0d")
+	)
+	(wire
+		(pts
+			(xy 106.68 129.54)
+			(xy 168.91 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2d398a6-c547-55f0-b907-d79ea20d2c54")
+	)
+	(label "AX07_RS485_N"
+		(at 106.68 129.54 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "4911d027-ce80-5dfc-949c-031ab1a274c6")
+	)
+	(wire
+		(pts
+			(xy 72.39 132.08)
+			(xy 106.68 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5211c92a-e741-5513-a973-dd720ffcd2d7")
+	)
+	(wire
+		(pts
+			(xy 106.68 132.08)
+			(xy 168.91 132.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab8a6ed8-a2a5-52b7-a419-ca5a23e504fb")
+	)
+	(label "AX07_VM_SW"
+		(at 106.68 132.08 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "9d3b1881-0c16-5563-a765-6a23308542f0")
+	)
+	(wire
+		(pts
+			(xy 72.39 137.16)
+			(xy 106.68 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b08bb4da-3436-5eb7-be39-9ce88aafaeb4")
+	)
+	(wire
+		(pts
+			(xy 106.68 137.16)
+			(xy 168.91 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "917533f3-b1dd-5a87-a1ac-b1eac37c9ed7")
+	)
+	(label "AX08_LOG12"
+		(at 106.68 137.16 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "e2aefc60-45a1-5302-8350-4f2ec583e266")
+	)
+	(wire
+		(pts
+			(xy 72.39 139.7)
+			(xy 106.68 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29f20744-330b-58f3-9a09-e27074b3b6c9")
+	)
+	(wire
+		(pts
+			(xy 106.68 139.7)
+			(xy 168.91 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "491ba906-82df-5248-9e35-ed0d4941b74b")
+	)
+	(label "AX08_RTN"
+		(at 106.68 139.7 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "21db91a1-8108-54a5-96fb-cd5f6ccbb43c")
+	)
+	(wire
+		(pts
+			(xy 72.39 142.24)
+			(xy 106.68 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ef19cfc-56a8-585d-8b80-03fb0d5f23ab")
+	)
+	(wire
+		(pts
+			(xy 106.68 142.24)
+			(xy 168.91 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9e0cd32d-84f7-529e-ad6a-a35f73be4297")
+	)
+	(label "AX08_RS485_P"
+		(at 106.68 142.24 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "d478784d-9f84-51c8-8a8a-fe62e0cce7cb")
+	)
+	(wire
+		(pts
+			(xy 72.39 144.78)
+			(xy 106.68 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57d22474-a890-50eb-844a-4393d1103f09")
+	)
+	(wire
+		(pts
+			(xy 106.68 144.78)
+			(xy 168.91 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "919a0db6-ad8a-5073-9bcd-fdf408a113e4")
+	)
+	(label "AX08_RS485_N"
+		(at 106.68 144.78 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "4afea193-2b1b-5542-b0a2-720c9fb3b788")
+	)
+	(wire
+		(pts
+			(xy 72.39 147.32)
+			(xy 106.68 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb931d02-49c1-5d3a-9dcb-ab1d4b5bc3a9")
+	)
+	(wire
+		(pts
+			(xy 106.68 147.32)
+			(xy 168.91 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f2cd85cc-9b63-51e5-a909-d28a83375244")
+	)
+	(label "AX08_VM_SW"
+		(at 106.68 147.32 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "43e233c5-55af-5b41-b7e7-c108fcf21e94")
+	)
+	(wire
+		(pts
+			(xy 72.39 152.4)
+			(xy 106.68 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dee005ce-cf98-517b-91e0-347cf2b9c325")
+	)
+	(wire
+		(pts
+			(xy 106.68 152.4)
+			(xy 168.91 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a1621dc-0f8d-5545-a5f2-b5ea85224916")
+	)
+	(label "DATUM_SEND"
+		(at 106.68 152.4 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "e18f6fa3-f379-50ae-83c0-3239bc25a359")
+	)
+	(wire
+		(pts
+			(xy 72.39 154.94)
+			(xy 106.68 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5267d82f-e6c0-557e-b636-860dee35fff7")
+	)
+	(wire
+		(pts
+			(xy 106.68 154.94)
+			(xy 168.91 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "292412c8-05c2-5c76-adb9-72eb6096f739")
+	)
+	(label "DATUM_RETURN"
+		(at 106.68 154.94 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "44ceb8c4-606b-5167-8ef3-904d5bb64941")
+	)
+	(wire
+		(pts
+			(xy 72.39 160.02)
+			(xy 106.68 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04399ef8-89b0-5ff4-b21b-545e3f091ff4")
+	)
+	(wire
+		(pts
+			(xy 106.68 160.02)
+			(xy 168.91 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c522c709-0f50-5bd9-ad74-62ee26c6eda3")
+	)
+	(label "CEILING_SEND"
+		(at 106.68 160.02 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "604fcad4-9891-5560-8f73-1ffa08cf94e3")
+	)
+	(wire
+		(pts
+			(xy 72.39 162.56)
+			(xy 106.68 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89b61aac-b547-5e3b-aa52-90da413663ac")
+	)
+	(wire
+		(pts
+			(xy 106.68 162.56)
+			(xy 168.91 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5213b9e-5192-5d80-9a41-cdef6e47d3ab")
+	)
+	(label "CEILING_RETURN"
+		(at 106.68 162.56 0)
+		(effects
+			(font (size 1 1))
+			(justify left bottom)
+		)
+		(uuid "cbc634b7-2460-5285-b6da-e29ea24d77e7")
+	)
+	(text "REAR PANEL"
+		(exclude_from_sim no)
+		(at 32 18 0)
+		(effects (font (size 2 2)))
+		(uuid "70c515f9-62fd-5fe1-b24d-d4392fd4e9a5")
+	)
+	(text "TO ACTIVE CARRIER"
+		(exclude_from_sim no)
+		(at 214 18 0)
+		(effects (font (size 2 2)))
+		(uuid "6f78a89d-80c5-53d6-ac8b-d86203bd2662")
+	)
+	(text "FRONT / EXTERNAL"
+		(exclude_from_sim no)
+		(at 31 23 0)
+		(effects (font (size 1 1)))
+		(uuid "1b4ac19f-d1e6-5f37-b98f-1f6eff21c2dd")
+	)
+	(text "REVERSE / INTERNAL"
+		(exclude_from_sim no)
+		(at 215 23 0)
+		(effects (font (size 1 1)))
+		(uuid "87b15684-cf85-5d4e-80d3-bbbcd35dd12d")
+	)
+	(text "J1.1–40: eight independent 5-wire ports."
+		(exclude_from_sim no)
+		(at 226 50 0)
+		(effects (font (size 1.25 1.25)))
+		(uuid "cc0a3005-86b4-58c8-80bd-095c76c50afd")
+	)
+	(text "No return or data bus is shared here."
+		(exclude_from_sim no)
+		(at 226 55 0)
+		(effects (font (size 1.25 1.25)))
+		(uuid "58584375-f4ff-521e-92f3-812b4e8a3d05")
+	)
+	(text "J1.41–44: two independent loop pairs."
+		(exclude_from_sim no)
+		(at 226 62 0)
+		(effects (font (size 1.25 1.25)))
+		(uuid "536f3e5a-f270-54f3-b35f-90c49db08a77")
+	)
+	(text "Current limiting, stop logic and RS-485"
+		(exclude_from_sim no)
+		(at 226 71 0)
+		(effects (font (size 1.25 1.25)))
+		(uuid "1f6de8ab-9734-5661-a2f3-c5e091960138")
+	)
+	(text "termination are on the active boards."
+		(exclude_from_sim no)
+		(at 226 76 0)
+		(effects (font (size 1.25 1.25)))
+		(uuid "f4c4c462-6483-5a55-9452-b11cf963a1c0")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

@@ -9,7 +9,7 @@
  *
  * Errors: an error response rejects with {@link BhmsError} (or {@link JsonRpcError} for plain JSON-RPC errors); a request
  * that times out rejects with `BhmsError(DEADLINE_EXCEEDED, mayHaveActed: true)`: the outcome is unknown, so use
- * `operationsGet` or retry with the same `operationKey` (BHMS-LIF-053); a dropped connection rejects with
+ * `operationsGet` or read the original key with `operationsLookup` (BHMS-LIF-053); a dropped connection rejects with
  * {@link TransportClosed}. A result whose `resultType` is not `"complete"` is a {@link ProtocolViolation}
  * (BHMS-LIF-012). With `strict: true` every result is also validated against its schema definition.
  *
@@ -24,20 +24,30 @@
  *
  * Thread-safety: requests are multiplexed on one connection and may be awaited concurrently.
  */
+import { JOURNAL_METHODS, LOOKUP_EXTENSION, LOOKUP_METHOD } from "./operation-lookup.js";
+import { CATALOG_METHOD, catalogPage, supportsCatalogSearch } from "./catalog-search.js";
+import { SEARCH_METHOD, searchPage, supportsSearch } from "./registry.js";
 import { BhmsError, type BhmsCode } from "./errors.js";
+import { STOP_SCOPE, cannotBoundStop, supportsExactTargets } from "./stop-scope.js";
+import { readConsistent, type ConsistentRead, type SampleRef } from "./consistent.js";
+export type { ConsistentRead, SampleRef } from "./consistent.js";
+import { checkChallenge } from "./observationChallenge.js";
 import type {
-  ActionsInvokeResult, DevicesDescribeResult, DevicesListFilter, DevicesListResult, DiscoverResult, EventsReadResult,
-  LeasesAcquireResult, LeasesReleaseResult, LeasesRenewResult, OperationsCancelResult, OperationsGetResult,
+  ActionsDryRunResult, ActionsInvokeResult, BlobsDeleteResult, BlobsReadResult, BlobsWriteResult, DevicesDescribeResult, DevicesListFilter, DevicesListResult, DiscoverResult, EventsReadResult,
+  LeasesAcquireResult, LeasesReleaseResult, LeasesRenewResult, Observation, Operation, OperationsCancelResult, OperationsGetResult,
   OperationsListResult, OperationsResolveResult, OperationsWaitResult, OperatorResolution, Program, ProgramsGetResult, ProgramsListResult, ProgramsRegisterResult,
-  ProgramsRunResult, PropertiesReadResult, StopResult, SubscriptionFilter,
+  ProgramsRunResult, PropertiesReadResult, StopResult, StreamsCloseResult, StreamsOpenResult, StreamsPullResult, StreamsStatsResult, SubscriptionFilter,
 } from "./generated/types.js";
 import { METHODS } from "./generated/types.js";
+import { supportsStreamCleanup } from "./stream-support.js";
 import { SDK_PROTOCOL_VERSION as PROTOCOL_VERSION, SUPPORTED_VERSIONS } from "./version.js";
 import { Session, type ClientStream, type Notification, type Transport } from "./jsonrpc/session.js";
 import { loadSchema, validateDef } from "./schema.js";
 import { spawnServer } from "./transport/stdio.js";
 import { BEARER_KEY, connectSocket } from "./transport/socket.js";
+import { connectTls, type TlsClientOptions } from "./transport/tls.js";
 import { connectWebSocket } from "./transport/websocket.js";
+import { BrowserHttpTransport } from "./browser/client.js";
 
 export { SUPPORTED_VERSIONS } from "./version.js";
 export const DEFAULT_CLIENT_INFO = { name: "bhms-typescript", version: "0.1.0" } as const;
@@ -50,6 +60,10 @@ export const METHOD_ATTRS: Readonly<Record<string, string>> = {
   "operations/resolve": "operationsResolve", stop: "stop", "subscriptions/listen": "subscribe", "leases/acquire": "leasesAcquire", "leases/renew": "leasesRenew",
   "leases/release": "leasesRelease", "events/read": "eventsRead", "programs/run": "programsRun",
   "programs/register": "programsRegister", "programs/get": "programsGet", "programs/list": "programsList",
+  "blobs/write": "blobsWrite", "blobs/read": "blobsRead", "blobs/delete": "blobsDelete",
+  "manuals/toc": "manualsToc", "manuals/read": "manualsRead", "leases/delegate": "leasesDelegate",
+  "leases/list": "leasesList", "programs/validate": "programsValidate", "streams/push": "streamsPush", "streams/pipe": "streamsPipe",
+  "streams/open": "streamsOpen", "streams/pull": "streamsPull", "streams/stats": "streamsStats", "streams/close": "streamsClose",
 };
 
 /** The peer broke the protocol (for example a result without `resultType: "complete"`). */
@@ -72,11 +86,22 @@ export interface ClientOptions {
   bearer?: string;
   /** Pin the protocol version instead of negotiating. */
   protocolVersion?: string;
+  /** TLS options for `tcps://` and `wss://` targets. */
+  tls?: TlsClientOptions;
+  /** Optional callback for incoming `ws-binary` frames. */
+  onBinary?: (data: Buffer) => void;
 }
 
 export interface CallOptions {
   timeoutMs?: number;
   signal?: AbortSignal;
+}
+
+interface RequestOptions extends CallOptions {
+  /** Only authenticated gateways use this after applying the originating caller's stop scope. */
+  exactStop?: boolean;
+  /** Forward only the distributed trace fields. The client creates its own authentication and version metadata. */
+  trace?: { traceparent?: string; tracestate?: string };
 }
 
 export interface InvokeOptions extends CallOptions {
@@ -86,6 +111,15 @@ export interface InvokeOptions extends CallOptions {
   waitMs?: number;
   require?: { effect: "verified" };
   descriptionDigest?: string;
+}
+
+function advancePage(next: string | undefined, seen: Set<string>): string | undefined {
+  if (next !== undefined) {
+    if (seen.has(next)) throw new BhmsError("STALE", "list repeated a page cursor",
+      { field: "cursor", hint: "Discard the incomplete list and restart discovery." });
+    seen.add(next);
+  }
+  return next;
 }
 
 /** Split a command line into arguments, honouring single and double quotes. */
@@ -102,8 +136,11 @@ export interface OpenedTransport {
   dispose?: () => void;
 }
 
-/** Open a transport from `stdio:<command>`, `unix:<path>`, `tcp://host:port` or `ws[s]://...`. */
-export async function openTransport(target: string, options: { token?: string; maxMessageBytes?: number } = {}): Promise<OpenedTransport> {
+/** Open a transport from `stdio:<command>`, `unix:<path>`, `tcp://host:port`, `tcps://host:port` or `ws[s]://...`. */
+export async function openTransport(target: string, options: { token?: string; maxMessageBytes?: number; tls?: TlsClientOptions; onBinary?: (data: Buffer) => void } = {}): Promise<OpenedTransport> {
+  if (options.tls?.spkiFingerprint !== undefined && !/^(tcps|wss):\/\//.test(target)) {
+    throw new RangeError("SPKI pinning requires wss:// or tcps://");
+  }
   if (target.startsWith("stdio:")) {
     const [command, ...args] = splitCommand(target.slice("stdio:".length).trim());
     if (!command) throw new RangeError("stdio: target needs a command");
@@ -118,10 +155,16 @@ export async function openTransport(target: string, options: { token?: string; m
   if (target.startsWith("tcp://")) {
     return { transport: await connectSocket(`tcp:${target.slice("tcp://".length).replace(/\/$/, "")}`, options.maxMessageBytes) };
   }
-  if (target.startsWith("ws://") || target.startsWith("wss://")) {
-    return { transport: await connectWebSocket(target, { token: options.token, maxMessageBytes: options.maxMessageBytes }) };
+  if (target.startsWith("tcps://")) {
+    return { transport: await connectTls(target.replace(/\/$/, ""), { ...options.tls, maxMessageBytes: options.maxMessageBytes }) };
   }
-  throw new RangeError(`unsupported target ${JSON.stringify(target)}; use stdio:<command>, unix:<path>, tcp://host:port or ws://host:port`);
+  if (target.startsWith("ws://") || target.startsWith("wss://")) {
+    return { transport: await connectWebSocket(target, { token: options.token, maxMessageBytes: options.maxMessageBytes, tls: options.tls, onBinary: options.onBinary }) };
+  }
+  if (target.startsWith("http://") || target.startsWith("https://")) {
+    return { transport: new BrowserHttpTransport(target, options.token, options.maxMessageBytes) };
+  }
+  throw new RangeError(`unsupported target ${JSON.stringify(target)}; use stdio:<command>, unix:<path>, tcp[s]://host:port, ws[s]://host:port or http[s]://host:port`);
 }
 
 export class Subscription implements AsyncIterable<Notification> {
@@ -156,15 +199,16 @@ export class Client {
 
   /** Open `target` (see module docs), discover the server and return a ready client. */
   static async connect(target: string, options: ClientOptions = {}): Promise<Client> {
-    if ((options.token || options.bearer) && /^(tcp|ws):\/\//.test(target)) {
-      const host = new URL(target).hostname.replace(/^\[|\]$/g, "");
+    if ((options.token || options.bearer) && /^(tcp|ws|http):\/\//.test(target)) {
+      const host = new URL(target).hostname.replace(/^\[|\]$/g, "").toLowerCase();
       if (!["localhost", "127.0.0.1", "::1"].includes(host)) {
         throw new RangeError("credentials require TLS or a local transport (BHMS-SEC-007)");
       }
     }
-    const opened = await openTransport(target, { token: options.token });
+    const opened = await openTransport(target, { token: options.token, tls: options.tls, onBinary: options.onBinary });
     try {
-      const client = await Client.fromTransport(opened.transport, target.startsWith("tcp://") ? { ...options, bearer: options.token } : options);
+      const carryBearer = (target.startsWith("tcp://") || target.startsWith("tcps://")) && options.token ? { bearer: options.token } : {};
+      const client = await Client.fromTransport(opened.transport, { ...options, ...carryBearer });
       client.dispose = opened.dispose;
       return client;
     } catch (e) {
@@ -202,15 +246,41 @@ export class Client {
     return { _meta: this.meta(), ...wire };
   }
 
-  private async callOnce(method: string, wire: Record<string, unknown>, options: CallOptions, waitMs: number | undefined): Promise<Record<string, unknown>> {
-    const limit = options.timeoutMs ?? (this.timeoutMs === 0 ? 0 : this.timeoutMs + (waitMs ?? 0));
-    const result = await this.session.request(method, this.params(wire), { timeoutMs: limit, signal: options.signal });
-    if (result.resultType !== "complete") {
-      throw new ProtocolViolation(`${method}: result.resultType must be "complete", got ${JSON.stringify(result.resultType)} (BHMS-LIF-012)`);
+  private journalIdentity(method: string) {
+    const peer = this.discovered;
+    if (peer?.principal && JOURNAL_METHODS.has(method) && peer.capabilities.extensions?.[LOOKUP_EXTENSION]?.bindIdentity === true) {
+      return { serverName: peer.serverInfo.name, epoch: peer.epoch, principalId: peer.principal.id };
     }
-    if (this.strict) {
-      const def = (loadSchema()["x-bhms-methods"] as Record<string, { result: string }>)[method]?.result.replace("#/$defs/", "");
-      if (def) validateDef(def, result);
+  }
+
+  private async callOnce(method: string, wire: Record<string, unknown>, options: RequestOptions, waitMs: number | undefined,
+                         pin?: ReturnType<Client["journalIdentity"]>): Promise<Record<string, unknown>> {
+    const params = this.params(wire);
+    if (method === "stop" && options.exactStop) {
+      if (!supportsExactTargets(this.discovered)) throw cannotBoundStop();
+      (params._meta as Record<string, unknown>)[STOP_SCOPE] = { exactTargets: true };
+    }
+    if (pin) params._meta = { ...(params._meta as Record<string, unknown>), [LOOKUP_EXTENSION]: pin };
+    if (options.trace) {
+      const meta = params._meta as Record<string, unknown>;
+      for (const key of ["traceparent", "tracestate"] as const) {
+        if (typeof options.trace[key] === "string") meta[key] = options.trace[key];
+      }
+    }
+    if (method === "actions/invoke" && wire.dryRun === true &&
+        (this.version !== PROTOCOL_VERSION || (params._meta as Record<string, unknown>)?.["bhms/protocolVersion"] !== PROTOCOL_VERSION)) {
+      throw new BhmsError("UNSUPPORTED", "the negotiated revision does not support action previews", { field: "dryRun" });
+    }
+    const limit = options.timeoutMs ?? (this.timeoutMs === 0 ? 0 : this.timeoutMs + (waitMs ?? 0));
+    const result = await this.session.request(method, params, { timeoutMs: limit, signal: options.signal });
+    if (result.resultType !== "complete" && result.resultType !== "input_required") {
+      throw new ProtocolViolation(`${method}: result.resultType must be "complete" or "input_required", got ${JSON.stringify(result.resultType)} (BHMS-LIF-012)`);
+    }
+    if (method === "properties/read") checkChallenge(wire.challenge, result, wire.properties !== undefined);
+    if (this.strict && result.resultType === "complete") {
+      const defs = (loadSchema()["x-bhms-methods"] as Record<string, { result: string; dryRunResult?: string }>)[method];
+      const ref = wire.dryRun === true && defs?.dryRunResult ? defs.dryRunResult : defs?.result;
+      if (ref) validateDef(ref.replace("#/$defs/", ""), result);
     }
     return result;
   }
@@ -219,16 +289,24 @@ export class Client {
    * Send any request (including extension methods such as `x-conformance/inject`) and return its result object.
    * On `UNSUPPORTED_VERSION` retries once with a mutually supported version (BHMS-LIF-019).
    */
-  async request<T = Record<string, unknown>>(method: string, wire: Record<string, unknown> = {}, options: CallOptions & { waitMs?: number } = {}): Promise<T> {
+  async request<T = Record<string, unknown>>(method: string, wire: Record<string, unknown> = {}, options: RequestOptions & { waitMs?: number } = {}): Promise<T> {
     const { waitMs, ...call } = options;
+    const pin = this.journalIdentity(method);
     try {
-      return (await this.callOnce(method, wire, call, waitMs)) as T;
+      return (await this.callOnce(method, wire, call, waitMs, pin)) as T;
     } catch (e) {
-      if (e instanceof BhmsError && e.bhmsCode === "UNSUPPORTED_VERSION" && Array.isArray(e.bound) && method !== "server/discover") {
+      if (!this.pinnedVersion && e instanceof BhmsError && !e.mayHaveActed && e.bhmsCode === "UNSUPPORTED_VERSION" && Array.isArray(e.bound) && method !== "server/discover") {
         const common = (e.bound as string[]).filter((v) => SUPPORTED_VERSIONS.includes(v)).sort().pop();
         if (common && common !== this.version) {
+          // Concurrent discovery must not retarget an in-flight command to a different journal.
+          const current = this.journalIdentity(method);
+          if (current?.serverName !== pin?.serverName || current?.epoch !== pin?.epoch || current?.principalId !== pin?.principalId) {
+            throw new BhmsError("STALE", "journal identity changed during version negotiation", {
+              mayHaveActed: true, retry: "after-reconcile", hint: "Check the original server and account before continuing.",
+            });
+          }
           this.version = common;
-          return (await this.callOnce(method, wire, call, waitMs)) as T;
+          return (await this.callOnce(method, wire, call, waitMs, pin)) as T;
         }
       }
       throw e;
@@ -248,6 +326,11 @@ export class Client {
       result = (await this.callOnce("server/discover", {}, options, undefined)) as DiscoverResult;
     }
     if (!result.supportedVersions.includes(this.version)) {
+      if (this.pinnedVersion) {
+        throw new BhmsError("UNSUPPORTED_VERSION", `pinned protocol version ${this.version} is not supported by server (${result.supportedVersions.join(", ")})`, {
+          field: "_meta.bhms/protocolVersion", bound: result.supportedVersions, hint: "use a server-supported version or omit protocolVersion",
+        });
+      }
       const common = result.supportedVersions.filter((v) => SUPPORTED_VERSIONS.includes(v)).sort().pop();
       if (!common) {
         throw new BhmsError("UNSUPPORTED_VERSION", `the server supports ${result.supportedVersions.join(", ")}; this client speaks ${SUPPORTED_VERSIONS.join(", ")}`, {
@@ -268,21 +351,40 @@ export class Client {
     return this.request("devices/list", Client.strip(args), o);
   }
 
+  /** Rank all matching visible devices before paging (io.bhms/catalog.v1). */
+  async devicesSearch(text: string, args: Omit<DevicesListFilter, "text"> & {cursor?: string; limit?: number} = {},
+                      o: CallOptions = {}): Promise<DevicesListResult> {
+    if (!supportsCatalogSearch(this.discovered)) throw new BhmsError("UNSUPPORTED", "server does not advertise catalog search", { hint: "Use devices/list." });
+    const { cursor, limit, ...filters } = args;
+    const params = Client.strip({ filter: Client.strip({ ...filters, text }), cursor, limit });
+    validateDef("DevicesListParams", this.params(params));
+    const page = await this.request<DevicesListResult>(CATALOG_METHOD, params, o);
+    return catalogPage(page, this.discovered!.limits.maxPageSize, limit);
+  }
+
   /** Iterate every device summary across pages. */
   async *iterDevices(args: { filter?: DevicesListFilter; limit?: number } = {}): AsyncGenerator<DevicesListResult["devices"][number]> {
+    const seen = new Set<string>();
     let cursor: string | undefined;
     do {
       const page = await this.devicesList({ ...args, cursor });
+      cursor = advancePage(page.nextCursor, seen);
       yield* page.devices;
-      cursor = page.nextCursor;
     } while (cursor);
   }
 
-  devicesDescribe(deviceId: string, args: { digest?: string } = {}, o: CallOptions = {}): Promise<DevicesDescribeResult> {
+  devicesDescribe(deviceId: string, args: { digest?: string; sections?: string[]; names?: string[] } = {}, o: CallOptions = {}): Promise<DevicesDescribeResult> {
     return this.request("devices/describe", Client.strip({ deviceId, ...args }), o);
   }
 
-  propertiesRead(deviceId: string, property: string, args: { maxAgeMs?: number; fresh?: boolean } = {}, o: CallOptions = {}): Promise<PropertiesReadResult> {
+  /** Read once between fresh observations of a non-reused station-wide revision.
+   * Use a read-only connection. Timeouts apply per RPC. Sampling is sequential. */
+  readConsistent(revision: SampleRef, samples: readonly SampleRef[],
+                 options: CallOptions & { maxAgeMs: number }): Promise<ConsistentRead> {
+    return readConsistent(this, revision, samples, options);
+  }
+
+  propertiesRead(deviceId: string, property: string, args: { maxAgeMs?: number; fresh?: boolean; leaseId?: string; challenge?: string } = {}, o: CallOptions = {}): Promise<PropertiesReadResult & { observation: Observation }> {
     return this.request("properties/read", Client.strip({ deviceId, property, ...args }), o);
   }
 
@@ -290,6 +392,29 @@ export class Client {
   actionsInvoke(deviceId: string, action: string, args: Record<string, unknown>, o: InvokeOptions = {}): Promise<ActionsInvokeResult> {
     const { timeoutMs, signal, ...rest } = o;
     return this.request("actions/invoke", Client.strip({ deviceId, action, arguments: args, ...rest }), { timeoutMs, signal, waitMs: o.waitMs });
+  }
+
+  /** Read by owner key without dispatching work. Absence leaves the outcome unknown. */
+  async operationsLookup(operationKey: string, options: CallOptions & { original?: DiscoverResult; requestDigest?: string } = {}): Promise<Operation | undefined> {
+    const { original, requestDigest, ...o } = options;
+    const server = this.discovered;
+    if (server?.capabilities.extensions?.[LOOKUP_EXTENSION]?.lookup !== true) {
+      throw new BhmsError("UNSUPPORTED", "server does not advertise read-only operation lookup");
+    }
+    const peer = original ?? server;
+    if (!peer.principal || peer.principal.id !== server.principal?.id || peer.epoch !== server.epoch ||
+        peer.serverInfo.name !== server.serverInfo.name) throw new BhmsError("STALE", "the original server, epoch and principal are required for lookup");
+    const result = await this.request(LOOKUP_METHOD, Client.strip({ serverName: peer.serverInfo.name,
+      epoch: peer.epoch, principalId: peer.principal.id, operationKey, requestDigest }), o);
+    if (result.resultType === "complete") {
+      if (result.found === false && !("operation" in result)) return undefined;
+      const op = result.operation as Operation | undefined;
+      if (result.found === true && op && op.operationKey === operationKey && (requestDigest === undefined || op.requestDigest === requestDigest)) {
+        validateDef("Operation", op);
+        return op;
+      }
+    }
+    throw new ProtocolViolation("the lookup result does not match the original request");
   }
 
   operationsGet(operationId: string, o: CallOptions = {}): Promise<OperationsGetResult> {
@@ -305,11 +430,12 @@ export class Client {
   }
 
   async *iterOperations(args: { deviceId?: string; state?: string; limit?: number } = {}): AsyncGenerator<OperationsListResult["operations"][number]> {
+    const seen = new Set<string>();
     let cursor: string | undefined;
     do {
       const page = await this.operationsList({ ...args, cursor });
+      cursor = advancePage(page.nextCursor, seen);
       yield* page.operations;
-      cursor = page.nextCursor;
     } while (cursor);
   }
 
@@ -335,7 +461,7 @@ export class Client {
     return this.request("stop", Client.strip({ reason, ...args }), { ...o, waitMs: args.waitMs });
   }
 
-  leasesAcquire(resources: string[], ttlMs: number, args: { waitMs?: number } = {}, o: CallOptions = {}): Promise<LeasesAcquireResult> {
+  leasesAcquire(resources: string[], ttlMs: number, args: { waitMs?: number; priority?: number } = {}, o: CallOptions = {}): Promise<LeasesAcquireResult> {
     return this.request("leases/acquire", Client.strip({ resources, ttlMs, ...args }), { ...o, waitMs: args.waitMs });
   }
 
@@ -365,6 +491,110 @@ export class Client {
 
   programsList(args: { cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<ProgramsListResult> {
     return this.request("programs/list", Client.strip(args), o);
+  }
+
+  /** Iterate every registered program across pages. */
+  async *iterPrograms(args: { limit?: number } = {}): AsyncGenerator<ProgramsListResult["programs"][number]> {
+    const seen = new Set<string>();
+    let cursor: string | undefined;
+    do {
+      const page = await this.programsList({ ...args, cursor });
+      cursor = advancePage(page.nextCursor, seen);
+      yield* page.programs;
+    } while (cursor);
+  }
+
+  /** Search registered program names and descriptions, ranked before paging (io.bhms/registry.v1). */
+  async programsSearch(text: string, args: { cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<ProgramsListResult> {
+    if (!this.discovered || !supportsSearch(this.discovered)) throw new BhmsError("UNSUPPORTED", "server does not advertise registry search");
+    const params = Client.strip({ text, cursor: args.cursor, limit: args.limit });
+    validateDef("ProgramsSearchParams", this.params(params));
+    const page = await this.request<ProgramsListResult>(SEARCH_METHOD, params, o);
+    return searchPage(page, this.discovered.limits.maxPageSize, args.limit);
+  }
+
+  blobsWrite(dataBase64: string, mediaType: string, args: { ttlMs?: number; targetDeviceId?: string } = {}, o: CallOptions = {}): Promise<BlobsWriteResult> {
+    return this.request("blobs/write", Client.strip({ dataBase64, mediaType, ...args }), o);
+  }
+
+  blobsRead(blobId: string, args: { offset?: number; length?: number } = {}, o: CallOptions = {}): Promise<BlobsReadResult> {
+    return this.request("blobs/read", Client.strip({ blobId, ...args }), o);
+  }
+
+  blobsDelete(blobId: string, o: CallOptions = {}): Promise<BlobsDeleteResult> {
+    return this.request("blobs/delete", { blobId }, o);
+  }
+
+  get supportsStreamCleanup(): boolean { return supportsStreamCleanup(this.discovered); }
+
+  async streamsOpen(
+    deviceId: string,
+    source: string,
+    args: { closeOnDisconnect?: boolean; delivery?: "inline-base64" | "blob-ref" | "ws-binary" | "http-octet" | "unix-shm"; maxBuffered?: number; dropPolicy?: "drop-oldest" | "drop-newest" | "block-producer"; mimeType?: string; direction?: "source" | "sink" | "duplex"; leaseId?: string; onLeaseLoss?: string } = {},
+    o: CallOptions = {},
+  ): Promise<StreamsOpenResult> {
+    const { closeOnDisconnect, ...rest } = args;
+    if (closeOnDisconnect && !this.supportsStreamCleanup) {
+      throw new BhmsError("UNSUPPORTED", "server did not advertise stream cleanup", { field: "closeOnDisconnect" });
+    }
+    const params = { deviceId, source, ...rest, ...(closeOnDisconnect ? { closeOnDisconnect: true } : {}) };
+    const opened: StreamsOpenResult = await this.request("streams/open", Client.strip(params), o);
+    if (closeOnDisconnect && !opened.stream.closeOnDisconnect) {
+      throw new BhmsError("INTERNAL", "server did not confirm stream cleanup");
+    }
+    return opened;
+  }
+
+  streamsPull(streamId: string, args: { maxFrames?: number; timeoutMs?: number } = {}, o: CallOptions = {}): Promise<StreamsPullResult> {
+    return this.request("streams/pull", Client.strip({ streamId, ...args }), { ...o, waitMs: args.timeoutMs });
+  }
+
+  streamsStats(streamId: string, o: CallOptions = {}): Promise<StreamsStatsResult> {
+    return this.request("streams/stats", { streamId }, o);
+  }
+
+  streamsClose(streamId: string | { pipeId: string }, o: CallOptions = {}): Promise<StreamsCloseResult> {
+    return this.request("streams/close", typeof streamId === "string" ? { streamId } : streamId, o);
+  }
+
+  // ---- BHMS v0.4 methods ----
+
+  manualsToc(deviceId?: string, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("manuals/toc", Client.strip({ deviceId }), o);
+  }
+
+  manualsRead(sections: string[], deviceId?: string, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("manuals/read", Client.strip({ deviceId, sections }), o);
+  }
+
+  propertiesReadBatch(deviceId: string, properties: string[], args: { maxAgeMs?: number; fresh?: boolean; leaseId?: string; challenge?: string } = {}, o: CallOptions = {}): Promise<PropertiesReadResult> {
+    return this.request("properties/read", Client.strip({ deviceId, properties, ...args }), o);
+  }
+
+  actionsDryRun(deviceId: string, action: string, args: Record<string, unknown>, o: InvokeOptions = {}): Promise<ActionsDryRunResult> {
+    const { timeoutMs, signal, ...rest } = o;
+    return this.request("actions/invoke", Client.strip({ deviceId, action, arguments: args, dryRun: true, ...rest }), { timeoutMs, signal });
+  }
+
+  leasesDelegate(leaseId: string, toPrincipal: string, args: { resources?: string[]; ttlMs?: number; allowedActions?: string[] } = {}, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("leases/delegate", Client.strip({ parentLeaseId: leaseId, delegateTo: toPrincipal, ...args }), o);
+  }
+
+  leasesList(args: { resource?: string } = {}, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("leases/list", Client.strip(args), o);
+  }
+
+  programsValidate(program: Record<string, unknown>, o: CallOptions & { arguments?: Record<string, unknown> } = {}): Promise<Record<string, unknown>> {
+    const { arguments: args, ...options } = o;
+    return this.request("programs/validate", Client.strip({ program, arguments: args }), options);
+  }
+
+  streamsPush(streamId: string, args: { dataBase64?: string; blobId?: string; eos?: boolean; mediaType?: string; ptsNs?: number; metadata?: Record<string, unknown> }, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("streams/push", Client.strip({ streamId, ...args }), o);
+  }
+
+  streamsPipe(source: { deviceId: string; stream: string }, sink: { deviceId: string; stream: string }, args: { maxBuffered?: number; leaseId?: string; onSourceLost?: string } = {}, o: CallOptions = {}): Promise<Record<string, unknown>> {
+    return this.request("streams/pipe", Client.strip({ source, sink, ...args }), o);
   }
 
   /**

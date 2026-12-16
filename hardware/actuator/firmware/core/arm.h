@@ -188,6 +188,7 @@ typedef struct arm {
     uint8_t led_last;
     uint8_t rail_applied;
     uint8_t freeze_servo;      /* 1 + servo index whose goal must be set to its position */
+    uint8_t freeze_joints;     /* 1: freeze all 5 arm joint servos at present measured pose */
     uint8_t bus_fail;
     uint16_t servo_speed_steps; /* servo-side speed cap for the running motion */
 } arm;

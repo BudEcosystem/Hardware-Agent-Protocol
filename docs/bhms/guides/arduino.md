@@ -33,11 +33,17 @@ static const bhms_action actions[] BHMS_PROGMEM = {
     BHMS_ACTION(ledRun, 0, 0, BHMS_FIELDS_REF(ledIn), BHMS_FIELDS_REF(ledOut))};
 static const bhms_property props[] BHMS_PROGMEM = {BHMS_PROPERTY(adcRead, BHMS_U16)};
 static const bhms_device dev = {BHMS_DIGEST8, 0, actions, 1, props, 1, 0, 0};
-BHMSDevice bhms(Serial, dev);
+BHMSDevice bhms(Serial, dev, -1, true, 0, 0, 4);
 
 void setup() { pinMode(LED_BUILTIN, OUTPUT); Serial.begin(115200); if (bhms.begin() != BHMS_OK) for (;;) {} }
 void loop() { bhms.poll(); }                              // drain the UART, run frames, watch the stop pin
 ```
+
+The example reserves EEPROM bytes 0 through 63 for four boot counter records. Each 16-byte slot
+contains a marker, epoch, sequence number and CRC-32. Use a dedicated, initially erased range. The
+two-argument constructor preserves the original four-byte counter. Review existing EEPROM contents
+before switching formats. A damaged ring clears the persistent epoch flag and remains untouched.
+The [simulator instructions](../../../sdk/c/README.md#build-and-test) cover both Uno and Mega firmware.
 
 Callbacks run inline from `poll()` and must be short: a 64-byte UART buffer fills in about 5.5 ms at 115200 baud, so
 anything longer returns `BHMS_RUN_STARTED` and finishes from the main loop with `bhms_op_finish` (see the
@@ -100,6 +106,21 @@ The serial line must be exclusively owned: the frame check detects corruption, n
 (`tcp://`) is refused at start-up (BHMS-SEC-050). Link timing (`reply_timeout_ms`, `retries`, `poll_interval_ms`,
 `probe_interval_ms`, `hello_timeout_ms`) is in the [gateway configuration reference](../reference/gateway-config.md).
 
+For boards built with the updated C library, add `require_session_tag = true`
+to the Compact upstream or discovery profile. This requires a tagged v3 HELLO.
+A command queued before a reset then fails the session check even if the
+board repeats its boot counter. Inspect the outcome before issuing more
+commands. Keep persistent counters enabled when available. The
+[simulated Uno and Mega](../../validation/2026-12-12-bhms/README.md#commands-in-transit-during-a-reboot)
+demonstrate recovery with this setting.
+
+If a sidecar declares `onLeaseLoss: "hold"`, the gateway requests v3
+automatically. It refuses that action before dispatch unless the board
+advertises both HOLD and HOLD by active handle. Register the hold procedure
+before HELLO and rebuild the firmware with the current C SDK. Verify it
+against the [lease loss checks](leases-and-safety.md#when-a-running-action-loses-its-lease).
+The LedAnalog example does not need this feature.
+
 ## Try it without a board
 
 The library builds for the host too: `sim_device` is the LedAnalog endpoint (the same C endpoint, on stdin/stdout instead
@@ -158,9 +179,9 @@ led/bench-led.led_set op-... replayed: completed writes 1 (effect unverified, ..
 led/bench-led.analog0 = ... (measured, valid, age unknown)
 ```
 
-The second call with the same key is answered from the gateway's journal and never reaches the board: `writes` is still
-1. The reading's age is unknown because this endpoint reports no bounded acquisition latency, and a reading of unknown
-age fails every freshness requirement rather than passing as recent (BHMS-OBS-003):
+The gateway answers the second call from its journal, so `writes` stays at 1. This host executable returns a
+configured analog value without a sample time. The gateway rejects a maximum age requirement for this reading
+(BHMS-OBS-003).
 
 ```sh run requires=cmake exit=1
 bhms read unix:board-gw.sock led/bench-led analog0 --max-age-ms 500
@@ -170,11 +191,20 @@ bhms read unix:board-gw.sock led/bench-led analog0 --max-age-ms 500
 Refused: bench-led.analog0: the age of the newest observation is unknown ...
 ```
 
-To make the reading usable with `maxAgeMs` and `requiresFresh`, the endpoint declares bounded latency by reporting the
-age it knows (spec BHMS-CMP-061): an `analogRead` taken in the read callback is 0 ms old, so set `meta->age_ms = 0` there
-(leave it at `BHMS_AGE_UNKNOWN` only when the value comes from somewhere whose age the firmware cannot bound). The gateway
-adds the time since it sent the READ.
- If the board resets while an operation is in flight, the gateway marks that operation `unknown` and does not re-send
+The Arduino sketch calls `analogRead` for this request and sets `meta->age_ms = 0` (BHMS-CMP-061). The gateway
+adds the time since it sent the READ before checking `maxAgeMs` or `requiresFresh`. Use
+`BHMS_AGE_UNKNOWN` only when the firmware cannot bound the age.
+
+A call to `bhms_publish` sends an unsolicited reading. Even when its sample
+is new, a gateway cannot tell how long that frame waited on the line.
+The Python bridge reports unknown age for it. For a time-sensitive
+control loop, expose a passive READ callback and request a specific
+`maxAgeMs`. If a read consumes a sample, declare it as a transaction
+and reconcile any uncertain outcome before another acquisition. The
+[28-board simulation](../../validation/2026-12-12-bhms/README.md#delayed-telemetry-on-compact-links)
+shows how a buffered reading can outlive a setting change.
+
+If the board resets while an operation is in flight, the gateway marks that operation `unknown` and does not re-send
 it; only a persistent boot epoch that advanced (or a new session the board accepted) proves the old work was purged.
 
 ## Writing your own firmware

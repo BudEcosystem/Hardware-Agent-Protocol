@@ -1,0 +1,527 @@
+{
+  "records": [
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "epoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "savedEpoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareEpoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "epoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "savedEpoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareEpoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "epoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "savedEpoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "python",
+      "mode": "spareEpoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "epoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "savedEpoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareEpoch",
+      "rack": "python",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "epoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "savedEpoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareEpoch",
+      "rack": "node",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "epoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "savedEpoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "callbacks": [],
+      "children": 4,
+      "error": null,
+      "lab": "node",
+      "mode": "spareEpoch",
+      "rack": "static",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "state": "completed",
+      "steps": 11
+    }
+  ],
+  "simulated": true
+}

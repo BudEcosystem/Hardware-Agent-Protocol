@@ -18,6 +18,8 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+discovery = ["cryptography"]
+ble = ["bumble==0.0.236"]
 mcp = ["mcp>=1.26,<3", "uvicorn", "starlette"]
 http = ["aiohttp>=3.9"]
 sim = []

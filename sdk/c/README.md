@@ -70,10 +70,20 @@ call), because a reading of unknown age (`BHMS_AGE_UNKNOWN`, the default) fails 
 `requiresFresh` (BHMS-CMP-061). A RESULT with evidence `measured` verifies the effect only through the
 action's `verifiedBy` properties, which the gateway reads fresh after it (BHMS-CMP-036).
 
+For setpoints, see the [filter sidecar](tests/host/filter.sidecar.json) and
+[host endpoint](tests/host/sim_filter.c). The gateway compares the measured
+wavelength with the admitted target within ±0.5 nm and requires lock. Adapt
+`compact.checks` to your sensors and tolerances. Acquire each checked value
+during the FRESH read and report age zero only for that acquisition. Regenerate
+the digest header and deploy the matching sidecar and firmware together. Use a
+gateway that implements checks and request a verified effect before advancing
+to the next instrument. Older sidecars without checks do not assert agreement
+with the target.
+
 Thread-safety: single owner. Call every `bhms_*` function from one context; none
 is interrupt-safe.
 
-## HAL (`include/bhms_hal.h`) -- what Task 13b ports to RP2040
+## Hardware abstraction layer (`include/bhms_hal.h`)
 
 | Hook | Notes |
 |---|---|
@@ -83,12 +93,78 @@ is interrupt-safe.
 | `stop_pin(ctx)` | optional; nonzero while the stop input is asserted |
 | `epoch_load/epoch_store(ctx, ...)` | optional pair: the persistent boot counter (EEPROM/flash); erased reads as 0; `store` returns 0 only when durable. Without them `PERSISTENT_EPOCH` is not advertised. |
 
-The Arduino wrapper (`arduino/BHMS/src/BHMSDevice.h`) maps these onto a `Stream`,
-`EEPROM` (4 bytes at a configurable address), `millis()` and a digital pin.
-`examples/LedAnalog` is the acceptance sketch (LED action, analog-read property).
-The wrapper header is `BHMSDevice.h`, not `BHMS.h`, to avoid clashing with
-`bhms.h` on case-insensitive filesystems. `library.properties` has no `url` yet and lists only the `avr` architecture until
-Task 13b supplies and tests an RP2040 HAL.
+The Arduino wrapper (`arduino/BHMS/src/BHMSDevice.h`) uses a `Stream`, `EEPROM`, `millis()` and an optional digital pin.
+It defaults to the original four-byte boot counter. Set the constructor's `eeprom_addr` to −1 to disable persistence.
+The final `epoch_slots` argument selects a CRC-32 ring when it is at least two. Reserve
+`16 * epoch_slots` bytes, initially erased to `0xff`, starting at `eeprom_addr`. The LedAnalog example
+reserves bytes 0–63. A single slot or a range beyond EEPROM capacity causes `begin()` to fail.
+Review any earlier counter and other EEPROM data before changing layouts. There is no automatic migration.
+
+The portable ring can recover an older valid slot for diagnostics when another record is corrupt.
+The wrapper checks the `degraded` flag and declines to claim a persistent epoch in this case.
+It preserves the damaged image for inspection. The gateway must then treat every HELLO as a possible reset.
+
+### Reject commands delayed across a restart
+
+The v3 endpoint accepts an optional connection tag in the high 32 bits of the
+existing HM session. A reset clears the tag in RAM, even on boards that
+repeat the same epoch. Rebuild both the firmware and all objects using
+`bhms_endpoint` because its layout now includes a `uint32_t session_tag`.
+No additional serial bytes or EEPROM writes are needed.
+
+For a host using the C codec, request `BHMS_HELLO_REQ_SESSION_TAG` with a
+fresh nonzero nonce. Check the HELLO digest, nonce, `BHMS_V3_SESSION_TAG`
+bit and the received frame session against `bhms_hello_session(&hello)`.
+Use that full session on each subsequent control frame. The Python gateway
+can enforce this with `require_session_tag = true`. A tag does not
+authenticate a device. See [§11.13](../../spec/bhms/11-compact-binding.md#tagged-sessions)
+for compatibility and reconnect rules.
+
+### Hold a running action when its lease ends
+
+For a sidecar declaring `onLeaseLoss: "hold"`, register
+`bhms_set_hold_handler` after initialization and before receiving HELLO.
+A v3 endpoint then advertises `BHMS_V3_HOLD` and `BHMS_V3_HOLD_HANDLE`.
+A request naming an active handle selects the resource mask from that
+action's firmware table. End the affected operation with `bhms_op_finish`
+when it actually ends. Return `BHMS_HOLD_REPORTED` only after applying the
+procedure. Return `BHMS_HOLD_UNCONFIRMED` when the driver cannot establish
+that it ran. Neither value certifies a physical measurement.
+
+Rebuild the host codec and all users of `bhms_hold` and `bhms_hold_ack`
+together because both decoded structs now include a handle. See the
+[message layouts](../../spec/bhms/11-compact-binding.md#hold-on-lease-loss).
+The bundled I/O kit also has a revised sidecar digest and reports STOP
+evidence as `reported`. Install the matching sidecar and firmware together.
+
+### Keep an operation dependent on live run permits
+
+[GuardedLed](arduino/BHMS/examples/GuardedLed/GuardedLed.ino) uses the
+built-in LED to demonstrate local expiry. Match its
+[sidecar](arduino/BHMS/examples/GuardedLed/guarded_led.sidecar.json)
+to the compiled firmware. The example reserves EEPROM bytes 0–63.
+
+1. Enable `BHMS_DEV_FENCING`. Set `BHMS_ACT_REQUIRES_LEASE | BHMS_ACT_RUN_GUARD`
+   on each guarded action and use an accurate resource mask. An active
+   guarded operation excludes concurrent work sharing any of its slots.
+2. Register a hold procedure with `bhms_set_hold_handler` or the Arduino
+   wrapper's `onHold`. Apply it locally and finish only operations that
+   really ended. An unconfirmed procedure inhibits new invocations.
+3. Set `compact.runGuardMs` to the compiled `BHMS_RUN_GUARD_MS` (default
+   750 ms), `requiresLease` to true and `onLeaseLoss` to `hold`. Recompute
+   the sidecar digest. Use a gateway implementing
+   [guarded execution](../../spec/bhms/11-compact-binding.md#guarded-execution).
+4. Poll continuously. The local deadline is serviced by the main loop.
+   Bound callback and transmit latency. A stopped clock or stalled loop
+   defeats this software timeout. Validate the actual hold on the intended
+   device, including power loss and driver failure.
+
+Rebuild all translation units together. The decoded `bhms_invoke` and the
+caller-owned `bhms_endpoint` changed size. Each replay slot has 20 bytes
+of additional fields. The four-slot AVR build uses 81 additional static
+bytes even with no guarded actions. To compile the example with the
+same toolchain as LedAnalog, run
+`sdk/c/scripts/avr_build.sh /tmp/bhms-guarded GuardedLed`.
 
 ## Build and test
 
@@ -109,7 +185,18 @@ cmake --build build && ctest --test-dir build --output-on-failure
 * `arduino_library_in_sync`: the Arduino copies equal the sources
   (`scripts/sync_arduino.sh` regenerates them).
 
-AVR target (Docker on the lab worker; the toolchain is not installed locally):
+The local AVR harness needs avr-gcc, binutils-avr, avr-libc, arduino-core-avr, libsimavr-dev,
+libelf-dev and a host compiler. From the repository root, run the following commands. For a locally
+unpacked Ubuntu toolchain, set `BHMS_AVR_PREFIX` to its `usr` directory first.
+
+```sh
+out="$(mktemp -d)"
+sdk/c/scripts/avr_sim_test.sh "$out/avr"
+export BHMS_SIMAVR_COMMAND="$out/avr/runner --mcu atmega328p --freq 16000000 --adc0-mv 1667 --led-pin 5 --eeprom $out/uno.bin $out/avr/atmega328p/atmega328p.elf"
+PYTHONPATH="$PWD/sdk/python/src" python3 -m pytest -q sdk/python/tests/test_compact_simavr.py
+```
+
+The existing lab worker script is also available for a configured Docker worker.
 
 ```sh
 sdk/c/scripts/run_avr_on_worker.sh      # ships sdk/c to ~/hms-lab, builds the image,
@@ -139,7 +226,6 @@ a file) and runs the same `test_e2e.py` against the firmware.
 * `bhms_init` failure (table exceeds the bounds, missing HAL hook) leaves the
   endpoint inert: `bhms_poll` and the application calls do nothing. Check the
   return value; the example sketch blinks the LED fast and halts.
-* `PERSISTENT_EPOCH` is advertised only if the stored counter was read and the new
-  value stored; the stored read-back in the Arduino wrapper makes AVR EEPROM
-  durable. Other cores whose `EEPROM.put` is RAM-only until a commit need a
-  HAL that commits, which is why `library.properties` lists only `avr`.
+* `PERSISTENT_EPOCH` requires a successful counter read and a durable update before serving work.
+  The AVR wrapper checks the write by reading it back. Platforms with emulated EEPROM need
+  their own initialization and durable commit support. Verify power loss behavior on each board.

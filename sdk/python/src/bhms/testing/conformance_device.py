@@ -202,9 +202,13 @@ class Simulator:
             self.halt.clear()
             halted = asyncio.ensure_future(self.halt.wait())
             canceled = asyncio.ensure_future(cancelled.wait())
-            await asyncio.wait({halted, canceled}, return_when=asyncio.FIRST_COMPLETED)
-            halted.cancel()
-            canceled.cancel()
+            try:
+                await asyncio.wait({halted, canceled}, return_when=asyncio.FIRST_COMPLETED)
+            finally:
+                # Lease loss or server shutdown can cancel the handler itself.
+                halted.cancel()
+                canceled.cancel()
+                await asyncio.gather(halted, canceled, return_exceptions=True)
             raise Canceled(effect="unverified", detail="a hung command was released by stop or cancel")
         if "crash_next" in self.armed:
             self.armed.discard("crash_next")

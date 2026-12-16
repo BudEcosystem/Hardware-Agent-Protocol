@@ -201,10 +201,15 @@ async def test_lease_expiring_before_dispatch_rejects(env):  # BHMS-OPS-041
 async def test_same_key_retry_after_lease_expiry_returns_the_original(env):  # BHMS-OPS-033
     srv, state, c = await env()
     state["gate"].set()
-    lease = (await c["alice"].leases_acquire(["arm-1/motion"], 100)).lease
+    lease = (await c["alice"].leases_acquire(["arm-1/motion"], 3000)).lease
     op = (await c["alice"].actions_invoke("arm-1", "move", {"x": 3}, lease_id=lease.lease_id, operation_key="r-1",
                                           wait_ms=1000)).operation
+    # Exercise replay of a completed move. A short initial TTL could expire in
+    # the dispatch queue and make this test replay a rejection on busy hosts.
+    assert op.state == "completed" and state["moves"] == 1
+    await c["alice"].leases_renew(lease.lease_id, 100)
     await asyncio.sleep(0.2)
+    assert (await refused(c["alice"].leases_renew(lease.lease_id, 1000))).bhms_code == "LEASE_EXPIRED"
     again = await c["alice"].actions_invoke("arm-1", "move", {"x": 3}, lease_id=lease.lease_id, operation_key="r-1")
     assert again.replayed and again.operation.operation_id == op.operation_id and state["moves"] == 1
 
@@ -238,3 +243,37 @@ async def test_hazardous_action_needs_a_literal_invoke_scope(env):  # BHMS-AUTH-
     lease = (await c["alice"].leases_acquire(["arm-1/motion"], 3000)).lease
     err = await refused(c["alice"].actions_invoke("arm-1", "swing", {}, lease_id=lease.lease_id))
     assert err.bhms_code == "UNAUTHORIZED" and "invoke:arm-1/swing" in err.hint
+
+
+async def test_hold_driver_failure_after_terminal_operation_is_visible(env):
+    srv, state, clients = await env()
+    called = asyncio.Event()
+    finish = asyncio.Event()
+
+    @srv.devices["arm-1"].on_hold
+    async def failing(ctx):
+        called.set()
+        await finish.wait()
+        raise RuntimeError("private connection detail")
+
+    client = clients["alice"]
+    lease = (await client.leases_acquire(["arm-1/motion"], 5000)).lease
+    op = (await client.actions_invoke("arm-1", "swing", {}, lease_id=lease.lease_id)).operation
+    async with asyncio.timeout(3):
+        while not state["moves"]:
+            await asyncio.sleep(.005)
+        await client.leases_release(lease.lease_id)
+        await called.wait()
+        before = (await client.operations_get(op.operation_id)).operation
+        assert before.state == "failed" and before.error.bhms_code == "LEASE_EXPIRED"
+        assert "unconfirmed" in before.error.message
+        finish.set()
+        while not (events := (await client.events_read(types=["device.fault"])).events):
+            await asyncio.sleep(.005)
+    fault, = events
+    assert fault.operation_id == op.operation_id and fault.device_id == "arm-1"
+    assert fault.data["code"] == "HOLD_UNCONFIRMED"
+    after = (await client.operations_get(op.operation_id)).operation
+    assert after.state == before.state and after.error == before.error and after.effect == before.effect
+    assert "private connection detail" not in str((after, fault))
+    assert any(h.kind == "evidence" and "HOLD unconfirmed" in h.detail for h in after.history)

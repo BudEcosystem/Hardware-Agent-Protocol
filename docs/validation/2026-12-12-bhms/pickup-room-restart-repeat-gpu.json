@@ -1,0 +1,63 @@
+{
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "liftToReceiptMs": 1053.8,
+  "frameAgeMs": 566.4,
+  "masks": {
+    "beforePixels": 2347,
+    "afterPixels": 2358,
+    "minPredictedMaskIoU": 0.947,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "full",
+    "referenceMaxSide": 640,
+    "detectionMaxSide": 640,
+    "maskSide": 1024
+  },
+  "streamDrops": 7,
+  "expiredEvaluations": 0,
+  "profileTrials": [],
+  "ruleChanges": [
+    "disabled",
+    "enabled"
+  ],
+  "ruleCoverage": [
+    "interrupted",
+    "verify_feed"
+  ],
+  "backend": "cuda",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0,
+  "roomRestart": {
+    "activeModels": {
+      "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "sam2.1-hiera-small": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+    },
+    "pipelineDigest": "sha256:d2386883d314c44222e95d99840836f56210f6bf9fb69c509def9be3f4588f1c",
+    "labelsBeforeReview": [],
+    "refusedBeforeCalibration": true,
+    "operatorLabels": 2,
+    "freshAlert": true,
+    "distinctKeys": true,
+    "totalOutboxRecords": 2,
+    "alertsDuringRestart": 0,
+    "coverageEvents": 0,
+    "downloadsAllowed": false
+  }
+}

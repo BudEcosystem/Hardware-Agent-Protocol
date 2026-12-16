@@ -1,0 +1,28 @@
+{
+  "reconnectedWithNewTag": [
+    "mega",
+    "uno"
+  ],
+  "readings": {
+    "mega/bench-led": 682,
+    "uno/bench-led": 341
+  },
+  "readingsAfterRestart": {
+    "mega/bench-led": 682,
+    "uno/bench-led": 341
+  },
+  "commandOrder": [
+    "mega/bench-led",
+    "uno/bench-led"
+  ],
+  "toolCalls": 9,
+  "sameOperationsAfterRestart": 2,
+  "pinTransitions": {
+    "uno": [
+      "LED 1"
+    ],
+    "mega": [
+      "LED 1"
+    ]
+  }
+}

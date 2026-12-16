@@ -1,0 +1,7 @@
+Item,Quantity,Reference,Scope,Manufacturer,Manufacturer part,Description,Source
+1,1,J1,Populate front,NorComp,180-M44-113R001,"Male HD44 machined contacts, vertical solder tails, size B, 00 mounting option",https://content.norcomp.net/rohspdfs/Connectors/18Y/180-M/180-MYY-11YRYYY.pdf
+2,1,J2,Populate back,Samtec,TMM-122-01-G-D,"2 × 22 through-hole header, 2 mm pitch, 3.20 mm mating post",https://www.samtec.com/products/tmm-122-01-g-d
+3,1,PCB,Board fabrication,TriAct,hub-interface Rev A,"64 × 25 mm, 4-layer FR-4, 1.60 mm finished, 35 µm nominal copper per layer, lead-free finish",fab/gerbers-drill.zip
+4,1,External mate,Harness item,NorComp,180-M44-203L001,"HD44 female solder cup; separate strain relief and shield/hood assembly required",https://www.norcomp.net/series/180m-series-solder-cup
+5,1,Internal mate,Next board,Samtec,SMM-122-01-S-D,"2 × 22 socket on active carrier; mate and guide locations must follow registration drawing",https://suddendocs.samtec.com/prints/smm-1xx-xx-xx-d-xx-xx-x-xx-mkt.pdf
+6,2,Left/right jackposts,Panel mock-up,NorComp,160-000-010R031,"4-40 female screwlock kit, 4.75 mm hex length, 7.92 mm thread. Mount in flange and thin rear panel; check actual stack and hood engagement.",https://content.norcomp.net/rohspdfs/DSubHardware/16Y/160-000-01yR03y.pdf

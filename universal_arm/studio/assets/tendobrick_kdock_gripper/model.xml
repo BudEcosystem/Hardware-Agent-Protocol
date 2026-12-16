@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mujoco model="tendobrick_kdock_gripper">
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+
+  <custom>
+    <text name="product_name" data="TendoBrick v1.3.1 P5 K-DOCK + T1 Soft Gripper Tool Assembly"/>
+    <text name="materials" data="Numakers PETG-HS, AISI 52100 Chrome Steel Balls, N52 Pot Magnet Steel Cups, Shore-35A Teal Silicone Pads, FR4 Gold Contacts"/>
+    <numeric name="spec_kdock_od_mm" data="74.0"/>
+    <numeric name="spec_maxwell_pcd_mm" data="60.0"/>
+    <numeric name="spec_height_mm" data="120.5"/>
+    <numeric name="spec_target_mass_g" data="150.0"/>
+  </custom>
+
+  <default>
+    <default class="visual">
+      <geom group="2" contype="0" conaffinity="0" mass="0" density="0"/>
+    </default>
+    <default class="collision_petg">
+      <geom group="3" contype="1" conaffinity="1" condim="4" density="1050" friction="0.55 0.015 0.002" margin="0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </default>
+    <default class="collision_steel">
+      <geom group="3" contype="1" conaffinity="1" condim="4" density="7850" friction="0.45 0.012 0.002" margin="0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </default>
+    <default class="collision_magnet">
+      <geom group="3" contype="1" conaffinity="1" condim="4" density="7500" friction="0.50 0.012 0.002" margin="0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+    </default>
+    <default class="collision_silicone">
+      <geom group="3" contype="1" conaffinity="1" condim="4" density="1150" friction="1.05 0.025 0.003" margin="0" solref="0.006 1" solimp="0.92 0.98 0.001"/>
+    </default>
+    <default class="affordance_site">
+      <site group="4"/>
+    </default>
+  </default>
+
+  <asset>
+    <!-- PBR Materials calibrated to TendoBrick v1.3.1 studio spec -->
+    <material name="petg_anthracite" rgba="0.16 0.18 0.21 1.0" metallic="0.02" roughness="0.42" specular="0.35"/>
+    <material name="petg_slate" rgba="0.34 0.37 0.41 1.0" metallic="0.02" roughness="0.38" specular="0.38"/>
+    <material name="petg_orange_accent" rgba="0.88 0.30 0.05 1.0" metallic="0.02" roughness="0.30" specular="0.45"/>
+    <material name="chrome_steel_52100" rgba="0.86 0.89 0.93 1.0" metallic="0.96" roughness="0.12" specular="0.80"/>
+    <material name="n52_steel_cup" rgba="0.28 0.31 0.36 1.0" metallic="0.88" roughness="0.26" specular="0.60"/>
+    <material name="silicone_teal_35a" rgba="0.07 0.64 0.68 1.0" metallic="0.0" roughness="0.38" specular="0.25"/>
+    <material name="pcb_green_fr4" rgba="0.08 0.38 0.16 1.0" metallic="0.05" roughness="0.32" specular="0.35"/>
+    <material name="gold_pogo_pad" rgba="0.94 0.72 0.16 1.0" metallic="0.98" roughness="0.14" specular="0.85"/>
+
+    <!-- Watertight UV-unwrapped Visual & <=48-vertex Convex Collision Meshes -->
+    <mesh name="kdock_plate_vis" file="kdock_plate_vis.obj"/>
+    <mesh name="bellcrank_housing_vis" file="bellcrank_housing_vis.obj"/>
+    <mesh name="bellcrank_housing_col" file="bellcrank_housing_col.obj" maxhullvert="64"/>
+    <mesh name="right_finray_outer_beam" file="right_finray_outer_beam.obj" maxhullvert="64"/>
+    <mesh name="left_finray_outer_beam" file="left_finray_outer_beam.obj" maxhullvert="64"/>
+    <mesh name="right_finray_rib_0" file="right_finray_rib_0.obj" maxhullvert="64"/>
+    <mesh name="right_finray_rib_1" file="right_finray_rib_1.obj" maxhullvert="64"/>
+    <mesh name="right_finray_rib_2" file="right_finray_rib_2.obj" maxhullvert="64"/>
+    <mesh name="right_finray_rib_3" file="right_finray_rib_3.obj" maxhullvert="64"/>
+    <mesh name="left_finray_rib_0" file="left_finray_rib_0.obj" maxhullvert="64"/>
+    <mesh name="left_finray_rib_1" file="left_finray_rib_1.obj" maxhullvert="64"/>
+    <mesh name="left_finray_rib_2" file="left_finray_rib_2.obj" maxhullvert="64"/>
+    <mesh name="left_finray_rib_3" file="left_finray_rib_3.obj" maxhullvert="64"/>
+  </asset>
+
+  <worldbody>
+    <!-- Single root body at canonical zero transform (no freejoint in reusable asset) -->
+    <body name="tendobrick_kdock_gripper" pos="0 0 0" quat="1 0 0 0">
+
+      <!-- ===== P5 K-DOCK MAXWELL BASE PLATE (Ø74 mm, z=5..15 mm) ===== -->
+      <geom name="kdock_plate_visual" class="visual" type="mesh" mesh="kdock_plate_vis" material="petg_slate"/>
+      <geom name="kdock_plate_collider" class="collision_petg" type="cylinder" pos="0 0 0.0100" size="0.0370 0.0050" rgba="0.18 0.78 0.35 0.45"/>
+
+      <!-- ±X ATC Dual-Rail Cam Rack Docking Ears (flush outside Ø74 disc) -->
+      <geom name="atc_ear_pos_x_visual" class="visual" type="box" pos="0.0398 0 0.010" size="0.0032 0.0080 0.0030" material="petg_orange_accent"/>
+      <geom name="atc_ear_pos_x_collider" class="collision_petg" type="box" pos="0.0398 0 0.010" size="0.0032 0.0080 0.0030" rgba="0.22 0.55 0.92 0.45"/>
+      <geom name="atc_ear_neg_x_visual" class="visual" type="box" pos="-0.0398 0 0.010" size="0.0032 0.0080 0.0030" material="petg_orange_accent"/>
+      <geom name="atc_ear_neg_x_collider" class="collision_petg" type="box" pos="-0.0398 0 0.010" size="0.0032 0.0080 0.0030" rgba="0.92 0.55 0.15 0.45"/>
+
+      <!-- 3x Ø8.0 mm AISI 52100 Chrome Steel Maxwell Balls (90, 210, 330 deg on R=30 mm, resting flush on z=0) -->
+      <geom name="maxwell_steel_ball_0_visual" class="visual" type="sphere" pos="0.000000 0.030000 0.004000" size="0.0040" material="chrome_steel_52100"/>
+      <geom name="maxwell_steel_ball_0_collider" class="collision_steel" type="sphere" pos="0.000000 0.030000 0.004000" size="0.0040" rgba="0.85 0.25 0.65 0.45"/>
+      <geom name="maxwell_steel_ball_1_visual" class="visual" type="sphere" pos="-0.025981 -0.015000 0.004000" size="0.0040" material="chrome_steel_52100"/>
+      <geom name="maxwell_steel_ball_1_collider" class="collision_steel" type="sphere" pos="-0.025981 -0.015000 0.004000" size="0.0040" rgba="0.15 0.80 0.80 0.45"/>
+      <geom name="maxwell_steel_ball_2_visual" class="visual" type="sphere" pos="0.025981 -0.015000 0.004000" size="0.0040" material="chrome_steel_52100"/>
+      <geom name="maxwell_steel_ball_2_collider" class="collision_steel" type="sphere" pos="0.025981 -0.015000 0.004000" size="0.0040" rgba="0.80 0.80 0.20 0.45"/>
+
+      <!-- 3x Ø20.0 mm N52 Steel-Cup Pot Magnets / CRCA Keepers (30, 150, 270 deg on R=18.5 mm, z=2.6..5.0 mm) -->
+      <geom name="n52_magnet_keeper_0_visual" class="visual" type="cylinder" pos="0.016021 0.009250 0.003800" size="0.0100 0.0012" material="n52_steel_cup"/>
+      <geom name="n52_magnet_keeper_0_collider" class="collision_magnet" type="cylinder" pos="0.016021 0.009250 0.003800" size="0.0100 0.0012" rgba="0.55 0.35 0.90 0.45"/>
+      <geom name="n52_magnet_keeper_1_visual" class="visual" type="cylinder" pos="-0.016021 0.009250 0.003800" size="0.0100 0.0012" material="n52_steel_cup"/>
+      <geom name="n52_magnet_keeper_1_collider" class="collision_magnet" type="cylinder" pos="-0.016021 0.009250 0.003800" size="0.0100 0.0012" rgba="0.90 0.30 0.25 0.45"/>
+      <geom name="n52_magnet_keeper_2_visual" class="visual" type="cylinder" pos="-0.000000 -0.018500 0.003800" size="0.0100 0.0012" material="n52_steel_cup"/>
+      <geom name="n52_magnet_keeper_2_collider" class="collision_magnet" type="cylinder" pos="-0.000000 -0.018500 0.003800" size="0.0100 0.0012" rgba="0.35 0.85 0.60 0.45"/>
+
+      <!-- 4-Pad Gold FR4 Electrical Bus Strip at +X (R=17.5 mm, z=3.8..5.0 mm) -->
+      <geom name="kdock_fr4_bus_strip_visual" class="visual" type="box" pos="0.0175 0 0.0044" size="0.0024 0.0062 0.0006" material="pcb_green_fr4"/>
+      <geom name="kdock_fr4_bus_strip_collider" class="collision_petg" type="box" pos="0.0175 0 0.0044" size="0.0024 0.0062 0.0006" density="1850" rgba="0.95 0.45 0.55 0.45"/>
+      <geom name="kdock_gold_pad_0_visual" class="visual" type="cylinder" pos="0.0175 -0.003810 0.00375" size="0.00095 0.00015" material="gold_pogo_pad"/>
+      <geom name="kdock_gold_pad_1_visual" class="visual" type="cylinder" pos="0.0175 -0.001270 0.00375" size="0.00095 0.00015" material="gold_pogo_pad"/>
+      <geom name="kdock_gold_pad_2_visual" class="visual" type="cylinder" pos="0.0175 0.001270 0.00375" size="0.00095 0.00015" material="gold_pogo_pad"/>
+      <geom name="kdock_gold_pad_3_visual" class="visual" type="cylinder" pos="0.0175 0.003810 0.00375" size="0.00095 0.00015" material="gold_pogo_pad"/>
+
+      <!-- ===== T1 BELL-CRANK GEARBOX HOUSING (52x44x25 mm, z=15..40 mm) ===== -->
+      <geom name="bellcrank_housing_visual" class="visual" type="mesh" mesh="bellcrank_housing_vis" material="petg_anthracite"/>
+      <geom name="bellcrank_housing_collider" class="collision_petg" type="mesh" mesh="bellcrank_housing_col" density="850" rgba="0.45 0.65 0.95 0.45"/>
+
+      <!-- Dorsal T-Slot Rail (+Y face for piggybacking T3 Stylus: T1 + T3) -->
+      <geom name="dorsal_tslot_rail_visual" class="visual" type="box" pos="0 0.0260 0.0270" size="0.0120 0.0040 0.0110" material="petg_slate"/>
+      <geom name="dorsal_tslot_rail_collider" class="collision_petg" type="box" pos="0 0.0260 0.0270" size="0.0120 0.0040 0.0110" rgba="0.75 0.55 0.25 0.45"/>
+
+      <!-- Twin Clevis Pivot Ears (+Y / -Y walls flanking finger knuckles at y=±12.0 mm, z=40..49 mm) -->
+      <geom name="clevis_ear_pos_y_visual" class="visual" type="box" pos="0 0.0125 0.0445" size="0.0230 0.0025 0.0045" material="petg_anthracite"/>
+      <geom name="clevis_ear_pos_y_collider" class="collision_petg" type="box" pos="0 0.0125 0.0445" size="0.0230 0.0025 0.0045" rgba="0.18 0.78 0.35 0.45"/>
+      <geom name="clevis_ear_neg_y_visual" class="visual" type="box" pos="0 -0.0125 0.0445" size="0.0230 0.0025 0.0045" material="petg_anthracite"/>
+      <geom name="clevis_ear_neg_y_collider" class="collision_petg" type="box" pos="0 -0.0125 0.0445" size="0.0230 0.0025 0.0045" rgba="0.22 0.55 0.92 0.45"/>
+
+      <!-- Twin Chrome Steel Bell-Crank Pivot Pin End-Caps (visual chrome detail flush on clevis exterior) -->
+      <geom name="right_pivot_pin_cap_pos_y_visual" class="visual" type="cylinder" pos="0.0180 0.01495 0.0455" euler="1.5707963 0 0" size="0.0024 0.00010" material="chrome_steel_52100"/>
+      <geom name="right_pivot_pin_cap_neg_y_visual" class="visual" type="cylinder" pos="0.0180 -0.01495 0.0455" euler="1.5707963 0 0" size="0.0024 0.00010" material="chrome_steel_52100"/>
+      <geom name="left_pivot_pin_cap_pos_y_visual" class="visual" type="cylinder" pos="-0.0180 0.01495 0.0455" euler="1.5707963 0 0" size="0.0024 0.00010" material="chrome_steel_52100"/>
+      <geom name="left_pivot_pin_cap_neg_y_visual" class="visual" type="cylinder" pos="-0.0180 -0.01495 0.0455" euler="1.5707963 0 0" size="0.0024 0.00010" material="chrome_steel_52100"/>
+
+      <!-- Semantic Affordance Sites (group="4", strictly above z=0) -->
+      <site name="kdock_mating_datum" class="affordance_site" type="sphere" pos="0 0 0.005" size="0.004" rgba="0.95 0.55 0.10 0.40"/>
+      <site name="tsa_pushrod_port" class="affordance_site" type="cylinder" pos="0 0 0.016" size="0.005 0.003" rgba="0.20 0.70 0.95 0.40"/>
+      <site name="dorsal_tslot_mount" class="affordance_site" type="box" pos="0 0.030 0.027" size="0.006 0.002 0.006" rgba="0.80 0.30 0.90 0.40"/>
+      <site name="tcp_pinch_center" class="affordance_site" type="sphere" pos="0 0 0.095" size="0.005" rgba="0.15 0.90 0.45 0.40"/>
+
+      <!-- ===== ARTICULATED RIGHT FIN-RAY COMPLIANT FINGER ===== -->
+      <body name="right_finray_finger" pos="0.018000 0 0.0455" quat="1 0 0 0">
+        <joint name="right_finger_hinge" type="hinge" pos="0 0 0" axis="0 -1 0" range="-0.34 0.14" damping="0.025" armature="0.002" frictionloss="0.040" solreflimit="0.005 1" solreffriction="0.004 1"/>
+
+        <!-- Rounded clevis knuckle centered on bell-crank pivot (r=4.8 mm -> 0.7 mm clear above housing!) -->
+        <geom name="right_finger_knuckle_visual" class="visual" type="cylinder" pos="0 0 0" euler="1.5707963 0 0" size="0.0048 0.0085" material="petg_anthracite"/>
+        <geom name="right_finger_knuckle_collider" class="collision_petg" type="cylinder" pos="0 0 0" euler="1.5707963 0 0" size="0.0048 0.0085" rgba="0.92 0.55 0.15 0.45"/>
+
+        <!-- Inner vertical PETG structural spine (local x in [-2.5, +2.0] * sign, z in [1.5, 72.5] mm) -->
+        <geom name="right_finray_inner_beam_visual" class="visual" type="box" pos="-0.000250 0 0.0370" size="0.00225 0.0085 0.0355" material="petg_anthracite"/>
+        <geom name="right_finray_inner_beam_collider" class="collision_petg" type="box" pos="-0.000250 0 0.0370" size="0.00225 0.0085 0.0355" rgba="0.85 0.25 0.65 0.45"/>
+
+        <!-- Outer tapered Fin-Ray flexure beam (8-vertex convex prism) -->
+        <geom name="right_finray_outer_beam_visual" class="visual" type="mesh" mesh="right_finray_outer_beam" material="petg_anthracite"/>
+        <geom name="right_finray_outer_beam_collider" class="collision_petg" type="mesh" mesh="right_finray_outer_beam" rgba="0.15 0.80 0.80 0.45"/>
+
+        <!-- 4x Fin-Ray cross-ribs creating genuine open compliant truss windows -->
+        <geom name="right_finray_rib_0_visual" class="visual" type="mesh" mesh="right_finray_rib_0" material="petg_slate"/>
+        <geom name="right_finray_rib_0_collider" class="collision_petg" type="mesh" mesh="right_finray_rib_0" rgba="0.80 0.80 0.20 0.45"/>
+        <geom name="right_finray_rib_1_visual" class="visual" type="mesh" mesh="right_finray_rib_1" material="petg_slate"/>
+        <geom name="right_finray_rib_1_collider" class="collision_petg" type="mesh" mesh="right_finray_rib_1" rgba="0.55 0.35 0.90 0.45"/>
+        <geom name="right_finray_rib_2_visual" class="visual" type="mesh" mesh="right_finray_rib_2" material="petg_slate"/>
+        <geom name="right_finray_rib_2_collider" class="collision_petg" type="mesh" mesh="right_finray_rib_2" rgba="0.90 0.30 0.25 0.45"/>
+        <geom name="right_finray_rib_3_visual" class="visual" type="mesh" mesh="right_finray_rib_3" material="petg_slate"/>
+        <geom name="right_finray_rib_3_collider" class="collision_petg" type="mesh" mesh="right_finray_rib_3" rgba="0.35 0.85 0.60 0.45"/>
+        <geom name="right_finray_tip_cap_visual" class="visual" type="box" pos="0.002000 0 0.07375" size="0.0045 0.0085 0.00125" material="petg_anthracite"/>
+        <geom name="right_finray_tip_cap_collider" class="collision_petg" type="box" pos="0.002000 0 0.07375" size="0.0045 0.0085 0.00125" rgba="0.95 0.45 0.55 0.45"/>
+
+        <!-- Dual-Durometer Shore-35A Teal Silicone Grip Pad on Inner Face (world x = ±13.0..15.5 mm) -->
+        <geom name="right_silicone_pad_visual" class="visual" type="box" pos="-0.003750 0 0.0380" size="0.00125 0.0080 0.0345" material="silicone_teal_35a"/>
+        <geom name="right_silicone_pad_collider" class="collision_silicone" type="box" pos="-0.003750 0 0.0380" size="0.00125 0.0080 0.0345" rgba="0.45 0.65 0.95 0.45"/>
+        <geom name="right_grip_rib_0_visual" class="visual" type="box" pos="-0.004920 0 0.008500" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_1_visual" class="visual" type="box" pos="-0.004920 0 0.016700" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_2_visual" class="visual" type="box" pos="-0.004920 0 0.024900" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_3_visual" class="visual" type="box" pos="-0.004920 0 0.033100" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_4_visual" class="visual" type="box" pos="-0.004920 0 0.041300" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_5_visual" class="visual" type="box" pos="-0.004920 0 0.049500" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_6_visual" class="visual" type="box" pos="-0.004920 0 0.057700" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="right_grip_rib_7_visual" class="visual" type="box" pos="-0.004920 0 0.065900" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <site name="right_pad_contact_site" class="affordance_site" type="box" pos="-0.005200 0 0.045" size="0.001 0.006 0.015" rgba="0.10 0.85 0.85 0.38"/>
+      </body>
+
+      <!-- ===== ARTICULATED LEFT FIN-RAY COMPLIANT FINGER ===== -->
+      <body name="left_finray_finger" pos="-0.018000 0 0.0455" quat="1 0 0 0">
+        <joint name="left_finger_hinge" type="hinge" pos="0 0 0" axis="0 1 0" range="-0.34 0.14" damping="0.025" armature="0.002" frictionloss="0.040" solreflimit="0.005 1" solreffriction="0.004 1"/>
+
+        <!-- Rounded clevis knuckle centered on bell-crank pivot (r=4.8 mm -> 0.7 mm clear above housing!) -->
+        <geom name="left_finger_knuckle_visual" class="visual" type="cylinder" pos="0 0 0" euler="1.5707963 0 0" size="0.0048 0.0085" material="petg_anthracite"/>
+        <geom name="left_finger_knuckle_collider" class="collision_petg" type="cylinder" pos="0 0 0" euler="1.5707963 0 0" size="0.0048 0.0085" rgba="0.55 0.35 0.90 0.45"/>
+
+        <!-- Inner vertical PETG structural spine (local x in [-2.5, +2.0] * sign, z in [1.5, 72.5] mm) -->
+        <geom name="left_finray_inner_beam_visual" class="visual" type="box" pos="0.000250 0 0.0370" size="0.00225 0.0085 0.0355" material="petg_anthracite"/>
+        <geom name="left_finray_inner_beam_collider" class="collision_petg" type="box" pos="0.000250 0 0.0370" size="0.00225 0.0085 0.0355" rgba="0.90 0.30 0.25 0.45"/>
+
+        <!-- Outer tapered Fin-Ray flexure beam (8-vertex convex prism) -->
+        <geom name="left_finray_outer_beam_visual" class="visual" type="mesh" mesh="left_finray_outer_beam" material="petg_anthracite"/>
+        <geom name="left_finray_outer_beam_collider" class="collision_petg" type="mesh" mesh="left_finray_outer_beam" rgba="0.35 0.85 0.60 0.45"/>
+
+        <!-- 4x Fin-Ray cross-ribs creating genuine open compliant truss windows -->
+        <geom name="left_finray_rib_0_visual" class="visual" type="mesh" mesh="left_finray_rib_0" material="petg_slate"/>
+        <geom name="left_finray_rib_0_collider" class="collision_petg" type="mesh" mesh="left_finray_rib_0" rgba="0.95 0.45 0.55 0.45"/>
+        <geom name="left_finray_rib_1_visual" class="visual" type="mesh" mesh="left_finray_rib_1" material="petg_slate"/>
+        <geom name="left_finray_rib_1_collider" class="collision_petg" type="mesh" mesh="left_finray_rib_1" rgba="0.45 0.65 0.95 0.45"/>
+        <geom name="left_finray_rib_2_visual" class="visual" type="mesh" mesh="left_finray_rib_2" material="petg_slate"/>
+        <geom name="left_finray_rib_2_collider" class="collision_petg" type="mesh" mesh="left_finray_rib_2" rgba="0.75 0.55 0.25 0.45"/>
+        <geom name="left_finray_rib_3_visual" class="visual" type="mesh" mesh="left_finray_rib_3" material="petg_slate"/>
+        <geom name="left_finray_rib_3_collider" class="collision_petg" type="mesh" mesh="left_finray_rib_3" rgba="0.18 0.78 0.35 0.45"/>
+        <geom name="left_finray_tip_cap_visual" class="visual" type="box" pos="-0.002000 0 0.07375" size="0.0045 0.0085 0.00125" material="petg_anthracite"/>
+        <geom name="left_finray_tip_cap_collider" class="collision_petg" type="box" pos="-0.002000 0 0.07375" size="0.0045 0.0085 0.00125" rgba="0.22 0.55 0.92 0.45"/>
+
+        <!-- Dual-Durometer Shore-35A Teal Silicone Grip Pad on Inner Face (world x = ±13.0..15.5 mm) -->
+        <geom name="left_silicone_pad_visual" class="visual" type="box" pos="0.003750 0 0.0380" size="0.00125 0.0080 0.0345" material="silicone_teal_35a"/>
+        <geom name="left_silicone_pad_collider" class="collision_silicone" type="box" pos="0.003750 0 0.0380" size="0.00125 0.0080 0.0345" rgba="0.92 0.55 0.15 0.45"/>
+        <geom name="left_grip_rib_0_visual" class="visual" type="box" pos="0.004920 0 0.008500" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_1_visual" class="visual" type="box" pos="0.004920 0 0.016700" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_2_visual" class="visual" type="box" pos="0.004920 0 0.024900" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_3_visual" class="visual" type="box" pos="0.004920 0 0.033100" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_4_visual" class="visual" type="box" pos="0.004920 0 0.041300" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_5_visual" class="visual" type="box" pos="0.004920 0 0.049500" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_6_visual" class="visual" type="box" pos="0.004920 0 0.057700" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <geom name="left_grip_rib_7_visual" class="visual" type="box" pos="0.004920 0 0.065900" size="0.00010 0.0076 0.0011" material="petg_orange_accent"/>
+        <site name="left_pad_contact_site" class="affordance_site" type="box" pos="0.005200 0 0.045" size="0.001 0.006 0.015" rgba="0.10 0.85 0.85 0.38"/>
+      </body>
+
+    </body>
+  </worldbody>
+
+  <!-- Symmetric 1-DoF TSA bell-crank coupling between left & right Fin-Ray fingers -->
+  <equality>
+    <joint name="bellcrank_symmetric_fingers" joint1="right_finger_hinge" joint2="left_finger_hinge" polycoef="0 1 0 0 0" solref="0.004 1" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <!-- Exclude adjacent housing-to-finger clevis contact? NO! Keep real clearance so zero exclusion hacks are needed! -->
+</mujoco>

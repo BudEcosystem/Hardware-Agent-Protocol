@@ -1,0 +1,50 @@
+{
+  "schema": "tendobrick.kicad7_drc_report.v1",
+  "kicad_version": "7.0.11",
+  "source": "/home/bud/Desktop/bud/hms/universal_arm/electronics/pcb/tendobrick_v131.kicad_pcb",
+  "drc_engine": "KiCad 7.0.11 native pcbnew.WriteDRCReport (kicad-cli 7.0.11 exports Gerbers/Drill/SVG)",
+  "error_count": 0,
+  "warning_count": 28,
+  "non_lib_warning_count": 0,
+  "violation_count": 0,
+  "total_reported_items": 28,
+  "unconnected_count": 0,
+  "footprint_error_count": 0,
+  "passed": true,
+  "errors": [],
+  "non_lib_warnings": [],
+  "unconnected_items": [],
+  "routing_stats": {
+    "total_nets": 63,
+    "routed_links": 114,
+    "failed_nets": [],
+    "segment_count": 1715,
+    "via_count": 178,
+    "gnd_stitch_vias": 6
+  },
+  "board_dimensions_mm": {
+    "width": 50.0,
+    "height": 70.0,
+    "layers": 2
+  },
+  "p6_saddle_fit_check": {
+    "saddle_y_span_mm": 50.0,
+    "saddle_z_span_mm": 70.0,
+    "saddle_x_depth_mm": 22.0,
+    "estimated_stacked_thickness_mm": 17.6,
+    "fits_strictly": true
+  },
+  "exported_gerbers_and_drills": [
+    "tendobrick_v131-B_Cu.gbl",
+    "tendobrick_v131-B_Mask.gbs",
+    "tendobrick_v131-B_Silkscreen.gbo",
+    "tendobrick_v131-Edge_Cuts.gm1",
+    "tendobrick_v131-F_Cu.gtl",
+    "tendobrick_v131-F_Mask.gts",
+    "tendobrick_v131-F_Silkscreen.gto",
+    "tendobrick_v131-drl_map.svg",
+    "tendobrick_v131-job.gbrjob",
+    "tendobrick_v131.drl"
+  ],
+  "exported_svg": "tendobrick_v131_pcb.svg"
+}

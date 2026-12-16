@@ -76,7 +76,7 @@ const LEGACY_BEARER_KEY = "org.bhms.sdk/bearer";
  * `params._meta["bhms/authorization"]` (BHMS-SEC-001: a network transport without a valid credential is rejected). A request
  * without it is answered `UNAUTHORIZED` here and never reaches the session.
  */
-class BearerGate implements Transport {
+export class BearerGate implements Transport {
   readonly peer: Peer;
   readonly maxMessageBytes: number;
   constructor(private readonly inner: Transport, private readonly token: string, peer: Peer) {
@@ -112,10 +112,12 @@ class BearerGate implements Transport {
     const meta = msg.params?._meta;
     const standard = meta?.[BEARER_KEY];
     const legacy = meta?.[LEGACY_BEARER_KEY];
-    if (msg.method === "server/discover" && standard === undefined && legacy === undefined && meta?.["bhms/protocolVersion"] !== "2026-11-15") return true;
+    const pv = meta?.["bhms/protocolVersion"];
+    const modern = pv === "2026-11-15" || pv === "2026-12-15" || pv === "2027-01-15";
+    if (msg.method === "server/discover" && standard === undefined && legacy === undefined && !modern) return true;
     const presented = standard !== undefined
       ? typeof standard === "string" && legacy === undefined ? /^Bearer ([A-Za-z0-9._~+/=-]+)$/.exec(standard)?.[1] : undefined
-      : meta?.["bhms/protocolVersion"] !== "2026-11-15" ? legacy : undefined;
+      : !modern ? legacy : undefined;
     const a = Buffer.from(typeof presented === "string" ? presented : "");
     const b = Buffer.from(this.token);
     if (a.length === b.length && timingSafeEqual(a, b)) return true;

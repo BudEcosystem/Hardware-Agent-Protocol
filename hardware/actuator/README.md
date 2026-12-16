@@ -13,6 +13,8 @@ servo power with no firmware involvement. The arm is the physical
 counterpart of the SimLab arm twin: `sim/bhms_arm.xml` is generated from
 the same parameters and CAD solids that produce the printed parts.
 
+The [TriAct modular arm](modular/README.md) builds one-, two-, three- and six-axis arrangements from a common braked joint, link and elbow. It includes STEP assemblies, a microscope cup tool and a BHMS simulation endpoint.
+
 ![arm](docs/img/arm_grasp.png)
 
 **Status.** Design only (Task 13a). Nothing has been printed, assembled,

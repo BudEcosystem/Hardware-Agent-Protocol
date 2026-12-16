@@ -1,0 +1,134 @@
+{
+ "result": {
+  "devices": 10001,
+  "unix": {
+   "listed_correctly_limit_100": true,
+   "devices_list_limit_100": {
+    "n": 303,
+    "failures": 0,
+    "min_ms": 0.2535,
+    "p50_ms": 1.0866,
+    "p95_ms": 1.1629,
+    "p99_ms": 1.2052,
+    "max_ms": 1.2308,
+    "throughput_per_s": 922.4508
+   },
+   "listed_correctly_limit_500": true,
+   "devices_list_limit_500": {
+    "n": 63,
+    "failures": 0,
+    "min_ms": 0.4512,
+    "p50_ms": 4.6827,
+    "p95_ms": 5.4383,
+    "p99_ms": 8.1916,
+    "max_ms": 8.1916,
+    "throughput_per_s": 215.5197
+   },
+   "invoke_waitMs_0": {
+    "n": 100,
+    "failures": 0,
+    "min_ms": 1.088,
+    "p50_ms": 1.1345,
+    "p95_ms": 1.1963,
+    "p99_ms": 1.2698,
+    "max_ms": 1.436,
+    "throughput_per_s": 875.2317
+   },
+   "invoke_waitMs_1000": {
+    "n": 100,
+    "failures": 0,
+    "min_ms": 1.2556,
+    "p50_ms": 1.3576,
+    "p95_ms": 1.4563,
+    "p99_ms": 1.5056,
+    "max_ms": 1.5767,
+    "throughput_per_s": 734.3654
+   },
+   "load": {
+    "before": {
+     "load1": 5.6435546875,
+     "load5": 5.634765625,
+     "load15": 5.4404296875,
+     "t": 1796070510.2350283
+    },
+    "after": {
+     "load1": 5.6435546875,
+     "load5": 5.634765625,
+     "load15": 5.4404296875,
+     "t": 1796070511.4503014
+    }
+   }
+  },
+  "http": {
+   "listed_correctly_limit_100": true,
+   "devices_list_limit_100": {
+    "n": 303,
+    "failures": 0,
+    "min_ms": 0.7108,
+    "p50_ms": 1.6956,
+    "p95_ms": 1.8109,
+    "p99_ms": 1.8549,
+    "max_ms": 5.5439,
+    "throughput_per_s": 581.2965
+   },
+   "listed_correctly_limit_500": true,
+   "devices_list_limit_500": {
+    "n": 63,
+    "failures": 0,
+    "min_ms": 1.2128,
+    "p50_ms": 6.3862,
+    "p95_ms": 7.3691,
+    "p99_ms": 11.6428,
+    "max_ms": 11.6428,
+    "throughput_per_s": 156.0917
+   },
+   "invoke_waitMs_0": {
+    "n": 100,
+    "failures": 0,
+    "min_ms": 1.5895,
+    "p50_ms": 1.6974,
+    "p95_ms": 1.8949,
+    "p99_ms": 2.1,
+    "max_ms": 2.1479,
+    "throughput_per_s": 581.0095
+   },
+   "invoke_waitMs_1000": {
+    "n": 100,
+    "failures": 0,
+    "min_ms": 1.8399,
+    "p50_ms": 2.002,
+    "p95_ms": 3.2346,
+    "p99_ms": 4.4106,
+    "max_ms": 6.9085,
+    "throughput_per_s": 455.2285
+   },
+   "load": {
+    "before": {
+     "load1": 5.6435546875,
+     "load5": 5.634765625,
+     "load15": 5.4404296875,
+     "t": 1796070511.4503083
+    },
+    "after": {
+     "load1": 5.6435546875,
+     "load5": 5.634765625,
+     "load15": 5.4404296875,
+     "t": 1796070513.2678256
+    }
+   }
+  }
+ },
+ "seconds": 18.5,
+ "load_around": {
+  "before": [
+   5.2666015625,
+   5.5732421875,
+   5.4169921875
+  ],
+  "after": [
+   5.6435546875,
+   5.634765625,
+   5.4404296875
+  ]
+ }
+}

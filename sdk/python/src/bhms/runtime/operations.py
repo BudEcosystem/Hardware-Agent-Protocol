@@ -607,6 +607,16 @@ class Journal:
             self.store.update_operation(rec.id, state=rec.state, updated_ns=now_ns(), record=rec.op, private=private)
         rec.private = private
 
+    def complete_step(self, rec: OperationRecord, index: int, done: int, total: int) -> None:
+        """Persist the count and actual completion together. Parallel starts can be out of order."""
+        if rec.settled:
+            return
+        stamp = now_ns()
+        op = {**rec.op, "progress": {"stepsCompleted": done, "stepsTotal": total}, "updatedAt": iso(stamp)}
+        private = {**rec.private, "lastCompletedStep": index}
+        self.store.update_operation(rec.id, state=rec.state, updated_ns=stamp, record=op, private=private)
+        rec.op, rec.private = op, private
+
     def set_progress(self, rec: OperationRecord, progress: dict[str, int]) -> None:
         """Update ``progress`` in memory; it is persisted with the next history entry (not durable by itself)."""
         if not rec.settled:
@@ -773,6 +783,8 @@ class Journal:
             changed.append(rec)
         for rec in records:
             if rec.op["kind"] == "program":
+                if rec.private.get("resumable") and self.store.meta_get(f"prog-ckpt:{rec.id}"):
+                    continue
                 self._settle_program_after_restart(rec)
                 changed.append(rec)
         # A crash between the last child's reconciliation commit and the program's own settle leaves a program
@@ -787,8 +799,11 @@ class Journal:
         return changed
 
     def _step_summary(self, rec: OperationRecord) -> tuple[int | None, list[OperationRecord]]:
-        steps = [h for h in self.history(rec) if h["kind"] == "step"]
         children = self.children(rec.id)
+        if "lastCompletedStep" in rec.private:
+            return rec.private["lastCompletedStep"], children
+        # Older records have only start entries and child outcomes.
+        steps = [h for h in self.history(rec) if h["kind"] == "step"]
         by_id = {c.id: c for c in children}
         last_completed = None
         for index, entry in enumerate(steps):
@@ -818,11 +833,12 @@ class Journal:
 
     def _fail_program_internal(self, rec: OperationRecord, last: int | None, children: list[OperationRecord], *,
                                kind: str, detail: str | None) -> None:
-        acted = any(c.dispatched and c.private.get("effectClass", "none") != "none" for c in children)
+        acted = bool(rec.private.get("transactionRead")) or any(
+            c.dispatched and c.private.get("effectClass", "none") != "none" for c in children)
         where = f"the last completed step is stepIndex {last}" if last is not None else "no step completed"
         error = BhmsError("INTERNAL", "server restarted during the program", may_have_acted=acted,
                           hint=f"{where}; inspect the child operations (operations/list parentOperationId) before "
-                               "running a compensating program; programs are never resumed").to_operation_error()
+                               "running a compensating program; this program could not resume").to_operation_error()
         self.transition(rec, "failed", error=error, **program_outcome(children), kind=kind, detail=detail,
                         proof=None if acted else "no effectful step was dispatched")
 

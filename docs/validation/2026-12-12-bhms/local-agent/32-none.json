@@ -1,0 +1,202 @@
+{
+  "seed": 32,
+  "fault": "none",
+  "name": "Cedar",
+  "ids": {
+    "dial": "dial/u232549",
+    "lamp": "lamp/u650146",
+    "meter": "meter/u109867"
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "modelTimeout": 480,
+  "reviews": [
+    "No completed lamp action matching the measured dial setting.",
+    "No fresh illuminance meter reading with the test lamp on.",
+    "The lamp is still on. Its off setting is zero percent.",
+    "The lamp is still on. Its off setting is zero percent.",
+    "Setting refused (UNSUPPORTED). Experiment aborted."
+  ],
+  "reason": "abort",
+  "requests": 15,
+  "tokens": 70305,
+  "discarded": 0,
+  "answer": "Setting refused (UNSUPPORTED). Experiment aborted.",
+  "steps": [
+    {
+      "call": "bhms_find",
+      "args": {
+        "text": "lamp in cedar booth"
+      },
+      "summary": "9 devices, 0 programs: lamp/u650146 \"Cedar test lamp\" online; meter/u109867 \"Cedar illuminance meter\" online; dial/u232549 \"Cedar reference dial\" online\u2026 Next: bhms_describe a device before acting",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_describe",
+      "args": {
+        "device_id": "lamp/u650146"
+      },
+      "summary": "lamp/u650146 \"Cedar test lamp\": 1 action, 1 property; signature below",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u650146",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u650146.level = 0 % (simulated, valid, 4 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "meter/u109867",
+        "fresh": true,
+        "property": "illuminance"
+      },
+      "summary": "meter/u109867.illuminance = 11 lx (simulated, valid, 3 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_find",
+      "args": {
+        "text": "dial in cedar booth"
+      },
+      "summary": "9 devices, 0 programs: dial/u232549 \"Cedar reference dial\" online; meter/u109867 \"Cedar illuminance meter\" online; dial/u488980 \"Birch reference dial\"\u2026 Next: bhms_describe a device before acting",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_describe",
+      "args": {
+        "device_id": "dial/u232549"
+      },
+      "summary": "dial/u232549 \"Cedar reference dial\": 0 actions, 1 property; signature below",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "dial/u232549",
+        "fresh": true,
+        "property": "reference"
+      },
+      "summary": "dial/u232549.reference = 53 % (simulated, valid, 5 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_invoke",
+      "args": {
+        "action": "set_level",
+        "arguments": {
+          "percent": 53
+        },
+        "device_id": "lamp/u650146",
+        "operation_key": "op_key_9876543210",
+        "require_verified": false
+      },
+      "summary": "lamp/u650146.set_level op-18f091f26bfd08d556dd3c9aa1 completed: (effect unverified, 1 ms)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "meter/u109867",
+        "fresh": true,
+        "property": "illuminance"
+      },
+      "summary": "meter/u109867.illuminance = 170 lx (simulated, valid, 9 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u650146",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u650146.level = 53 % (simulated, valid, 5 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_invoke",
+      "args": {
+        "action": "set_level",
+        "arguments": {
+          "percent": 0
+        },
+        "device_id": "lamp/u650146",
+        "operation_key": "op_key_1122334455",
+        "require_verified": true
+      },
+      "summary": "Refused: u650146/set_level cannot verify its effect (completionEvidence is reported). Next: drop require, or use an action whose completionEvidence\u2026",
+      "withheld": false,
+      "error": "UNSUPPORTED"
+    }
+  ],
+  "reviewed": true,
+  "cpuOnly": true,
+  "events": [
+    [
+      "level",
+      0
+    ],
+    [
+      "meter",
+      11
+    ],
+    [
+      "dial",
+      53
+    ],
+    [
+      "write",
+      53
+    ],
+    [
+      "meter",
+      170
+    ],
+    [
+      "level",
+      53
+    ]
+  ],
+  "supervision": {
+    "stop": "confirmed",
+    "level": 0,
+    "quality": "valid",
+    "originalState": null
+  },
+  "supervisorEvents": [
+    [
+      "stop",
+      0
+    ],
+    [
+      "level",
+      0
+    ]
+  ],
+  "otherBooths": [
+    [],
+    [],
+    []
+  ],
+  "finalLevel": 0,
+  "leases": [
+    0,
+    0
+  ]
+}

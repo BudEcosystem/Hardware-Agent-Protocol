@@ -22,7 +22,7 @@ THERMAL_MODBUS = ModbusProfile(
         Register("enabled", 1, "holding", None, "heater enable", boolean=True, writable=True),
         Register("temperature", 0, "input", "Cel", "block temperature from the thermistor", scale=0.01, signed=True,
                  evidence="measured", minimum=-50.0, maximum=327.0, invalid_raw=0x7FFF),
-        Register("status", 1, "input", None, "status word: bit0 enabled, bit1 within 0.5 C of the setpoint",
+        Register("status", 1, "input", "1", "status word: bit0 enabled, bit1 within 0.5 C of the setpoint",
                  scale=1.0, minimum=0, maximum=3),
     ),
 )

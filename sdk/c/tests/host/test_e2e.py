@@ -86,8 +86,10 @@ class LedAnalogE2E(unittest.TestCase):
         # READ(analog): VALUE valid/measured with the sampled level.
         link.send(h.read(7, 0), 1)
         wire, _ = link.recv(TIMEOUT)
+        # The AVR sketch takes a new ADC reading. The host fixture returns an undated preset.
+        age = 0 if TARGET == "simavr" else 0xFFFFFFFF
         self.expect(wire, h.STATUS, 1, 2,
-                    h.value(7, 0, 0, 0, 1, 0xFFFFFFFF, ANALOG.to_bytes(2, "little")))
+                    h.value(7, 0, 0, 0, 1, age, ANALOG.to_bytes(2, "little")))
 
         # Retransmitted INVOKE (same handle, identical payload) is answered from the
         # replay ring: byte-identical RESULT payload, LED NOT written again.
@@ -183,6 +185,29 @@ class LedAnalogE2E(unittest.TestCase):
         # NEW_SESSION with nothing active is honoured: epoch 3, counters restart.
         wire, fr = self.do_hello(3, new_session=True)
         self.expect(wire, h.STATUS, 3, 0, h.hello(FLAGS, DIGEST8, 3, 3, 0, 4, 2, 1))
+
+    @unittest.skipUnless(TARGET == "simavr", "uses the Arduino EEPROM image")
+    def test_epoch_ring_wrap_and_corruption(self):
+        for epoch in range(1, 7):
+            if epoch > 1:
+                self.boot()
+            wire, _ = self.do_hello(epoch)
+            self.expect(wire, h.STATUS, epoch, 0, h.hello(FLAGS, DIGEST8, epoch, epoch, 0, 4, 2, 1))
+        self.target.close()
+        self.target = None
+        path = self.tmp / "eeprom.bin"
+        image = bytearray(path.read_bytes())
+        self.assertEqual(len(image), 64)
+        self.assertEqual([int.from_bytes(image[i+4:i+8], "little") for i in range(0, 64, 16)], [5, 6, 3, 4])
+        # Damage the newest checksum. A rollback to epoch 5 followed by increment would reuse 6.
+        image[16 + 12] ^= 1
+        path.write_bytes(image)
+        self.boot()
+        wire, _ = self.do_hello(7)
+        self.expect(wire, h.STATUS, 1, 0, h.hello(0, DIGEST8, 1, 7, 0, 4, 2, 1))
+        self.target.close()
+        self.target = None
+        self.assertEqual(path.read_bytes(), image)
 
     @unittest.skipUnless(importlib.util.find_spec("pydantic"), "needs the sdk/python models")
     def test_sidecar_digest_matches_firmware(self):

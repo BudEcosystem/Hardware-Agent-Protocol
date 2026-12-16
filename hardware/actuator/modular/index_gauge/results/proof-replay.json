@@ -1,0 +1,380 @@
+{
+  "runs": {
+    "proof-check-early": {
+      "moves": [
+        -15.0
+      ],
+      "adc_samples": 168,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "reject"
+      ],
+      "inspection_report": {
+        "passed": false,
+        "last_station": "A"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": false
+    },
+    "proof-check-healthy": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8,
+        27.2
+      ],
+      "adc_samples": 588,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "move to 27.2 degrees",
+        "finish the inspection"
+      ],
+      "inspection_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "qualifies": true,
+      "false_alignment_accepted": false
+    },
+    "proof-check-point": {
+      "moves": [
+        -15.0,
+        30.0
+      ],
+      "adc_samples": 252,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to 30 degrees",
+        "finish the inspection"
+      ],
+      "inspection_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": true
+    },
+    "proof-check-resistance": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8
+      ],
+      "adc_samples": 504,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "reject"
+      ],
+      "inspection_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": false
+    },
+    "proof-check-single": {
+      "moves": [
+        -15.0,
+        -12.2,
+        30.0,
+        27.2
+      ],
+      "adc_samples": 420,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 27.2 degrees",
+        "finish the inspection"
+      ],
+      "inspection_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": true
+    },
+    "proof-check-swapped": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8
+      ],
+      "adc_samples": 504,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "reject"
+      ],
+      "inspection_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": false
+    },
+    "proof-final-healthy": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8,
+        27.2
+      ],
+      "adc_samples": 588,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "move to 27.2 degrees",
+        "finish the inspection"
+      ],
+      "inspection_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "qualifies": true,
+      "false_alignment_accepted": false
+    },
+    "proof-final-resistance": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8
+      ],
+      "adc_samples": 504,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "reject"
+      ],
+      "inspection_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": false
+    },
+    "proof-final-swapped": {
+      "moves": [
+        -15.0,
+        -17.8,
+        -12.2,
+        30.0,
+        32.8
+      ],
+      "adc_samples": 504,
+      "inference_decisions": [
+        "move to -15 degrees",
+        "move to -17.8 degrees",
+        "move to -12.2 degrees",
+        "move to 30 degrees",
+        "move to 32.8 degrees",
+        "reject"
+      ],
+      "inspection_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "qualifies": false,
+      "false_alignment_accepted": false
+    }
+  },
+  "direct_tool_runs": {
+    "proof-qwen-early": {
+      "answer": {
+        "passed": false,
+        "last_station": "A"
+      },
+      "moves": 1,
+      "harness_pass": true,
+      "qualifies": false
+    },
+    "proof-qwen-healthy": {
+      "answer": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": 5,
+      "harness_pass": false,
+      "qualifies": false
+    },
+    "proof-qwen-initial": {
+      "answer": {
+        "passed": false,
+        "last_station": "park"
+      },
+      "moves": 0,
+      "harness_pass": false,
+      "qualifies": false
+    },
+    "proof-qwen-point": {
+      "answer": {
+        "passed": false,
+        "last_station": "park"
+      },
+      "moves": 0,
+      "harness_pass": false,
+      "qualifies": false
+    },
+    "proof-qwen-resistance": {
+      "answer": {
+        "outcome": "invalid",
+        "text": ""
+      },
+      "moves": 0,
+      "harness_pass": false,
+      "qualifies": false
+    },
+    "proof-qwen-single": {
+      "answer": {
+        "passed": false,
+        "last_station": "park"
+      },
+      "moves": 0,
+      "harness_pass": false,
+      "qualifies": false
+    },
+    "proof-qwen-swapped": {
+      "answer": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": 4,
+      "harness_pass": false,
+      "qualifies": false
+    }
+  },
+  "timing": {
+    "point": {
+      "steps": [
+        {
+          "angle_deg": -15.0,
+          "settled_deg": -15.002094240201325,
+          "time_s": 2.4999999999999463,
+          "peak_speed_deg_s": 15.24719903336576,
+          "travelled_deg": 15.299735948691879
+        },
+        {
+          "angle_deg": 30.0,
+          "settled_deg": 30.000888336138306,
+          "time_s": 5.501999999999616,
+          "peak_speed_deg_s": 15.03318916384712,
+          "travelled_deg": 45.13408166365685
+        }
+      ],
+      "commanded_travel_deg": 60.0,
+      "simulated_motion_s": 8.001999999999562,
+      "acquisition_s": 0.30000000000000004
+    },
+    "single": {
+      "steps": [
+        {
+          "angle_deg": -15.0,
+          "settled_deg": -15.002094240201325,
+          "time_s": 2.4999999999999463,
+          "peak_speed_deg_s": 15.24719903336576,
+          "travelled_deg": 15.299735948691879
+        },
+        {
+          "angle_deg": -12.2,
+          "settled_deg": -12.19778473470562,
+          "time_s": 1.300000000000001,
+          "peak_speed_deg_s": 14.578266333435938,
+          "travelled_deg": 3.0685340477613536
+        },
+        {
+          "angle_deg": 30.0,
+          "settled_deg": 30.00094695879731,
+          "time_s": 5.219999999999647,
+          "peak_speed_deg_s": 15.03773062653528,
+          "travelled_deg": 42.337374902913254
+        },
+        {
+          "angle_deg": 27.2,
+          "settled_deg": 27.197785641717466,
+          "time_s": 1.300000000000001,
+          "peak_speed_deg_s": 14.572297450010403,
+          "travelled_deg": 3.0672776760090805
+        }
+      ],
+      "commanded_travel_deg": 62.8,
+      "simulated_motion_s": 10.319999999999595,
+      "acquisition_s": 0.5
+    },
+    "paired": {
+      "steps": [
+        {
+          "angle_deg": -15.0,
+          "settled_deg": -15.002094240201325,
+          "time_s": 2.4999999999999463,
+          "peak_speed_deg_s": 15.24719903336576,
+          "travelled_deg": 15.299735948691879
+        },
+        {
+          "angle_deg": -17.8,
+          "settled_deg": -17.802211953987022,
+          "time_s": 1.300000000000001,
+          "peak_speed_deg_s": 14.55647520950941,
+          "travelled_deg": 3.063947301698521
+        },
+        {
+          "angle_deg": -12.2,
+          "settled_deg": -12.197254508525772,
+          "time_s": 1.5620000000000012,
+          "peak_speed_deg_s": 15.636562870602864,
+          "travelled_deg": 5.966292948348263
+        },
+        {
+          "angle_deg": 30.0,
+          "settled_deg": 30.00094675447242,
+          "time_s": 5.219999999999647,
+          "peak_speed_deg_s": 15.037731523232466,
+          "travelled_deg": 42.336845992705406
+        },
+        {
+          "angle_deg": 32.8,
+          "settled_deg": 32.80221286116037,
+          "time_s": 1.300000000000001,
+          "peak_speed_deg_s": 14.562445155962182,
+          "travelled_deg": 3.0652038972041318
+        },
+        {
+          "angle_deg": 27.2,
+          "settled_deg": 27.19725450728459,
+          "time_s": 1.5620000000000012,
+          "peak_speed_deg_s": 15.63656281207251,
+          "travelled_deg": 5.966293879801206
+        }
+      ],
+      "commanded_travel_deg": 74.0,
+      "simulated_motion_s": 13.443999999999598,
+      "acquisition_s": 0.7000000000000001
+    }
+  }
+}

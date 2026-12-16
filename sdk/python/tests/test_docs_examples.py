@@ -195,10 +195,18 @@ def cmake_ready() -> str | None:
     return None
 
 
-def _free_port() -> int:
-    with socket.socket() as sock:
-        sock.bind(("127.0.0.1", 0))
-        return int(sock.getsockname()[1])
+def page_ports(blocks: list[Block]) -> dict[str, str]:
+    """Keep earlier choices bound until all listeners on this page have distinct ports."""
+    ports: dict[str, str] = {}
+    with contextlib.ExitStack() as reserved:
+        for block in blocks:
+            for original in _PORT.findall(block.text):
+                if original in ports:
+                    continue
+                sock = reserved.enter_context(socket.socket())
+                sock.bind(("127.0.0.1", 0))
+                ports[original] = str(sock.getsockname()[1])
+    return ports
 
 
 @dataclasses.dataclass
@@ -257,11 +265,7 @@ def make_workspace(root: Path, blocks: list[Block]) -> Workspace:
                 "XDG_STATE_HOME": str(root / "xdg-state"), "COLUMNS": "110", "NO_COLOR": "1", "TERM": "dumb",
                 # Nothing but an `requires=openai` block may reach the OpenAI API, even by mistake.
                 "OPENAI_BASE_URL": "http://127.0.0.1:9/v1"})
-    ports: dict[str, str] = {}
-    for block in blocks:
-        for port in _PORT.findall(block.text):
-            ports.setdefault(port, str(_free_port()))
-    return Workspace(work, env, ports)
+    return Workspace(work, env, page_ports(blocks))
 
 
 # ------------------------------------------------------------------------------------------------ running
@@ -435,3 +439,10 @@ def test_the_harness_reads_markers_and_compares_output(tmp_path):
     assert (block.lang, block.flags, block.text) == ("sh", set(), "echo hidden\n")  # found, and unmarked
     assert _matches("a ... c\n\nlast", "x\na  b   c\ny\nlast\n") is None
     assert _matches("last\na ... c", "a b c\nlast\n") == "a ... c"
+
+
+def test_multiple_listeners_remain_distinct_on_one_page(tmp_path):
+    page = tmp_path / "ports.md"
+    page.write_text("```sh run\necho 127.0.0.1:9000 127.0.0.1:9001 127.0.0.1:9000\n```\n", encoding="utf-8")
+    ports = page_ports(list(parse(page)))
+    assert set(ports) == {"9000", "9001"} and len(set(ports.values())) == 2

@@ -1,0 +1,906 @@
+(kicad_sch
+	(version 20231120)
+	(generator "bhms_pcb_gen")
+	(generator_version "1.0")
+	(uuid "1fe8b1a9-1b04-5be5-90f5-536a60d93e15")
+	(paper "A4")
+	(title_block
+		(title "Index sensor line termination")
+		(rev "D")
+		(company "BHMS project")
+		(comment 1 "Values shown FIELD / CABINET. Pin 1 line, pin 2 +24V / 0V, pin 3 PNP / AI.")
+	)
+	(lib_symbols
+		(symbol "IndexLine:Terminal"
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(effects (font (size 1 1)))
+			)
+			(property "Value" "Terminal"
+				(at 0 -2.54 0)
+				(effects (font (size 1 1)))
+			)
+			(symbol "Terminal_0_1"
+				(rectangle
+					(start -5.08 2.54)
+					(end 5.08 -7.62)
+					(stroke
+						(width 0.25)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Terminal_1_1"
+				(pin passive line
+					(at -7.62 -0.0 0)
+					(length 2.54)
+					(name "LINE" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "P2" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -7.62 -5.08 0)
+					(length 2.54)
+					(name "P3" (effects (font (size 1 1))))
+					(number "3" (effects (font (size 1 1))))
+				)
+			)
+		)
+		(symbol "IndexLine:R"
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 2.54 0)
+				(effects (font (size 1 1)))
+			)
+			(property "Value" "R"
+				(at 0 -2.54 0)
+				(effects (font (size 1 1)))
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -5.08 2.54)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.25)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -7.62 -0.0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 1 1))))
+					(number "1" (effects (font (size 1 1))))
+				)
+				(pin passive line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "2" (effects (font (size 1 1))))
+					(number "2" (effects (font (size 1 1))))
+				)
+			)
+		)
+	)
+	(text "Field / cabinet population"
+		(exclude_from_sim no)
+		(at 30.48 22.86 0)
+		(effects
+			(font (size 2.54 2.54))
+			(justify left bottom)
+		)
+		(uuid "8e3b8c4c-d551-562a-bbad-e1be9b44dfbd")
+	)
+	(symbol
+		(lib_id "IndexLine:Terminal")
+		(at 53.34 35.56 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3544771b-f5af-53bb-9318-3df81bcd9a2a")
+		(property "Reference" "J1"
+			(at 60.96 35.56 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "MKDS 1.5/3"
+			(at 60.96 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal"
+			(at 48.72 38.1 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 40.64 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 43.18 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1715734"
+			(at 48.72 45.72 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Phoenix Contact"
+			(at 48.72 48.26 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bd1ea9a6-5c8d-5516-bf9c-82b01e2041aa"))
+		(pin "2" (uuid "e870d3ca-0262-54b6-a612-00a621766910"))
+		(pin "3" (uuid "0ccf45c7-4cfb-5649-8ca0-c328ea7c8108"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 35.56)
+			(xy 43.18 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "699ba07c-38a4-54a0-b879-e289eb952feb")
+	)
+	(label "LINE"
+		(at 43.18 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "3495f35c-f6a4-54e9-b6c0-b5853df8cca2")
+	)
+	(wire
+		(pts
+			(xy 45.72 38.1)
+			(xy 43.18 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d057fab-2afd-5b5c-ac62-dcdfd5223fd5")
+	)
+	(label "P2"
+		(at 43.18 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "b8c58212-33c7-5ca7-8cd3-73b8a5b0f65a")
+	)
+	(wire
+		(pts
+			(xy 45.72 40.64)
+			(xy 43.18 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d0293b1-1480-5d39-99c7-f0b10e07f4de")
+	)
+	(label "P3"
+		(at 43.18 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "898197fa-9616-5bbc-bf9a-e9c927c1d8cf")
+	)
+	(symbol
+		(lib_id "IndexLine:R")
+		(at 53.34 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "92641fbf-b669-55b4-ba1f-f968de26db28")
+		(property "Reference" "R1"
+			(at 60.96 53.34 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "4k7 / 3k3"
+			(at 60.96 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:R_2512_6332Metric"
+			(at 48.72 55.88 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 58.42 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 60.96 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "field / cabinet"
+			(at 48.72 63.5 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "see assembly BOM"
+			(at 48.72 66.04 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1ff36ec0-889d-5334-abce-76a5a844a346"))
+		(pin "2" (uuid "7a08ac9f-2f7a-55e7-9e12-ad34eeaf7f83"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 53.34)
+			(xy 43.18 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0abccc1-9c45-50be-831c-3038989f2774")
+	)
+	(label "LINE"
+		(at 43.18 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "795eed2c-d0a7-503a-b6c1-5a87afa146e5")
+	)
+	(wire
+		(pts
+			(xy 45.72 55.88)
+			(xy 43.18 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e1d4806-06ff-51fb-80cf-f758ad712725")
+	)
+	(label "P2"
+		(at 43.18 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "3b8793b7-8df2-5dc7-8a49-1491c8fa3673")
+	)
+	(symbol
+		(lib_id "IndexLine:R")
+		(at 53.34 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "08a59067-48ab-5dee-8854-4dff645cb8b1")
+		(property "Reference" "R2"
+			(at 60.96 68.58 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "750 / 4k99"
+			(at 60.96 71.12 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:R_2512_6332Metric"
+			(at 48.72 71.12 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 73.66 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 76.2 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "field / cabinet"
+			(at 48.72 78.74 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "see assembly BOM"
+			(at 48.72 81.28 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "5eb415ad-c758-5b1b-9b7b-49e66718ff74"))
+		(pin "2" (uuid "f8c802ba-8cf1-5196-977c-99e3bded3960"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 68.58)
+			(xy 43.18 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cf5fce9-97d1-5e46-bdb6-c35bfd44030a")
+	)
+	(label "LINE"
+		(at 43.18 68.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "54ab3387-4fbe-5fed-8b1d-b460b336a9fc")
+	)
+	(wire
+		(pts
+			(xy 45.72 71.12)
+			(xy 43.18 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c53d32e-1eb8-5b17-b897-66857f0235d5")
+	)
+	(label "MID"
+		(at 43.18 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "d9e84c98-1e6a-5065-80a8-f16005293e18")
+	)
+	(symbol
+		(lib_id "IndexLine:R")
+		(at 53.34 83.82 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bed17320-bba0-50bd-b6d0-5951811d7986")
+		(property "Reference" "R4"
+			(at 60.96 83.82 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "750 / 4k99"
+			(at 60.96 86.36 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:R_2512_6332Metric"
+			(at 48.72 86.36 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 88.9 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 91.44 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "field / cabinet"
+			(at 48.72 93.98 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "see assembly BOM"
+			(at 48.72 96.52 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "af20533f-3df2-5d1a-aee8-46ee719a422a"))
+		(pin "2" (uuid "4cb5fe48-ea1e-5b88-994c-f687c00de365"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 83.82)
+			(xy 43.18 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7745fd19-37f6-566a-96fd-ea70784baafe")
+	)
+	(label "MID"
+		(at 43.18 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "3b55ee26-0563-5a36-a102-d6e85c05715a")
+	)
+	(wire
+		(pts
+			(xy 45.72 86.36)
+			(xy 43.18 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "191fe712-5a1c-5708-a8bb-f555ad6579c8")
+	)
+	(label "P3"
+		(at 43.18 86.36 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "0142f237-157b-5057-92e5-c861a4e8a434")
+	)
+	(symbol
+		(lib_id "IndexLine:R")
+		(at 53.34 99.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "81afa41b-7bb4-50fb-8ea4-f8fe2131cfd5")
+		(property "Reference" "R3"
+			(at 60.96 99.06 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "DNP / 7k87"
+			(at 60.96 101.6 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:R_2512_6332Metric"
+			(at 48.72 101.6 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 104.14 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 106.68 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "field / cabinet"
+			(at 48.72 109.22 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "see assembly BOM"
+			(at 48.72 111.76 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1c36de87-778e-55a6-a3f3-b55c617cb431"))
+		(pin "2" (uuid "92f2517b-d6b9-5c00-aa7a-b05b724371f1"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 99.06)
+			(xy 43.18 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d97385ae-51f3-5203-8d6b-d50587fb6531")
+	)
+	(label "P2"
+		(at 43.18 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "5dfb760f-23df-5ce0-989c-63dc9a04453f")
+	)
+	(wire
+		(pts
+			(xy 45.72 101.6)
+			(xy 43.18 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "021c249a-bcbe-5ab7-bb99-b6741dde9035")
+	)
+	(label "P3"
+		(at 43.18 101.6 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "3837b024-d542-5214-bb8e-44d5ab84d086")
+	)
+	(symbol
+		(lib_id "IndexLine:R")
+		(at 53.34 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ee1cf4be-b733-598e-820e-ebda78100c21")
+		(property "Reference" "R5"
+			(at 60.96 114.3 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "DNP / 7k87"
+			(at 60.96 116.84 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "IndexLine:R_2512_6332Metric"
+			(at 48.72 116.84 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.72 119.38 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 48.72 121.92 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "MPN" "field / cabinet"
+			(at 48.72 124.46 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "see assembly BOM"
+			(at 48.72 127 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bb5f740f-8a00-596a-b396-83ba5dc34f7c"))
+		(pin "2" (uuid "da0bcb50-f505-5ae4-b9a0-5207437a354c"))
+		(instances
+			(project "index-line"
+				(path "/1fe8b1a9-1b04-5be5-90f5-536a60d93e15"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 114.3)
+			(xy 43.18 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e16cd79-ba12-5af3-8745-1fafb000e45f")
+	)
+	(label "P2"
+		(at 43.18 114.3 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "3879cd04-3027-5273-9d66-e694326668b8")
+	)
+	(wire
+		(pts
+			(xy 45.72 116.84)
+			(xy 43.18 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e806c2b2-9536-5d37-9559-efaab87a200a")
+	)
+	(label "P3"
+		(at 43.18 116.84 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.27 1.27))
+			(justify right bottom)
+		)
+		(uuid "c5fdecea-eae8-5aa1-a733-0c78a4972eab")
+	)
+	(sheet_instances (path "/" (page "1")))
+	(text "Assembly and inspection"
+		(exclude_from_sim no)
+		(at 105 30 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "6361f7a0-85c0-53ec-b9c1-86bc59b43802")
+	)
+	(text "One field and one cabinet board per signal. Fit the values shown in that order."
+		(exclude_from_sim no)
+		(at 105 43 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "06b0d9a3-b245-54d5-a544-9e59b3404eb7")
+	)
+	(text "FIELD P2 is local +24 V. P3 is the black PNP amplifier lead."
+		(exclude_from_sim no)
+		(at 105 51 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "56b29ce8-e373-5251-a855-a16907df7644")
+	)
+	(text "CABINET P2 is field 0 V. P3 is the assigned analogue input."
+		(exclude_from_sim no)
+		(at 105 59 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "c49c5fa7-7d2c-5bee-a7db-b6eb1e89af01")
+	)
+	(text "Connect LINE on the two boards. Leave R3 and R5 empty in FIELD."
+		(exclude_from_sim no)
+		(at 105 67 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "8a28da0b-9e32-5589-8384-65db05cbad2f")
+	)
+	(text "Unpowered, disconnected board check"
+		(exclude_from_sim no)
+		(at 105 84 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "5fefe57c-0b6f-56d9-a406-d26d90c084e2")
+	)
+	(text "Measure J1 pin pairs in order 1-2, 1-3, 2-3."
+		(exclude_from_sim no)
+		(at 105 96 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "705fe63d-331b-514b-a734-80aa99fb42c1")
+	)
+	(text "FIELD nominal: 4.700, 1.500, 6.200 kilohms."
+		(exclude_from_sim no)
+		(at 105 104 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "957216ca-2c85-5cde-91cc-e111bdb3dec7")
+	)
+	(text "CABINET nominal: 2.667, 4.194, 3.036 kilohms."
+		(exclude_from_sim no)
+		(at 105 112 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "e6c590df-d8ef-563f-96bc-018fe2049aa3")
+	)
+	(text "Record component tolerance and meter uncertainty with the readings."
+		(exclude_from_sim no)
+		(at 105 120 0)
+		(effects
+			(font (size 1.5 1.5))
+			(justify left bottom)
+		)
+		(uuid "6d603f73-bec7-5d1d-a649-e26a653737ef")
+	)
+)

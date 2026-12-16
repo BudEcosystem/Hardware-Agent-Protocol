@@ -1,0 +1,12 @@
+Location,Reference,Qty for four channels,Specification,Connection or assembly requirement
+Both,J1,8,Phoenix Contact 1715734 MKDS 1.5/3-5.08,Mount screw terminal at the board edge
+Both,PCB,8,index-line 31 x 27 mm two-layer FR4 nominal 1.6 mm,One board artwork for both ends
+Field,R1,4,4700 ohm 1% 1W 2512,Pin 1 signal to pin 2 local protected supply
+Field,R2,4,1500 ohm 1% 1W 2512,Pin 1 signal to pin 3 amplifier black PNP output
+Field,R3,0,Do not populate,Field pin 2 and pin 3 are separate
+Cabinet,R1,4,3300 ohm 1% 1W 2512,Pin 1 signal to pin 2 field 0 V
+Cabinet,R2,4,10000 ohm 1% 1W 2512,Pin 1 signal to pin 3 analogue input
+Cabinet,R3,4,3900 ohm 1% 1W 2512,Pin 2 field 0 V to pin 3 analogue input
+Cabinet,I/O,1,Beckhoff EL3068,Check coupler E-bus current budget and reference input ground
+Both,Mounts,16,M3 insulating standoffs or equivalent held by enclosure,Two 3.2 mm board holes per assembly
+Both,Labels,8,Durable FIELD or CABINET tag and channel number,Record channel continuity and population at installation

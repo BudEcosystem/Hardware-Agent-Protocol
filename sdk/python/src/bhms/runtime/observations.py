@@ -33,6 +33,7 @@ import math
 import secrets
 import time
 from collections.abc import Callable
+from contextlib import nullcontext
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -41,7 +42,7 @@ from bhms.protocol.canonical import canonical
 from bhms.protocol.errors import BhmsError
 from bhms.runtime.operations import iso, now_ns
 from bhms.server.context import Reading
-from bhms.server.decorators import PropertySpec
+from bhms.server.decorators import FreshnessRequirement, PropertySpec
 
 if TYPE_CHECKING:
     from bhms.runtime.authority import Principal
@@ -59,10 +60,10 @@ class Sample:
     value: Any
     quality: str
     evidence: str
-    started_mono: float | None  # monotonic start of the acquisition (None: unbounded latency)
+    started_mono: float | None  # monotonic start of the acquisition
     acquired_ns: int | None
     received_ns: int
-    latency_ms: float
+    latency_ms: float | None  # None when acquisition latency is unbounded (ageMs/acquiredAt null on wire)
     sequence: int
     uncertainty: float | None = None
     source: str | None = None
@@ -81,6 +82,8 @@ class _Subscriber:
 @dataclass
 class _PropertyState:
     sample: Sample | None = None
+    generation: int = 0
+    last_effect_mono: float | None = None
     sequence: int = 0
     subscribers: list[_Subscriber] = field(default_factory=list)
     poller: asyncio.Task[None] | None = None
@@ -89,18 +92,48 @@ class _PropertyState:
 class ObservationHub:
     """Retained observations and their subscribers for one server; see the module docstring."""
 
-    def __init__(self, server: DeviceServer, *, min_interval_ms: int = 50) -> None:
+    def __init__(self, server: DeviceServer, *, min_interval_ms: int = 50,
+                 clock_monitor: Any = None) -> None:
         self.server = server
         self.min_interval_ms = min_interval_ms
+        self.clock_monitor = clock_monitor
         self.epoch = f"{server.store.epoch}:{secrets.token_hex(4)}"
         self._state: dict[tuple[str, str], _PropertyState] = {}
         self._validators: dict[tuple[str, str], Any] = {}
+        # A source whose boot counter may repeat can restart without a link event.
+        # Age alone cannot establish continuity for passive measurements on these devices.
+        self.volatile_sources: set[str] = set()
+
+    def _refresh_passive(self, device: Device, spec: PropertySpec) -> bool:
+        return (device.device_id in self.volatile_sources and spec.getter is not None
+                and spec.read_effect == "none")
 
     def _slot(self, device_id: str, prop: str) -> _PropertyState:
         state = self._state.get((device_id, prop))
         if state is None:
             state = self._state[(device_id, prop)] = _PropertyState()
         return state
+
+    def reset_device(self, device: Device) -> None:
+        """Discard all evidence from an earlier producer, including transactions in flight.
+
+        A new boot can reset even consuming properties. Keep subscribers attached
+        but never deliver a pending sample from the previous boot.
+        """
+        for prop in device.properties:
+            state = self._state.get((device.device_id, prop))
+            if state is None:
+                continue
+            state.generation += 1
+            state.sample = None
+            # A reconnect to the same boot can still deliver a pre-effect frame.
+            # Keep the effect time until a new acquisition establishes order again.
+            for sub in state.subscribers:
+                if sub.pending is not None:
+                    sub.pending.cancel()
+                    sub.pending = None
+                sub.last_mono = -math.inf
+                sub.last_quality = None
 
     def after_effect(self, device: Device) -> None:
         """Forget the retained samples of ``device`` that can be acquired on demand (BHMS-OBS-006).
@@ -109,19 +142,35 @@ class ObservationHub:
         the current state, so the next plain read acquires a new one. Push-only properties (no getter) keep theirs, and so do ``readEffect: transaction`` properties: a plain
         read of them must stay a retained read (BHMS-OBS-011), never start a device transaction.
         """
+        settled = time.monotonic()
         for prop, spec in device.properties.items():
-            state = self._state.get((device.device_id, prop))
-            if state is not None and spec.getter is not None and spec.read_effect != "transaction":
+            if spec.getter is not None and spec.read_effect != "transaction":
+                # Even the first unsolicited sample can have been in flight at settlement.
+                state = self._slot(device.device_id, prop)
+                state.generation += 1
                 state.sample = None
+                state.last_effect_mono = settled
 
     # ------------------------------------------------------------------ presentation
 
+    def local_age(self, device_id: str, prop: str, observation: dict[str, Any]) -> int | None:
+        """Current age of this exact acquisition for an adapter sharing this process's monotonic clock."""
+        state = self._state.get((device_id, prop))
+        sample = state.sample if state else None
+        if (sample is None or sample.sequence != observation.get("sequence")
+                or (sample.epoch or self.epoch) != observation.get("epoch")):
+            return None
+        return self._age(sample)
+
+    @staticmethod
+    def _age(sample: Sample) -> int | None:
+        if sample.started_mono is None or sample.latency_ms is None:
+            return None
+        return math.ceil((time.monotonic() - sample.started_mono) * 1000 + sample.latency_ms)
+
     def present(self, spec: PropertySpec, sample: Sample) -> dict[str, Any]:
         """The ``Observation`` of ``sample`` as of now (age and staleness are computed at response time)."""
-        if sample.started_mono is None:
-            age = None
-        else:
-            age = math.ceil((time.monotonic() - sample.started_mono) * 1000 + sample.latency_ms)
+        age = self._age(sample)
         quality = sample.quality
         if quality == "valid" and spec.validity_ms is not None and (age is None or age > spec.validity_ms):
             quality = "stale"
@@ -129,13 +178,21 @@ class ObservationHub:
         if spec.unit is not None:
             obs["unit"] = spec.unit
         obs.update(evidence=sample.evidence, quality=quality,
-                   acquiredAt=iso(sample.acquired_ns) if sample.acquired_ns is not None else None,
+                   acquiredAt=iso(sample.acquired_ns) if (sample.acquired_ns is not None and sample.latency_ms is not None) else None,
                    receivedAt=iso(sample.received_ns), ageMs=age)
         if sample.uncertainty is not None:
             obs["uncertainty"] = sample.uncertainty
         obs.update(sequence=sample.sequence, epoch=sample.epoch or self.epoch)
         if sample.source is not None:
             obs["source"] = sample.source[:128]
+        if self.clock_monitor is not None:
+            clk = self.clock_monitor.snapshot()
+            obs["clockDomain"] = clk.clock_domain
+            obs["clockUncertaintyNs"] = clk.clock_uncertainty_ns
+            obs["monotonicNs"] = (
+                int(sample.started_mono * 1_000_000_000)
+                if sample.started_mono is not None else clk.monotonic_ns
+            )
         return obs
 
     def _validator(self, device: Device, spec: PropertySpec) -> Any:
@@ -159,12 +216,24 @@ class ObservationHub:
                 quality, value = "invalid", None
         else:
             value = None
-        if latency_ms is None:
-            started_mono, acquired_ns, latency_ms = None, None, 0.0
-        state.sequence = sequence if sequence is not None else state.sequence + 1
+        if latency_ms is None or not math.isfinite(latency_ms) or latency_ms < 0:
+            latency_ms = None
+            acquired_ns = None
         sample = Sample(value, quality, evidence or spec.evidence, started_mono, acquired_ns, now_ns(),
-                        float(latency_ms), state.sequence, uncertainty, source, epoch)
+                        float(latency_ms) if latency_ms is not None else None,
+                        sequence if sequence is not None else state.sequence + 1, uncertainty, source, epoch)
         previous = state.sample
+        if sequence is not None and epoch is not None and previous is not None and previous.epoch == epoch:
+            # Only a later sequence in a retained post-effect sample's epoch establishes
+            # order without a clock. An older reply still belongs to its caller.
+            if sequence <= previous.sequence:
+                return sample
+        elif state.last_effect_mono is not None and (started_mono is None or started_mono < state.last_effect_mono):
+            # A push can predate the last effect even if it arrives after a new read.
+            # Reserve the returned sequence, but do not retain or broadcast that value.
+            state.sequence = sample.sequence
+            return sample
+        state.sequence = sample.sequence
         state.sample = sample
         if quality == "valid":
             device.report_alive()
@@ -173,25 +242,40 @@ class ObservationHub:
 
     # ------------------------------------------------------------------ acquisition
 
-    async def acquire(self, device: Device, spec: PropertySpec) -> Sample:
-        """Run the getter once and record the result (any failure is an ``invalid`` sample)."""
+    async def acquire(self, device: Device, spec: PropertySpec, *, challenge: str | None = None,
+                      before_read: Callable[[], None] | None = None) -> Sample | None:
+        """Return None if an effect settled during acquisition. Do not publish a superseded reading."""
         if spec.getter is None:
             raise BhmsError("STALE", f"{device.device_id}.{spec.name} has no getter; its values are published by the "
                             "device", field="fresh", bound=True,
                             hint="read without fresh/maxAgeMs to get the latest published value, or subscribe")
-        started = time.monotonic()
-        acquired = now_ns()
-        try:
-            value = await self._call_getter(device, spec)
-        except asyncio.TimeoutError:
-            log.warning("%s.%s acquisition exceeded %d ms", device.device_id, spec.name, spec.timeout_ms)
-            return self._record(device, spec, None, "invalid", evidence=None, started_mono=started,
-                                acquired_ns=acquired, latency_ms=0.0, uncertainty=None,
-                                source=f"timeout after {spec.timeout_ms} ms")
-        except Exception as exc:  # noqa: BLE001 - a failed measurement is reported, never substituted
-            log.warning("%s.%s acquisition failed: %s", device.device_id, spec.name, exc)
-            return self._record(device, spec, None, "invalid", evidence=None, started_mono=started,
-                                acquired_ns=acquired, latency_ms=0.0, uncertainty=None, source=None)
+        slot = self._slot(device.device_id, spec.name)
+        bus = spec.bus or getattr(device, "bus", None)
+        async with self.server.bus_lock(bus) if bus is not None else nullcontext():
+            # Refused authority is a request error. Only driver errors become invalid samples.
+            if before_read:
+                before_read()
+            generation = slot.generation
+            started = time.monotonic()
+            acquired = now_ns()
+            try:
+                value = await self._call_getter(device, spec, challenge=challenge)
+            except asyncio.TimeoutError:
+                if challenge is not None:
+                    raise BhmsError("STALE", "challenged acquisition timed out", field="challenge",
+                                    may_have_acted=spec.read_effect == "transaction", retry="never") from None
+                log.warning("%s.%s acquisition exceeded %d ms", device.device_id, spec.name, spec.timeout_ms)
+                value = Reading(None, quality="invalid", source=f"timeout after {spec.timeout_ms} ms")
+            except Exception as exc:  # noqa: BLE001 - a failed measurement is reported, never substituted
+                if challenge is not None:
+                    if isinstance(exc, BhmsError):
+                        raise
+                    raise BhmsError("STALE", "challenged acquisition failed", field="challenge",
+                                    may_have_acted=spec.read_effect == "transaction", retry="never") from exc
+                log.warning("%s.%s acquisition failed: %s", device.device_id, spec.name, exc)
+                value = Reading(None, quality="invalid")
+        if slot.generation != generation:
+            return None
         if isinstance(value, Reading):
             return self._record(device, spec, value.value, value.quality, evidence=value.evidence,
                                 started_mono=started, acquired_ns=value.acquired_at_ns or acquired,
@@ -200,10 +284,10 @@ class ObservationHub:
         return self._record(device, spec, value, "valid", evidence=None, started_mono=started, acquired_ns=acquired,
                             latency_ms=0.0, uncertainty=None, source=None)
 
-    async def _call_getter(self, device: Device, spec: PropertySpec) -> Any:
+    async def _call_getter(self, device: Device, spec: PropertySpec, *, challenge: str | None = None) -> Any:
         getter = spec.getter
         assert getter is not None
-        kwargs = spec.getter_arguments(device)
+        kwargs = spec.getter_arguments(device, challenge=challenge)
         timeout = spec.timeout_ms / 1000
         if inspect.iscoroutinefunction(getter):
             return await asyncio.wait_for(getter(**kwargs), timeout)
@@ -220,6 +304,8 @@ class ObservationHub:
         spec = self.spec(device, prop)
         if quality not in ("valid", "stale", "invalid", "unknown"):
             raise ValueError("publish quality must be valid, stale, invalid or unknown")
+        if latency_ms is not None and (not math.isfinite(latency_ms) or latency_ms < 0):
+            latency_ms = None
         started = time.monotonic() - latency_ms / 1000 if latency_ms is not None else None
         sample = self._record(device, spec, value, quality, evidence=evidence, started_mono=started,
                               acquired_ns=now_ns() - int((latency_ms or 0) * 1e6), latency_ms=None if latency_ms is None
@@ -237,7 +323,7 @@ class ObservationHub:
         return spec
 
     def _authorize_acquisition(self, device: Device, spec: PropertySpec, principal: Principal | None,
-                               lease_id: str | None) -> None:
+                               lease_id: str | None, *, implicit: bool = True) -> Callable[[], None] | None:
         if spec.read_effect != "transaction" or principal is None:
             return
         if not principal.can_invoke(device.device_id, spec.name, device.capabilities):
@@ -245,48 +331,72 @@ class ObservationHub:
                             "transaction and needs an invoke scope", field="property",
                             hint=f"ask for scope invoke:{device.device_id}/{spec.name}, or read the retained "
                                  "observation without fresh/maxAgeMs (BHMS-AUTH-012)")
-        if spec.requires_lease:
-            resources = spec.resources or device.resources
-            if lease_id is None:
-                held = self.server.leases.held_by(principal.id, resources)
-                if held is None:
-                    raise BhmsError("LEASE_REQUIRED", f"a fresh read of {device.device_id}.{spec.name} needs a lease "
-                                    f"on {', '.join(resources)}", field="property",
-                                    hint=f"acquire a lease on {', '.join(resources)} with leases/acquire first, or "
-                                         "read the retained observation without fresh/maxAgeMs")
-                lease_id = held.lease_id
-            self.server.leases.check(principal, lease_id, resources)
+        resources = spec.resources or device.resources
+        held = (self.server.leases.held_by(principal.id, resources)
+                if implicit and spec.requires_lease and lease_id is None else None)
+        effective_lease = lease_id or (held.lease_id if held is not None else None)
+        # Pin any implicit grant now. An identical replacement after a bus wait
+        # is a new decision by the caller, never authority for this old request.
+        generation = self.server.stopper.generation.get(device.device_id, 0)
+
+        def check() -> None:
+            if self.server.stopper.generation.get(device.device_id, 0) != generation:
+                raise BhmsError("DEVICE_UNAVAILABLE", "stopped before the device transaction", may_have_acted=False)
+            self.server.leases.admit(principal, effective_lease, resources, required=bool(spec.requires_lease))
+
+        check()
+        return check
 
     async def read(self, device: Device, prop: str, *, max_age_ms: int | None = None, fresh: bool | None = None,
                    principal: Principal | None = None, lease_id: str | None = None,
-                   internal: bool = False) -> dict[str, Any]:
+                   challenge: str | None = None, internal: bool = False,
+                   before_acquire: Callable[[], None] | None = None) -> dict[str, Any]:
         """``properties/read`` semantics (§5.2); ``internal`` reads run under an operation's own authority."""
         spec = self.spec(device, prop)
         state = self._slot(device.device_id, prop)
         requested = time.monotonic()
         sample = state.sample
-        if not fresh and sample is not None:
+        # Challenges belong to a single response and never to the retained sample.
+        want_fresh = (bool(fresh) or challenge is not None
+                      or (max_age_ms is not None and self._refresh_passive(device, spec)))
+        if not want_fresh and sample is not None:
             if max_age_ms is None:
                 return self.present(spec, sample)
             current = self.present(spec, sample)
             if current["ageMs"] is not None and current["ageMs"] <= max_age_ms:
                 return current
         if spec.getter is None:
-            if sample is None:
+            if sample is None and not want_fresh and max_age_ms is None:
                 return self._unknown(spec)
-            what, bound = ("fresh", True) if fresh else ("maxAgeMs", max_age_ms)
+            what, bound = ("fresh", True) if want_fresh else ("maxAgeMs", max_age_ms)
             raise BhmsError("STALE", f"{device.device_id}.{prop} cannot be acquired on demand and its latest value "
                             f"does not satisfy {what}", field=what, bound=bound,
                             hint="this property is published by the device; read it without fresh/maxAgeMs, or "
                                  "subscribe to it")
-        if not internal:
-            self._authorize_acquisition(device, spec, principal, lease_id)
-        sample = await self.acquire(device, spec)
+        guard = None if internal else self._authorize_acquisition(device, spec, principal, lease_id)
+        def check() -> None:
+            if before_acquire:
+                before_acquire()
+            if guard:
+                guard()
+
+        sample = await self.acquire(device, spec, challenge=challenge, before_read=check)
+        if sample is None:
+            transaction = spec.read_effect == "transaction"
+            raise BhmsError("STALE", f"{device.device_id}.{prop}: the device changed during acquisition",
+                            field="fresh", bound=True, may_have_acted=transaction,
+                            retry="never" if transaction else "backoff",
+                            hint=("Check device state before requesting another transaction." if transaction
+                                  else "request a new observation of the current state"))
         observation = self.present(spec, sample)
-        if fresh and (sample.started_mono is None or sample.started_mono < requested):
+        if want_fresh and (sample.started_mono is None or sample.started_mono < requested):
             raise BhmsError("STALE", f"{device.device_id}.{prop}: no acquisition started after the request",
                             field="fresh", bound=True, hint="retry; the device did not acquire a new value")
         if max_age_ms is not None and (observation["ageMs"] is None or observation["ageMs"] > max_age_ms):
+            if spec.read_effect == "transaction":
+                raise BhmsError("STALE", f"{device.device_id}.{prop}: transaction result did not meet maxAgeMs",
+                                field="maxAgeMs", bound=max_age_ms, may_have_acted=True, retry="never",
+                                hint="The acquisition may have consumed a sample. Check device state before another read.")
             if observation["ageMs"] is None:  # unbounded acquisition latency: no age can satisfy a bound (BHMS-OBS-003)
                 raise BhmsError("STALE", f"{device.device_id}.{prop}: the age of the newest observation is unknown "
                                 "(the device reports no bounded acquisition latency), so it cannot satisfy maxAgeMs "
@@ -297,6 +407,8 @@ class ObservationHub:
                             f"{observation['ageMs']} ms old, above maxAgeMs {max_age_ms}", field="maxAgeMs",
                             bound=max_age_ms, hint="ask for a larger maxAgeMs or check the device's acquisition "
                                                    "latency")
+        if challenge is not None:
+            observation["challenge"] = challenge
         return observation
 
     def _unknown(self, spec: PropertySpec) -> dict[str, Any]:
@@ -307,28 +419,71 @@ class ObservationHub:
                    sequence=0, epoch=self.epoch)
         return obs
 
-    async def require_fresh(self, device: Device, requirements: tuple[tuple[str, int], ...],
-                            principal: Principal | None, lease_id: str | None) -> dict[str, dict[str, Any]]:
+    def _source(self, device: Device, req: FreshnessRequirement) -> Device:
+        if req.device_id is None or req.device_id == device.device_id:
+            return device
+        source = self.server.devices.get(req.device_id)
+        if source is None or source.status == "offline":
+            raise BhmsError("DEVICE_UNAVAILABLE", f"required sensor {req.device_id} is unavailable",
+                            hint="check the source device and its observation history")
+        return source
+
+    async def require_fresh(self, device: Device, requirements: tuple[FreshnessRequirement, ...],
+                            principal: Principal | None, lease_id: str | None, *,
+                            allow_transactions: bool = True,
+                            before_acquire: Callable[[], None] | None = None) -> dict[str, dict[str, Any]]:
         """Hold a ``valid`` observation no older than ``maxAgeMs`` for each requirement, or refuse with ``STALE``
         naming ``requiresFresh[i]`` (BHMS-OBS-030)."""
-        held: dict[str, dict[str, Any]] = {}
-        for index, (prop, max_age) in enumerate(requirements):
-            spec = self.spec(device, prop)
-            state = self._slot(device.device_id, prop)
+        for index, req in enumerate(requirements):
+            source = self._source(device, req)
+            prop, max_age = req.property, req.max_age_ms
+            spec = self.spec(source, prop)
+            state = self._slot(source.device_id, prop)
             obs = self.present(spec, state.sample) if state.sample is not None else None
-            if not _fresh_enough(obs, max_age) and spec.getter is not None:
-                if spec.read_effect != "transaction" or principal is None or \
-                        principal.can_invoke(device.device_id, spec.name, device.capabilities):
-                    obs = self.present(spec, await self.acquire(device, spec))
-            if not _fresh_enough(obs, max_age):
-                quality = obs["quality"] if obs else "unknown"
-                age = obs["ageMs"] if obs else None
-                raise BhmsError("STALE", f"{device.device_id}.{prop} has no valid observation within {max_age} ms",
-                                field=f"requiresFresh[{index}]", bound={"property": prop, "maxAgeMs": max_age},
-                                hint=f"{prop} is {quality} (age {age} ms); restore the sensor or wait for a valid "
-                                     "reading before retrying")
-            held[prop] = obs  # type: ignore[assignment]
+            if ((not _fresh_enough(obs, max_age) or self._refresh_passive(source, spec)) and spec.getter is not None
+                    and (allow_transactions or spec.read_effect != "transaction")):
+                permitted = True
+                guard = None
+                if spec.read_effect == "transaction" and principal is not None:
+                    if not principal.can_invoke(source.device_id, spec.name, source.capabilities):
+                        permitted = False
+                    else:
+                        guard = self._authorize_acquisition(source, spec, principal, lease_id, implicit=False)
+                if permitted:
+                    def check(req: FreshnessRequirement = req, guard: Callable[[], None] | None = guard) -> None:
+                        if before_acquire:
+                            before_acquire()
+                        self._source(device, req)
+                        if guard:
+                            guard()
+
+                    sample = await self.acquire(source, spec, before_read=check)
+                    obs = self.present(spec, sample) if sample is not None else None
+            self._check_requirement(source, index, prop, max_age, obs)
+        # A later getter may have taken long enough to invalidate the first.
+        return self.check_fresh(device, requirements)
+
+    def check_fresh(self, device: Device, requirements: tuple[FreshnessRequirement, ...]) -> dict[str, dict[str, Any]]:
+        """Recheck the latest retained values together, without starting another transaction under a bus lock."""
+        held = {}
+        for index, req in enumerate(requirements):
+            source = self._source(device, req)
+            prop = req.property
+            sample = self._slot(source.device_id, prop).sample
+            obs = self.present(self.spec(source, prop), sample) if sample is not None else None
+            self._check_requirement(source, index, prop, req.max_age_ms, obs)
+            if obs is not None:
+                held[f"{source.device_id}/{prop}" if req.device_id else prop] = obs
         return held
+
+    @staticmethod
+    def _check_requirement(device: Device, index: int, prop: str, max_age: int, obs: dict[str, Any] | None) -> None:
+        if not _fresh_enough(obs, max_age):
+            quality = obs["quality"] if obs else "unknown"
+            age = obs["ageMs"] if obs else None
+            raise BhmsError("STALE", f"{device.device_id}.{prop} has no valid observation within {max_age} ms",
+                            field=f"requiresFresh[{index}]", bound={"property": prop, "maxAgeMs": max_age},
+                            hint=f"{prop} is {quality} (age {age} ms). Restore the sensor or wait for a valid reading.")
 
     # ------------------------------------------------------------------ subscriptions
 

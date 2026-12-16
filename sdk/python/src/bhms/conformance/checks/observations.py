@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import asyncio
 import time
+from contextlib import nullcontext
 
 from bhms.conformance.context import Context
 from bhms.conformance.core import check
+from bhms.conformance.wire import Stream
 
 
 @check("observations.read-semantics", ["BHMS-OBS-012", "BHMS-OBS-004", "BHMS-OBS-005", "BHMS-OBS-010"])
@@ -85,33 +87,53 @@ async def subscription_delivery(c: Context) -> None:
     """Notifications follow acquisitions within the rate floor, deliver quality changes at once, never start
     transactions on their own."""
     axis = c.axis()
-    stream, ack = await c.wire.listen({"observations": [{"deviceId": axis, "property": "position", "minIntervalMs": 100},
-                                                        {"deviceId": axis, "property": "fifo"}]})
-    refused = ack["params"].get("refused") or []
-    c.expect(not refused, f"observable properties must not be refused: {refused}")
+    before = (await c.counters(axis)).get("fifo_reads")
+    c.expect(type(before) is int, "the device did not provide its FIFO counter", ("BHMS-OBS-022",))
+    # No lease during the subscription. Use a separate read-only account on multi-principal fixtures.
+    async with c.fresh_wire("reader") if c.has_principals else nullcontext(c.wire) as observer:
+        stream, ack = await observer.listen({"observations": [
+            {"deviceId": axis, "property": "position", "minIntervalMs": 100},
+            {"deviceId": axis, "property": "fifo"},
+        ]})
+        try:
+            refused = ack["params"].get("refused") or []
+            # The read-only observer can receive passive FIFO updates or an explicit
+            # refusal to subscribe to a transaction. Neither authorizes a device read.
+            denied_fifo = (c.has_principals and len(refused) == 1
+                           and refused[0].get("path") in ("observations[1]", "notifications.observations[1]")
+                           and refused[0].get("bhmsCode") == "UNAUTHORIZED")
+            c.expect(not refused or denied_fifo, f"unexpected observation subscription refusal: {refused}")
+            await _position_delivery(c, stream, axis)
+            after = (await c.counters(axis)).get("fifo_reads")
+            c.expect(after == before, f"subscription consumed FIFO entries: {before} -> {after}", ("BHMS-OBS-022",))
+        finally:
+            await stream.cancel()
+
+
+async def _position_delivery(c: Context, stream: Stream, axis: str) -> None:
     stream.drain()
     started = time.monotonic()
     while time.monotonic() - started < 1.0:
         await c.read(axis, "position", fresh=True)
         await asyncio.sleep(0.01)
     items = [n for n in stream.drain() if n["method"] == "notifications/observation" and n["params"]["property"] == "position"]
-    ceiling = int(1.0 / (max(100, c.caps.get("observations", {}).get("minIntervalMs", 0)) / 1000)) + 3
-    c.expect(1 <= len(items) <= ceiling, f"{len(items)} position notifications in 1 s at minIntervalMs 100 (expected 1..{ceiling})")
+    # The last read or scheduler delay may span multiple periods. The peer continues
+    # polling while the runner is blocked, so measure the whole collection window.
+    elapsed = time.monotonic() - started
+    interval = max(100, c.caps.get("observations", {}).get("minIntervalMs", 0))
+    ceiling = int(elapsed * 1000 / interval) + 3
+    c.expect(1 <= len(items) <= ceiling,
+             f"{len(items)} position notifications in {elapsed:.3f} s at minIntervalMs {interval} (expected 1..{ceiling})")
     await c.inject("sensor_invalid")
-    await c.read(axis, "position", fresh=True)
-    seen = await stream.until(lambda n: n["method"] == "notifications/observation" and n["params"]["observation"]["quality"] == "invalid", 2.0)
-    c.expect(seen is not None, "a quality change valid -> invalid must be delivered even inside the rate floor")
-    await c.inject("sensor_valid")
-    await stream.cancel()
-    # a subscription alone must not pop the FIFO
-    lease = (await c.ok("leases/acquire", {"resources": [f"{axis}/motion"], "ttlMs": 30_000}))["lease"]
     try:
-        one = c.result(await c.read(axis, "fifo", fresh=True))["observation"]["value"]
-        await asyncio.sleep(0.4)
-        two = c.result(await c.read(axis, "fifo", fresh=True))["observation"]["value"]
-        c.expect(two == one + 1, f"the FIFO was popped by something other than reads: {one} -> {two}")
+        await c.read(axis, "position", fresh=True)
+        seen = await stream.until(lambda n: n["method"] == "notifications/observation"
+                                  and n["params"]["property"] == "position"
+                                  and n["params"]["observation"]["quality"] == "invalid", 2.0)
+        c.expect(seen is not None, "a quality change valid -> invalid must be delivered even inside the rate floor",
+                 ("BHMS-OBS-021",))
     finally:
-        await c.ok("leases/release", {"leaseId": lease["leaseId"]})
+        await c.inject("sensor_valid")
 
 
 @check("observations.required-fresh", ["BHMS-OBS-030"], needs=("faults",))

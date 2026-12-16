@@ -380,6 +380,16 @@
   "since": "2026-11-13"
  },
  {
+  "id": "BHMS-LIF-072",
+  "area": "LIF",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "A server supporting both versions MUST omit manuals and elicitation from a discovery response requested at 2026-12-15. (03)",
+  "test": "Request discovery at the earlier version and inspect its capabilities.",
+  "since": "2027-01-15"
+ },
+ {
   "id": "BHMS-TRN-001",
   "area": "TRN",
   "level": "MUST",
@@ -735,8 +745,8 @@
   "level": "MUST",
   "profile": "core",
   "method": "wire",
-  "summary": "Every `requiresFresh[i].property` MUST name a property of the same device, and the list MUST NOT name a property twice. (04)",
-  "test": "Static check: requiresFresh names existing properties of the device, each once.",
+  "summary": "Each `requiresFresh` entry MUST reference an existing property on the selected device. The list MUST NOT repeat a (device, property) pair. (04)",
+  "test": "Check each pair against the inventory. Only local references are available before 2027-01-15.",
   "since": "2026-11-13"
  },
  {
@@ -858,6 +868,26 @@
   "summary": "A compact field with `scale` MUST be mirrored in the description: the corresponding `input` member (and, for result fields, the `output` member; for properties, the pr… (04)",
   "test": "Static check that every scaled field is mirrored by multipleOf and in-range bounds; send 50.05 uL to a scale-0.1 field: refused by the description validator (tolerant multipleOf) before the gateway, and 50.1 accepted.",
   "since": "2026-11-13"
+ },
+ {
+  "id": "BHMS-DEV-072",
+  "area": "DEV",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "When present, schemaDigest and effectiveDigest MUST be SHA-256 digests and topology relations MUST be maps. (17)",
+  "test": "Inspect digest formats and relation types in device descriptions.",
+  "since": "2026-12-15"
+ },
+ {
+  "id": "BHMS-DEV-073",
+  "area": "DEV",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "When requested, servers MUST project selected description sections and return batch observations keyed by property name. (04)",
+  "test": "Request only safety and read a batch of available non-transactional properties.",
+  "since": "2027-01-15"
  },
  {
   "id": "BHMS-OBS-001",
@@ -988,6 +1018,16 @@
   "summary": "For every entry `{property, maxAgeMs}` of an action's `requiresFresh` (§4.4), the server MUST, at admission and again immediately before dispatch (BHMS-OPS-041), hold… (05)",
   "test": "Make pressure stale/invalid for pump-1.dispense (requiresFresh pressure 1000 ms): invoke refused with STALE field requiresFresh[0]; stale it between acceptance and dispatch: operation rejected, no device command.",
   "since": "2026-11-13"
+ },
+ {
+  "id": "BHMS-OBS-031",
+  "area": "OBS",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "A successful challenged property read MUST echo the challenge in the returned observation. (17)",
+  "test": "Read a non-transactional property with a distinct nonce.",
+  "since": "2026-12-15"
  },
  {
   "id": "BHMS-OPS-001",
@@ -1520,6 +1560,16 @@
   "since": "2026-11-13"
  },
  {
+  "id": "BHMS-LSE-015",
+  "area": "LSE",
+  "level": "MUST",
+  "profile": "leases",
+  "method": "wire",
+  "summary": "A lease holder MUST be able to list active grants and delegate a restricted child with the parent fence and no longer lifetime. (07)",
+  "test": "Acquire, list and delegate an empty action set, then verify lineage, fence and expiry.",
+  "since": "2027-01-15"
+ },
+ {
   "id": "BHMS-AUTH-001",
   "area": "AUTH",
   "level": "MUST",
@@ -1825,7 +1875,7 @@
   "level": "MUST",
   "profile": "programs",
   "method": "wire",
-  "summary": "Steps MUST execute strictly in order, one at a time. (08)",
+  "summary": "Steps within each sequence MUST execute in order, including inside parallel branches. (08)",
   "test": "Child operations appear in order with parentOperationId and derived keys matching the formula.",
   "since": "2026-11-13"
  },
@@ -1835,7 +1885,7 @@
   "level": "MUST",
   "profile": "programs",
   "method": "fault",
-  "summary": "When a step fails, the program MUST start no further step. (08)",
+  "summary": "When a step fails, the program MUST start no further main step. (08)",
   "test": "Fail step 3 of 5 after an irreversible step 2; steps 4-5 never start; effects of 1-2 recorded (HMS PLAN-01).",
   "since": "2026-11-13"
  },
@@ -1865,8 +1915,8 @@
   "level": "MUST",
   "profile": "programs",
   "method": "wire",
-  "summary": "`operations/cancel` on a program operation MUST stop further steps and forward the cancellation to the running child. (08)",
-  "test": "Cancel a program mid-step and stop its device; no further steps; child cancelled.",
+  "summary": "`operations/cancel` MUST stop further main steps and forward cancellation to all running children. (08)",
+  "test": "Cancel mid-step and check child cancellation. Stop a device and check that no further step runs, including cleanup.",
   "since": "2026-11-13"
  },
  {
@@ -1895,8 +1945,8 @@
   "level": "MUST",
   "profile": "programs",
   "method": "fault",
-  "summary": "A server MUST NOT resume a program after a restart. (08)",
-  "test": "SIGKILL between steps (program ends failed INTERNAL with the last completed step), before any step (rejected), and during a step whose child becomes unknown (program unknown; settles failed once the child is reconciled); never resumes.",
+  "summary": "A server MUST NOT resume a program after a restart without a valid v0.3 or later opt-in checkpoint. (08)",
+  "test": "Without opt-in, SIGKILL between steps (failed INTERNAL with last completed step), before any step (rejected), and during a step with an unknown child (unknown until reconciliation, then failed). None resumes. With parallel branches, interrupt while the first branch sleeps and the second has finished a read. Verify the reported step index and count. For advertised opt-in recovery, kill during a pause after a saved measurement. Check the original result, completed children and command count after retrying the same key.",
   "since": "2026-11-13"
  },
  {
@@ -1938,6 +1988,26 @@
   "summary": "A **program-scoped grant** `programs:run:<digest>` (since 2026-11-15) authorizes running exactly the program with that digest, inline or by registered digest, without `pr… (08)",
   "test": "Role programmer runs the reviewed program; its step's action invoked directly and a modified program are UNAUTHORIZED; the device counts one step (authority.program-grant).",
   "since": "2026-11-15"
+ },
+ {
+  "id": "BHMS-PRG-024",
+  "area": "PRG",
+  "level": "MUST",
+  "profile": "programs",
+  "method": "wire",
+  "summary": "Servers advertising programs.v3 MUST preserve branch selection, loop termination and append order in bounded control flow. (08)",
+  "test": "Run let, if, repeat, parallel, breakIf and appendTo together. Check the order of appended values and the last saved value.",
+  "since": "2026-12-15"
+ },
+ {
+  "id": "BHMS-PRG-025",
+  "area": "PRG",
+  "level": "MUST",
+  "profile": "programs",
+  "method": "wire",
+  "summary": "A server advertising programs MUST report an invalid program as invalid during preflight without starting an operation. (08)",
+  "test": "Submit an incomplete program to programs/validate and check the refusal details.",
+  "since": "2027-01-15"
  },
  {
   "id": "BHMS-EVT-001",
@@ -2028,6 +2098,36 @@
   "summary": "Observation notifications MUST NOT carry values larger than 64 KiB of canonical JSON; larger data MUST be returned by reference. (09)",
   "test": "Observation notifications above 64 KiB never occur (size check on the stream).",
   "since": "2026-11-13"
+ },
+ {
+  "id": "BHMS-EVT-031",
+  "area": "EVT",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "Servers advertising blobs MUST preserve bytes and SHA-256 digests, support byte slices and refuse deleted IDs and malformed base64. (16)",
+  "test": "Write, read, slice, delete and retry a blob.",
+  "since": "2026-12-15"
+ },
+ {
+  "id": "BHMS-EVT-032",
+  "area": "EVT",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "Servers advertising streams MUST expose open, pull, stats and close for a supported source and refuse unknown stream IDs. (16)",
+  "test": "Exercise a bounded source and check counters and unknown IDs.",
+  "since": "2026-12-15"
+ },
+ {
+  "id": "BHMS-EVT-033",
+  "area": "EVT",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "Servers advertising streams MUST return frame metadata and remaining credits on push, and close an identified pipe through streams/close. (16)",
+  "test": "Use a simulated sink and a separate pipe, check the acknowledged bytes and close both.",
+  "since": "2027-01-15"
  },
  {
   "id": "BHMS-ERR-001",
@@ -2135,8 +2235,8 @@
   "level": "MUST",
   "profile": "compact",
   "method": "compact",
-  "summary": "Endpoints and gateways MUST use the `HM` frame of `protocol/serial/frame.h` unchanged, `channel = 0x01`, and MUST discard frames with another channel without effect. (11)",
-  "test": "Feed frames on channel 0 and 2; endpoint ignores them without effect.",
+  "summary": "Endpoints and gateways MUST use the `HM` frame of `protocol/serial/frame.h` unchanged and MUST discard frames outside channel 1 or configured multi-drop channel 2 without effect. (11)",
+  "test": "Check that a point-to-point endpoint ignores channels 0 and 2. Check configured multi-drop addressing separately.",
   "since": "2026-11-13"
  },
  {
@@ -2195,8 +2295,8 @@
   "level": "MUST",
   "profile": "compact",
   "method": "compact",
-  "summary": "An endpoint MUST refuse every control frame except `HELLO_REQ` and `STOP` whose session differs from its current epoch with `SESSION_MISMATCH` and without effect. (11)",
-  "test": "Send INVOKE/READ/CANCEL with a wrong session; SESSION_MISMATCH, no effect; STOP with a wrong session still stops.",
+  "summary": "An endpoint MUST refuse every control frame except `HELLO_REQ` and `STOP` whose frame session differs from its current session (§11.13) with `SESSION_MISMATCH` and without effect. (11)",
+  "test": "Use a wrong session for INVOKE, READ and CANCEL. Check SESSION_MISMATCH, zero effects and unconditional STOP. Check delayed commands after reboot if tagged.",
   "since": "2026-11-13"
  },
  {
@@ -2286,7 +2386,7 @@
   "profile": "compact",
   "method": "inspection",
   "summary": "A RESULT's `evidence` byte is the endpoint's own claim. (11)",
-  "test": "A RESULT completed/measured is verified only through fresh valid measured verifiedBy VALUEs (tests/test_compact_v02.py).",
+  "test": "Review the independent sensor and comparison for each measured action. Replay contradictory, stale and missing readings with `compact.gateway-measured-effect`.",
   "since": "2026-11-15"
  },
  {
@@ -2446,7 +2546,7 @@
   "profile": "agent",
   "method": "agent",
   "summary": "When a `bhms_find` filter matches no device, the bridge MUST NOT leave the model to conclude that there are no devices: the structured result MUST carry `totalDevices` (the number of devices an… (12)",
-  "test": "bhms_find with words that match nothing: not an error, `devices` empty, `totalDevices` equals the unfiltered count, the summary states the count and \"no arguments\"; bhms_find by a device id finds it.",
+  "test": "bhms_find with words that match nothing: not an error, `devices` empty, `totalDevices` equals the unfiltered count, the summary states the count and \"no arguments\". Find a device by id. Validate AgentFindData and inspect a visible saved program by digest if present.",
   "since": "2026-11-13"
  },
  {
@@ -2568,6 +2668,16 @@
   "summary": "The published input schema of a tool is the `x-bhms-agent-tools` schema made self-contained: `$ref`s are inlined (a definition used more than once or a recursive one stays once under `$defs`) and a top-le… (12)",
   "test": "Tool schemas have no top-level oneOf and no dangling $ref; a program published as a bare object is still validated by the bridge and refused with the failing step path; bhms_stop and bhms_run_program refuse none-or-both selectors before any request; MCP and function schemas are identical.",
   "since": "2026-11-13"
+ },
+ {
+  "id": "BHMS-AGT-052",
+  "area": "AGT",
+  "level": "MUST",
+  "profile": "core",
+  "method": "wire",
+  "summary": "A server advertising manuals MUST list machine-synthesized enforced_constraints and return the requested section on read. (12)",
+  "test": "Inspect the server table of contents, read one section and inspect a device manual.",
+  "since": "2027-01-15"
  },
  {
   "id": "BHMS-SEC-001",

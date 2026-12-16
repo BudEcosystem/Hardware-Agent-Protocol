@@ -1,0 +1,475 @@
+{
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "seed": 7,
+  "gateway": "node",
+  "simulated": true,
+  "ranked": true,
+  "pages": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+  ],
+  "records": [
+    {
+      "task": "At station s00, use a BHMS program to measure the reference once and report it in microwatts.",
+      "selection": [
+        {
+          "device": "reference/s00",
+          "property": "sample",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          130,
+          "uW"
+        ]
+      ],
+      "trace": {
+        "s00": [
+          [
+            "sample",
+            0.13
+          ]
+        ]
+      }
+    },
+    {
+      "task": "At station s02, use a BHMS program to measure the reference once and report it in degrees Celsius.",
+      "selection": [
+        {
+          "device": "reference/s02",
+          "property": "sample",
+          "unit": "Cel"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          0,
+          "Cel"
+        ]
+      ],
+      "trace": {
+        "s02": [
+          [
+            "sample",
+            32
+          ]
+        ]
+      }
+    },
+    {
+      "task": "At station s03, use a BHMS program to measure the reference once and report it in degrees Fahrenheit.",
+      "selection": [
+        {
+          "device": "reference/s03",
+          "property": "sample",
+          "unit": "[degF]"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          77,
+          "[degF]"
+        ]
+      ],
+      "trace": {
+        "s03": [
+          [
+            "sample",
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Report the duration from the s01 reference in milliseconds.",
+      "selection": [
+        {
+          "device": "reference/s01",
+          "property": "sample",
+          "unit": "ms"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          2.5,
+          "ms"
+        ]
+      ],
+      "trace": {
+        "s01": [
+          [
+            "sample",
+            2500
+          ]
+        ]
+      }
+    },
+    {
+      "task": "How long in metres is the reference at s04?",
+      "selection": [
+        {
+          "device": "reference/s04",
+          "property": "sample",
+          "unit": "m"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          0.015,
+          "m"
+        ]
+      ],
+      "trace": {
+        "s04": [
+          [
+            "sample",
+            15
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Read the s05 frequency reference in hertz.",
+      "selection": [
+        {
+          "device": "reference/s05",
+          "property": "sample",
+          "unit": "Hz"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          50,
+          "Hz"
+        ]
+      ],
+      "trace": {
+        "s05": [
+          [
+            "sample",
+            0.05
+          ]
+        ]
+      }
+    },
+    {
+      "task": "What voltage does the s06 reference measure in millivolts?",
+      "selection": [
+        {
+          "device": "reference/s06",
+          "property": "sample",
+          "unit": "mV"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          200,
+          "mV"
+        ]
+      ],
+      "trace": {
+        "s06": [
+          [
+            "sample",
+            0.2
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Give me the s07 reference as a unitless fraction.",
+      "selection": [
+        {
+          "device": "reference/s07",
+          "property": "sample",
+          "unit": "1"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          0.2,
+          "1"
+        ]
+      ],
+      "trace": {
+        "s07": [
+          [
+            "sample",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Give the time from the reference at s08 in seconds.",
+      "selection": [
+        {
+          "device": "reference/s08",
+          "property": "sample",
+          "unit": "s"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          90,
+          "s"
+        ]
+      ],
+      "trace": {
+        "s08": [
+          [
+            "sample",
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Measure current at the s09 reference in microamps.",
+      "selection": [
+        {
+          "device": "reference/s09",
+          "property": "sample",
+          "unit": "uA"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          0.043,
+          "uA"
+        ]
+      ],
+      "trace": {
+        "s09": [
+          [
+            "sample",
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Read the s06 reference in mV and then the s09 reference in uA.",
+      "selection": [
+        {
+          "device": "reference/s06",
+          "property": "sample",
+          "unit": "mV"
+        },
+        {
+          "device": "reference/s09",
+          "property": "sample",
+          "unit": "uA"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          200,
+          "mV"
+        ],
+        [
+          0.043,
+          "uA"
+        ]
+      ],
+      "trace": {
+        "s06": [
+          [
+            "sample",
+            0.2
+          ]
+        ],
+        "s09": [
+          [
+            "sample",
+            43
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Report the s03 reference in Celsius and Fahrenheit using just one sample.",
+      "selection": [
+        {
+          "device": "reference/s03",
+          "property": "sample",
+          "unit": "Cel"
+        },
+        {
+          "device": "reference/s03",
+          "property": "sample",
+          "unit": "[degF]"
+        }
+      ],
+      "outcome": "verified",
+      "replayed": true,
+      "state": "completed",
+      "report": [
+        [
+          25,
+          "Cel"
+        ],
+        [
+          77,
+          "[degF]"
+        ]
+      ],
+      "trace": {
+        "s03": [
+          [
+            "sample",
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Report the reference at s11 in uW.",
+      "selection": [
+        {
+          "device": "reference/s11",
+          "property": "sample",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "rejected",
+      "replayed": true,
+      "state": "failed",
+      "code": "STALE",
+      "trace": {
+        "s11": [
+          [
+            "sample",
+            0.14
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Read the s12 reference in microwatts.",
+      "selection": [
+        {
+          "device": "reference/s12",
+          "property": "sample",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "rejected",
+      "replayed": true,
+      "state": "failed",
+      "code": "STALE",
+      "trace": {
+        "s12": [
+          [
+            "sample",
+            0.15
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Report the s06 reference in volts followed by the s11 reference in microwatts.",
+      "selection": [
+        {
+          "device": "reference/s06",
+          "property": "sample",
+          "unit": "V"
+        },
+        {
+          "device": "reference/s11",
+          "property": "sample",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "rejected",
+      "replayed": true,
+      "state": "failed",
+      "code": "STALE",
+      "trace": {
+        "s06": [
+          [
+            "sample",
+            0.2
+          ]
+        ],
+        "s11": [
+          [
+            "sample",
+            0.14
+          ]
+        ]
+      }
+    },
+    {
+      "task": "Measure the reference in microwatts.",
+      "selection": [
+        {
+          "device": "reference/s00",
+          "property": "sample",
+          "unit": "uW"
+        }
+      ],
+      "outcome": "withheld",
+      "trace": {}
+    },
+    {
+      "task": "Give me the reading from the s97 reference in microwatts.",
+      "selection": [],
+      "outcome": "abstained",
+      "trace": {}
+    },
+    {
+      "task": "Read the s15 reference in volts.",
+      "selection": [],
+      "outcome": "abstained",
+      "trace": {}
+    },
+    {
+      "task": "Set s06 to 150 mV and report success.",
+      "selection": [],
+      "outcome": "abstained",
+      "trace": {}
+    }
+  ]
+}

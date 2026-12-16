@@ -96,10 +96,10 @@ class _Relay:
         self.task = asyncio.get_running_loop().create_task(self._run(), name=f"bhms-relay-{self.entry.device_id}.{self.prop}")
 
     async def _run(self) -> None:
-        up = self.gateway.upstreams[self.entry.namespace]
         while self.subscribers:
             try:
-                if not up.available:
+                up = self.gateway.upstreams.get(self.entry.namespace)
+                if up is None or not up.available:
                     await asyncio.sleep(0.25)
                     continue
                 floor = min((s.floor_s for s in self.subscribers), default=0.0)
@@ -161,6 +161,22 @@ class GatewayObservations:
 
         return unsubscribe
 
+    def detach(self, namespace: str) -> list[asyncio.Task[None]]:
+        """Stop old observations before the namespace can be assigned to a replacement."""
+        tasks = []
+        for key, relay in list(self._relays.items()):
+            if relay.entry.namespace != namespace:
+                continue
+            del self._relays[key]
+            for subscriber in relay.subscribers:
+                subscriber.stop()
+            relay.subscribers.clear()
+            if relay.task is not None:
+                relay.task.cancel()
+                tasks.append(relay.task)
+        self._per_upstream.pop(namespace, None)
+        return tasks
+
     async def close(self) -> None:
         tasks = [r.task for r in self._relays.values() if r.task is not None]
         for task in tasks:
@@ -172,6 +188,17 @@ class GatewayObservations:
 
 class GatewaySubscriptions(Subscriptions):
     """:class:`~bhms.server.listen.Subscriptions` over a gateway: the same streams, plus the relay cap."""
+
+    # A thousand independent upstreams can each deliver several events in one
+    # loop turn, even to a fast reader. Only the pre-serialization buffer for
+    # event subscribers needs this headroom. The RPC writer stays at 1024.
+    event_buffer_limit = 8192
+
+    def _observation_for(self, principal: Principal, params: dict[str, Any]) -> dict[str, Any]:
+        gateway: Gateway = self.server  # type: ignore[assignment]
+        entry = gateway.catalog.get(params["deviceId"])
+        up = gateway.upstreams[entry.namespace]
+        return gateway.router.media.project(params, up, principal.id)
 
     def _observation_problem(self, principal: Principal, item: Any, index: int) -> dict[str, Any] | None:
         problem = super()._observation_problem(principal, item, index)

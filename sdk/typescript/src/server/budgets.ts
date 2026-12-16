@@ -2,18 +2,21 @@
 import { BhmsError } from "../errors.js";
 import { validateDef, type JsonSchema } from "../schema.js";
 import type { Budget, BudgetState } from "../generated/types.js";
-import { BUDGET_UNITS } from "../generated/budgetUnits.js";
 import type { Principal } from "./authority.js";
 import type { BudgetCharge, Store } from "./store.js";
+import { convert as unitsConvert } from "../units.js";
 
 function tokens(pointer: string): string[] {
   if (!pointer.startsWith("/") || pointer === "/" || /~(?![01])/.test(pointer)) throw new RangeError("budget quantity must be a JSON Pointer to a member");
   return pointer.slice(1).split("/").map((s) => s.replaceAll("~1", "/").replaceAll("~0", "~"));
 }
 function convert(value: number, from: string, to: string): number {
-  const a = BUDGET_UNITS[from], b = BUDGET_UNITS[to];
-  if (!Object.hasOwn(BUDGET_UNITS, from) || !Object.hasOwn(BUDGET_UNITS, to) || a[0] !== b[0]) throw new RangeError("incompatible budget units");
-  const result = from === to ? value : (value * a[1] + a[2] - b[2]) / b[1];
+  let result: number;
+  try {
+    result = unitsConvert(value, from, to);
+  } catch (e) {
+    throw new RangeError(e instanceof Error ? e.message : "incompatible budget units");
+  }
   if (!Number.isFinite(result)) throw new RangeError("budget quantity conversion overflow");
   return result;
 }

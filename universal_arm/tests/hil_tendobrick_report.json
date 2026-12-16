@@ -1,0 +1,528 @@
+{
+  "reportKind": "bhms-hil-commissioning-v1",
+  "generatedAt": "2026-12-15T09:46:50.914055Z",
+  "completedAt": "2026-12-15T09:46:54.011308Z",
+  "devices": "simulated",
+  "target": "ws://127.0.0.1:18765",
+  "deviceId": "tendobrick-arm",
+  "reviewer": "automated-hil",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "counts": {
+    "passed": 10,
+    "failed": 0,
+    "warning": 1,
+    "skipped": 0
+  },
+  "overall": "passed",
+  "checks": [
+    {
+      "id": "iq_discovery_and_version",
+      "phase": "IQ",
+      "title": "Discovery & protocol version negotiation",
+      "status": "passed",
+      "durationMs": 0.95,
+      "requirements": [
+        "BHMS-LIF-022",
+        "BHMS-CNF-001",
+        "BHMS-CNF-007"
+      ],
+      "summary": "negotiated protocol 2027-01-15 on tendobrick-arm-server",
+      "metrics": {
+        "protocolVersion": "2027-01-15",
+        "supportedVersions": [
+          "2027-01-15",
+          "2026-12-15",
+          "2026-11-15",
+          "2026-11-13"
+        ],
+        "serverInfo": {
+          "name": "tendobrick-arm-server",
+          "version": "0.4.0",
+          "title": "BHMS TendoBrick v1.3.1 Universal Modular Arm Server"
+        },
+        "epoch": "c3f8630cb5db6d59",
+        "capabilities": [
+          "blobs",
+          "devices",
+          "elicitation",
+          "events",
+          "extensions",
+          "leases",
+          "manuals",
+          "observations",
+          "operations",
+          "programs",
+          "stop",
+          "streams",
+          "subscriptions",
+          "topology"
+        ]
+      }
+    },
+    {
+      "id": "iq_transport_security",
+      "phase": "IQ",
+      "title": "Transport security & loopback/TLS boundary",
+      "status": "passed",
+      "durationMs": 0.04,
+      "requirements": [
+        "BHMS-TRN-021",
+        "BHMS-SEC-004",
+        "BHMS-SEC-007"
+      ],
+      "summary": "loopback-bound transport (ws://127.0.0.1); use WSS/TLS before exposing off-host",
+      "metrics": {
+        "scheme": "ws",
+        "tls": false,
+        "loopback": true,
+        "host": "127.0.0.1"
+      }
+    },
+    {
+      "id": "iq_device_description_and_digest",
+      "phase": "IQ",
+      "title": "DeviceDescription schema & canonical digest",
+      "status": "passed",
+      "durationMs": 3.59,
+      "requirements": [
+        "BHMS-CNF-006",
+        "BHMS-DEV-051"
+      ],
+      "summary": "device tendobrick-arm (16 props, 7 actions); digest match=True",
+      "metrics": {
+        "deviceId": "tendobrick-arm",
+        "deviceKind": "native",
+        "digest": "sha256:fce4400a9cba974caf6c217dbcff12f9c66f813dfd9713d64d71d95b12a76d63",
+        "schemaDigest": null,
+        "effectiveDigest": null,
+        "digestVerified": true,
+        "resources": [
+          "tendobrick-arm",
+          "tendobrick-arm/arm",
+          "tendobrick-arm/kdock",
+          "tendobrick-arm/tsa"
+        ],
+        "safety": {
+          "stop": "supported",
+          "stopEvidence": "measured",
+          "stopMaxDurationMs": 500,
+          "onDisconnect": "stop",
+          "stopLockout": true,
+          "summary": "IEC 60204-1 Stop Cat-0 immediately cuts vm_motor_v to 0.0 V, holds 0.0 W passive self-locking worm pose (<=0.50 mm sag), halts active actions and 250 Hz RT channels, revokes leases, and latches stop_latched=true until explicit rearm(confirm_safe=true)."
+        },
+        "propertyCount": 16,
+        "actionCount": 7
+      }
+    },
+    {
+      "id": "iq_manual_and_pinning",
+      "phase": "IQ",
+      "title": "Agent Manual (device.md/1.0) & schema pinning",
+      "status": "passed",
+      "durationMs": 4.79,
+      "requirements": [
+        "BHMS-SEC-042"
+      ],
+      "summary": "manual provenance=operator-commissioned, sections=['enforced_constraints', 'overview'], stale=False",
+      "metrics": {
+        "provenance": "operator-commissioned",
+        "format": "device.md/1.0",
+        "stale": false,
+        "pinnedTo": {
+          "schemaDigest": "sha256:fce4400a9cba974caf6c217dbcff12f9c66f813dfd9713d64d71d95b12a76d63",
+          "effectiveDigest": "sha256:001241bdf9a1004031fd72b0408c2149e25c028fd76ffb5538b8fcadb0fc3cea"
+        },
+        "sections": [
+          "enforced_constraints",
+          "overview"
+        ],
+        "hasEnforcedConstraints": true
+      }
+    },
+    {
+      "id": "iq_os_clock_and_rt_profile",
+      "phase": "IQ",
+      "title": "OS clock discipline (adjtimex) & RT kernel profile",
+      "status": "warning",
+      "durationMs": 0.5,
+      "requirements": [
+        "BHMS-OBS-003",
+        "BHMS-CNF-003"
+      ],
+      "summary": "kernel=7.0.0-44-generic (PREEMPT_DYNAMIC), clock=ntp_utc_ns synced=True unc=421.50ms",
+      "metrics": {
+        "os": "Linux",
+        "kernel": "7.0.0-44-generic",
+        "preemptModel": "PREEMPT_DYNAMIC",
+        "kernelBootFlags": null,
+        "cpuCount": 16,
+        "clock": {
+          "clockDomain": "ntp_utc_ns",
+          "clockUncertaintyNs": 421500000,
+          "monotonicNs": 235660001951425,
+          "synced": true,
+          "maxerrorUs": 421500,
+          "esterrorUs": 0,
+          "ptpDevices": [
+            "/dev/ptp0",
+            "/dev/ptp1"
+          ],
+          "taiOffsetS": 0
+        },
+        "pythonGcEnabled": true,
+        "pythonGcFreezeCount": 375
+      }
+    },
+    {
+      "id": "oq_fresh_observations_and_challenge",
+      "phase": "OQ",
+      "title": "Fresh observation & challenge nonce integrity",
+      "status": "passed",
+      "durationMs": 1.78,
+      "requirements": [
+        "BHMS-DEV-031",
+        "BHMS-DEV-051"
+      ],
+      "summary": "read 10 fresh properties (push-only honest refusals=0) in 1.7ms; challengeEcho=True, clockMeta=True",
+      "metrics": {
+        "propertiesChecked": [
+          "active_adapter",
+          "active_cascaded_tool",
+          "arm_mode",
+          "bus_current_a",
+          "joint_angles_deg",
+          "kdock_rid_v",
+          "kdock_seated",
+          "last_device_id",
+          "last_device_passed",
+          "last_precision_err"
+        ],
+        "pushOnlyHonestRefusals": [],
+        "rttMs": 1.75,
+        "challengeEchoVerified": true,
+        "clockMetadataPresent": true,
+        "qualities": {
+          "active_adapter": "valid",
+          "active_cascaded_tool": "valid",
+          "arm_mode": "valid",
+          "bus_current_a": "valid",
+          "joint_angles_deg": "valid",
+          "kdock_rid_v": "valid",
+          "kdock_seated": "valid",
+          "last_device_id": "valid",
+          "last_device_passed": "valid",
+          "last_precision_err": "valid"
+        },
+        "evidences": {
+          "active_adapter": "measured",
+          "active_cascaded_tool": "reported",
+          "arm_mode": "reported",
+          "bus_current_a": "measured",
+          "joint_angles_deg": "measured",
+          "kdock_rid_v": "measured",
+          "kdock_seated": "measured",
+          "last_device_id": "measured",
+          "last_device_passed": "measured",
+          "last_precision_err": "measured"
+        }
+      }
+    },
+    {
+      "id": "oq_hazardous_dry_run_guard",
+      "phase": "OQ",
+      "title": "Hazardous/irreversible dryRun preflight safety guard",
+      "status": "passed",
+      "durationMs": 7.89,
+      "requirements": [
+        "BHMS-OPS-036"
+      ],
+      "summary": "dryRun preflight checked 1 hazardous/irreversible action(s) with ZERO physical actuation",
+      "metrics": {
+        "tested": [
+          {
+            "action": "run_cascaded_tool",
+            "effect": "hazardous",
+            "admitted": true,
+            "hasOperationId": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "oq_lease_exclusivity_and_fencing",
+      "phase": "OQ",
+      "title": "Lease acquisition, fencing, renewal & release",
+      "status": "passed",
+      "durationMs": 3.04,
+      "requirements": [
+        "BHMS-AUTH-015"
+      ],
+      "summary": "acquired/renewed/released ['tendobrick-arm'] (fence=3) in 3.0ms",
+      "metrics": {
+        "resources": [
+          "tendobrick-arm"
+        ],
+        "fence": 3,
+        "cycleMs": 3.02
+      }
+    },
+    {
+      "id": "oq_stop_latency_and_quiescence",
+      "phase": "OQ",
+      "title": "Software stop latency profiling & quiescence",
+      "status": "passed",
+      "durationMs": 2.56,
+      "requirements": [
+        "BHMS-AUTH-027",
+        "BHMS-AGT-033",
+        "BHMS-SEC-042"
+      ],
+      "summary": "3 software stop trials: p50=0.73ms max=0.81ms (bound=500.0ms); software stop != physical E-stop (BHMS-SEC-042)",
+      "metrics": {
+        "latency": {
+          "count": 3,
+          "p50Ms": 0.73,
+          "p95Ms": 0.73,
+          "p99Ms": 0.73,
+          "maxMs": 0.81
+        },
+        "boundMs": 500.0,
+        "outcomes": [
+          "confirmed",
+          "confirmed",
+          "confirmed"
+        ],
+        "softwareStopOnly": true,
+        "requiresPhysicalEstopVerification": true
+      }
+    },
+    {
+      "id": "pq_live_stream_soak_and_cleanup",
+      "phase": "PQ",
+      "title": "Live stream soak, SHA-256 integrity & leak check",
+      "status": "passed",
+      "durationMs": 3052.14,
+      "requirements": [
+        "BHMS-EVT-031",
+        "BHMS-EVT-032",
+        "BHMS-TRN-050"
+      ],
+      "summary": "source=wrist_camera: 44 frames in 3.1s (14.42 fps), sha256_ok=True, dropped=0",
+      "metrics": {
+        "source": "wrist_camera",
+        "soakS": 3.05,
+        "framesReceived": 44,
+        "measuredFps": 14.42,
+        "bytesTotal": 590107,
+        "sha256Verified": true,
+        "interFrameMs": {
+          "count": 43,
+          "p50Ms": 70.22,
+          "p95Ms": 71.9,
+          "p99Ms": 72.1,
+          "maxMs": 72.4
+        },
+        "dropped": 0,
+        "rssDeltaMb": 0.0,
+        "fdDelta": 0
+      }
+    },
+    {
+      "id": "pq_realtime_control_plane",
+      "phase": "PQ",
+      "title": "Real-time System-1 control plane verification",
+      "status": "passed",
+      "durationMs": 19.87,
+      "requirements": [
+        "BHMS-LIF-071"
+      ],
+      "summary": "channel=joint_impedance (250.0 Hz): 20 zero-fsync frames, p50=0.29ms",
+      "metrics": {
+        "channel": "joint_impedance",
+        "rtt": {
+          "count": 20,
+          "p50Ms": 0.29,
+          "p95Ms": 0.34,
+          "p99Ms": 0.34,
+          "maxMs": 0.42
+        },
+        "stats": {
+          "channelId": "rt-2781197d122b",
+          "deviceId": "tendobrick-arm",
+          "channel": "joint_impedance",
+          "transport": "rpc",
+          "state": "pre_arm",
+          "leaseId": "lease-18f1644e5b899748ebfe33a85d",
+          "fence": 5,
+          "rateHz": 250.0,
+          "deadmanMs": 150,
+          "preArmDurationMs": 80,
+          "failsafeAction": "hold",
+          "clockDomain": "monotonic_ns",
+          "openedAt": "2026-12-15T09:46:54.004087Z",
+          "rxFrames": 20,
+          "appliedFrames": 0,
+          "clampedFrames": 20,
+          "failsafeTriggers": 0,
+          "lastSequence": 20,
+          "rejectedFrames": 0,
+          "lateFrames": 0,
+          "bufferedChunkSteps": 0,
+          "lastRxAgeMs": 0.276,
+          "interArrival": {
+            "count": 19,
+            "p50Us": 292.33,
+            "p95Us": 349.42,
+            "p99Us": 349.42,
+            "maxUs": 414.01
+          },
+          "dispatchLatency": {
+            "count": 20,
+            "p50Us": 67.15,
+            "p95Us": 83.87,
+            "p99Us": 83.87,
+            "maxUs": 152.03
+          }
+        }
+      }
+    }
+  ],
+  "inspectionEvidence": {
+    "BHMS-LIF-022": {
+      "status": "passed",
+      "checkId": "iq_discovery_and_version",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-CNF-001": {
+      "status": "passed",
+      "checkId": "iq_discovery_and_version",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-CNF-007": {
+      "status": "passed",
+      "checkId": "iq_discovery_and_version",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-TRN-021": {
+      "status": "passed",
+      "checkId": "iq_transport_security",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-SEC-004": {
+      "status": "passed",
+      "checkId": "iq_transport_security",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-SEC-007": {
+      "status": "passed",
+      "checkId": "iq_transport_security",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-CNF-006": {
+      "status": "passed",
+      "checkId": "iq_device_description_and_digest",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-DEV-051": {
+      "status": "passed",
+      "checkId": "oq_fresh_observations_and_challenge",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-SEC-042": {
+      "status": "passed",
+      "checkId": "oq_stop_latency_and_quiescence",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-OBS-003": {
+      "status": "warning",
+      "checkId": "iq_os_clock_and_rt_profile",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-CNF-003": {
+      "status": "warning",
+      "checkId": "iq_os_clock_and_rt_profile",
+      "phase": "IQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-DEV-031": {
+      "status": "passed",
+      "checkId": "oq_fresh_observations_and_challenge",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-OPS-036": {
+      "status": "passed",
+      "checkId": "oq_hazardous_dry_run_guard",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-AUTH-015": {
+      "status": "passed",
+      "checkId": "oq_lease_exclusivity_and_fencing",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-AUTH-027": {
+      "status": "passed",
+      "checkId": "oq_stop_latency_and_quiescence",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-AGT-033": {
+      "status": "passed",
+      "checkId": "oq_stop_latency_and_quiescence",
+      "phase": "OQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-EVT-031": {
+      "status": "passed",
+      "checkId": "pq_live_stream_soak_and_cleanup",
+      "phase": "PQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-EVT-032": {
+      "status": "passed",
+      "checkId": "pq_live_stream_soak_and_cleanup",
+      "phase": "PQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-TRN-050": {
+      "status": "passed",
+      "checkId": "pq_live_stream_soak_and_cleanup",
+      "phase": "PQ",
+      "evidenceKind": "simulated_hil"
+    },
+    "BHMS-LIF-071": {
+      "status": "passed",
+      "checkId": "pq_realtime_control_plane",
+      "phase": "PQ",
+      "evidenceKind": "simulated_hil"
+    }
+  },
+  "manualHumanSignoffsRequired": [
+    {
+      "requirement": "BHMS-SEC-042",
+      "item": "Independent physical E-stop / hardware safety interlock verified by equipment owner",
+      "status": "requires_human_signoff"
+    },
+    {
+      "requirement": "BHMS-SEC-050",
+      "item": "Physical cable/network ownership and device identity verified on site",
+      "status": "requires_human_signoff"
+    }
+  ],
+  "reportDigest": "sha256:22367892eb83456dfd05417b5f935f95ffff091ea4bcd620f2c36250b5561db3"
+}

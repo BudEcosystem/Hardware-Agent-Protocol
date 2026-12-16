@@ -1,0 +1,245 @@
+{
+  "schema": "tendobrick-bench-qual-v1",
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "test_id": "B3_KDOCK_ENDURANCE",
+  "test_name": "500-Cycle K-DOCK Auto-Swap Endurance, R_id Drift & Pogo Resistance",
+  "timestamp_utc": "2026-12-16T03:08:19Z",
+  "execution_mode": "HIL_EMULATED_DRY_RUN",
+  "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+  "unit_serial": "TB-V131-UNIT-001",
+  "operator": "automated-bench-qual",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.14.3"
+  },
+  "primary_unit_passed": true,
+  "negative_control_properly_rejected": true,
+  "primary_unit": {
+    "unit_label": "HEALTHY_GOLD_POGO_KDOCK_UNIT",
+    "overall_passed": true,
+    "failed_gates": [],
+    "acceptance_gates": {
+      "max_rid_drift_mv": {
+        "measured": 4.057,
+        "limit": 8.0,
+        "worst_case_bin_gap_mv": 24.94,
+        "margin_to_bin_gap_mv": 20.883,
+        "operator": "<=",
+        "unit": "mV",
+        "passed": true
+      },
+      "max_pogo_vdrop_1a_v": {
+        "measured": 0.0569,
+        "equiv_roundtrip_mohm": 56.9,
+        "limit": 0.15,
+        "operator": "<=",
+        "unit": "V @ 1 A",
+        "passed": true
+      },
+      "max_maxwell_repeatability_um": {
+        "measured": 16.545,
+        "limit": 25.0,
+        "operator": "<=",
+        "unit": "um",
+        "passed": true
+      },
+      "cold_switch_hot_plug_faults": {
+        "measured": 0,
+        "active_tool_cold_ramp_verified": true,
+        "limit": 0,
+        "operator": "==",
+        "unit": "faults",
+        "passed": true
+      },
+      "rid_bin_misclassifications": {
+        "measured": 0,
+        "total_cycles": 500,
+        "limit": 0,
+        "operator": "==",
+        "unit": "errors",
+        "passed": true
+      }
+    },
+    "total_cycles_executed": 500,
+    "per_adapter_summary": {
+      "T1": {
+        "bin": 1,
+        "r_id_ohm": 1200.0,
+        "cycles": 100,
+        "misclassifications": 0,
+        "max_rid_drift_mv": 3.565,
+        "max_pogo_vdrop_1a_v": 0.0565,
+        "max_maxwell_um": 14.871,
+        "rid_v_first": 0.18574,
+        "rid_v_last": 0.1871
+      },
+      "T2": {
+        "bin": 2,
+        "r_id_ohm": 1800.0,
+        "cycles": 100,
+        "misclassifications": 0,
+        "max_rid_drift_mv": 3.591,
+        "max_pogo_vdrop_1a_v": 0.0567,
+        "max_maxwell_um": 15.803,
+        "rid_v_first": 0.26446,
+        "rid_v_last": 0.2637
+      },
+      "T3": {
+        "bin": 3,
+        "r_id_ohm": 2400.0,
+        "cycles": 100,
+        "misclassifications": 0,
+        "max_rid_drift_mv": 2.939,
+        "max_pogo_vdrop_1a_v": 0.0557,
+        "max_maxwell_um": 15.63,
+        "rid_v_first": 0.33796,
+        "rid_v_last": 0.34135
+      },
+      "T4": {
+        "bin": 4,
+        "r_id_ohm": 3300.0,
+        "cycles": 100,
+        "misclassifications": 0,
+        "max_rid_drift_mv": 3.461,
+        "max_pogo_vdrop_1a_v": 0.0569,
+        "max_maxwell_um": 16.005,
+        "rid_v_first": 0.44663,
+        "rid_v_last": 0.44466
+      },
+      "T5": {
+        "bin": 5,
+        "r_id_ohm": 4300.0,
+        "cycles": 100,
+        "misclassifications": 0,
+        "max_rid_drift_mv": 4.057,
+        "max_pogo_vdrop_1a_v": 0.0559,
+        "max_maxwell_um": 16.545,
+        "rid_v_first": 0.55313,
+        "rid_v_last": 0.55192
+      }
+    },
+    "maxwell_physics_anchor": {
+      "seating_err_um": 6.5,
+      "contacts": 6,
+      "passed": true
+    }
+  },
+  "negative_control_defective_unit": {
+    "unit_label": "DEFECTIVE_TARNISHED_POGO_NEG_CTRL",
+    "overall_passed": false,
+    "failed_gates": [
+      "max_rid_drift_mv",
+      "max_pogo_vdrop_1a_v",
+      "max_maxwell_repeatability_um",
+      "rid_bin_misclassifications"
+    ],
+    "acceptance_gates": {
+      "max_rid_drift_mv": {
+        "measured": 86.128,
+        "limit": 8.0,
+        "worst_case_bin_gap_mv": 24.94,
+        "margin_to_bin_gap_mv": -61.188,
+        "operator": "<=",
+        "unit": "mV",
+        "passed": false
+      },
+      "max_pogo_vdrop_1a_v": {
+        "measured": 0.6083,
+        "equiv_roundtrip_mohm": 608.27,
+        "limit": 0.15,
+        "operator": "<=",
+        "unit": "V @ 1 A",
+        "passed": false
+      },
+      "max_maxwell_repeatability_um": {
+        "measured": 41.198,
+        "limit": 25.0,
+        "operator": "<=",
+        "unit": "um",
+        "passed": false
+      },
+      "cold_switch_hot_plug_faults": {
+        "measured": 0,
+        "active_tool_cold_ramp_verified": true,
+        "limit": 0,
+        "operator": "==",
+        "unit": "faults",
+        "passed": true
+      },
+      "rid_bin_misclassifications": {
+        "measured": 243,
+        "total_cycles": 500,
+        "limit": 0,
+        "operator": "==",
+        "unit": "errors",
+        "passed": false
+      }
+    },
+    "total_cycles_executed": 500,
+    "per_adapter_summary": {
+      "T1": {
+        "bin": 1,
+        "r_id_ohm": 1200.0,
+        "cycles": 100,
+        "misclassifications": 68,
+        "max_rid_drift_mv": 86.128,
+        "max_pogo_vdrop_1a_v": 0.6083,
+        "max_maxwell_um": 39.514,
+        "rid_v_first": 0.21398,
+        "rid_v_last": 0.27293
+      },
+      "T2": {
+        "bin": 2,
+        "r_id_ohm": 1800.0,
+        "cycles": 100,
+        "misclassifications": 69,
+        "max_rid_drift_mv": 79.888,
+        "max_pogo_vdrop_1a_v": 0.5915,
+        "max_maxwell_um": 41.198,
+        "rid_v_first": 0.28909,
+        "rid_v_last": 0.33957
+      },
+      "T3": {
+        "bin": 3,
+        "r_id_ohm": 2400.0,
+        "cycles": 100,
+        "misclassifications": 33,
+        "max_rid_drift_mv": 81.648,
+        "max_pogo_vdrop_1a_v": 0.5939,
+        "max_maxwell_um": 40.932,
+        "rid_v_first": 0.36389,
+        "rid_v_last": 0.4208
+      },
+      "T4": {
+        "bin": 4,
+        "r_id_ohm": 3300.0,
+        "cycles": 100,
+        "misclassifications": 25,
+        "max_rid_drift_mv": 76.811,
+        "max_pogo_vdrop_1a_v": 0.6074,
+        "max_maxwell_um": 40.698,
+        "rid_v_first": 0.4674,
+        "rid_v_last": 0.51173
+      },
+      "T5": {
+        "bin": 5,
+        "r_id_ohm": 4300.0,
+        "cycles": 100,
+        "misclassifications": 48,
+        "max_rid_drift_mv": 70.635,
+        "max_pogo_vdrop_1a_v": 0.6054,
+        "max_maxwell_um": 39.838,
+        "rid_v_first": 0.57664,
+        "rid_v_last": 0.62272
+      }
+    },
+    "maxwell_physics_anchor": {
+      "seating_err_um": 6.5,
+      "contacts": 6,
+      "passed": true
+    },
+    "expected_outcome": "REJECT",
+    "verification_passed": true
+  },
+  "report_sha256": "sha256:9773fb7d169864b0820f63dec1654d6c18b1661c724579a9cb6c567dfe1c2f15"
+}

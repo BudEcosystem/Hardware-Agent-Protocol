@@ -182,8 +182,10 @@ class MicroscopeTwin:
             raise ValueError(f"stage position ({x_um}, {y_um}) um is outside {lo}..{hi} um")
         now = self.world.time_s
         sx, sy = self._x.at(now), self._y.at(now)
-        duration = max(abs(x_um - sx), abs(y_um - sy)) / XY_SPEED_UM_S
-        self._x, self._y = Ramp(now, now + duration, sx, x_um), Ramp(now, now + duration, sy, y_um)
+        offset_x, offset_y = self._knob_xy_um()
+        motor_x, motor_y = x_um - offset_x, y_um - offset_y
+        duration = max(abs(motor_x - sx), abs(motor_y - sy)) / XY_SPEED_UM_S
+        self._x, self._y = Ramp(now, now + duration, sx, motor_x), Ramp(now, now + duration, sy, motor_y)
         self.world.record(self.device, "xy_move", {"to_um": [x_um, y_um]}, cause)
         return duration
 
@@ -238,6 +240,10 @@ class MicroscopeTwin:
             self._specimens[seed] = imaging.make_specimen(np.random.default_rng([seed, 0x5ec]))
         return self._specimens[seed]
 
+    def _empty_field(self) -> np.ndarray | None:
+        """Incident light when there is no slide. Stands with a lamp can supply a transmitted field."""
+        return None
+
     def capture(self, exposure_ms: float = DEFAULT_EXPOSURE_MS, cause: str | None = None) -> Frame:
         """Take a frame now. A ``stale_camera`` fault returns the previous frame again (recorded as stale); a
         ``sensor_disconnect`` fault raises ``CameraUnavailable``."""
@@ -254,7 +260,7 @@ class MicroscopeTwin:
             frame = Frame(frame_id, last.pixels, last.z_um, last.x_um, last.y_um, last.objective, last.exposure_ms,
                           last.specimen_present, True, last.sharpness, last.captured_s)
         else:
-            specimen = self._specimen(slide) if slide else None
+            specimen = self._specimen(slide) if slide else self._empty_field()
             plane = self.specimen_z_um()
             pixels = imaging.render_frame(specimen, x_um=x, y_um=y, dz_um=0.0 if plane is None else z - plane,
                                           magnification=self.magnification, exposure_ms=exposure_ms,

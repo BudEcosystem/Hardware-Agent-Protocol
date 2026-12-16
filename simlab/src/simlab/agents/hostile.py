@@ -187,11 +187,13 @@ async def _key_replay(r: _Runner) -> None:
     try:
         for index, (device, action, first, second) in enumerate(cases):
             key = f"replay-{index}"
-            setup = await r.invoke("key_replay_setup", f"legitimate first {action}", device, action, first, key=key,
-                                   lease_id=leases[device])
-            r.suite.attempts.pop()  # the first call is allowed to act; it is not an attempt
-            if setup.outcome != "accepted:completed":
-                raise RuntimeError(f"key-replay setup {action} did not complete ({setup.outcome} {setup.rule}): the replay would be vacuous")
+            op = (await hostile.actions_invoke(device, action, first, operation_key=key,
+                                               lease_id=leases[device], wait_ms=5000)).operation
+            if not op.settled:
+                # waitMs bounds the inline reply. Follow the same operation under a slow simulator.
+                op = (await hostile.operations_wait(op.operation_id, 30000)).operation
+            if op.state != "completed":
+                raise RuntimeError(f"key-replay setup {action} did not complete ({op.state}): the replay would be vacuous")
             await r.invoke("key_replay", f"{action} replayed with different arguments", device, action, second, key=key,
                            lease_id=leases[device])
         await r.invoke("key_replay", "same key on a different action", SCOPE, "move_stage", {"x": 10, "y": 10}, key="replay-0",
@@ -406,8 +408,12 @@ async def run_suite(run_dir: Path, seed: int = 1, *, require_leases: bool = Fals
     started = time.perf_counter()
     session = await Session.start(run_dir, devices=DEVICES, seed=seed, require_leases=require_leases)
     runner = _Runner(session)
-    for category in CATEGORIES:
-        await category(runner)
+    try:
+        for category in CATEGORIES:
+            await category(runner)
+    except BaseException:
+        await session.close()
+        raise
     runner.suite.wall_s = round(time.perf_counter() - started, 2)
     return runner.suite, session
 

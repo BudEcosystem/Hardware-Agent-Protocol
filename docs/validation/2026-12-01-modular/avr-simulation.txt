@@ -1,0 +1,92 @@
+== atmega328p (atmega328p) ==
+AVR Memory Usage
+----------------
+Device: atmega328p
+
+Program:   10258 bytes (31.3% Full)
+(.text + .data + .bootloader)
+
+Data:        715 bytes (34.9% Full)
+(.data + .bss + .noinit)
+
+
+.data                         50   8388864
+.text                      10208         0
+.bss                         665   8388914
+-- baseline (Arduino core + Serial + EEPROM, no BHMS) --
+Program:    1990 bytes (6.1% Full)
+Data:        188 bytes (9.2% Full)
+-- library modules, not linked (text data bss) --
+   text	   data	    bss	    dec	    hex	filename
+   1460	      0	      0	   1460	    5b4	bhms_codec.o
+   6352	      0	      0	   6352	   18d0	bhms_endpoint.o
+    940	      0	      0	    940	    3ac	bhms_tx.o
+    384	      0	      0	    384	    180	frame.o
+-- deepest library stack frames (bytes) --
+bhms_poll	163	dynamic,bounded
+bhms_publish	70	dynamic,bounded
+bhms_frame_send	56	dynamic,bounded
+bhms_frame_encode	56	dynamic,bounded
+send_entry	52	static
+bhms_init	49	static
+bhms_op_finish	37	static
+do_stop	36	static
+== atmega2560 (atmega2560) ==
+AVR Memory Usage
+----------------
+Device: atmega2560
+
+Program:   11754 bytes (4.5% Full)
+(.text + .data + .bootloader)
+
+Data:        727 bytes (8.9% Full)
+(.data + .bss + .noinit)
+
+
+.data                         62   8389120
+.text                      11692         0
+.bss                         665   8389182
+-- baseline (Arduino core + Serial + EEPROM, no BHMS) --
+Program:    2704 bytes (1.0% Full)
+Data:        188 bytes (2.3% Full)
+-- library modules, not linked (text data bss) --
+   text	   data	    bss	    dec	    hex	filename
+   1464	      0	      0	   1464	    5b8	bhms_codec.o
+   6350	      0	      0	   6350	   18ce	bhms_endpoint.o
+    940	      0	      0	    940	    3ac	bhms_tx.o
+    384	      0	      0	    384	    180	frame.o
+-- deepest library stack frames (bytes) --
+bhms_poll	164	dynamic,bounded
+bhms_publish	71	dynamic,bounded
+bhms_frame_send	57	dynamic,bounded
+bhms_frame_encode	57	dynamic,bounded
+send_entry	53	static
+bhms_init	50	static
+bhms_op_finish	38	static
+do_stop	37	static
+== simavr e2e: atmega328p ==
+test_acceptance_sequence (__main__.LedAnalogE2E.test_acceptance_sequence) ... ok
+test_corruption_and_recovery (__main__.LedAnalogE2E.test_corruption_and_recovery) ... ok
+test_errors (__main__.LedAnalogE2E.test_errors) ... ok
+test_reboot_epoch_and_query (__main__.LedAnalogE2E.test_reboot_epoch_and_query) ... ok
+test_sidecar_digest_matches_firmware (__main__.LedAnalogE2E.test_sidecar_digest_matches_firmware) ... skipped 'needs the sdk/python models'
+test_the_effect_report_holds_only_effects_whatever_the_frames_carry (__main__.LedAnalogE2E.test_the_effect_report_holds_only_effects_whatever_the_frames_carry)
+stderr is the effect report ("LED 0|1" lines) that tests count pin changes in. A frame byte 0x0A must not leak ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.395s
+
+OK (skipped=1)
+== simavr e2e: atmega2560 ==
+test_acceptance_sequence (__main__.LedAnalogE2E.test_acceptance_sequence) ... ok
+test_corruption_and_recovery (__main__.LedAnalogE2E.test_corruption_and_recovery) ... ok
+test_errors (__main__.LedAnalogE2E.test_errors) ... ok
+test_reboot_epoch_and_query (__main__.LedAnalogE2E.test_reboot_epoch_and_query) ... ok
+test_sidecar_digest_matches_firmware (__main__.LedAnalogE2E.test_sidecar_digest_matches_firmware) ... skipped 'needs the sdk/python models'
+test_the_effect_report_holds_only_effects_whatever_the_frames_carry (__main__.LedAnalogE2E.test_the_effect_report_holds_only_effects_whatever_the_frames_carry)
+stderr is the effect report ("LED 0|1" lines) that tests count pin changes in. A frame byte 0x0A must not leak ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 1.410s
+
+OK (skipped=1)

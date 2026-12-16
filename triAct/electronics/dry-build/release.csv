@@ -1,0 +1,11 @@
+board,source,quantity,installed,dimensions_mm,layers,thickness_mm,notes
+hub-controller,electronics/hub-controller,1,Right desktop hub carrier,178x128,4,1.6,Socket U1 Pico H. Confirm eFuse/thermal via fill and U9 DRB paddle before first article.
+hub-interface,electronics/hub-interface,1,Right hub panel and carrier,64x25,4,1.6,Hand solder J1 on front and J2 on reverse. No stencil apertures. Check panel/two-board stacking.
+axis-power,electronics/axis-power,8,Hub ports AX01 through AX08,76x36,4,1.6,Keep each field return private. Check isolation clearances and relay/eFuse heat. Eight of this type.
+axis-power-loader,electronics/axis-power-loader,1,Left loader tray AX09,76x36,4,1.6,J3 is the additional isolated housekeeping supply. Check two WAGO splices in installed tray.
+pod-phase,electronics/pod-phase,9,One inside each rotary cartridge AX01 through AX09,43.727427x44.600,4,0.8,Clipped outline. Filled capped planar vias in exposed pads. Two-sided optics and actual gap. Rev C firmware and PB9 board strap.
+loader-carrier,loader/electronics,1,Left service tray,185x110,4,1.6,Socket Pico H and three Pololu 2133 modules. Check orientation current trim and accessible USB. Separate servo converter.
+focus-reader,electronics/focus-reader,1,Independent focus station,50x64,2,1.6,Socket Pico H. Wire optical fork and complementary SPDT park witness separately from independent two hard-limit circuits.
+objective-reader,electronics/objective-reader,1,Hub-mounted OR1 enclosure,80x64,2,1.6,Socket Pico H. Five independent four-wire tails and remote end-of-line resistors.
+EE-SX1320,design/objective-reader/endpoint/fork-board,5,OR1 Q1 Q2 Q3 Q4 Q5,9.2x4.4,2,1.0,One front-side Omron and one detector-end 215k 0402. Four plated wire lands. Panel support and optics first article.
+index-brake,electronics/index-brake,1,Fixed optical brake witness head on left loader,18x28.6,2,1.0,Bottom forks at both actual datums and top Schmitt conditioning. Wire outputs separately to J6.8 and J7.7. Characterize partial aperture and stuck-active faults.

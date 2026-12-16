@@ -1,0 +1,26 @@
+Harness,From,To,Installation instruction
+P01,Original J10.5 E_SOURCE conductor detached at interposer K3.43,Source splice S1 position 1,Same conductor from hub J24.5; secure captive terminal with source disconnected
+P02,S1 position 2,Interposer K3.43,Preserve complete original K3+K4 glass path
+P03,S1 position 3,F1 input,Within hub immediately beside source; insulated and strain-relieved
+P04,F1 output,Adapter J3.1,Use second 2-way splice for holder lead to field positive; mark interposer end and use keyed VHR-2N at loader; block cavity 2
+PA,Interposer K1.64 ON_RAW_XA,RA 1.80k then adapter J4.1 (K1.2),Install RA immediately at socket 64 with shrouded anchored joint
+RA,Adapter J4.2 (K1.1),Interposer J1.2 CTRL_0V via separate return termination,Pair with PA; no field ground or USB bond
+PB,Interposer K2.64 ON_RAW_XB,RB 1.80k then adapter J4.3 (K2.2),Install RB immediately at socket 64 with shrouded anchored joint
+RB,Adapter J4.4 (K2.1),Interposer J1.2 CTRL_0V via separate return termination,Pair with PB; direct negatives remain individually traceable to source
+DA,Adapter J4.2,Adapter J4.1,1N4148 external across PA at harness back of J4; anode 2 cathode 1; protects reversed LED pair
+DB,Adapter J4.4,Adapter J4.3,1N4148 external across PB at harness back of J4; anode 4 cathode 3; individually insulate both
+L1,Original loader J2.1,Empty PH and XH cavities 1,No connection on adapter input
+L2,Original loader J2.2,Adapter J1.2 to J2.2 to AX09 tile J1.2,Original MRET via loader J1.6 only; no new ground wire to hub
+L3,Original loader J2.3,Adapter J1.3 to J2.3 to AX09 tile J1.3,V3
+L4,Original loader J2.4,Adapter J1.4 to J2.4 to AX09 tile J1.4,AUX_TX
+L5,Original loader J2.5,Adapter J1.5 to J2.5 to AX09 tile J1.5,AUX_RX
+L6,Original loader J2.6,Adapter J1.6 to J2.6 to AX09 tile J1.6,AUX_DIR
+L7,Original loader J2.7,Empty PH and XH cavities 7,Original AX_PERMIT reaches its on-board pad only
+T1,Adapter output J2.1,AX09 tile J1.1,Filtered supervised AUX12 replaces glass MOT12 on outgoing side only
+T7,Adapter output J2.7,AX09 tile J1.7,Default-low hard exclusive TILE_PERMIT
+C1,Shim J3.1,Adapter J5.1,GLASS_IN from existing Pico pin 9 GP6 via 27k; receiver open pulls high
+C2,Shim J3.2,Adapter J5.2,CHAIN_IN from pin 10 GP7 via 10k; receiver open pulls low
+C3,Shim J3.3,Adapter J5.3,REQ_IN from pin 32 GP27 via 10k; receiver open pulls low
+C4,Adapter J5.4,Shim J3.4,3.3V buffered monitor through 1k at both ends to GP28 physical pin 34; shim 47k to existing pin 38
+C5,Shim J3.5,Adapter J5.5,SENSE_RETURN of same GP28 pad through 10k and receiver 100k to MRET; no extra GPIO
+HK,Existing loader EXT contact 1 and 2,Existing tile J3.1 and J3.2,Existing separate AX09 HK12/HRET service stays installed; unplug power before changing either harness

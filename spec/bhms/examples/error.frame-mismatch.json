@@ -1,0 +1,20 @@
+{
+  "$comment": "FRAME_MISMATCH in reply to actions/invoke when x-bhms-frame differs.",
+  "against": "#/$defs/JSONRPCErrorResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 103,
+    "error": {
+      "code": -32602,
+      "message": "target_x given in frame 'camera_optical'; arm-1.move_tcp takes 'arm_base'",
+      "data": {
+        "bhmsCode": "FRAME_MISMATCH",
+        "field": "arguments.target_x",
+        "bound": "arm_base",
+        "mayHaveActed": false,
+        "retry": "never",
+        "hint": "transform into coordinate frame 'arm_base' via io.bhms.frames.v1/transform first; nothing is transformed silently"
+      }
+    }
+  }
+}

@@ -50,6 +50,17 @@ def test_motorized_z_takes_world_time_at_finite_speed():
         scope.set_z(500.0)
 
 
+def test_absolute_xy_after_manual_knob_turn_reaches_the_requested_field():
+    world, scope = scope_lab(backlash_rad=0.0, stage_um_per_rev=500.0)
+    turn(world, "stage_x_knob", 1.0)
+    turn(world, "stage_y_knob", -0.6)
+    start_x, start_y = scope.true_xy_um()
+    start_time = world.time_s
+    scope.set_xy(950.0, 1080.0)
+    assert scope.true_xy_um() == pytest.approx((950.0, 1080.0))
+    assert world.time_s - start_time == pytest.approx(max(abs(950-start_x), abs(1080-start_y)) / 2000, abs=0.003)
+
+
 def test_objective_changes_the_field_of_view_and_the_blur_scale():
     w, scope = scope_lab()
     scope.set_z(40.0)

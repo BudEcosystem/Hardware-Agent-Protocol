@@ -60,6 +60,8 @@ class Peer:
     gid: int | None = None
     pid: int | None = None
     token: str | None = field(default=None, repr=False)
+    cert_fingerprint: str | None = None
+    cert_subject: str | None = None
 
     @property
     def description(self) -> str:
@@ -71,6 +73,8 @@ class Peer:
             parts.append(f"pid={self.pid}")
         if self.uid is not None:
             parts.append(f"uid={self.uid}")
+        if self.cert_fingerprint:
+            parts.append(f"cert={self.cert_fingerprint[:19]}")
         return " ".join(parts)
 
 

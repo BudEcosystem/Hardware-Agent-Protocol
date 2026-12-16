@@ -1,0 +1,475 @@
+{
+  "standard": "TENDOBRICK-V1.3.1",
+  "version": "1.3.1",
+  "stl_directory": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl",
+  "stl_count": 22,
+  "assumptions": {
+    "petg_solid_density_g_per_cm3": 1.27,
+    "effective_wall_plus_gyroid_fill_factor": 0.35,
+    "effective_printed_density_g_per_cm3": 0.4445,
+    "scrap_brim_support_factor": 1.15,
+    "printer_bed_mm": [
+      220.0,
+      220.0,
+      250.0
+    ],
+    "spool_capacity_g": 1000.0
+  },
+  "summary": {
+    "all_watertight": true,
+    "all_winding_consistent": true,
+    "all_positive_volume": true,
+    "all_fit_printer_bed": true,
+    "total_volume_cm3_with_qty": 1773.25,
+    "total_net_petg_mass_g": 788.21,
+    "total_net_petg_mass_canonical_excl_extra_blank_g": 767.93,
+    "total_gross_petg_mass_with_15pct_scrap_g": 906.44,
+    "spec_budget_net_g": 839.0,
+    "spec_budget_gross_g": 965.0,
+    "fits_single_1kg_spool": true,
+    "remaining_spool_margin_g": 93.56,
+    "overall_pass": true
+  },
+  "parts": [
+    {
+      "file": "01_base_pedestal_turret_housing.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/01_base_pedestal_turret_housing.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 159647.82,
+      "volume_cm3": 159.648,
+      "bounding_box_mm": {
+        "x": 154.0,
+        "y": 128.0,
+        "z": 50.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 8042,
+      "vertices": 3997,
+      "unit_petg_mass_g": 70.96,
+      "total_petg_mass_g": 70.96,
+      "passed": true
+    },
+    {
+      "file": "02_j1_carousel_deck.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/02_j1_carousel_deck.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 180947.35,
+      "volume_cm3": 180.947,
+      "bounding_box_mm": {
+        "x": 190.0,
+        "y": 190.0,
+        "z": 30.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 5314,
+      "vertices": 2635,
+      "unit_petg_mass_g": 80.43,
+      "total_petg_mass_g": 80.43,
+      "passed": true
+    },
+    {
+      "file": "03_j2_shoulder_towers_and_p6_saddle.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/03_j2_shoulder_towers_and_p6_saddle.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 152316.69,
+      "volume_cm3": 152.317,
+      "bounding_box_mm": {
+        "x": 131.0,
+        "y": 58.2,
+        "z": 130.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 4120,
+      "vertices": 2048,
+      "unit_petg_mass_g": 67.7,
+      "total_petg_mass_g": 67.7,
+      "passed": true
+    },
+    {
+      "file": "04_p1_muscle_pod_cradle_and_pillow.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/04_p1_muscle_pod_cradle_and_pillow.stl",
+      "build_qty": 4,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 30213.72,
+      "volume_cm3": 30.214,
+      "bounding_box_mm": {
+        "x": 82.0,
+        "y": 55.0,
+        "z": 34.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 1820,
+      "vertices": 898,
+      "unit_petg_mass_g": 13.43,
+      "total_petg_mass_g": 53.72,
+      "passed": true
+    },
+    {
+      "file": "05_p1_capstan_drum_two_zone.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/05_p1_capstan_drum_two_zone.stl",
+      "build_qty": 4,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 10100.92,
+      "volume_cm3": 10.101,
+      "bounding_box_mm": {
+        "x": 35.2,
+        "y": 32.0,
+        "z": 32.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 3838,
+      "vertices": 1919,
+      "unit_petg_mass_g": 4.49,
+      "total_petg_mass_g": 17.96,
+      "passed": true
+    },
+    {
+      "file": "06_p3_j2_condyle_sector_pulley.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/06_p3_j2_condyle_sector_pulley.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 59406.85,
+      "volume_cm3": 59.407,
+      "bounding_box_mm": {
+        "x": 99.99,
+        "y": 133.89,
+        "z": 55.7
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 4982,
+      "vertices": 2479,
+      "unit_petg_mass_g": 26.41,
+      "total_petg_mass_g": 26.41,
+      "passed": true
+    },
+    {
+      "file": "07_p4_link_bone_L1_175mm.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/07_p4_link_bone_L1_175mm.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 62149.43,
+      "volume_cm3": 62.149,
+      "bounding_box_mm": {
+        "x": 175.0,
+        "y": 50.0,
+        "z": 27.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 5922,
+      "vertices": 2869,
+      "unit_petg_mass_g": 27.63,
+      "total_petg_mass_g": 27.63,
+      "passed": true
+    },
+    {
+      "file": "08_p3_j3_elbow_condyle_pulley.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/08_p3_j3_elbow_condyle_pulley.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 37298.97,
+      "volume_cm3": 37.299,
+      "bounding_box_mm": {
+        "x": 100.4,
+        "y": 100.4,
+        "z": 51.1
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 4292,
+      "vertices": 2132,
+      "unit_petg_mass_g": 16.58,
+      "total_petg_mass_g": 16.58,
+      "passed": true
+    },
+    {
+      "file": "09_p4_link_bone_L2_175mm.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/09_p4_link_bone_L2_175mm.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 55136.5,
+      "volume_cm3": 55.136,
+      "bounding_box_mm": {
+        "x": 175.0,
+        "y": 39.0,
+        "z": 27.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 5842,
+      "vertices": 2829,
+      "unit_petg_mass_g": 24.51,
+      "total_petg_mass_g": 24.51,
+      "passed": true
+    },
+    {
+      "file": "10_p2_tsa_booster_housing.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/10_p2_tsa_booster_housing.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 39604.23,
+      "volume_cm3": 39.604,
+      "bounding_box_mm": {
+        "x": 124.0,
+        "y": 38.0,
+        "z": 20.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 1276,
+      "vertices": 626,
+      "unit_petg_mass_g": 17.6,
+      "total_petg_mass_g": 17.6,
+      "passed": true
+    },
+    {
+      "file": "11_p3_j4_j5_diff_wrist_housing.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/11_p3_j4_j5_diff_wrist_housing.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 44122.12,
+      "volume_cm3": 44.122,
+      "bounding_box_mm": {
+        "x": 48.0,
+        "y": 63.0,
+        "z": 51.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 4316,
+      "vertices": 2130,
+      "unit_petg_mass_g": 19.61,
+      "total_petg_mass_g": 19.61,
+      "passed": true
+    },
+    {
+      "file": "12_p4_l3_j6_bay_frame.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/12_p4_l3_j6_bay_frame.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 17367.22,
+      "volume_cm3": 17.367,
+      "bounding_box_mm": {
+        "x": 58.0,
+        "y": 46.92,
+        "z": 52.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 5236,
+      "vertices": 2606,
+      "unit_petg_mass_g": 7.72,
+      "total_petg_mass_g": 7.72,
+      "passed": true
+    },
+    {
+      "file": "13_p4_l3_j6_capstan_drum.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/13_p4_l3_j6_capstan_drum.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 13302.11,
+      "volume_cm3": 13.302,
+      "bounding_box_mm": {
+        "x": 42.0,
+        "y": 42.0,
+        "z": 21.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 2466,
+      "vertices": 1225,
+      "unit_petg_mass_g": 5.91,
+      "total_petg_mass_g": 5.91,
+      "passed": true
+    },
+    {
+      "file": "14_p5_kdock_master_flange.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/14_p5_kdock_master_flange.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 53479.79,
+      "volume_cm3": 53.48,
+      "bounding_box_mm": {
+        "x": 74.0,
+        "y": 84.0,
+        "z": 21.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 3972,
+      "vertices": 1984,
+      "unit_petg_mass_g": 23.77,
+      "total_petg_mass_g": 23.77,
+      "passed": true
+    },
+    {
+      "file": "15_p5_kdock_blank_tool_plate.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/15_p5_kdock_blank_tool_plate.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 45627.56,
+      "volume_cm3": 45.628,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 12.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 4352,
+      "vertices": 2168,
+      "unit_petg_mass_g": 20.28,
+      "total_petg_mass_g": 20.28,
+      "passed": true
+    },
+    {
+      "file": "16_t1_soft_gripper_trigger.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/16_t1_soft_gripper_trigger.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 113478.2,
+      "volume_cm3": 113.478,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 115.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 5392,
+      "vertices": 2682,
+      "unit_petg_mass_g": 50.44,
+      "total_petg_mass_g": 50.44,
+      "passed": true
+    },
+    {
+      "file": "17_t2_compliant_rotary_driver.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/17_t2_compliant_rotary_driver.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 115819.93,
+      "volume_cm3": 115.82,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 86.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 9406,
+      "vertices": 4679,
+      "unit_petg_mass_g": 51.48,
+      "total_petg_mass_g": 51.48,
+      "passed": true
+    },
+    {
+      "file": "18_t3_tactile_force_stylus.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/18_t3_tactile_force_stylus.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 78972.72,
+      "volume_cm3": 78.973,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 103.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 6526,
+      "vertices": 3243,
+      "unit_petg_mass_g": 35.1,
+      "total_petg_mass_g": 35.1,
+      "passed": true
+    },
+    {
+      "file": "19_t4_universal_wrench_clamp.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/19_t4_universal_wrench_clamp.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 124732.08,
+      "volume_cm3": 124.732,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 87.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 7478,
+      "vertices": 3717,
+      "unit_petg_mass_g": 55.44,
+      "total_petg_mass_g": 55.44,
+      "passed": true
+    },
+    {
+      "file": "20_t5_fluid_syringe_suction.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/20_t5_fluid_syringe_suction.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 68826.89,
+      "volume_cm3": 68.827,
+      "bounding_box_mm": {
+        "x": 88.0,
+        "y": 73.54,
+        "z": 99.5
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 6956,
+      "vertices": 3460,
+      "unit_petg_mass_g": 30.59,
+      "total_petg_mass_g": 30.59,
+      "passed": true
+    },
+    {
+      "file": "21_atc_5bay_cam_rack_module.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/21_atc_5bay_cam_rack_module.stl",
+      "build_qty": 5,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 34109.63,
+      "volume_cm3": 34.11,
+      "bounding_box_mm": {
+        "x": 58.5,
+        "y": 105.0,
+        "z": 62.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 1560,
+      "vertices": 768,
+      "unit_petg_mass_g": 15.16,
+      "total_petg_mass_g": 75.81,
+      "passed": true
+    },
+    {
+      "file": "22_p6_controller_enclosure_and_clips.stl",
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/cad/out/stl/22_p6_controller_enclosure_and_clips.stl",
+      "build_qty": 1,
+      "is_watertight": true,
+      "is_winding_consistent": true,
+      "volume_mm3": 19209.0,
+      "volume_cm3": 19.209,
+      "bounding_box_mm": {
+        "x": 72.0,
+        "y": 58.0,
+        "z": 20.0
+      },
+      "fits_220x220x250_bed": true,
+      "triangles": 600,
+      "vertices": 288,
+      "unit_petg_mass_g": 8.54,
+      "total_petg_mass_g": 8.54,
+      "passed": true
+    }
+  ]
+}

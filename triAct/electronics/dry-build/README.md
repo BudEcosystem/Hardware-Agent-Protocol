@@ -1,0 +1,28 @@
+# Dry workstation PCB build pack
+
+Build quantities apply to one nine-drive Gemko workstation. The release index gives each installed board, native source, layer stack, assembly scope and limitations. The assembly CSVs distinguish populated components, through-hole sockets with removable commercial modules and integral copper lands.
+
+**One instrument requires 29 custom PCBs across ten designs.** The package includes each verified fabrication ZIP, assembly positions by side, and an installed-quantity purchasing table. Board-mounted commercial modules are counted as placements. Cable ends, socket strips, panel hardware and separate commercial modules have their own field lists. [Shop ZIP](review/dry-electrical.zip) · [Revision and native-source manifest](review/manifest.json) · [Board-component totals by manufacturer part](review/procurement.csv) · [Per-board, per-reference placement list](review/assembly-all.csv)
+
+| Qty | Installed board | Native design and assembly constraint |
+|---:|---|---|
+| 9 | Rotary pod phase board, rev C | One per cartridge, 0.8 mm four-layer, two-sided; filled/capped vias and PB9 revision strap. |
+| 8 | Hub isolated-axis power tile | One each AX01–08; independent field return per channel. |
+| 1 | Loader split-supply AX09 tile | Separate housekeeping J3 plus switched VM. |
+| 1 | Hub controller | Four-layer active carrier, with a socketed Pico H. |
+| 1 | Hub passive panel interface | Two through-hole connectors, opposite sides. |
+| 1 | Loader controller | Four layers; socketed Pico H and three DRV8825 modules. |
+| 1 | Independent focus reader | Socketed Pico H with remote fork and SPDT park sensor. |
+| 1 | Independent objective reader | Socketed Pico H with five independent optical heads. |
+| 5 | Individual OR1 fork boards | 1.0 mm stock, top Omron fork and 215 kΩ end-of-line part. |
+| 1 | Loader index brake reader | 1.0 mm stock, bottom LOCK/FREE forks, top Schmitt circuitry. [Assembly and characterization](../index-brake/README.md) |
+
+Run the four loader-carrier copper regression cases with `python3 -m unittest discover -s . -p test_copper.py` from this directory. Every enabled copper Gerber is matched to the board layer, and its drawn material must include each native straight track. The original four-layer loader plots contain 839 / 393 / 212 / 30 distinct matched routed segments on front, inner 1, inner 2 and back copper. The back face of each OR1 fork breakout is intentionally trackless and carries the four plated annuli. The script also checks paste apertures against the population on each face, side and footprint datums. [Copper checks](copper.py) · [Release roster with source paths](release.csv)
+
+For each board, send the fabricator its own fabrication.zip at the stated quantity, layer count and thickness. Files contain distinct layers, masks and native drill data. Consult the original project for filled/capped vias, thermal pads, construction and clearance checks. Manufacturing quantity, panel rails, fiducials, stencil compensation, machine nozzle rotation and assembly yield require the shop's review.
+
+Placement coordinates use KiCad absolute plot coordinates in mm, X right and Y up viewed through the top of the unflipped panel. Side is explicit. Rotation is the native KiCad rotation in degrees. Through-hole coordinates indicate footprint datums; use the keyed package and pad 1 for insertion. The through-hole hub-interface board has two actual components, one on each side, and zero paste apertures.
+
+The five OR1 breakouts share one two-layer 1.0 mm design. The sensor pin-1 end is at lower X and pad 1 is toward positive plot Y. Fit Omron EE-SX1320 at (100.000, −100.000); place the nonpolar 0402 215 kΩ Yageo RC0402FR-07215KL at (103.950, −100.000) with its long axis along Y. Each of its lands is 0.50 mm from this centre. The original PCB footprints all share a common origin. The supplement derives the two actual part centres from their native lands. Four Ø0.34 mm plated solder bores take individual wires. The release's mixed-drill container explicitly marks its one tool PTH. Fabricate no NPTH or back stencil on this head. Confirm fork marking, optical alignment, resistor, first-article solder fillets, departure and seating, head cable retention and detector-end clearance before repeating the assembly. The supplementary KiCad electrical drawing maps each pad and its net to the released layout; it carries no footprint links for automatic board updates. [Omron package](https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf)
+
+The compact archive contains checked original plot ZIPs, per-board assembly and populated SMT placement, a combined per-reference order table, project hashes and the small fork-sheet supplement and branch-specific field part lists. The installed roster excludes oil-service hardware. Use the original mechanical/electrical projects for system harnesses and all commissioning procedures; this pack is scoped to PCB production and its immediate interfaces. The parent checkout contains all original native editable projects. To regenerate with KiCad 9 (including the matching pcbnew Python binding) on PATH, run `python3 build.py --full` from this directory. On the engineering host run `/tmp/tri-kicad9/eda /usr/bin/python3 build.py --full`. All input projects stay in place. Dimensional checks use the milled outline centreline. Checks compare each schematic netlist terminal to the actual PCB pad, each plotted stock position against native XY and side, and both source and plot hashes against each board's verification receipt. They do not establish actual electrical operation, fabricator capability, solder result, isolation rating, service-temperature limits or powered safety behavior.

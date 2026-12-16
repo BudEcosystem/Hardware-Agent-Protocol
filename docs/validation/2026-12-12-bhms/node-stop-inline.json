@@ -1,0 +1,41 @@
+{
+  "stallMs": 350,
+  "node": "v24.22.1",
+  "inline": true,
+  "trials": [
+    {
+      "target": "server",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "result": "completed",
+      "replayed": true,
+      "recovered": "completed",
+      "restartEvents": [],
+      "stop": "confirmed",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 362.479,
+      "replyMs": 369.032,
+      "releasedMs": 352.624
+    },
+    {
+      "target": "gateway",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "result": "completed",
+      "replayed": true,
+      "recovered": "completed",
+      "restartEvents": [],
+      "stop": "confirmed",
+      "revoked": 1,
+      "remaining": 0,
+      "handlerMs": 381.712,
+      "replyMs": 386.918,
+      "releasedMs": 351.313
+    }
+  ]
+}

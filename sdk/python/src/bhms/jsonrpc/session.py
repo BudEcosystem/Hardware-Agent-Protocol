@@ -110,6 +110,18 @@ class RequestContext:
     session: Session
     cancelled: asyncio.Event = field(default_factory=asyncio.Event)
     cancellable: bool = False
+    # A stream may lose its read scope while a notification waits behind another write.
+    delivery_allowed: Callable[[RequestContext], bool] | None = None
+
+
+@dataclass(slots=True)
+class _PendingNotification:
+    data: bytes
+    context: RequestContext
+
+    def deliverable(self) -> bool:
+        ctx = self.context
+        return not ctx.cancelled.is_set() and (ctx.delivery_allowed is None or ctx.delivery_allowed(ctx))
 
 
 Handler = Callable[[RequestContext], Awaitable[Any]]
@@ -228,6 +240,19 @@ class ClientStream:
         await self.cancel()
 
 
+class _OutboxDeque(deque):
+    """Deque preserving ``_unfinished_tasks`` introspection used by order-of-stop tests."""
+
+    def __init__(self, priority: deque[bytes], empty: asyncio.Event) -> None:
+        super().__init__()
+        self._priority = priority
+        self._empty = empty
+
+    @property
+    def _unfinished_tasks(self) -> int:
+        return 0 if self._empty.is_set() else max(1, len(self) + len(self._priority))
+
+
 class Session:
     """JSON-RPC session; see the module docstring.
 
@@ -275,7 +300,14 @@ class Session:
         self._subscription_queue_size = subscription_queue_size
         self._ctx: dict[str | int, RequestContext] = {}
         self._detached: set[asyncio.Task[None]] = set()
-        self._outbox: asyncio.Queue[bytes] = asyncio.Queue(outbound_queue_size)
+        self._outbox_limit = outbound_queue_size
+        self._priority_outbox: deque[bytes] = deque()
+        self._outbox_wake = asyncio.Event()
+        self._outbox_space = asyncio.Event()
+        self._outbox_space.set()
+        self._outbox_empty = asyncio.Event()
+        self._outbox_empty.set()
+        self._outbox: _OutboxDeque = _OutboxDeque(self._priority_outbox, self._outbox_empty)
         self._pending: dict[int, asyncio.Future[dict[str, Any]]] = {}
         self._streams: dict[int, ClientStream] = {}
         self._handlers: dict[str | int, asyncio.Task[None]] = {}
@@ -294,6 +326,11 @@ class Session:
     @property
     def peer(self) -> Peer:
         return self._transport.peer
+
+    @property
+    def transport(self) -> Transport:
+        """Transport for negotiated binary stream delivery. The session owns its lifetime."""
+        return self._transport
 
     @property
     def closed(self) -> bool:
@@ -319,6 +356,11 @@ class Session:
         self._writer = asyncio.create_task(self._write_loop(), name="bhms-session-writer")
         return self
 
+    async def drain_replies(self, timeout: float) -> None:
+        """Give outstanding unary requests a bounded chance to finish. Never cancel them or wait for streams."""
+        if self._pending:
+            await asyncio.wait(tuple(self._pending.values()), timeout=timeout)
+
     async def wait_closed(self) -> None:
         """Wait until the session has fully shut down (peer closed, I/O failure or :meth:`close`)."""
         await self._closed.wait()
@@ -337,7 +379,7 @@ class Session:
         await self._abandon_handlers()
         if not self._closed.is_set():
             with contextlib.suppress(asyncio.TimeoutError):
-                await asyncio.wait_for(self._outbox.join(), self._flush_timeout)
+                await asyncio.wait_for(self._outbox_empty.wait(), self._flush_timeout)
             await self._teardown(TransportClosed("session closed"))
         else:  # the peer or an I/O failure started the teardown: it may still be closing the transport
             await self._torn_down.wait()
@@ -410,9 +452,11 @@ class Session:
             for stream in list(self._streams.values()):
                 stream._finish("error", reason)
             self._streams.clear()
-            while not self._outbox.empty():  # wakes blocked producers and lets join() return
-                self._outbox.get_nowait()
-                self._outbox.task_done()
+            self._priority_outbox.clear()
+            self._outbox.clear()
+            self._outbox_wake.set()
+            self._outbox_space.set()
+            self._outbox_empty.set()
             try:
                 await asyncio.wait_for(self._transport.close(), self._flush_timeout)
             except asyncio.TimeoutError:
@@ -435,21 +479,30 @@ class Session:
             raise _TooLarge(len(data), self.max_message_bytes)
         return data
 
-    async def _enqueue(self, data: bytes) -> None:
+    async def _enqueue(self, data: bytes | _PendingNotification, *, priority: bool = False) -> None:
         if self._closed.is_set():
             raise TransportClosed("session is closed")
-        await self._outbox.put(data)
+        while not priority and len(self._outbox) >= self._outbox_limit:
+            self._outbox_space.clear()
+            await self._outbox_space.wait()
+            if self._closed.is_set():
+                raise TransportClosed("session is closed")
         if self._closed.is_set():
             raise TransportClosed("session is closed")
+        (self._priority_outbox if priority else self._outbox).append(data)
+        self._outbox_empty.clear()
+        self._outbox_wake.set()
 
-    def _enqueue_nowait(self, data: bytes) -> None:
+    def _enqueue_nowait(self, data: bytes, *, priority: bool = False) -> None:
         """Best-effort send that never blocks the caller (cancellation notices)."""
         if self._closed.is_set():
             return
-        try:
-            self._outbox.put_nowait(data)
-        except asyncio.QueueFull:
-            self._spawn(self._enqueue(data))
+        if priority or len(self._outbox) < self._outbox_limit:
+            (self._priority_outbox if priority else self._outbox).append(data)
+            self._outbox_empty.clear()
+            self._outbox_wake.set()
+        else:
+            self._spawn(self._enqueue(data, priority=priority))
 
     def _spawn(self, coro: Awaitable[Any]) -> None:
         async def run() -> None:
@@ -462,15 +515,29 @@ class Session:
 
     async def _write_loop(self) -> None:
         while True:
-            data = await self._outbox.get()
+            while not self._priority_outbox and not self._outbox:
+                self._outbox_empty.set()
+                self._outbox_wake.clear()
+                await self._outbox_wake.wait()
+            if self._priority_outbox:
+                data = self._priority_outbox.popleft()
+            else:
+                data = self._outbox.popleft()
+                if len(self._outbox) < self._outbox_limit:
+                    self._outbox_space.set()
+            if isinstance(data, _PendingNotification):
+                if not data.deliverable():
+                    continue
+                data = data.data
             try:
                 await self._transport.send(data)
             except (TransportClosed, OSError) as exc:
                 log.debug("send failed: %s", exc)
-                self._outbox.task_done()
+                self._outbox_empty.set()
                 await self._teardown(TransportClosed(str(exc)))
                 return
-            self._outbox.task_done()
+            if not self._priority_outbox and not self._outbox:
+                self._outbox_empty.set()
 
     def _send_cancel(self, request_id: int, reason: str | None) -> None:
         params: dict[str, Any] = {"requestId": request_id}
@@ -498,7 +565,7 @@ class Session:
 
     async def flushed(self) -> None:
         """Return when every message queued so far has been handed to the transport."""
-        await self._outbox.join()
+        await self._outbox_empty.wait()
 
     async def request(self, method: str, params: Any, *, timeout: float | None = None,
                       queued: asyncio.Event | None = None) -> dict[str, Any]:
@@ -517,7 +584,7 @@ class Session:
         self._pending[request_id] = future
         try:
             async with asyncio.timeout(limit):
-                await self._enqueue(data)
+                await self._enqueue(data, priority=(method == "stop"))
                 if queued is not None:
                     queued.set()  # the request is in the outbox: :meth:`flushed` now covers it
                 return await future
@@ -635,7 +702,7 @@ class Session:
             await self._protocol_error(None, INVALID_REQUEST,
                                        f"Invalid Request: id {request_id!r} is already in flight (BHMS-LIF-010)")
             return
-        if len(self._handlers) + len(self._detached) >= self._max_inflight:
+        if method != "stop" and len(self._handlers) + len(self._detached) >= self._max_inflight:
             busy = BhmsError("BUSY", "too many requests in flight on this connection",
                              bound=self._max_inflight, hint="retry with backoff, or wait for responses first")
             await self._enqueue(orjson.dumps({"jsonrpc": "2.0", "id": request_id, "error": busy.to_jsonrpc()}))
@@ -694,7 +761,7 @@ class Session:
                 ctx.cancellable = True  # streams are cancelled for real; no physical work hangs off a listen
                 await self._pump_stream(ctx, outcome)
             else:
-                await self._respond(ctx.id, outcome)
+                await self._respond(ctx.id, outcome, priority=(ctx.method == "stop"))
         except asyncio.CancelledError:
             pass  # only cancellable handlers and streams get here; nothing is sent (BHMS-LIF-051)
         except TransportClosed:
@@ -710,7 +777,7 @@ class Session:
                 del self._handlers[ctx.id]
                 self._ctx.pop(ctx.id, None)
 
-    async def _respond(self, request_id: str | int, result: Any) -> None:
+    async def _respond(self, request_id: str | int, result: Any, *, priority: bool = False) -> None:
         if not isinstance(result, dict):
             raise TypeError(f"handler for request {request_id!r} returned {type(result).__name__}, not a result object")
         try:
@@ -718,7 +785,7 @@ class Session:
         except _TooLarge as exc:
             log.error("result of %d bytes exceeds the %d byte limit", exc.size, exc.limit)
             raise _internal_error() from None
-        await self._enqueue(data)
+        await self._enqueue(data, priority=priority)
 
     async def _send_error(self, request_id: str | int, exc: BaseException) -> None:
         await self._enqueue(orjson.dumps({"jsonrpc": "2.0", "id": request_id, "error": _error_object(exc)}))
@@ -778,7 +845,8 @@ class Session:
         try:
             while True:
                 while queue:
-                    await self._enqueue(queue.popleft()[1])
+                    data = queue.popleft()[1]
+                    await self._enqueue(_PendingNotification(data, ctx) if ctx.delivery_allowed else data)
                 if state["done"]:
                     break
                 wake.clear()

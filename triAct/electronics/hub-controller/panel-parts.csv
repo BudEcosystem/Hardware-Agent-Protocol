@@ -1,0 +1,14 @@
+Use,Quantity,Manufacturer,Part,Assembly requirement,Manufacturer information
+Pico H mating socket strips,2,Samtec,SSW-120-01-G-S,20 single-row 2.54 mm positions per side,https://www.samtec.com/products/ssw-120-01-g-s
+Tile primary leads,16,JST,PHR-7,Two housings per cable eight cables,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Tile field leads,16,JST,PHR-5,Two housings per cable eight cables,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Operator switch harness,1,JST,PHR-4,Fits J25,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+PH contacts,196,JST,SPH-002T-P0.5S,Select terminals and factory crimp/tool for actual wire gauge; 192 tile ends and four operator ends,https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf
+Loader harness from carrier,1,JST,VHR-6N,For board J24; physical panel mating end per EXT harness,https://www.jst.com/wp-content/uploads/2021/08/eVH.pdf
+VH crimp,6,JST,SVH-21T-P1.1,Check matching wire OD and tooling for each pigtail,https://www.jst.com/wp-content/uploads/2021/08/eVH.pdf
+STOP,1,Omron,A22E-M-01,Maintained mechanical NC contact across J25.1/2,https://www.ia.omron.com/data_pdf/cat/a22ne-pd_a22ne-p_a22e_a263-e1_20_16_csm1265.pdf
+ARM,1,Omron,A22NN-BNM-NGA-G100-NN,Momentary NO contact across J25.3/4,https://www.ia.omron.com/product/item/59919/
+Focus limit contact,2,Omron,D2F-01FL,Use COM/NC and confirm operating stroke loaded contact pressure and microload,https://components.omron.com/eu-en/system/files/2023-01/datasheet_pdf/B036-E1.pdf
+Remote end of line,2,Yageo,CFR-25JB-52-2K2,2.2 kOhm 5 percent axial in series at each physical NC contact; bench check worst tolerances,https://www.yageo.com/en/Product/Index/rchip/Leaded%20Resistor
+External isolated loader motion converter,1,Mean Well,SD-50A-12,Wire input to J22 and 12 V isolated output to J23,https://www.meanwell.com/Upload/PDF/SD-50/SD-50-SPEC.PDF
+Bench system supply,1,Mean Well,GST60A12-P1J,12 V 5 A; procure suitable keyed DC inlet and strain relief,https://www.meanwell.com/Upload/PDF/GST60A/GST60A-SPEC.PDF

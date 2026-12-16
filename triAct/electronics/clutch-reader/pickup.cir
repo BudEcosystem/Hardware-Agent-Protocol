@@ -1,0 +1,37 @@
+Two-slot clutch reader. Source Ed/Rd channels are pulsed in three 1 ms slots.
+* Python supplies rail, resistor tolerances, open/short faults, and flag transmission.
+.param supply=$supply series=$series pull=$pull driver=$driver roomctr=$ctr tau=$tau cap=$cap dark=$dark
+Vdd dd 0 {supply}
+Veng drivee 0 pulse(0 {supply} 1m 1u 1u 998u 3m)
+Vrel driverel 0 pulse(0 {supply} 2m 1u 1u 998u 3m)
+Rgpioe drivee eg {driver}
+Rgpior driverel rg {driver}
+R30 eg me {series}
+R31 rg mr {series}
+R28 dd se {pull}
+R29 dd sr {pull}
+* Main end contacts in physical pin order; open leads retain a finite numerical leakage.
+WIRING
+SPLICE
+Rcase ref 0 1e11
+* Two optical heads. LED Vf and receiver decay are engineering models, not vendor SPICE.
+Deng he de IRLED
+Drel hr dr IRLED
+VmeterE de ref 0
+VmeterR dr ref 0
+.model IRLED D(Is=1e-13 N=2 Rs=3 Cjo=8p)
+Boe optice 0 V={max(I(VmeterE),0)*roomctr*$transmit_e}
+Bor opticr 0 V={max(I(VmeterR),0)*roomctr*$transmit_r}
+Reopt optice fluxe 1k
+Rropt opticr fluxr 1k
+Ceopt fluxe 0 {tau/1k}
+Cropt fluxr 0 {tau/1k}
+* Soft collector saturation keeps inferred photocurrent finite at zero collector voltage.
+Beng hse ref I={(dark+max(v(fluxe),0))*tanh(v(hse,ref)/0.12)}
+Brel hsr ref I={(dark+max(v(fluxr),0))*tanh(v(hsr,ref)/0.12)}
+Ce se 0 {cap}
+Cr sr 0 {cap}
+.options reltol=0.001 abstol=1e-12
+.tran 4u 6m
+MEASURES
+.end

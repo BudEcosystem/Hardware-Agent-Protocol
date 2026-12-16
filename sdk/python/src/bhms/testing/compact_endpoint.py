@@ -46,21 +46,26 @@ class NativeUnavailable(RuntimeError):
     """No native toolchain (cmake and a C compiler) and no prebuilt simulator: the native tests are skipped."""
 
 
-def build_native(build_dir: Path) -> dict[str, Path]:
+def build_native(build_dir: Path, *, include_filter: bool = False) -> dict[str, Path]:
     """The host simulators of ``sdk/c`` as ``{"sim_device": path, "sim_bench": path}``; builds them once into
-    ``build_dir`` unless ``BHMS_SIM_DEVICE`` and ``BHMS_SIM_BENCH`` already name them."""
+    ``build_dir`` unless ``BHMS_SIM_DEVICE`` and ``BHMS_SIM_BENCH`` already name them. The Compact conformance
+    fixture also uses ``sim_filter`` (override via ``BHMS_SIM_FILTER``)."""
     given = {"sim_device": os.environ.get("BHMS_SIM_DEVICE"), "sim_bench": os.environ.get("BHMS_SIM_BENCH")}
-    if all(given.values()):
-        return {name: Path(path) for name, path in given.items() if path}
+    if include_filter:
+        given["sim_filter"] = os.environ.get("BHMS_SIM_FILTER")
+    supplied = {name: Path(path) for name, path in given.items() if path}
+    missing = [name for name in given if name not in supplied]
+    if not missing:
+        return supplied
     if shutil.which("cmake") is None or not (shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")):
-        raise NativeUnavailable("cmake and a C compiler are needed to build sdk/c (or set BHMS_SIM_DEVICE and BHMS_SIM_BENCH)")
+        raise NativeUnavailable("cmake and a C compiler are needed to build sdk/c for " + ", ".join(missing))
     build_dir.mkdir(parents=True, exist_ok=True)
     for step in (["cmake", "-S", str(SDK_C), "-B", str(build_dir), "-DCMAKE_BUILD_TYPE=Debug", "-DBHMS_BUILD_TESTS=OFF"],
-                 ["cmake", "--build", str(build_dir), "--target", "sim_device", "sim_bench", "-j", str(os.cpu_count() or 2)]):
+                 ["cmake", "--build", str(build_dir), "--target", *missing, "-j", str(os.cpu_count() or 2)]):
         done = subprocess.run(step, capture_output=True, text=True)
         if done.returncode != 0:
             raise NativeUnavailable(f"building sdk/c failed:\n{done.stdout[-1500:]}\n{done.stderr[-1500:]}")
-    return {name: build_dir / name for name in ("sim_device", "sim_bench")}
+    return {**supplied, **{name: build_dir / name for name in missing}}
 
 
 class NativeEndpoint:

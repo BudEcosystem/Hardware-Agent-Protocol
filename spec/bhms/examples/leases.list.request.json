@@ -1,0 +1,14 @@
+{
+  "$comment": "leases/list request (v0.4).",
+  "against": "#/$defs/LeasesListRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 29,
+    "method": "leases/list",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      }
+    }
+  }
+}

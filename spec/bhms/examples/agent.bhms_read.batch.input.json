@@ -1,0 +1,12 @@
+{
+  "$comment": "Request new measurements bound to one challenge.",
+  "against": "#/$defs/AgentReadInput",
+  "message": {
+    "device_id": "pump-1",
+    "properties": [
+      "pressure",
+      "flow"
+    ],
+    "challenge": "sample-17"
+  }
+}

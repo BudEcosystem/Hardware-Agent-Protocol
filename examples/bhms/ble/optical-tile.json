@@ -1,0 +1,38 @@
+{
+  "service": "50264000-3B5A-4C67-97BD-E6592853F993",
+  "device_id": "tile",
+  "name": "Simulated optical tile",
+  "description": "Adjustable light source and an illuminance meter inside a virtual test enclosure.",
+  "capabilities": ["bhms.test.illumination"],
+  "properties": [
+    {
+      "uuid": "50264001-3B5A-4C67-97BD-E6592853F993",
+      "name": "illuminance",
+      "description": "Illuminance at the test plane",
+      "value": {"encoding": "u16le", "unit": "lx", "scale": 0.1, "minimum": 0, "maximum": 6000},
+      "passive": true, "max_sample_age_ms": 0, "evidence": "simulated"
+    },
+    {
+      "uuid": "50264002-3B5A-4C67-97BD-E6592853F993",
+      "name": "ready",
+      "description": "Controller is ready for a new level",
+      "value": "boolean", "passive": true, "max_sample_age_ms": 0, "evidence": "simulated"
+    },
+    {
+      "uuid": "50264003-3B5A-4C67-97BD-E6592853F993",
+      "name": "level",
+      "description": "Commanded source level",
+      "value": {"encoding": "u16le", "unit": "%", "scale": 0.1, "minimum": 0, "maximum": 100},
+      "passive": true, "max_sample_age_ms": 0, "evidence": "simulated"
+    }
+  ],
+  "actions": [
+    {
+      "uuid": "50264003-3B5A-4C67-97BD-E6592853F993",
+      "name": "set_level",
+      "description": "Set the absolute source level. Check the separate illuminance reading for the effect.",
+      "value": {"encoding": "u16le", "unit": "%", "scale": 0.1, "minimum": 0, "maximum": 100},
+      "effect": "reversible", "idempotency": "absolute", "require_true": "ready"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "suite": "full",
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2305.9,
+      "detectionMs": 2311.9,
+      "maskPairMs": 4404.9,
+      "pickupMs": 6716.8
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1246.3,
+      "detectionMs": 1039.5,
+      "maskPairMs": 384.0,
+      "pickupMs": 1423.5
+    }
+  ],
+  "calibration": {
+    "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+    "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+  },
+  "noAlert": [
+    "resting",
+    "open-door lift",
+    "door closes after lift",
+    "restored on sofa",
+    "lift without person",
+    "returned to sofa",
+    "missing bag",
+    "reappears held",
+    "restored before occlusion",
+    "door out of view",
+    "restored before light change",
+    "unfamiliar light",
+    "resting before pickup"
+  ],
+  "linkRecoveryMs": 186.1,
+  "upstreamConnections": 2,
+  "liftToNotificationMs": 3747.7,
+  "cpuAttention": "sdpa",
+  "streamDrops": 452,
+  "observationGaps": 0,
+  "observationInterrupted": false,
+  "framesProcessed": 286,
+  "expiredEvaluations": 0,
+  "expiredReferences": 0,
+  "evidence": {
+    "before": [
+      {
+        "label": "a bag",
+        "score": 0.819,
+        "box": [
+          89.4,
+          190.9,
+          144.9,
+          245.2
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.671,
+        "box": [
+          24.4,
+          196.4,
+          208.5,
+          298.1
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.589,
+        "box": [
+          548.1,
+          46.7,
+          634.9,
+          258.3
+        ]
+      }
+    ],
+    "after": [
+      {
+        "label": "a bag",
+        "score": 0.738,
+        "box": [
+          88.5,
+          86.4,
+          143.8,
+          137.2
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.74,
+        "box": [
+          25.0,
+          198.0,
+          208.8,
+          297.6
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.623,
+        "box": [
+          547.0,
+          47.5,
+          634.8,
+          254.8
+        ]
+      },
+      {
+        "label": "a person",
+        "score": 0.589,
+        "box": [
+          95.6,
+          88.3,
+          181.9,
+          319.5
+        ]
+      }
+    ],
+    "evidence": "estimated",
+    "inferenceMs": 1038.42,
+    "maskInferenceMs": 358.6,
+    "pickupProfile": {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288
+    },
+    "frameAgeMs": 1540.5,
+    "masks": {
+      "beforePixels": 2555,
+      "afterPixels": 2558,
+      "minPredictedMaskIoU": 0.925,
+      "medianColorDifference": 0.0
+    },
+    "doorEvidence": "paired-reference",
+    "models": {
+      "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+    }
+  },
+  "backend": "cpu",
+  "events": 1,
+  "matchingReplays": 1,
+  "localNotifications": 1,
+  "externalModelCalls": 0
+}

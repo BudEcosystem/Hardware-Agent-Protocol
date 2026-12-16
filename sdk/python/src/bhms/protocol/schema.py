@@ -21,6 +21,7 @@ idempotent.
 from __future__ import annotations
 
 import json
+import math
 from collections.abc import Iterator
 from functools import lru_cache
 from importlib import resources
@@ -59,9 +60,12 @@ def load_schema() -> dict[str, Any]:
 def _multiple_of(validator: Any, divisor: Any, instance: Any, schema: dict[str, Any]) -> Any:
     if not validator.is_type(instance, "number"):
         return
+    if not math.isfinite(instance) or not math.isfinite(divisor) or divisor == 0:
+        yield ValidationError(f"{instance!r} is not a multiple of {divisor!r}")
+        return
     if isinstance(instance, float) or isinstance(divisor, float):
         quotient = instance / divisor
-        if abs(quotient - round(quotient)) <= _TOLERANCE * max(1.0, abs(quotient)):
+        if math.isfinite(quotient) and abs(quotient - round(quotient)) <= max(_TOLERANCE, 1e-12 * abs(quotient)):
             return
     elif instance % divisor == 0:
         return
@@ -135,12 +139,17 @@ def iter_subschemas(schema: Any, where: str = "schema") -> Iterator[tuple[str, A
     """
     max_depth, max_nodes = MAX_SCHEMA_DEPTH, MAX_SUBSCHEMAS  # read at call time: one place to change them
     count = 1
+    seen_ids: set[int] = set()
     stack: list[tuple[str, Any, int]] = [(where, schema, 0)]
     while stack:
         path, node, depth = stack.pop()
         if depth > max_depth:
             raise SchemaBoundsError(f"{_short(path)}: schema nested deeper than {max_depth} (BHMS-SEC-021)")
         if isinstance(node, dict):
+            node_id = id(node)
+            if node_id in seen_ids:
+                continue
+            seen_ids.add(node_id)
             for keyword in _REFERENCES:
                 ref = node.get(keyword)
                 if isinstance(ref, str) and not ref.startswith("#"):

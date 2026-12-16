@@ -110,13 +110,13 @@ def build_properties():
                            num("1", 0, 8, integer=True), "reported", "u8")),
         ("fault_code", prop("Last latched fault, 0 = none: " + FAULTS + ".",
                             num("1", 0, 255, integer=True), "reported", "u8")),
-        ("torque_enabled", prop("Whether the arm servos are holding torque.", {"type": "boolean"},
-                                "commanded", "bool")),
+        ("torque_enabled", prop("Whether the arm servos are holding torque (verified from INA219 rail and state).",
+                                {"type": "boolean"}, "measured", "bool")),
         ("tool_id", prop("Tool identity decoded from the TOOL_ID divider after 5 stable samples: "
                          "0 none, 1 gripper, 2 knob_turner, 3 button_presser, 4 slider_pusher, "
                          "5..8 reserved, 254 short circuit.", num("1", 0, 255, integer=True), "measured", "u8")),
         ("tool_state", prop("0 none, 1 detected (unpowered), 2 powering, 3 ready, 4 lost (hot unplug), "
-                            "5 unmounting.", num("1", 0, 5, integer=True), "reported", "u8")),
+                            "5 unmounting.", num("1", 0, 5, integer=True), "measured", "u8")),
         ("gripper_opening_mm", prop("Measured gripper opening between the finger pads (gripper ready only).",
                                     num("mm", 0, 61), "measured", "f32")),
         ("knob_angle_deg", prop("Knob-turner output angle relative to the mount position, multi-turn, "
@@ -131,7 +131,7 @@ def build_properties():
                               "power loss): re-home before use.", {"type": "boolean"}, "reported", "bool")),
         ("calibrated", prop("True when the joint zero offsets come from a stored calibration. Until then "
                             "every limit is relative to an assumed zero and enable is refused.",
-                            {"type": "boolean"}, "reported", "bool")),
+                            {"type": "boolean"}, "measured", "bool")),
         ("watchdog_reset", prop("True when the controller reset itself (watchdog) since power-up: servo "
                                 "power dropped and the arm may have fallen; enable again.",
                                 {"type": "boolean"}, "reported", "bool")),

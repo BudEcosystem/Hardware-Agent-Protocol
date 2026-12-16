@@ -154,6 +154,8 @@ class World:
                 if body.name.startswith(ARM_PREFIX):
                     body.gravcomp = 1.0  # gravity-compensated joint controller (documented in twins/arm.py)
             jaw = spec.body(ARM_PREFIX + "Fixed_Jaw")
+            if jaw is None:
+                raise ValueError("SimLab bench arm binding requires a Fixed_Jaw body for its tool frame")
             jaw.add_site(name=GRIPPER_SITE, pos=[0.0, -0.10, 0.0], size=[0.004, 0, 0])
         return spec.compile(), attach_arm
 

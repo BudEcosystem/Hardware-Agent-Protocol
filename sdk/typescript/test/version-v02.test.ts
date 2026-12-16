@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { Client } from "../src/client.js";
+import { BrowserClient } from "../src/browser/client.js";
 import { BhmsError } from "../src/errors.js";
 import { Session } from "../src/jsonrpc/session.js";
 import { Principal } from "../src/server/authority.js";
@@ -14,9 +15,9 @@ const budget = { id: "pulses", action: "axis-1/pulse", quantity: "/count", unit:
 test("v0.2 discovery exposes grants and budget balances, while v0.1 hides them and enforces the same limits", async () => {
   const r = await rig({ policy: (peer) => new Principal(peer.principal, ["read", "invoke:axis-1/pulse", grant], {}, false, [budget]) });
   try {
-    assert.equal(r.client.protocolVersion, "2026-11-15");
+    assert.equal(r.client.protocolVersion, "2027-01-15");
     const current = r.client.discovered!;
-    assert.deepEqual(current.supportedVersions, ["2026-11-15", "2026-11-13"]);
+    assert.deepEqual(current.supportedVersions, ["2027-01-15", "2026-12-15", "2026-11-15", "2026-11-13"]);
     assert.equal(current.capabilities.programs?.grants, true);
     assert.equal(current.capabilities.authority?.budgets, true);
     assert.equal(current.principal?.budgets?.[0].remaining, 2);
@@ -50,12 +51,29 @@ test("client falls back to an older server unless the caller pinned a version", 
       } else {
         const client = await Client.fromTransport(c);
         assert.equal(client.protocolVersion, "2026-11-13");
-        assert.deepEqual(versions, ["2026-11-15", "2026-11-13"]);
+        await assert.rejects(client.actionsDryRun("stage", "mark", {}),
+          (e: unknown) => e instanceof BhmsError && e.bhmsCode === "UNSUPPORTED" && !e.mayHaveActed);
+        assert.deepEqual(versions, ["2027-01-15", "2026-11-13"]);
         await client.close();
       }
     } finally { await server.close(); }
   }
   await attempt(false); await attempt(true);
+});
+
+test("the browser client refuses a preview before writing to an older peer", async () => {
+  const [c, s] = memoryPair();
+  let calls = 0;
+  const server = new Session(s, { role: "server", handler: async () => {
+    calls++;
+    return { resultType: "complete" };
+  } }).start();
+  const client = new BrowserClient(c, { protocolVersion: "2026-12-15" });
+  try {
+    await assert.rejects(client.actionsDryRun("stage", "mark", {}),
+      (e: unknown) => e instanceof BhmsError && e.bhmsCode === "UNSUPPORTED");
+    assert.equal(calls, 0);
+  } finally { await client.close(); await server.close(); }
 });
 
 test("the v0.2 client uses the standard bearer carrier over loopback TCP and the gate removes it before dispatch", async () => {

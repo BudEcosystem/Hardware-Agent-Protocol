@@ -273,6 +273,11 @@ test("PRG-023: exact program grants authorize reviewed steps only, never direct 
     const program = prog(vectors.valid.ordered);
     const grant = `programs:run:${digest(program)}`;
     const client = await r.connect({ principal: "reviewed", scopes: ["read", grant] });
+    const checked = await client.programsValidate(program, { arguments: {} });
+    assert.equal(checked.valid, true);
+    assert.equal(checked.digest, digest(program));
+    assert.equal((await client.programsValidate({ ...program, name: "different" })).valid, false);
+    assert.equal((await client.programsValidate(program, { arguments: { unexpected: 1 } })).valid, false);
     assert.deepEqual(client.discovered!.principal?.scopes, ["read", grant], "v0.2 discovery includes program grants");
     await assert.rejects(client.actionsInvoke("axis-1", "pulse", { count: 1 }), code("UNAUTHORIZED"));
     const ran = (await client.programsRun({ program, arguments: {}, waitMs: 5000 })).operation;
@@ -322,5 +327,195 @@ test("PRG-023: nested hazardous steps and transaction reads retain leases and po
     const boundedInput = await r.connect({ principal: "bounded", scopes: ["read", `programs:run:${digest(referenced)}`] });
     await assert.rejects(boundedInput.programsRun({ program: referenced, arguments: { dose: 1 } }), code("OUT_OF_RANGE"));
     assert.equal((await bounded.operationsList()).operations.length, 0, "invalid programs create no operation");
+  } finally { await r.close(); }
+});
+
+test("a verified step is preserved by registration, replay and the child intent", async () => {
+  const r = await rig();
+  try {
+    const c = r.client;
+    const program = prog(vectors.valid.verified_position);
+    const info = (await c.programsRegister(program)).info;
+    assert.equal(info.digest, digest(program));
+    assert.equal((await c.programsValidate(program)).valid, true);
+    const before = (await counters(c)).counter;
+    const success = (await c.programsRun({ digest: info.digest, arguments: {}, waitMs: 5000 })).operation;
+    assert.equal(success.state, "completed");
+    assert.equal((await counters(c)).counter, before + 2);
+    await inject(c, "encoder_disagrees");
+    const k = key();
+    const run = (await c.programsRun({ digest: info.digest, arguments: {}, operationKey: k, waitMs: 5000 })).operation;
+    assert.equal(run.state, "failed");
+    assert.equal(run.effect, "unverified");
+    assert.equal(run.error?.bhmsCode, "UNVERIFIED");
+    assert.equal(run.error?.mayHaveActed, true);
+    assert.equal(run.result, undefined);
+    const children = (await c.operationsList({ parentOperationId: run.operationId })).operations;
+    assert.equal(children.length, 1);
+    const child = children[0]!;
+    assert.deepEqual(child.require, { effect: "verified" });
+    assert.equal(child.state, "failed");
+    assert.equal(child.error?.bhmsCode, "UNVERIFIED");
+    assert.equal(child.requestDigest, digest({ method: "actions/invoke", deviceId: "axis-1", action: "move_to",
+      arguments: { position: 24 }, require: { effect: "verified" } }));
+    assert.equal(child.evidence?.observations?.position?.value, 25);
+    const replay = await c.programsRun({ program, arguments: {}, operationKey: k });
+    assert.equal(replay.replayed, true);
+    assert.equal(replay.operation.operationId, run.operationId);
+    const without = structuredClone(program);
+    const step = without.steps[0]!;
+    assert.equal(step.kind, "invoke");
+    delete step.require;
+    await assert.rejects(c.programsRun({ program: without, arguments: {}, operationKey: k }), code("KEY_CONFLICT"));
+    assert.equal((await counters(c)).counter, before + 3);
+  } finally { await r.close(); }
+});
+
+test("an unsupported requirement in a later step prevents admission of the entire program", async () => {
+  const r = await rig();
+  try {
+    const c = r.client;
+    const program = prog(vectors.valid.verified_position);
+    const step = program.steps[1]!;
+    assert.equal(step.kind, "invoke");
+    step.require = { effect: "verified" };
+    const unsupported = code("UNSUPPORTED", e => e.field === "program.steps[1].require" && !e.mayHaveActed);
+    assert.equal((await c.programsValidate(program)).valid, false);
+    await assert.rejects(c.programsRegister(program), unsupported);
+    await assert.rejects(c.programsRun({ program, arguments: {} }), unsupported);
+    const older = prog(vectors.valid.verified_position);
+    older.bhmsProgram = "2026-12-15";
+    await assert.rejects(c.programsRun({ program: older, arguments: {} }), code("INVALID_ARGUMENT"));
+    assert.equal((await c.operationsList()).operations.length, 0);
+    assert.equal((await counters(c)).counter, 0);
+  } finally { await r.close(); }
+});
+
+test("a reviewed description must cover nested reads and cleanup before the first sample", async () => {
+  const r = await rig();
+  try {
+    const c = r.client;
+    const meter = r.server.device("meter");
+    const lamp = r.server.device("lamp");
+    const trace: string[] = [];
+    meter.property("counts", { unit: "1", evidence: "simulated" }, () => { trace.push("sample"); return 1; });
+    lamp.action("off", { effect: "reversible", idempotency: "absolute", maxDurationMs: 1000 },
+      () => { trace.push("off"); return {}; });
+    const pins = { meter: meter.description().digest, lamp: lamp.description().digest };
+    const scan: Program = {
+      bhmsProgram: "2027-01-15", name: "capture", description: "Capture one reading.",
+      input: { type: "object", properties: {}, additionalProperties: false }, maxDurationMs: 5000,
+      descriptionDigests: pins,
+      steps: [{ kind: "repeat", times: 1, steps: [
+        { kind: "read", deviceId: "meter", property: "counts", fresh: true, saveAs: "sample" },
+      ] }],
+      finally: [{ kind: "invoke", deviceId: "lamp", action: "off", arguments: {} }],
+    };
+    assert.equal((await c.programsValidate(scan)).valid, true);
+    for (const map of [{ meter: pins.meter }, { lamp: pins.lamp }, { ...pins, extra: pins.lamp }]) {
+      assert.equal((await c.programsValidate({ ...scan, descriptionDigests: map })).valid, false);
+    }
+    assert.equal((await c.programsValidate({ ...scan, bhmsProgram: "2026-12-15" })).valid, false);
+    for (const id of ["meter", "lamp"] as const) {
+      const stale = { ...scan, descriptionDigests: { ...pins, [id]: "sha256:" + "0".repeat(64) } };
+      await assert.rejects(c.programsRun({ program: stale, arguments: {} }),
+        code("STALE", e => e.field === `program.descriptionDigests.${id}` && e.bound === pins[id] && !e.mayHaveActed));
+    }
+    assert.deepEqual(trace, []);
+    assert.equal((await c.operationsList()).operations.length, 0);
+    const op = (await c.programsRun({ program: scan, arguments: {}, waitMs: 3000 })).operation;
+    assert.equal(op.state, "completed");
+    assert.deepEqual(trace, ["sample", "off"]);
+    const child = (await c.operationsList({ parentOperationId: op.operationId })).operations[0]!;
+    assert.equal(child.requestDigest, digest({ method: "actions/invoke", deviceId: "lamp", action: "off",
+      arguments: {}, descriptionDigest: pins.lamp }));
+  } finally { await r.close(); }
+});
+
+for (const kind of ["waitUntil", "read"] as const) {
+  test(`changed description during ${kind} disables the dependent command`, { timeout: 7000 }, async () => {
+    const r = await rig();
+    let finish!: () => void, started!: () => void;
+    const gate = new Promise<void>(resolve => { finish = resolve; });
+    const ready = new Promise<void>(resolve => { started = resolve; });
+    try {
+      const meter = r.server.device("meter");
+      meter.property("counts", { unit: "1", evidence: "simulated" }, async () => { started(); await gate; return 1; });
+      const program = prog(vectors.valid.verified_position);
+      program.descriptionDigests = { meter: meter.description().digest,
+        "axis-1": (await r.client.devicesDescribe("axis-1")).description.digest };
+      program.steps[0] = kind === "read"
+        ? { kind, deviceId: "meter", property: "counts", fresh: true, saveAs: "sample" }
+        : { kind, deviceId: "meter", property: "counts", predicate: { op: "eq", left: "${observed.value}", right: 1 },
+          timeoutMs: 3000 };
+      const pending = r.client.programsRun({ program, arguments: {}, waitMs: 5000 });
+      await ready;
+      meter.name = "Updated calibration";
+      meter.invalidate();
+      finish();
+      const op = (await pending).operation;
+      assert.equal(op.state, "failed");
+      assert.equal(op.error?.bhmsCode, "STALE");
+      assert.equal((await counters(r.client)).counter, 0);
+    } finally { finish(); await r.close(); }
+  });
+}
+
+
+test("unit mismatch is caught at validation before acquisition, including derived values and cleanup", async () => {
+  const r = await rig();
+  try {
+    const c = r.client;
+    const read = { kind: "read", deviceId: "axis-1", property: "temperature", saveAs: "r", fresh: true };
+    const send = (position: unknown) => ({ kind: "invoke", deviceId: "axis-1", action: "move_to", arguments: { position } });
+    const conversion = { kind: "let", expr: "${r}", saveAs: "target", convertTo: "K" };
+    const base = { bhmsProgram: "2027-01-15", name: "units", description: "Check unit flow.",
+      maxDurationMs: 15000, input: { type: "object", properties: {}, additionalProperties: false } };
+    for (const steps of [
+      [read, send("${r.value}")],
+      [read, send({ value: "${r.value}", unit: "mm" })],
+      [read, { kind: "let", expr: "${r.value}", saveAs: "v" }, send("${v}")],
+      [{ ...read, appendTo: "seq" }, send("${seq[0].value}")],
+      [{ ...send(5), saveAs: "prior" }, { kind: "invoke", deviceId: "axis-1", action: "pulse", arguments: { count: "${prior.position}" } }],
+      [read, { ...conversion, convertTo: "s" }],
+      [read, conversion, send("${target}")],
+      [read, { kind: "repeat", times: 1, steps: [send("${r.value}")] }],
+    ]) {
+      const program = prog({ ...base, steps });
+      assert.equal((await c.programsValidate(program)).valid, false);
+      await assert.rejects(c.programsRegister(program), code("UNIT_MISMATCH"));
+      await assert.rejects(c.programsRun({ program, arguments: {} }), code("UNIT_MISMATCH", e => !e.mayHaveActed));
+    }
+    for (const letStep of [{ ...conversion, expr: "${r.value}" }, { ...conversion, expr: { value: 2, unit: "mm" } },
+      { ...conversion, convertTo: "unknown" }]) {
+      await assert.rejects(c.programsRun({ program: prog({ ...base, steps: [read, letStep] }), arguments: {} }), code("INVALID_ARGUMENT"));
+    }
+    const cleanup = prog({ ...base, steps: [read], finally: [send("${r.value}")] });
+    await assert.rejects(c.programsRegister(cleanup), code("UNIT_MISMATCH", e => e.field === "program.finally[0].arguments.position"));
+    const old = prog({ ...base, steps: [read, conversion], bhmsProgram: "2026-12-15" });
+    await assert.rejects(c.programsRegister(old), code("INVALID_ARGUMENT"));
+    assert.equal((await c.operationsList()).operations.length, 0);
+  } finally { await r.close(); }
+});
+
+test("a waitUntil observation retains its unit through conversion, registration and replay", async () => {
+  const r = await rig();
+  try {
+    const program = prog({ bhmsProgram: "2027-01-15", name: "read_encoder", description: "Measure in um.",
+      input: { type: "object", properties: {}, additionalProperties: false }, maxDurationMs: 10000,
+      steps: [{ kind: "invoke", deviceId: "axis-1", action: "move_to", arguments: { position: 5.3 } },
+        { kind: "waitUntil", deviceId: "axis-1", property: "position", saveAs: "r", timeoutMs: 1000,
+          predicate: { op: "eq", left: "${observed.value}", right: 5.3 } },
+        { kind: "let", expr: "${r}", convertTo: "um", saveAs: "target" }],
+      output: { target: "${target}" } });
+    const c = r.client;
+    const info = (await c.programsRegister(program)).info;
+    const operationKey = key();
+    for (const replayed of [false, true]) {
+      const result = await c.programsRun({ digest: info.digest, arguments: {}, operationKey, waitMs: 5000 });
+      assert.equal(Boolean(result.replayed), replayed);
+      assert.equal(result.operation.state, "completed");
+      assert.deepEqual(result.operation.result, { target: 5300 });
+    }
   } finally { await r.close(); }
 });

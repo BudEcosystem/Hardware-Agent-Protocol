@@ -25,7 +25,7 @@ test("discover: capabilities, limits and epoch; programs advertised with the spe
     assert.equal(d.capabilities.operations.durable, false);
     assert.equal(d.capabilities.leases?.minTtlMs, 50);
     assert.equal(d.capabilities.observations?.minIntervalMs, 20);
-    assert.deepEqual(d.capabilities.programs, { registry: true, grants: true, limits: { maxSteps: 256, maxRepeat: 1000, maxDepth: 4, maxExecutedSteps: 4096, maxVariables: 64, maxProgramBytes: 65536, maxDurationMs: 3_600_000 } });
+    assert.deepEqual(d.capabilities.programs, { registry: true, grants: true, v3: true, resumable: false, limits: { maxSteps: 256, maxRepeat: 1000, maxDepth: 4, maxExecutedSteps: 4096, maxVariables: 64, maxProgramBytes: 65536, maxDurationMs: 3_600_000 } });
     assert.ok(d.limits.maxMessageBytes >= 1_048_576);
     assert.deepEqual((await r.client.programsList()).programs, []);
   } finally { await r.close(); }
@@ -38,9 +38,15 @@ test("lifecycle: missing _meta, unknown member, unsupported version and unknown 
     r.server.serve(s);
     const raw = new Session(c, { role: "client" }).start();
     await assert.rejects(raw.request("devices/list", {}), code("INVALID_ARGUMENT", (e) => e.field === "_meta.bhms/protocolVersion"));
-    await assert.rejects(raw.request("devices/list", { _meta: { "bhms/protocolVersion": "1999-01-01" } }), code("UNSUPPORTED_VERSION", (e) => JSON.stringify(e.bound) === '["2026-11-15","2026-11-13"]' && e.field === "_meta.bhms/protocolVersion"));
+    await assert.rejects(raw.request("devices/list", { _meta: { "bhms/protocolVersion": "1999-01-01" } }), code("UNSUPPORTED_VERSION", (e) => JSON.stringify(e.bound) === '["2027-01-15","2026-12-15","2026-11-15","2026-11-13"]' && e.field === "_meta.bhms/protocolVersion"));
     await assert.rejects(raw.request("devices/list", { _meta: { "bhms/protocolVersion": "2026-11-13" }, bogus: 1 }), code("INVALID_ARGUMENT", (e) => e.field === "bogus"));
     await assert.rejects(raw.request("nope/nothing", { _meta: { "bhms/protocolVersion": "2026-11-13" } }), (e: unknown) => e instanceof JsonRpcError && e.code === -32601);
+    for (const key of ["principal", "scopes"]) {
+      const meta = { "bhms/protocolVersion": "2027-01-15", [`com.example/${key}`]: "lab" };
+      await raw.request("devices/list", { _meta: meta });
+      await assert.rejects(raw.request("devices/list", { _meta: { ...meta, [key]: null } }),
+        code("INVALID_ARGUMENT", (e) => e.field === `_meta.${key}`));
+    }
     const ok = await raw.request("devices/list", { _meta: { "bhms/protocolVersion": "2026-11-13" } });
     assert.equal(ok.resultType, "complete");
     await raw.close();
@@ -273,6 +279,9 @@ test("require verified: a disagreeing encoder fails UNVERIFIED with mayHaveActed
     assert.equal(done.error?.bhmsCode, "UNVERIFIED");
     assert.equal(done.error?.mayHaveActed, true);
     assert.equal(done.effect, "unverified");
+    assert.equal(done.evidence?.observations?.position?.value, 21);
+    const stored = (await r.client.operationsGet(done.operationId)).operation;
+    assert.deepEqual(stored.evidence, done.evidence);
     const plain = (await r.client.actionsInvoke("axis-1", "move_to", { position: 21 }, { waitMs: 2000 })).operation;
     assert.equal(plain.state, "completed");
     assert.equal(plain.effect, "unverified");
@@ -532,6 +541,66 @@ test("subscriptions: observation rate floor, quality change delivered at once", 
     assert.equal(qualities[qualities.length - 1], "invalid");
     assert.ok(stamps[stamps.length - 1] < 600, "the quality change arrived immediately");
   } finally { await r.close(); }
+});
+
+test("subscriptions: overflow preserves the terminal operation that filled the queue", { timeout: 10000 }, async () => {
+  const r = await rig();
+  try {
+    const { operation } = await r.client.actionsInvoke("axis-1", "move_to", { position: 12.5 }, { operationKey: key(), waitMs: 2000 });
+    const rec = r.server.journal.get(operation.operationId)!;
+    assert.ok(rec.terminal);
+    const sub = await r.client.subscribe({ devicesListChanged: true, operations: { all: true } });
+    for (let i = 0; i < 1024; ++i) for (const change of r.server.deviceListeners) change();
+    for (const change of r.server.journal.listeners) change(rec, ["state"]);
+    for (let i = 0; i < 50000; ++i) for (const change of r.server.deviceListeners) change();
+    let devices = 0;
+    const finished = [];
+    for await (const n of sub) {
+      if (n.method === "notifications/devices/listChanged") ++devices;
+      if (n.method === "notifications/operation") finished.push(n.params.operation);
+    }
+    assert.equal(sub.endReason, "overflow");
+    assert.equal(devices, 1024);
+    assert.deepEqual(finished, [rec.wire()]);
+  } finally { await r.close(); }
+});
+
+test("subscriptions: policy changes apply to the notification behind a stalled write", { timeout: 10000 }, async () => {
+  let scopes = ["admin"];
+  const r = await rig({ policy: (peer) => new Principal(peer.principal, scopes) });
+  const [out, incoming] = memoryPair();
+  let release!: () => void, block!: () => void;
+  const paused = new Promise<void>((resolve) => { block = resolve; });
+  const resume = new Promise<void>((resolve) => { release = resolve; });
+  const send = incoming.send.bind(incoming);
+  incoming.send = async (text) => {
+    if (text.includes("notifications/devices/listChanged")) {
+      block();
+      await resume;
+    }
+    await send(text);
+  };
+  r.server.serve(incoming);
+  const client = await Client.fromTransport(out, { strict: true });
+  try {
+    const first = await client.subscribe({ devicesListChanged: true });
+    const second = await client.subscribe({ devicesListChanged: true });
+    for (const change of r.server.deviceListeners) change();
+    await paused;
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    scopes = ["stop"];
+    release();
+    const received = [];
+    for (const sub of [first, second]) {
+      for await (const n of sub) received.push(n.method);
+      assert.equal(sub.endReason, "unauthorized");
+    }
+    assert.deepEqual(received, ["notifications/devices/listChanged"]);
+  } finally {
+    release();
+    await client.close();
+    await r.close();
+  }
 });
 
 test("subscriptions: revoked read scope ends delivery with endReason unauthorized", async () => {

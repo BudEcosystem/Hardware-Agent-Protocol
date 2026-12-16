@@ -1,0 +1,62 @@
+{
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "liftToReceiptMs": 3608.0,
+  "frameAgeMs": 1395.0,
+  "masks": {
+    "beforePixels": 2555,
+    "afterPixels": 2558,
+    "minPredictedMaskIoU": 0.925,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "reduced",
+    "referenceMaxSide": 448,
+    "detectionMaxSide": 384,
+    "maskSide": 288
+  },
+  "streamDrops": 119,
+  "expiredEvaluations": 0,
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2372.5,
+      "detectionMs": 2406.6,
+      "maskPairMs": 4501.7,
+      "pickupMs": 6908.3
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1324.4,
+      "detectionMs": 1024.2,
+      "maskPairMs": 349.1,
+      "pickupMs": 1373.3
+    }
+  ],
+  "backend": "cpu",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0
+}

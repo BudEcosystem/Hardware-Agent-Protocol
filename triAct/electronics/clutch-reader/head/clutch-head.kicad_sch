@@ -1,0 +1,550 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "92252f61-41f1-5510-a3b0-331ed8ab297d")
+	(paper "A4")
+	(title_block
+		(title "Clutch position | dual transmissive pickup")
+		(rev "D1")
+		(company "TriAct")
+	)
+	(lib_symbols
+		(symbol "Clutch:GP1S396HCPSF"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "GP1S396HCPSF"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "GP1S396HCPSF_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "GP1S396HCPSF_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "C" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "E" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Clutch:Tail"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SWD contact lands"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Tail_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Tail_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "VTREF" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "SWDIO" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "SWCLK" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "NRST" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "RTN" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Clutch:Tail")
+		(at 147.32 81.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "669bea90-82f4-5163-a008-07053f9efb18")
+		(property "Reference" "J1"
+			(at 147.32 73.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "Five wire tail"
+			(at 147.32 74.9 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Clutch:Tail5"
+			(at 147.32 81.28 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 147.32 81.28 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" ""
+			(at 147.32 81.28 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "47eaa113-6f0c-52a1-9731-794fc2de9851"))
+		(pin "2" (uuid "1d164ab3-c21b-5f24-a83c-0b635e4817b6"))
+		(pin "3" (uuid "32b5b36a-c622-5bac-886c-f5859764dade"))
+		(pin "4" (uuid "bc89fd7b-1791-5813-b4a1-08c9efa46bed"))
+		(pin "5" (uuid "6bc28df6-bfb6-5c7b-b3dc-583c071d4ddd"))
+		(instances
+			(project "clutch-head"
+				(path "/92252f61-41f1-5510-a3b0-331ed8ab297d"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 138.43 78.74)
+			(xy 124.46 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "995f2372-e09b-50c3-9068-7e25e6da01b3")
+	)
+	(label "CL_ENG_LED"
+		(at 124.46 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7459655f-5731-5ad8-9fc3-36a18b39caab")
+	)
+	(wire
+		(pts
+			(xy 138.43 81.28)
+			(xy 124.46 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b5abfca-8e19-5eab-9c43-f080d0c8454b")
+	)
+	(label "CL_ENG_N"
+		(at 124.46 81.28 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e22cb5c9-8b43-596a-822b-908e3000779e")
+	)
+	(wire
+		(pts
+			(xy 138.43 83.82)
+			(xy 124.46 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1539fbae-103e-5b23-8009-a124a27996a2")
+	)
+	(label "RTN"
+		(at 124.46 83.82 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "827a0ee6-c084-526d-b658-14275dbe26bc")
+	)
+	(wire
+		(pts
+			(xy 156.21 78.74)
+			(xy 170.18 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9942e4e-7a59-5950-abe4-8fd55b8c5755")
+	)
+	(label "CL_REL_N"
+		(at 170.18 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "92803b16-9b59-50b4-bac0-998ce02083de")
+	)
+	(wire
+		(pts
+			(xy 156.21 81.28)
+			(xy 170.18 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43a501b9-3a01-54fd-be11-aa9ba6c40f68")
+	)
+	(label "CL_REL_LED"
+		(at 170.18 81.28 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "84429e7e-c5ef-5a4f-810c-525b1fd2aacc")
+	)
+	(symbol
+		(lib_id "Clutch:GP1S396HCPSF")
+		(at 66.04 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1dad9129-dd0b-567b-8e63-7c6cab027f7f")
+		(property "Reference" "U1"
+			(at 66.04 59.53 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "GP1S396HCPSF"
+			(at 66.04 60.93 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Clutch:GP1S396HCPSF"
+			(at 66.04 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GP1S396HCPSF"
+			(at 66.04 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "33da2a84-44e2-5a32-95c4-5917a035fe5f"))
+		(pin "2" (uuid "4fcfdcb9-2ba8-5b8c-9faf-5ed94a1d03a8"))
+		(pin "3" (uuid "a66c9063-9b8a-5c42-ab55-03ebb1c1a49f"))
+		(pin "4" (uuid "79234c5f-bcd9-5196-9934-b9991c1043b2"))
+		(instances
+			(project "clutch-head"
+				(path "/92252f61-41f1-5510-a3b0-331ed8ab297d"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 57.15 64.77)
+			(xy 43.18 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28fb5bc8-f3c1-56a8-b421-ddad16126162")
+	)
+	(label "CL_ENG_N"
+		(at 43.18 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e3eb6865-8506-57c6-b14c-541d6bb5f9e7")
+	)
+	(wire
+		(pts
+			(xy 57.15 67.31)
+			(xy 43.18 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5906cacd-cfdd-5510-b61c-64ab43a75f9f")
+	)
+	(label "CL_ENG_LED"
+		(at 43.18 67.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d76340f0-aa40-5017-9ea4-d2f42cd0dc5b")
+	)
+	(wire
+		(pts
+			(xy 74.93 64.77)
+			(xy 88.9 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c92d81e-9ac2-535b-8fdd-843e6297a934")
+	)
+	(label "RTN"
+		(at 88.9 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "60cadf48-2312-5853-b887-10213294f91f")
+	)
+	(wire
+		(pts
+			(xy 74.93 67.31)
+			(xy 88.9 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c8c8cd3-7113-529f-9cfc-2a1d5846e313")
+	)
+	(label "RTN"
+		(at 88.9 67.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9c59c2fc-d123-5e1d-b23f-1e374d83e341")
+	)
+	(symbol
+		(lib_id "Clutch:GP1S396HCPSF")
+		(at 66.04 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "31b90d24-2c25-5b3f-ae0a-bb59d1c37287")
+		(property "Reference" "U2"
+			(at 66.04 90.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "GP1S396HCPSF"
+			(at 66.04 91.41 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Clutch:GP1S396HCPSF"
+			(at 66.04 96.52 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 96.52 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GP1S396HCPSF"
+			(at 66.04 96.52 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "516c3b03-bab3-5641-b113-bdf4de5e54ca"))
+		(pin "2" (uuid "0cb7d6ea-c66a-5b47-8dff-9fa0a7b3c9aa"))
+		(pin "3" (uuid "e5c1fd21-ca52-5637-b9bd-d09f00498501"))
+		(pin "4" (uuid "aea87a62-e1ba-5c8b-b8f4-dd1d65ce7d69"))
+		(instances
+			(project "clutch-head"
+				(path "/92252f61-41f1-5510-a3b0-331ed8ab297d"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 57.15 95.25)
+			(xy 43.18 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "315b5453-c1f3-5fe5-ae12-1fad8658add3")
+	)
+	(label "CL_REL_N"
+		(at 43.18 95.25 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "05d2a707-5085-5e29-b42c-527ee3e77e89")
+	)
+	(wire
+		(pts
+			(xy 57.15 97.79)
+			(xy 43.18 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec048817-5fb2-5bbb-a16f-71745da1dc3d")
+	)
+	(label "CL_REL_LED"
+		(at 43.18 97.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "51dcd462-84f5-5729-965b-4aaff49c49cc")
+	)
+	(wire
+		(pts
+			(xy 74.93 95.25)
+			(xy 88.9 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b36d483-f38c-5f8f-8e76-6ba5876ee4d8")
+	)
+	(label "RTN"
+		(at 88.9 95.25 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6f6b9ec5-0a4a-5ffd-a671-dd212351fc13")
+	)
+	(wire
+		(pts
+			(xy 74.93 97.79)
+			(xy 88.9 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc6868c7-20b3-5899-9e6d-ff2b13606c80")
+	)
+	(label "RTN"
+		(at 88.9 97.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9d786d29-d152-56f5-8a25-e16dffa17734")
+	)
+)

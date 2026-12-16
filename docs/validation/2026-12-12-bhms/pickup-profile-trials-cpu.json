@@ -1,0 +1,419 @@
+[
+  {
+    "attempt": 1,
+    "threads": 4,
+    "affinity": null,
+    "stagedActivation": false,
+    "outcome": "failed",
+    "checkpoint": "model setup",
+    "errorType": "RuntimeError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 178,
+    "diagnostics": {
+      "references": [],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 3347.37,
+      "lastReferenceAgeMs": null,
+      "expiredReferences": 0,
+      "expiredEvaluations": 0,
+      "pickupProfile": null,
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 4854.1
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": false,
+          "referenceMs": 3353.0
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 2,
+    "threads": 6,
+    "affinity": null,
+    "stagedActivation": false,
+    "calibration": {
+      "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+      "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+    },
+    "noAlert": [
+      "resting",
+      "open-door lift",
+      "door closes after lift",
+      "restored on sofa"
+    ],
+    "outcome": "failed",
+    "checkpoint": "lift without person",
+    "errorType": "AssertionError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 194,
+    "diagnostics": {
+      "references": [
+        "closed",
+        "open"
+      ],
+      "cameraFresh": true,
+      "lastDoorState": "closed",
+      "lastDetectorMs": 1849.62,
+      "lastReferenceAgeMs": 1796.8,
+      "expiredReferences": 0,
+      "expiredEvaluations": 2,
+      "pickupProfile": {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288
+      },
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 3743.3
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": true,
+          "referenceMs": 2177.2,
+          "detectionMs": 1643.2,
+          "maskPairMs": 524.7,
+          "pickupMs": 2167.9
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 3,
+    "threads": 6,
+    "affinity": null,
+    "stagedActivation": false,
+    "outcome": "failed",
+    "checkpoint": "model setup",
+    "errorType": "RuntimeError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 176,
+    "diagnostics": {
+      "references": [],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 3616.9,
+      "lastReferenceAgeMs": null,
+      "expiredReferences": 0,
+      "expiredEvaluations": 0,
+      "pickupProfile": null,
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 5357.9
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": false,
+          "referenceMs": 3625.1
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 4,
+    "threads": 7,
+    "affinity": null,
+    "stagedActivation": false,
+    "calibration": {
+      "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+      "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+    },
+    "noAlert": [
+      "resting",
+      "open-door lift",
+      "door closes after lift",
+      "restored on sofa",
+      "lift without person",
+      "returned to sofa",
+      "missing bag",
+      "reappears held",
+      "restored before occlusion",
+      "door out of view"
+    ],
+    "outcome": "failed",
+    "checkpoint": "restored before light change",
+    "errorType": "AssertionError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 258,
+    "diagnostics": {
+      "references": [
+        "closed",
+        "open"
+      ],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 3131.99,
+      "lastReferenceAgeMs": 2068.0,
+      "expiredReferences": 0,
+      "expiredEvaluations": 2,
+      "pickupProfile": {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288
+      },
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 3520.8
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": true,
+          "referenceMs": 2660.6,
+          "detectionMs": 1879.5,
+          "maskPairMs": 618.8,
+          "pickupMs": 2498.3
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 5,
+    "threads": 7,
+    "affinity": "0-7",
+    "stagedActivation": false,
+    "outcome": "failed",
+    "checkpoint": "model setup",
+    "errorType": "RuntimeError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 204,
+    "diagnostics": {
+      "references": [],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 6435.11,
+      "lastReferenceAgeMs": null,
+      "expiredReferences": 0,
+      "expiredEvaluations": 0,
+      "pickupProfile": null,
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 7759.9
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": false,
+          "referenceMs": 6443.1
+        }
+      ]
+    }
+  },
+  {
+    "attempt": 6,
+    "threads": 6,
+    "affinity": null,
+    "stagedActivation": true,
+    "calibration": {
+      "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+      "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+    },
+    "outcome": "failed",
+    "checkpoint": "resting",
+    "errorType": "AssertionError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 195,
+    "diagnostics": {
+      "references": [
+        "closed",
+        "open"
+      ],
+      "cameraFresh": true,
+      "lastDoorState": "closed",
+      "lastDetectorMs": 1795.21,
+      "lastReferenceAgeMs": 2354.7,
+      "expiredReferences": 0,
+      "expiredEvaluations": 1,
+      "pickupProfile": {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288
+      },
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 3526.9
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": true,
+          "referenceMs": 2179.3,
+          "detectionMs": 1825.5,
+          "maskPairMs": 625.9,
+          "pickupMs": 2451.4
+        }
+      ],
+      "detectorLoaded": true,
+      "segmentationLoaded": true
+    }
+  },
+  {
+    "attempt": 7,
+    "threads": 6,
+    "affinity": null,
+    "stagedActivation": true,
+    "suite": "full",
+    "outcome": "failed",
+    "checkpoint": "open label",
+    "errorType": "RuntimeError",
+    "backend": "cpu",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 190,
+    "diagnostics": {
+      "references": [
+        "closed"
+      ],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 3063.85,
+      "lastReferenceAgeMs": 3105.6,
+      "expiredReferences": 1,
+      "expiredEvaluations": 0,
+      "pickupProfile": {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288
+      },
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 4056.7
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": true,
+          "referenceMs": 2104.0,
+          "detectionMs": 1682.2,
+          "maskPairMs": 532.0,
+          "pickupMs": 2214.2
+        }
+      ],
+      "detectorLoaded": true,
+      "segmentationLoaded": true
+    }
+  },
+  {
+    "attempt": 8,
+    "threads": 7,
+    "affinity": null,
+    "stagedActivation": true,
+    "suite": "full",
+    "outcome": "failed",
+    "checkpoint": "model setup",
+    "errorType": "RuntimeError",
+    "backend": "unloaded",
+    "learned": true,
+    "localNotifications": 0,
+    "externalModelCalls": 0,
+    "framesProcessed": 263,
+    "diagnostics": {
+      "references": [],
+      "cameraFresh": true,
+      "lastDoorState": "unknown",
+      "lastDetectorMs": 0.0,
+      "lastReferenceAgeMs": null,
+      "expiredReferences": 0,
+      "expiredEvaluations": 0,
+      "pickupProfile": null,
+      "profileTrials": [
+        {
+          "name": "full",
+          "referenceMaxSide": 640,
+          "detectionMaxSide": 640,
+          "maskSide": 1024,
+          "fits": false,
+          "referenceMs": 10827.5
+        },
+        {
+          "name": "reduced",
+          "referenceMaxSide": 448,
+          "detectionMaxSide": 384,
+          "maskSide": 288,
+          "fits": false,
+          "referenceMs": 6574.3
+        }
+      ],
+      "detectorLoaded": false,
+      "segmentationLoaded": false
+    }
+  }
+]

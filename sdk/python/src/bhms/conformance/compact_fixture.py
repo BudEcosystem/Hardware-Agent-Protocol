@@ -4,9 +4,10 @@
 compiler), starts
 
 * two ``sim_bench`` endpoints, ``rig`` (with a persistent boot epoch) and ``vol`` (without), each behind a fault-injecting
-  :class:`~bhms.testing.compact_endpoint.Wire` that the runner owns, and
+  :class:`~bhms.testing.compact_endpoint.Wire` that the runner owns,
+* a ``sim_filter`` with a measured tuning action and independently readable peak and lock, and
 * a gateway process (``python -m bhms.gateway``) with a ``type = "compact"`` upstream for each, served as ``rig/bench-rig``
-  and ``vol/bench-rig``,
+  and ``vol/bench-rig`` and ``spectrum/filter``,
 
 and lets the compact checks drive extra endpoints directly (:meth:`CompactFixture.raw`) for the rows that are about the
 endpoint itself (frame rules, ring, fences, stop). The wire sees every frame, so a check can assert what the gateway sent;
@@ -28,6 +29,7 @@ from bhms.testing.compact_endpoint import SDK_C, NativeEndpoint, NativeUnavailab
 from bhms.transport import compact as cp
 
 SIDECAR = SDK_C / "tests" / "host" / "bench.sidecar.json"
+FILTER = SIDECAR.with_name("filter.sidecar.json")
 DEVICE_ID = "bench-rig"
 FLAVOURS = {"rig": True, "vol": False}  # upstream name -> has a persistent boot epoch
 
@@ -106,14 +108,17 @@ class CompactFixture:
     def create(cls, work: Path) -> CompactFixture:
         if not SIDECAR.is_file():
             raise NativeUnavailable(f"{SIDECAR} is missing: the compact fixture needs the sdk/c sources of this repository")
-        return cls(work, build_native(work / "build"))
+        if not FILTER.is_file():
+            raise NativeUnavailable(f"{FILTER} is missing: the compact fixture needs the filter sidecar")
+        return cls(work, build_native(work / "build", include_filter=True))
 
     def gateway_config(self) -> str:
         assert self.state_dir is not None
         lines = ["[gateway]", 'id = "compact-conformance"', f'state_dir = "{self.state_dir}"',
                  f'listen = ["unix:{self.work / "gateway.sock"}"]', "connect_wait_ms = 10000", ""]
         for name, wire in self.wires.items():
-            lines += ["[[upstream]]", f'name = "{name}"', 'type = "compact"', f'port = "{wire.url}"', f'sidecar = "{SIDECAR}"',
+            sidecar = FILTER if name == "spectrum" else SIDECAR
+            lines += ["[[upstream]]", f'name = "{name}"', 'type = "compact"', f'port = "{wire.url}"', f'sidecar = "{sidecar}"',
                       "reply_timeout_ms = 250", "retries = 3", "poll_interval_ms = 300", "probe_interval_ms = 400",
                       "probe_misses = 2", "hello_timeout_ms = 300", ""]
         return "\n".join(lines)
@@ -124,10 +129,13 @@ class CompactFixture:
             return
         self.state_dir = self.work / "gateway-state"
         self.state_dir.mkdir(parents=True, exist_ok=True)
-        for name, persistent in FLAVOURS.items():
+        for name, persistent in {**FLAVOURS, "spectrum": True}.items():
             folder = self.work / name
             folder.mkdir(exist_ok=True)
-            self.endpoints[name] = NativeEndpoint(self.binaries["sim_bench"], folder, epoch=persistent)
+            if name == "spectrum":
+                self.endpoints[name] = NativeEndpoint(self.binaries["sim_filter"], folder, "--matrix")
+            else:
+                self.endpoints[name] = NativeEndpoint(self.binaries["sim_bench"], folder, epoch=persistent)
             self.wires[name] = Wire(self.endpoints[name], str(self.work / f"{name}.sock"))
             await self.wires[name].start()
         assert self.config_path is not None

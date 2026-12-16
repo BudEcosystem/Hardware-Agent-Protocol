@@ -1,0 +1,34 @@
+* TriAct OR1 fork board, four-wire harness and its carrier channel.
+* Electrical ports are VDD, MCU_STROBE, shared ISENSE, ADC_CH and optional interfering light.
+* R_FORK_EOl stays on the remote sensor board.
+.subckt FORK vdd cmd shunt adc extra params: led=330 ru=100k rd=215k vf=1.1
++ gain=.03 ambient=10n wire=1 cwire=100p leadopen=0 shortled=0 ron=.10
++ collectorgnd=1e12 lifetime=30u
+
+Rgate cmd gate 100
+Roff gate 0 100k
+Cgate gate shunt 600p
+Rseries vdd cable_a {led}
+RwireA cable_a anode {wire}
+Vledmeter anode diode_a 0
+* A piecewise-linear forward characteristic around the published 5 mA point.
+Bdiode diode_a cathode I=max(0,(v(diode_a,cathode)-vf+.005*7)/7)
+Rledshort diode_a cathode {1/(1e-12+shortled*1000)}
+RwireK cathode drain {wire}
+Sdrive drain shunt gate shunt NMO
+.model NMO SW(Ron={ron} Roff=1e12 Vt=1.5 Vh=.12)
+RwireG emitter 0 {wire}
+Reol collector emitter {rd}
+RwireC collector line {wire + leadopen}
+Rup vdd line {ru}
+Rfault line 0 {collectorgnd}
+Cwire line 0 {cwire}
+* Effective optical current scales with measured LED current. A short across the LED
+* still draws shunt current, but produces no light. Saturation knee is a fit parameter.
+Bflux flux 0 V=max(0,I(Vledmeter))*{gain*(1-shortled)}+v(extra)
+Rtime flux light 1k
+Ctime light 0 {lifetime/1000}
+Bdet collector emitter I=(v(light)+{ambient})*tanh(max(0,v(collector,emitter))/.12)
+Riso line adc 1k
+Creservoir adc 0 1n
+.ends FORK

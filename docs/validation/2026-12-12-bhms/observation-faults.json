@@ -1,0 +1,90 @@
+[
+  {
+    "fault": "unknown-output",
+    "property": "output_enabled",
+    "stopped": "unconfirmed",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "missing-echo",
+    "property": "output_enabled",
+    "stopped": "read-refused",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "invalid-resistance",
+    "property": "resistance_ohm",
+    "stopped": "unconfirmed",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "wrong-unit",
+    "property": "resistance_ohm",
+    "stopped": "unconfirmed",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "old-temperature",
+    "property": "temperature_c",
+    "stopped": "unconfirmed",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "unbounded-temperature",
+    "property": "temperature_c",
+    "stopped": "unconfirmed",
+    "moves": 0,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "commanded-encoder",
+    "property": "z_um",
+    "stopped": "unconfirmed",
+    "moves": 1,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "stale-encoder",
+    "property": "z_um",
+    "stopped": "unconfirmed",
+    "moves": 1,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "repeated-sequence",
+    "property": "z_um",
+    "stopped": "unconfirmed",
+    "moves": 1,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "producer-restart",
+    "property": "z_um",
+    "stopped": "unconfirmed",
+    "moves": 1,
+    "exposures": 0,
+    "activeLeases": 0
+  },
+  {
+    "fault": "unrelated-echo",
+    "property": "z_um",
+    "stopped": "read-refused",
+    "moves": 1,
+    "exposures": 0,
+    "activeLeases": 0
+  }
+]

@@ -37,6 +37,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
 from bhms.protocol.errors import BhmsError
+from bhms.protocol.stop_scope import exact_targets
 from bhms.runtime.store import StoreError
 
 if TYPE_CHECKING:
@@ -61,6 +62,7 @@ class StopController:
     def __init__(self, server: DeviceServer, *, close_ceiling: float = 60.0) -> None:
         self.server = server
         self.tasks: set[asyncio.Task[Any]] = set()
+        self.generation: dict[str, int] = {}
         # running procedure -> (loop time its declared bound ends, device id, declared bound in ms)
         self._ends: dict[asyncio.Task[Any], tuple[float, str, int]] = {}
         self._devices: dict[asyncio.Task[Any], str] = {}  # running procedure -> its device
@@ -77,10 +79,20 @@ class StopController:
         if not principal.may_stop_any:
             raise BhmsError("UNAUTHORIZED", "stop needs the stop scope",
                             hint="missing scope stop or stop:<deviceGlob> (BHMS-AUTH-020)")
-        if params.scope == "all":
+        exact = exact_targets(principal, params)
+        if exact:
+            targets = list(dict.fromkeys(params.device_ids))
+        elif params.scope == "all":
             targets = [d for d in sorted(srv.devices) if principal.can_stop(d)]
         else:
-            targets = list(dict.fromkeys(params.device_ids))
+            requested = list(dict.fromkeys(params.device_ids))
+            # v0.4 stopCoupledWith / operatedBy cascading stop expansion: stopping a coupled device
+            # also stops physically coupled actuators/targets that the principal may stop.
+            topo = srv.topology()
+            # Walk the graph once, including when many targets share one cascade.
+            seeds = {did for did in requested if did in srv.devices and principal.can_stop(did)}
+            targets = requested + [did for did in topo.stop_coupled_devices(sorted(seeds))
+                                   if did not in seeds and did in srv.devices and principal.can_stop(did)]
         # 1. dispatch every stop procedure before any bookkeeping
         procedures: dict[str, asyncio.Future[Any] | None] = {}
         for device_id in targets:
@@ -89,6 +101,13 @@ class StopController:
                 procedures[device_id] = self._begin_procedure(dev, params.reason)
             else:
                 procedures[device_id] = None
+            if dev is not None and principal.can_stop(device_id):
+                dev.latch_stop()
+                self.generation[device_id] = self.generation.get(device_id, 0) + 1
+                srv.programs.block_dispatch(device_id)
+                for execution in srv.executor.running():
+                    if execution.device is dev and not execution.called:
+                        srv.executor.signal(execution.rec, "stop")
         await asyncio.sleep(0)  # coroutine procedures take their first step before any journal write (AUTH-025)
         results = []
         for device_id in targets:
@@ -145,8 +164,9 @@ class StopController:
         canceled: list[str] = []  # moved to ``canceled`` (they had not dispatched)
         requested: list[str] = []  # in flight or unknown: a cancellation was requested, the outcome is not yet known
         journal = srv.journal
-        # 2. accepted (queued) operations: canceled without dispatch
+        # 2. accepted (queued) operations: always remove from queue even under degraded journal (BHMS-AUTH-025)
         for rec in srv.executor.queued_for(device_id):
+            srv.executor._drop_queued(rec)
             try:
                 journal.annotate(rec, "stop", f"stop: {reason}")
                 srv.executor.cancel_queued(rec, f"canceled by stop before dispatch: {reason}")
@@ -166,18 +186,32 @@ class StopController:
                 srv.journal_failed(exc)
             srv.executor.signal(rec, "stop")
         degraded = srv.programs.stop_device(device_id, reason) or degraded
+        # 3b. stop/blank any active sink or piped streams, cancel pending elicitations, run stop hooks
+        if hasattr(srv, "streams"):
+            srv.streams.stop_device(device_id, reason)
+        if hasattr(srv, "elicitation"):
+            srv.elicitation.cancel_all_for(device_id=device_id)
+        for hook in getattr(srv, "_stop_hooks", ()):
+            with contextlib.suppress(Exception):
+                hook(device_id, reason)
         # 4. leases on its resources
-        revoked = [lease.lease_id for lease in srv.leases.revoke_covering(dev.resources, reason="stop")]
+        revoked_objs = srv.leases.revoke_covering(dev.resources, reason="stop")
+        revoked = [lease.lease_id for lease in revoked_objs]
+        if hasattr(srv, "streams"):
+            for lease in revoked_objs:
+                srv.streams.on_lease_revoked(lease.lease_id)
         # 5. event
+        recorded = False
         try:
             srv.events.append("stop", severity="warning", device_id=device_id, message=reason[:1000],
                               data={"outcome": "initiated" if procedure is not None else "unsupported",
                                     "reason": reason})
+            recorded = True
         except StoreError as exc:
             degraded = True
             srv.journal_failed(exc)
         if procedure is not None:
-            procedure.add_done_callback(lambda task: self._finished(dev, reason, task))
+            procedure.add_done_callback(lambda task: self._finished(dev, reason, task, recorded))
         partial: dict[str, Any] = {"deviceId": device_id, "canceledOperations": canceled, "revokedLeases": revoked}
         if requested:
             partial["cancelRequestedOperations"] = requested
@@ -220,14 +254,16 @@ class StopController:
             result["detail"] = "degraded-audit"
         return result
 
-    def _finished(self, dev: Device, reason: str, task: asyncio.Future[Any]) -> None:
+    def _finished(self, dev: Device, reason: str, task: asyncio.Future[Any], recorded: bool) -> None:
         srv = self.server
+        # An outcome can be the only surviving notice if the request failed to journal.
+        phase = {"phase": "outcome"} if recorded else {}
         if task.cancelled():  # abandoned by ``close``: the outcome is unknown, and that is on record
             with contextlib.suppress(StoreError):
                 srv.events.append("stop", severity="error", device_id=dev.device_id,
                                   message="the server closed before the stop procedure reported its outcome: the device "
                                           "may or may not be stopped",
-                                  data={"outcome": "failed", "reason": reason})
+                                  data={"outcome": "failed", "reason": reason, **phase})
             return
         exc = task.exception()
         outcome = "failed" if exc is not None else "confirmed"
@@ -237,7 +273,7 @@ class StopController:
             srv.events.append("stop", severity="warning" if outcome == "confirmed" else "error",
                               device_id=dev.device_id,
                               message=reason[:1000] if exc is None else f"stop procedure failed: {exc}"[:1000],
-                              data={"outcome": outcome, "reason": reason})
+                              data={"outcome": outcome, "reason": reason, **phase})
 
     def _lift(self, dev: Device) -> None:
         """A confirmed stop lifts the unknown-operation inhibition of the device (BHMS-OPS-042)."""

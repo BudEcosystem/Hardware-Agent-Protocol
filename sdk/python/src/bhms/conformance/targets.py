@@ -345,13 +345,16 @@ class Target:
 # ---------------------------------------------------------------------- resolution
 
 
-def resolve(spec: str, *, token: str | None = None, keep_state: str | None = None, device_command: str | None = None) -> Target:
+def resolve(spec: str, *, token: str | None = None, keep_state: str | None = None, device_command: str | None = None,
+            gateway_command: str | None = None) -> Target:
     """Turn a command-line target into a :class:`Target` (see the module docstring).
 
     ``device_command`` (``--device-command``) replaces the command the ``conformance-device`` fixtures launch (default: this SDK's
     ``python -m bhms.testing.conformance_device``): any implementation's conformance device that honours the same command line
     (``[URL] [--state-dir DIR] [--memory] [--principals POLICY.json]``) is then tested with the runner's own state directories,
     kills, restarts and policy files."""
+    if gateway_command is not None and not (spec == "gateway" or spec.startswith("gateway:")):
+        raise TargetError("--gateway-command applies to the gateway fixtures only")
     token = token or os.environ.get("BHMS_TOKEN")
     if spec == "conformance-device" or spec.startswith("conformance-device:"):
         return _conformance_device(spec.partition(":")[2] or "stdio", keep_state, device_command)
@@ -364,7 +367,7 @@ def resolve(spec: str, *, token: str | None = None, keep_state: str | None = Non
 
         return Target(spec, "mcp", bridge_command=shlex.split(spec[4:]))
     if spec == "gateway" or spec.startswith("gateway:"):
-        return _gateway_fleet(spec.partition(":")[2] or "ws", keep_state)
+        return _gateway_fleet(spec.partition(":")[2] or "ws", keep_state, gateway_command)
     if spec == "compact-gateway":
         return _compact_gateway(keep_state)
     if spec.startswith("stdio:"):
@@ -459,10 +462,15 @@ def _conformance_device(flavour: str, keep: str | None, device_command: str | No
     return target
 
 
-def _gateway_fleet(flavour: str, keep: str | None) -> Target:
+def _gateway_fleet(flavour: str, keep: str | None, gateway_command: str | None = None) -> Target:
     """A gateway over two conformance devices that the runner also starts (on Unix sockets) and can reach directly."""
     if flavour not in ("ws", "stdio", "http"):
         raise TargetError(f"unknown gateway flavour {flavour!r} (ws, stdio, http)")
+    import shlex
+
+    base = _caller_paths(shlex.split(gateway_command)) if gateway_command is not None else [sys.executable, "-m", "bhms.gateway"]
+    if not base:
+        raise TargetError("--gateway-command is empty")
     work = _workspace("gateway", keep)
     state = work / "gateway-state"
     state.mkdir(exist_ok=True)
@@ -477,7 +485,7 @@ def _gateway_fleet(flavour: str, keep: str | None) -> Target:
     url = None if flavour == "stdio" else (f"ws://127.0.0.1:{port}" if flavour == "ws" else f"http://127.0.0.1:{port}/bhms")
     config = work / "gateway.toml"
     config.write_text(gateway_toml(flavour, url, state, ROLES, urls))
-    command = [sys.executable, "-m", "bhms.gateway", str(config)]
+    command = [*base, str(config)]
     tokens = {role: TOKEN_PREFIX + role for role in ROLES}
     asserted = tuple(f"{ns}/{name}" for ns in NAMESPACES for name in ("axis-1", "pump-1"))
     common = dict(state_dir=state, work_dir=work, log_path=work / "gateway.log", notes_owned=keep is None, config_path=config,
@@ -486,7 +494,7 @@ def _gateway_fleet(flavour: str, keep: str | None) -> Target:
         spare = work / "gateway-spare.toml"
         (work / "spare-state").mkdir(exist_ok=True)
         spare.write_text(gateway_toml("stdio", None, work / "spare-state", ROLES, {}))  # own upstream processes
-        return Target(f"gateway:{flavour}", "stdio", command=command, extra_command=[sys.executable, "-m", "bhms.gateway", str(spare)],
+        return Target(f"gateway:{flavour}", "stdio", command=command, extra_command=[*base, str(spare)],
                       **common)
     return Target(f"gateway:{flavour}", "ws" if flavour == "ws" else "http", token=tokens["admin"], url=url, command=command,
                   tokens=tokens, **common)

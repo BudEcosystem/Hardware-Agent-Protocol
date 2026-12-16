@@ -1,0 +1,454 @@
+(kicad_symbol_lib
+	(version 20231120)
+	(generator "kicad_symbol_editor")
+	(symbol "J1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 17.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SSQ-120-03-G-S"
+			(at 0 15.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J1_0_1"
+			(rectangle
+				(start -6.35 13.97)
+				(end 6.35 -13.97)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J1_1_1"
+			(pin passive line
+				(at -8.89 11.43 0)
+				(length 2.54)
+				(name "1_GP0" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 8.89 0)
+				(length 2.54)
+				(name "2_GP1" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 6.35 0)
+				(length 2.54)
+				(name "3_GND" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 3.81 0)
+				(length 2.54)
+				(name "4_GP2" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "5_GP3" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "6_GP4" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -3.81 0)
+				(length 2.54)
+				(name "7_GP5" (effects (font (size 0.82 0.82))))
+				(number "7" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -6.35 0)
+				(length 2.54)
+				(name "8_GND" (effects (font (size 0.82 0.82))))
+				(number "8" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -8.89 0)
+				(length 2.54)
+				(name "9_GP6" (effects (font (size 0.82 0.82))))
+				(number "9" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -11.43 0)
+				(length 2.54)
+				(name "10_GP7" (effects (font (size 0.82 0.82))))
+				(number "10" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 11.43 180)
+				(length 2.54)
+				(name "11_GP8" (effects (font (size 0.82 0.82))))
+				(number "11" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 8.89 180)
+				(length 2.54)
+				(name "12_GP9" (effects (font (size 0.82 0.82))))
+				(number "12" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 6.35 180)
+				(length 2.54)
+				(name "13_GND" (effects (font (size 0.82 0.82))))
+				(number "13" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 3.81 180)
+				(length 2.54)
+				(name "14_GP10" (effects (font (size 0.82 0.82))))
+				(number "14" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "15_GP11" (effects (font (size 0.82 0.82))))
+				(number "15" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "16_GP12" (effects (font (size 0.82 0.82))))
+				(number "16" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -3.81 180)
+				(length 2.54)
+				(name "17_GP13" (effects (font (size 0.82 0.82))))
+				(number "17" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -6.35 180)
+				(length 2.54)
+				(name "18_GND" (effects (font (size 0.82 0.82))))
+				(number "18" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -8.89 180)
+				(length 2.54)
+				(name "19_GP14" (effects (font (size 0.82 0.82))))
+				(number "19" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -11.43 180)
+				(length 2.54)
+				(name "20_GP15" (effects (font (size 0.82 0.82))))
+				(number "20" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "J2"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 17.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SSQ-120-03-G-S"
+			(at 0 15.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J2_0_1"
+			(rectangle
+				(start -6.35 13.97)
+				(end 6.35 -13.97)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J2_1_1"
+			(pin passive line
+				(at -8.89 11.43 0)
+				(length 2.54)
+				(name "21_GP16" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 8.89 0)
+				(length 2.54)
+				(name "22_GP17" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 6.35 0)
+				(length 2.54)
+				(name "23_GND" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 3.81 0)
+				(length 2.54)
+				(name "24_GP18" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "25_GP19" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "26_GP20" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -3.81 0)
+				(length 2.54)
+				(name "27_GP21" (effects (font (size 0.82 0.82))))
+				(number "7" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -6.35 0)
+				(length 2.54)
+				(name "28_GND" (effects (font (size 0.82 0.82))))
+				(number "8" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -8.89 0)
+				(length 2.54)
+				(name "29_GP22" (effects (font (size 0.82 0.82))))
+				(number "9" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -11.43 0)
+				(length 2.54)
+				(name "30_RUN" (effects (font (size 0.82 0.82))))
+				(number "10" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 11.43 180)
+				(length 2.54)
+				(name "31_GP26" (effects (font (size 0.82 0.82))))
+				(number "11" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 8.89 180)
+				(length 2.54)
+				(name "32_GP27" (effects (font (size 0.82 0.82))))
+				(number "12" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 6.35 180)
+				(length 2.54)
+				(name "33_AGND" (effects (font (size 0.82 0.82))))
+				(number "13" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 3.81 180)
+				(length 2.54)
+				(name "34_GP28" (effects (font (size 0.82 0.82))))
+				(number "14" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "35_ADCREF" (effects (font (size 0.82 0.82))))
+				(number "15" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "36_3V3" (effects (font (size 0.82 0.82))))
+				(number "16" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -3.81 180)
+				(length 2.54)
+				(name "37_3V3EN" (effects (font (size 0.82 0.82))))
+				(number "17" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -6.35 180)
+				(length 2.54)
+				(name "38_GND" (effects (font (size 0.82 0.82))))
+				(number "18" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -8.89 180)
+				(length 2.54)
+				(name "39_VSYS" (effects (font (size 0.82 0.82))))
+				(number "19" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -11.43 180)
+				(length 2.54)
+				(name "40_VBUS" (effects (font (size 0.82 0.82))))
+				(number "20" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "J3"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "S5B-PH-K-S"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J3_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J3_1_1"
+			(pin passive line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "P1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "P2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "P3" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "P4" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "P5" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "R"
+		(pin_names
+			(offset 0.45)
+			(hide yes)
+		)
+		(pin_numbers (hide yes))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 0 5.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "R"
+			(at 0 3.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -2.54 1.27)
+				(end 2.54 -1.27)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+)

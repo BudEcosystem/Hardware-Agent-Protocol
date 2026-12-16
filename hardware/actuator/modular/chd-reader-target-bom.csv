@@ -1,0 +1,21 @@
+Item,Qty for one bench base and both spindles,Specification,Source or drawing
+Base,1,"6061-T6 machined. 56 x 42 mm blank. Four Ø4.5 bench holes on 46 x 32 pattern. Datum is PCB front face with board seated.",base.step
+Journal bridge,1,"Machined acetal. Finish bore after locating bridge. Match both measured spindles for 0.015–0.020 mm diametral running clearance each; nominal Ø8.017. Depth and concentricity to head must be gauged.",bridge.step
+Head keeper,1,"Machined acetal. Edge capture with four integral underside lands and 0.02 mm nominal vertical freedom above the nominal PCB. Verify actual sensor point under both seating extremes.",keeper.step
+Head PCB assembly,1,"Populated 7.70 x 12.48 x 0.60 mm rotor-head. Six permanent soldered leads. Use one spare or one workcell head for the fixture.",../rotor-head
+Reader bridge and loom,1,"Use an assembled rotor-bridge with Pico firmware and a compatible reader loom or one channel of the microscope panel.",../rotor-bridge
+Keeper screw,2,"M2 x 6 socket head. Head envelope Ø3.8 x 2.0. Tap M2 x 0.4 in base before assembly.",keeper.step
+Bridge screw,2,"M3 x 12 socket head. Head envelope Ø5.5 x 3.0. Insert from underside into M3 x 0.5 tapped bridge. Establish clamping torque in acetal.",base.step
+Bridge dowel,2,"Ø2 x 8 ground pins. Fit in base and gauge the Ø2.02 hole and corresponding transverse slot in bridge. Select low-magnetic hardware near sensor.",bridge.step
+Small integral knob spindle,1,"Single-piece low-permeability 316L or qualified equivalent. Ø16 nominal dial. Ground Ø7.995–8.000 journal. Match both spindle diameters within 0.002 mm. Indicate target and external reference to journal.",small-spindle.step
+Focus integral knob spindle,1,"Same mount and journal with Ø37.10 nominal dial. Machine each pocket to its own measured magnet.",focus-spindle.step
+Magnetic target,2,"One K&J B222 N42 cube per spindle. Nominal 3.175 mm. Measure all three dimensions and identify poles before matching the pocket.",https://www.kjmagnetics.com/b222-neodymium-block-magnet
+Target cover,2,"Nonmagnetic brass. Ø7.50 x 0.80 mm; two flush 90-degree seats. Check screw head OD ≤2.40 and protrusion with a depth gauge.",target-cover.step
+Cover screw,4,"M1.2 x 4 countersunk 90-degree low-permeability screws. Length includes head. Tap M1.2 x 0.25 in spindle. Inspect pocket wall and head seating.",target-cover.step
+Magnet packing shim,2,"Nominal 3.10 mm square nonmagnetic film. Select thickness for each measured magnet and pocket to remove axial rattle without damaging plating.",packing-shim.step
+Thrust washer,1,"Acetal Ø12 OD x Ø8.20 ID x 0.55 mm nominal. Select to give 0.03–0.05 mm total axial travel. Transfer when changing spindles.",thrust-washer.step
+Transverse retaining pin,1,"Ø1.5 x 10.8 nonmagnetic pin. Ream and match for a removable light interference in spindle. Measure retention after each swap.",retaining-pin.step
+Small terminal cup and liner,1,"Reuse existing aluminum cup with matched elastomer liner. Metal STEP and installed nominal liner envelope supplied. Measure liner grip and slip separately.",small-terminal-cup.step
+Focus terminal cup and liner,1,"Reuse focus cup with its matched liner. Both cup types seat over the outer eight millimetres of the dial.",focus-terminal-cup.step
+Bench mounting hardware,4,"M4 bench screws or through bolts sized for actual plate and backing. Fix the base before powering the reader.",base.step
+External angular reference,1,"Calibrated rotary comparator or rotary table and independent dial fiducial measurement. Record its uncertainty and repeatability at the bench.",bench-record.csv

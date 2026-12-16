@@ -1,0 +1,41 @@
+{
+  "deviceId": "guarded-led",
+  "name": "Guarded LED",
+  "description": "An Arduino indicator with a leased pulse and a local permit timeout.",
+  "capabilities": ["bhms.io.gpio"],
+  "resources": ["guarded-led/led"],
+  "tags": ["indicator"],
+  "properties": {},
+  "actions": {
+    "pulse": {
+      "description": "Illuminate the built-in LED for the requested interval while the controller supplies permits.",
+      "input": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["duration_ms"],
+        "properties": {"duration_ms": {"type": "integer", "x-bhms-unit": "ms", "minimum": 100, "maximum": 5000}}
+      },
+      "effect": "reversible",
+      "idempotency": "relative",
+      "cancel": "supported",
+      "completionEvidence": "reported",
+      "maxDurationMs": 6000,
+      "requiresLease": true,
+      "resources": ["guarded-led/led"],
+      "onLeaseLoss": "hold",
+      "compact": {
+        "index": 0,
+        "runGuardMs": 750,
+        "args": [{"name": "duration_ms", "type": "u16"}],
+        "result": []
+      }
+    }
+  },
+  "safety": {
+    "stop": "supported",
+    "stopEvidence": "reported",
+    "stopMaxDurationMs": 100,
+    "onDisconnect": "hold",
+    "summary": "HOLD and STOP turn the built-in indicator off. Loss of run permits triggers HOLD while the board clock and polling loop remain operational."
+  }
+}

@@ -1,0 +1,67 @@
+# Combined Physical AI Lab Cell Gateway Configuration (BHMS v0.3 2026-12-15)
+# Mounts:
+#   - C firmware sim_arm (`arm/bhms-arm`) via BHMS-Compact PTY spawn
+#   - C firmware sim_bench (`mcu/bench-rig`) via BHMS-Compact PTY spawn
+#   - Python DeviceServer (`lab/microscope-1`, `lab/pump-1`, `lab/safety-sensor-1`)
+#   - TypeScript Node.js DeviceServer (`carousel/carousel-1`)
+
+[gateway]
+id = "lab-cell-gateway"
+state_dir = "state"
+listen = ["unix:lab-cell.sock", "ws://127.0.0.1:8785", "http://127.0.0.1:8786/bhms"]
+http_octet = "http://127.0.0.1:8787"
+max_blob_bytes = 262144
+max_concurrent_streams = 16
+connect_wait_ms = 10000
+upstream_timeout_ms = 10000
+trust_same_uid = false
+instructions = "Combined Physical AI Lab Cell: coordinate arm, microscope, pump, bench MCU, and sample carousel safely."
+
+[topology]
+exclusiveWith = { "arm/bhms-arm/joints" = ["lab/microscope-1/stage", "carousel/carousel-1/rotor"] }
+
+[[upstream]]
+name = "arm"
+type = "compact"
+port = "spawn:/tmp/build_arm_fw/sim_arm --epoch {config_dir}/state/arm.epoch"
+sidecar = "../../../hardware/actuator/firmware/arm.sidecar.json"
+reply_timeout_ms = 300
+hello_timeout_ms = 800
+
+[[upstream]]
+name = "mcu"
+type = "compact"
+port = "spawn:/tmp/build_sdk_c/sim_bench --epoch {config_dir}/state/mcu.epoch"
+sidecar = "../../../sdk/c/tests/host/bench.sidecar.json"
+reply_timeout_ms = 300
+hello_timeout_ms = 800
+
+[[upstream]]
+name = "lab"
+stdio = "{python} {config_dir}/lab_server.py --memory"
+
+[[upstream]]
+name = "carousel"
+stdio = "node {config_dir}/carousel_server.mjs --memory"
+
+[principals.agent]
+# token: lab-agent-token
+tokens = ["sha256:96c4fd0684a6387c7b24b383ad916190b9fa03a9312ab0bb59d00a7824b7b976"]
+scopes = ["read", "lease", "programs:run", "invoke:arm/*/*", "invoke:arm/bhms-arm/enable", "invoke:mcu/*/*", "invoke:lab/*/*", "invoke:carousel/*/*", "stop"]
+bounds = { "lab/pump-1/dispense" = { volume_ul = { maximum = 250 } } }
+budgets = [{ id = "reagent", action = "lab/pump-1/dispense", quantity = "/volume_ul", unit = "uL", total = 400, windowMs = 3600000 }]
+
+[principals.safety]
+# token: lab-safety-token
+tokens = ["sha256:84724cf7c152a7890f65256723a6990f8cf94534fec82729c040be3ca6b87d0a"]
+scopes = ["read", "stop"]
+
+[principals.observer]
+# token: lab-observer-token
+tokens = ["sha256:2035626e693c6645198df18bcc237151e730dab1a0791e0fe92bca656a9e2dec"]
+scopes = ["read"]
+
+[principals.operator]
+# token: lab-operator-token
+tokens = ["sha256:cd04edb41c8d68d38c4e60685c4c8992d58effaba56e9338a0cf0e4ffb7681e6"]
+scopes = ["admin"]

@@ -179,11 +179,13 @@ async def test_an_in_doubt_forward_is_not_resent_after_cancel_stop_or_deadline(t
         assert any(h.kind == "correction" and "not re-sent" in (h.detail or "") for h in got.history)
 
 
-async def test_a_refused_resend_settles_the_operation_with_proof(tmp_path, monkeypatch):
+async def test_a_removed_action_cannot_prove_that_a_missing_command_never_ran(tmp_path, monkeypatch):
+    calls = []
     block = {"on": True}
     original = Upstream.call
 
     async def lossy(self, method, params, **kw):
+        calls.append(method)
         if method == "actions/invoke" and block["on"]:
             raise TransportClosed("simulated: never written to the upstream")
         return await original(self, method, params, **kw)
@@ -195,13 +197,10 @@ async def test_a_refused_resend_settles_the_operation_with_proof(tmp_path, monke
         assert op.state == "unknown"
         r.servers["a"].devices["axis-1"].remove_action("move_to")
         block["on"] = False
-        for _ in range(100):
-            got = (await client.operations_get(op.operation_id)).operation
-            if got.state != "unknown":
-                break
-            await asyncio.sleep(0.05)
-        assert got.state == "failed" and got.effect == "none" and got.error.may_have_acted is False
-        assert [h.kind for h in got.history if h.state == "failed"] == ["reconciliation"]
+        got = (await client.operations_get(op.operation_id)).operation
+        assert got.state == "unknown" and got.effect == "unknown"
+        assert calls.count("actions/invoke") == 1 and r.axes["a"].commands["move_to"] == 0
+        assert any(h.kind == "correction" and "not re-sent" in h.detail for h in got.history)
 
 
 # ---------------------------------------------------------------- 3. stop frames before bookkeeping

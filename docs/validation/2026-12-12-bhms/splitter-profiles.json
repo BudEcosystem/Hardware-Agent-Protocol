@@ -1,0 +1,534 @@
+{
+  "python-full": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "profilesNotApplicable": {
+        "authority": "the server does not advertise capability authority"
+      },
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "arguments.refusals-from-description": "passed",
+      "arguments.unexecutable-refusals": "passed",
+      "arguments.vectors-refusals": "passed",
+      "arguments.vectors-accepted": "passed",
+      "descriptions.digest-and-immutability": "passed",
+      "descriptions.list-text-filter": "passed",
+      "descriptions.unknown-device-hint": "passed",
+      "descriptions.stale-digest": "passed",
+      "descriptions.static-rules": "passed",
+      "descriptions.hazardous-actions-require-lease": "passed",
+      "descriptions.stop-and-disconnect-claims": "passed",
+      "descriptions.size-and-summary": "passed",
+      "descriptions.events-declared": "passed",
+      "devices.status-follows-reachability": "passed",
+      "devices.description-change": "passed",
+      "descriptions.duration-bounds": "passed",
+      "events.read-order-and-stability": "passed",
+      "events.recorded-types": "passed",
+      "events.listen-replay-then-live": "passed",
+      "events.no-notification-without-listen": "passed",
+      "security.schema-validation-bounds": "not-applicable",
+      "leases.grant-renew-release": "passed",
+      "leases.parameter-bounds": "passed",
+      "leases.enforcement-at-admission": "passed",
+      "leases.held-lease-blocks-everyone": "passed",
+      "leases.key-lookup-before-lease": "passed",
+      "transport.connection-close-keeps-state": "not-applicable",
+      "leases.loss-behaviour": "passed",
+      "lifecycle.nan-tokens": "passed",
+      "lifecycle.invalid-utf8-and-truncation": "passed",
+      "lifecycle.request-id-rules": "passed",
+      "transport.batch-rejected": "passed",
+      "lifecycle.params-and-meta-required": "passed",
+      "lifecycle.unknown-and-unadvertised-methods": "passed",
+      "lifecycle.notifications-get-no-response": "passed",
+      "lifecycle.closed-params": "passed",
+      "lifecycle.meta-keys": "passed",
+      "lifecycle.version-negotiation": "passed",
+      "lifecycle.discover": "passed",
+      "lifecycle.core-methods-implemented": "passed",
+      "lifecycle.stateless-connection": "passed",
+      "lifecycle.minted-identifiers": "passed",
+      "lifecycle.cursors-and-ordering": "passed",
+      "lifecycle.extensions": "passed",
+      "vectors.canonical-digests": "passed",
+      "lifecycle.cancel-request-keeps-work": "passed",
+      "lifecycle.subscription-stream": "passed",
+      "lifecycle.earlier-version-behaviour": "passed",
+      "observations.read-semantics": "passed",
+      "observations.stale-and-invalid-sensors": "passed",
+      "observations.retained-after-effect": "passed",
+      "observations.subscription-delivery": "passed",
+      "observations.required-fresh": "passed",
+      "observations.evidence-not-stronger": "passed",
+      "operations.completion-evidence": "passed",
+      "operations.idempotency": "passed",
+      "operations.concurrent-same-key": "passed",
+      "operations.cancel-queued": "passed",
+      "operations.cancel-states": "passed",
+      "operations.wait-semantics": "passed",
+      "operations.require-verified": "passed",
+      "operations.device-fault": "passed",
+      "operations.deadline-before-dispatch": "passed",
+      "operations.deadline-while-running": "passed",
+      "operations.max-duration": "passed",
+      "operations.lost-reply-becomes-unknown": "passed",
+      "operations.journal-unwritable": "passed",
+      "operations.restart-recovery": "passed",
+      "operations.lease-expiry-before-dispatch": "passed",
+      "operations.cancel-is-not-confirmation": "passed",
+      "operations.reconcile-on-return": "passed",
+      "operations.late-terminal-report": "passed",
+      "programs.validation-refusals": "passed",
+      "programs.execution-order-and-effects": "passed",
+      "programs.step-failure-stops": "passed",
+      "programs.assert-and-wait-until": "passed",
+      "programs.cancel": "passed",
+      "programs.restart-never-resumes": "passed",
+      "programs.registry": "passed",
+      "programs.max-duration-enforced": "passed",
+      "stop.semantics": "passed",
+      "stop.closed-parameters": "passed",
+      "stop.not-blocked-by-load": "passed",
+      "stop.target-validation": "passed",
+      "transport.concurrent-requests": "passed",
+      "transport.message-size-limit": "passed",
+      "transport.stdio-exit-on-eof": "passed",
+      "transport.socket-framing": "not-applicable",
+      "transport.ws-subprotocol": "not-applicable",
+      "transport.ws-auth": "not-applicable",
+      "transport.stdio-opens-no-listeners": "passed",
+      "limits.bounded-requests": "passed",
+      "transport.unix-socket-permissions": "not-applicable",
+      "transport.no-token-in-logs": "passed",
+      "security.credentials-required": "not-applicable",
+      "transport.credential-carrier": "not-applicable",
+      "v03.blobs-roundtrip": "passed",
+      "v03.streams-lifecycle": "passed",
+      "v03.read-challenge-echo": "passed",
+      "v03.effective-digest-and-topology": "passed",
+      "v03.programs-v3-control-flow": "passed",
+      "v04.manuals-toc-and-read": "passed",
+      "v04.batch-read-and-partial-describe": "passed",
+      "v04.downgrade-strips-v04-caps": "passed",
+      "v04.leases-list-and-delegate": "passed",
+      "v04.validate": "passed",
+      "v04.sink-pipe-lifecycle": "passed",
+      "observers.all-traffic": "passed"
+    },
+    "missingEvidence": {
+      "core": [
+        "implementation.commit"
+      ],
+      "leases": [
+        "implementation.commit"
+      ],
+      "events": [
+        "implementation.commit"
+      ],
+      "programs": [
+        "implementation.commit"
+      ],
+      "registry": [
+        "implementation.commit"
+      ]
+    }
+  },
+  "python-agent": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "agent"
+      ],
+      "profilesNotApplicable": {},
+      "transport": "mcp",
+      "implementation": {
+        "name": "bhms",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "deviceServer": {
+        "name": "conformance-device",
+        "version": "0.1.0"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "multi-principal: a scope policy is enforced",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 1,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "agent.tool-surface": "passed",
+      "agent.no-authority-from-arguments": "passed",
+      "agent.results-and-summaries": "passed",
+      "agent.refusals": "passed",
+      "agent.find-no-match": "passed",
+      "agent.describe-topic": "passed",
+      "agent.freshness-and-keys": "passed",
+      "agent.wait-and-leases": "passed",
+      "agent.programs-and-stop": "passed",
+      "agent.function-tools-equal-mcp": "passed",
+      "agent.hostile-text-is-data": "passed",
+      "agent.describe-shows-budgets": "passed"
+    },
+    "missingEvidence": {
+      "agent": [
+        "implementation.commit"
+      ]
+    }
+  },
+  "python-registry": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "registry"
+      ],
+      "profilesNotApplicable": {},
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "programs.registry": "passed"
+    },
+    "missingEvidence": {
+      "registry": [
+        "implementation.commit"
+      ]
+    }
+  },
+  "node-full": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "profilesNotApplicable": {
+        "authority": "the server does not advertise capability authority"
+      },
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "unknown",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "arguments.refusals-from-description": "passed",
+      "arguments.unexecutable-refusals": "passed",
+      "arguments.vectors-refusals": "passed",
+      "arguments.vectors-accepted": "passed",
+      "descriptions.digest-and-immutability": "passed",
+      "descriptions.list-text-filter": "passed",
+      "descriptions.unknown-device-hint": "passed",
+      "descriptions.stale-digest": "passed",
+      "descriptions.static-rules": "passed",
+      "descriptions.hazardous-actions-require-lease": "passed",
+      "descriptions.stop-and-disconnect-claims": "passed",
+      "descriptions.size-and-summary": "passed",
+      "descriptions.events-declared": "passed",
+      "devices.status-follows-reachability": "passed",
+      "devices.description-change": "passed",
+      "descriptions.duration-bounds": "passed",
+      "events.read-order-and-stability": "passed",
+      "events.recorded-types": "passed",
+      "events.listen-replay-then-live": "passed",
+      "events.no-notification-without-listen": "passed",
+      "security.schema-validation-bounds": "not-applicable",
+      "leases.grant-renew-release": "passed",
+      "leases.parameter-bounds": "passed",
+      "leases.enforcement-at-admission": "passed",
+      "leases.held-lease-blocks-everyone": "passed",
+      "leases.key-lookup-before-lease": "passed",
+      "transport.connection-close-keeps-state": "not-applicable",
+      "leases.loss-behaviour": "passed",
+      "lifecycle.nan-tokens": "passed",
+      "lifecycle.invalid-utf8-and-truncation": "passed",
+      "lifecycle.request-id-rules": "passed",
+      "transport.batch-rejected": "passed",
+      "lifecycle.params-and-meta-required": "passed",
+      "lifecycle.unknown-and-unadvertised-methods": "passed",
+      "lifecycle.notifications-get-no-response": "passed",
+      "lifecycle.closed-params": "passed",
+      "lifecycle.meta-keys": "passed",
+      "lifecycle.version-negotiation": "passed",
+      "lifecycle.discover": "passed",
+      "lifecycle.core-methods-implemented": "passed",
+      "lifecycle.stateless-connection": "passed",
+      "lifecycle.minted-identifiers": "passed",
+      "lifecycle.cursors-and-ordering": "passed",
+      "lifecycle.extensions": "passed",
+      "vectors.canonical-digests": "passed",
+      "lifecycle.cancel-request-keeps-work": "passed",
+      "lifecycle.subscription-stream": "passed",
+      "lifecycle.earlier-version-behaviour": "passed",
+      "observations.read-semantics": "passed",
+      "observations.stale-and-invalid-sensors": "passed",
+      "observations.retained-after-effect": "passed",
+      "observations.subscription-delivery": "passed",
+      "observations.required-fresh": "passed",
+      "observations.evidence-not-stronger": "passed",
+      "operations.completion-evidence": "passed",
+      "operations.idempotency": "passed",
+      "operations.concurrent-same-key": "passed",
+      "operations.cancel-queued": "passed",
+      "operations.cancel-states": "passed",
+      "operations.wait-semantics": "passed",
+      "operations.require-verified": "passed",
+      "operations.device-fault": "passed",
+      "operations.deadline-before-dispatch": "passed",
+      "operations.deadline-while-running": "passed",
+      "operations.max-duration": "passed",
+      "operations.lost-reply-becomes-unknown": "passed",
+      "operations.journal-unwritable": "passed",
+      "operations.restart-recovery": "passed",
+      "operations.lease-expiry-before-dispatch": "passed",
+      "operations.cancel-is-not-confirmation": "passed",
+      "operations.reconcile-on-return": "passed",
+      "operations.late-terminal-report": "passed",
+      "programs.validation-refusals": "passed",
+      "programs.execution-order-and-effects": "passed",
+      "programs.step-failure-stops": "passed",
+      "programs.assert-and-wait-until": "passed",
+      "programs.cancel": "passed",
+      "programs.restart-never-resumes": "passed",
+      "programs.registry": "passed",
+      "programs.max-duration-enforced": "passed",
+      "stop.semantics": "passed",
+      "stop.closed-parameters": "passed",
+      "stop.not-blocked-by-load": "passed",
+      "stop.target-validation": "passed",
+      "transport.concurrent-requests": "passed",
+      "transport.message-size-limit": "passed",
+      "transport.stdio-exit-on-eof": "passed",
+      "transport.socket-framing": "not-applicable",
+      "transport.ws-subprotocol": "not-applicable",
+      "transport.ws-auth": "not-applicable",
+      "transport.stdio-opens-no-listeners": "passed",
+      "limits.bounded-requests": "passed",
+      "transport.unix-socket-permissions": "not-applicable",
+      "transport.no-token-in-logs": "passed",
+      "security.credentials-required": "not-applicable",
+      "transport.credential-carrier": "not-applicable",
+      "v03.blobs-roundtrip": "passed",
+      "v03.streams-lifecycle": "passed",
+      "v03.read-challenge-echo": "passed",
+      "v03.effective-digest-and-topology": "passed",
+      "v03.programs-v3-control-flow": "passed",
+      "v04.manuals-toc-and-read": "passed",
+      "v04.batch-read-and-partial-describe": "passed",
+      "v04.downgrade-strips-v04-caps": "passed",
+      "v04.leases-list-and-delegate": "passed",
+      "v04.validate": "passed",
+      "v04.sink-pipe-lifecycle": "passed",
+      "observers.all-traffic": "passed"
+    },
+    "missingEvidence": {
+      "core": [
+        "implementation.commit",
+        "devices"
+      ],
+      "leases": [
+        "implementation.commit",
+        "devices"
+      ],
+      "events": [
+        "implementation.commit",
+        "devices"
+      ],
+      "programs": [
+        "implementation.commit",
+        "devices"
+      ],
+      "registry": [
+        "implementation.commit",
+        "devices"
+      ]
+    }
+  },
+  "node-agent": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "agent"
+      ],
+      "profilesNotApplicable": {},
+      "transport": "mcp",
+      "implementation": {
+        "name": "bhms-agent-fixture",
+        "version": "0.4.0",
+        "commit": "unknown"
+      },
+      "deviceServer": {
+        "name": "conformance-device",
+        "version": "0.1.0"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "multi-principal: a scope policy is enforced",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 1,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "agent.tool-surface": "passed",
+      "agent.no-authority-from-arguments": "passed",
+      "agent.results-and-summaries": "passed",
+      "agent.refusals": "passed",
+      "agent.find-no-match": "passed",
+      "agent.describe-topic": "passed",
+      "agent.freshness-and-keys": "passed",
+      "agent.wait-and-leases": "passed",
+      "agent.programs-and-stop": "passed",
+      "agent.function-tools-equal-mcp": "passed",
+      "agent.hostile-text-is-data": "passed",
+      "agent.describe-shows-budgets": "passed"
+    },
+    "missingEvidence": {
+      "agent": [
+        "implementation.commit"
+      ]
+    }
+  },
+  "node-registry": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "registry"
+      ],
+      "profilesNotApplicable": {},
+      "transport": "stdio",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "unknown",
+      "seed": 7,
+      "strict": true,
+      "allowUnproven": false,
+      "reportKind": "conformance",
+      "authority": "single-principal: every authenticated caller has full authority",
+      "only": [],
+      "runnerPython": "3.12.3"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "programs.registry": "passed"
+    },
+    "missingEvidence": {
+      "registry": [
+        "implementation.commit",
+        "devices"
+      ]
+    }
+  }
+}

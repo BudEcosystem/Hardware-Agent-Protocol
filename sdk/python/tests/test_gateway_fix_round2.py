@@ -1,5 +1,5 @@
 """Fix round 2 regressions: stop results keep canceledOperations, no phantom operation after a rolled-back admission,
-refusal-as-proof only after the key lookup, orphan pending rows inhibit and convert, HTTP cancel per exchange, malformed
+lookup refusal never proves an effect, orphan pending rows inhibit and convert, HTTP cancel per exchange, malformed
 descriptions."""
 
 from __future__ import annotations
@@ -57,52 +57,31 @@ async def test_a_rolled_back_admission_leaves_no_phantom_operation(tmp_path):
         assert [o.operation_id for o in listed] == [again.operation.operation_id]
 
 
-async def _in_doubt_then_refusing(tmp_path, monkeypatch, make_refusal, mutate):
-    block = {"on": True}
+@pytest.mark.parametrize("code", ["UNAUTHORIZED", "INVALID_ARGUMENT", "UNSUPPORTED", "UNSUPPORTED_VERSION",
+                                  "LEASE_EXPIRED"])
+async def test_a_lookup_refusal_does_not_settle_an_in_doubt_forward(tmp_path, monkeypatch, code):
+    from bhms.protocol.lookup import LOOKUP_METHOD
+
+    calls = []
     original = Upstream.call
 
     async def lossy(self, method, params, **kw):
-        if method == "actions/invoke" and block["on"]:
-            raise TransportClosed("simulated: never written to the upstream")
+        calls.append(method)
         if method == "actions/invoke":
-            raise make_refusal()
+            raise TransportClosed("simulated: never written to the upstream")
+        if method == LOOKUP_METHOD:
+            raise BhmsError(code, "lookup refused", may_have_acted=False, hint="x")
         return await original(self, method, params, **kw)
 
     monkeypatch.setattr(Upstream, "call", lossy)
-    r_ctx = rig(tmp_path, names=("a",))
-    r = await r_ctx.__aenter__()
-    client = await r.client()
-    op = (await client.actions_invoke("a/axis-1", "move_to", {"target": 3}, operation_key="k")).operation
-    assert op.state == "unknown"
-    block["on"] = False
-    mutate(r)
-    await asyncio.sleep(1.2)
-    got = (await client.operations_get(op.operation_id)).operation
-    return r_ctx, got
-
-
-@pytest.mark.parametrize("code", ["UNAUTHORIZED", "INVALID_ARGUMENT", "UNSUPPORTED", "UNSUPPORTED_VERSION"])
-async def test_a_refusal_before_the_upstreams_key_lookup_proves_nothing(tmp_path, monkeypatch, code):
-    def refusal():
-        return BhmsError(code, "refused before the key lookup", field="operationKey" if code == "INVALID_ARGUMENT" else None,
-                         bound=["2026-11-13"] if code == "UNSUPPORTED_VERSION" else None, may_have_acted=False,
-                         hint="x")
-
-    r_ctx, got = await _in_doubt_then_refusing(tmp_path, monkeypatch, refusal, lambda r: None)
-    try:
-        assert got.state == "unknown" and got.effect == "unknown"  # not settled failed / effect none
-    finally:
-        await r_ctx.__aexit__(None, None, None)
-
-
-async def test_a_refusal_after_the_key_lookup_is_proof(tmp_path, monkeypatch):
-    r_ctx, got = await _in_doubt_then_refusing(
-        tmp_path, monkeypatch, lambda: BhmsError("LEASE_EXPIRED", "lease gone", may_have_acted=False, hint="x"),
-        lambda r: None)
-    try:
-        assert got.state == "failed" and got.effect == "none" and got.error.may_have_acted is False
-    finally:
-        await r_ctx.__aexit__(None, None, None)
+    async with rig(tmp_path, names=("a",)) as r:
+        client = await r.client()
+        op = (await client.actions_invoke("a/axis-1", "move_to", {"target": 3}, operation_key="k")).operation
+        assert op.state == "unknown"
+        got = (await client.operations_get(op.operation_id)).operation
+        assert LOOKUP_METHOD in calls and calls.count("actions/invoke") == 1
+        assert got.state == got.effect == "unknown"
+        assert any(h.kind == "correction" and code in h.detail for h in got.history)
 
 
 async def test_a_pending_row_a_failed_record_leaves_inhibits_and_converts_when_writable(tmp_path):

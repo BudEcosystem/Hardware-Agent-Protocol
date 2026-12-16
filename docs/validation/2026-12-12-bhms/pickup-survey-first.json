@@ -1,0 +1,72 @@
+{
+  "watcher": "vision/gpu_watcher",
+  "camera": "qubo/cam360",
+  "stream": "video_jpeg",
+  "pipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "models": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "backend": "cuda",
+  "prompts": [
+    "a bag",
+    "a sofa"
+  ],
+  "origin": [
+    700,
+    0
+  ],
+  "views": [
+    {
+      "position": [
+        700,
+        0
+      ],
+      "viewId": "5ef313a0731e08416c090381521d1272",
+      "frameDigest": "sha256:a47c3aeea8b89550e04fc2547aaa862f850fcf6f934ad88a7494aa288d62976f",
+      "frameAgeMs": 329.44,
+      "result": "candidate",
+      "detections": [
+        {
+          "label": "a door",
+          "score": 0.825,
+          "box": [
+            126.0,
+            44.6,
+            215.4,
+            261.0
+          ]
+        },
+        {
+          "label": "a bag",
+          "score": 0.723,
+          "box": [
+            38.5,
+            200.1,
+            76.7,
+            236.5
+          ]
+        },
+        {
+          "label": "a sofa",
+          "score": 0.594,
+          "box": [
+            0.1,
+            232.5,
+            122.9,
+            346.4
+          ]
+        }
+      ]
+    }
+  ],
+  "selected": [
+    700,
+    0
+  ],
+  "finalPosition": [
+    700,
+    0
+  ],
+  "finalViewId": "5ef313a0731e08416c090381521d1272"
+}

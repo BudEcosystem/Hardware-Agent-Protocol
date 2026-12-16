@@ -1,0 +1,50 @@
+{
+  "instruments": 64,
+  "timeoutMs": 1000,
+  "trials": [
+    {
+      "injectedFaults": false,
+      "journalDelayMs": 0,
+      "startupMs": 1000,
+      "maxTimerDelayMs": 62,
+      "first": {
+        "up": 64
+      },
+      "visibleAtStartup": 64,
+      "causes": {},
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    },
+    {
+      "injectedFaults": false,
+      "journalDelayMs": 24,
+      "startupMs": 2864,
+      "maxTimerDelayMs": 163,
+      "first": {
+        "up": 64
+      },
+      "visibleAtStartup": 64,
+      "causes": {},
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    },
+    {
+      "injectedFaults": true,
+      "journalDelayMs": 24,
+      "startupMs": 2375,
+      "maxTimerDelayMs": 86,
+      "first": {
+        "down": 3,
+        "up": 61
+      },
+      "visibleAtStartup": 61,
+      "causes": {
+        "OSError: SCPI identity malformed": 1,
+        "OSError: SCPI identity changed": 1,
+        "OSError: SCPI identity timed out": 1
+      },
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    }
+  ]
+}

@@ -1,0 +1,1620 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "7b2174b9-7308-5bb2-b06d-e813368c2bcb")
+	(paper "A4")
+	(title_block
+		(title "TriAct   /   Index brake optical readout")
+		(rev "A")
+		(company "TriAct")
+		(comment 1 "Two independent positive endpoint observations; power supplied by loader housekeeping.")
+	)
+	(lib_symbols
+		(symbol "Brake:Q1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "EE-SX1320"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q1_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q1_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "E" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "C" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Brake:Q2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "EE-SX1320"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q2_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "E" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "C" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Brake:U1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SN74LVC2G14DBVR"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U1_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U1_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "1A" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "2A" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "2Y" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "VCC" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "1Y" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Brake:J1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "4 soldered leads"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J1_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J1_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "3V3" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "HRET" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "LOCK" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "FREE" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Brake:R"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "R"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Brake:C"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "C"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.55 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy -0.55 -1.25)
+						(xy -0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 -1.25)
+						(xy 0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Brake:Q1")
+		(at 44.45 54.61 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69901f2f-9144-5b17-ba8b-91f6b4288f4a")
+		(property "Reference" "Q1"
+			(at 44.45 48.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "EE-SX1320"
+			(at 44.45 49.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:Fork1320"
+			(at 44.45 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf"
+			(at 44.45 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "EE-SX1320"
+			(at 44.45 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a5d61f13-b328-5456-ba55-b5b3357d638f"))
+		(pin "2" (uuid "ff0a9703-3e92-5d96-a6e2-42e15ad347f9"))
+		(pin "3" (uuid "303b6207-e194-58da-88da-df2dcdbabd42"))
+		(pin "4" (uuid "1fe78edb-70e3-5166-9261-128d8791f5ba"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 35.56 53.34)
+			(xy 21.59 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5edf1d1c-36a7-563f-8915-3df751775dde")
+	)
+	(label "LOCK_LED"
+		(at 21.59 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3d4e8d21-f803-58a0-8335-10fa3327eeaa")
+	)
+	(wire
+		(pts
+			(xy 35.56 55.88)
+			(xy 21.59 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b73c645-1e70-56b7-bfce-e9378f18713c")
+	)
+	(label "HRET"
+		(at 21.59 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1c14124e-fd36-5b64-bc52-4ee06a69dd3d")
+	)
+	(wire
+		(pts
+			(xy 53.34 53.34)
+			(xy 67.31 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f42718a8-a206-5cc2-bc00-3e83670e0434")
+	)
+	(label "HRET"
+		(at 67.31 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "81b7c338-31fe-517b-ad33-e6dc71f95d39")
+	)
+	(wire
+		(pts
+			(xy 53.34 55.88)
+			(xy 67.31 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1efb2207-9b34-578b-b20b-12b2bfbd1415")
+	)
+	(label "LOCK_C"
+		(at 67.31 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "93a89443-3468-5ba8-ad4f-587da5e8af50")
+	)
+	(symbol
+		(lib_id "Brake:Q2")
+		(at 44.45 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d047daba-cde3-5550-a4bb-cff995dc5a57")
+		(property "Reference" "Q2"
+			(at 44.45 83.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "EE-SX1320"
+			(at 44.45 85.06 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:Fork1320"
+			(at 44.45 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf"
+			(at 44.45 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "EE-SX1320"
+			(at 44.45 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6d83bebe-9de6-5e55-a8f1-24dedd45a7b4"))
+		(pin "2" (uuid "47019a76-69ce-58ab-a4d8-0908d55b8f71"))
+		(pin "3" (uuid "f46eb578-5840-5e2c-90ef-a7b814cace33"))
+		(pin "4" (uuid "048936c8-d9fb-5487-8dcc-56d81bd78bbd"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 35.56 88.9)
+			(xy 21.59 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bba2651-50c1-5c5c-8433-5169631df218")
+	)
+	(label "FREE_LED"
+		(at 21.59 88.9 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e1fb82ad-a935-567f-87ec-deb240a77af7")
+	)
+	(wire
+		(pts
+			(xy 35.56 91.44)
+			(xy 21.59 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "789a8353-1e14-58f0-b531-28c2c2c04350")
+	)
+	(label "HRET"
+		(at 21.59 91.44 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6365ef45-e7d1-5c62-bb2f-d8aebd8a404f")
+	)
+	(wire
+		(pts
+			(xy 53.34 88.9)
+			(xy 67.31 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d1aa09b-ab42-5f8d-a4fb-b5dda4366195")
+	)
+	(label "HRET"
+		(at 67.31 88.9 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6df79a76-2333-5876-8180-567b159c407b")
+	)
+	(wire
+		(pts
+			(xy 53.34 91.44)
+			(xy 67.31 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9396a2f-ca16-5668-88f0-78d06a8b457d")
+	)
+	(label "FREE_C"
+		(at 67.31 91.44 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "31dc7fdf-1d52-5b20-87e4-831dd0c86f99")
+	)
+	(symbol
+		(lib_id "Brake:U1")
+		(at 137.16 59.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2af92fb2-8808-545a-9dcc-d86e69534e1c")
+		(property "Reference" "U1"
+			(at 137.16 51.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SN74LVC2G14DBVR"
+			(at 137.16 53.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:SOT-23-6"
+			(at 137.16 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g14.pdf"
+			(at 137.16 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74LVC2G14DBVR"
+			(at 137.16 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "08176ba5-1a23-598d-b118-700d74af16a1"))
+		(pin "2" (uuid "ba232634-52e5-5b89-bf6a-9ea14bdfd0dc"))
+		(pin "3" (uuid "5bd13d4d-fb87-5c6c-a617-a07aabd5f9bf"))
+		(pin "4" (uuid "092ddf14-9b80-518f-ac24-d9b588934702"))
+		(pin "5" (uuid "655b99f8-7730-5ba3-bfc5-27d10a2d0dc9"))
+		(pin "6" (uuid "fe799a16-cfd2-5321-b6fb-f3bb471bc36b"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 128.27 57.15)
+			(xy 114.3 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6d97726b-1c8c-5465-a4f1-2919b337c0a9")
+	)
+	(label "LOCK_C"
+		(at 114.3 57.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b7a53d87-b362-5a23-8f04-58f65311cce3")
+	)
+	(wire
+		(pts
+			(xy 128.27 59.69)
+			(xy 114.3 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ec8284f-5cc7-5093-b034-f414d7b676ae")
+	)
+	(label "HRET"
+		(at 114.3 59.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "10429a20-9ad9-5d19-9a2e-a5d4d12a318d")
+	)
+	(wire
+		(pts
+			(xy 128.27 62.23)
+			(xy 114.3 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76da716e-3e6c-5f29-938a-60c799a48484")
+	)
+	(label "FREE_C"
+		(at 114.3 62.23 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a583664a-4f1a-5d2e-bf63-68ef42273568")
+	)
+	(wire
+		(pts
+			(xy 146.05 57.15)
+			(xy 160.02 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e7e3a44-e200-5950-b915-a0f1a16ed8d1")
+	)
+	(label "FREE_DRIVE"
+		(at 160.02 57.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9b085861-6613-5c3d-b24f-66798011ef48")
+	)
+	(wire
+		(pts
+			(xy 146.05 59.69)
+			(xy 160.02 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1302c540-e9cc-587f-8660-f13c7fed9c33")
+	)
+	(label "V3"
+		(at 160.02 59.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4dd9245b-f86e-5838-ab51-fb40541ea5a0")
+	)
+	(wire
+		(pts
+			(xy 146.05 62.23)
+			(xy 160.02 62.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "227c2136-96fd-5fc1-960d-e7b1d43a3ab8")
+	)
+	(label "LOCK_DRIVE"
+		(at 160.02 62.23 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f85598bf-ff01-5a57-97d4-99a0b7026d1b")
+	)
+	(symbol
+		(lib_id "Brake:J1")
+		(at 223.52 59.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "836b94bc-9e7b-5564-bb43-3465ca7556c7")
+		(property "Reference" "J1"
+			(at 223.52 53.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4 soldered leads"
+			(at 223.52 54.58 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:Cable4"
+			(at 223.52 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 223.52 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "Four plated wire lands"
+			(at 223.52 59.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "3b195c6c-1c7f-5751-841f-a699a12519c3"))
+		(pin "2" (uuid "a973aa70-4e67-5159-ab69-ff1da86bb787"))
+		(pin "3" (uuid "88766627-12dd-519b-a6cb-c3454af3a6e0"))
+		(pin "4" (uuid "dd55e3a4-423d-5f87-a8a6-a483f3b57d9f"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 214.63 58.42)
+			(xy 200.66 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "228f3941-bf57-5e23-833a-f18cd5b161ee")
+	)
+	(label "V3"
+		(at 200.66 58.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b407a28d-def0-5923-9d08-80ae1a49836f")
+	)
+	(wire
+		(pts
+			(xy 214.63 60.96)
+			(xy 200.66 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0191bb7d-7833-5b0d-a51c-b1b01c77088b")
+	)
+	(label "HRET"
+		(at 200.66 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9d951d78-25a5-50bd-9fb5-f618d11c9cc1")
+	)
+	(wire
+		(pts
+			(xy 232.41 58.42)
+			(xy 246.38 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "261efac5-e20d-50a7-8f3b-88f6406f145f")
+	)
+	(label "Z_LOCK"
+		(at 246.38 58.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2881d23c-e23f-5b1a-be83-58d722241d84")
+	)
+	(wire
+		(pts
+			(xy 232.41 60.96)
+			(xy 246.38 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04cf68a5-39c1-5de5-8c17-e4491e514450")
+	)
+	(label "Z_FREE"
+		(at 246.38 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "157cfd28-f29e-5997-b5c3-2862c6cad5de")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 44.45 115.57 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e319bf6f-5e1b-58af-906d-37370eb918fe")
+		(property "Reference" "R1"
+			(at 44.45 111.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "330"
+			(at 44.45 112.9 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 44.45 115.57 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 44.45 115.57 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07330RL"
+			(at 44.45 115.57 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f61f8a18-ff12-5e0d-a4e7-75ac5b777a0b"))
+		(pin "2" (uuid "ecbc8969-aa5a-56c3-afcb-f612bf334bb3"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 39.37 115.57)
+			(xy 25.4 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55f783b7-23cf-54e3-8ca7-899bcc7a0ad5")
+	)
+	(label "V3"
+		(at 25.4 115.57 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3f80b19c-995d-55b6-ae7b-fc18a6d512ce")
+	)
+	(wire
+		(pts
+			(xy 49.53 115.57)
+			(xy 63.5 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7e19673-16b5-59db-9fce-0e63fdbc2df4")
+	)
+	(label "LOCK_LED"
+		(at 63.5 115.57 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5df2784e-be91-5d70-8c0f-fecf510227aa")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 44.45 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4a9a7eeb-769a-5ab2-aeba-081dd9e74c0e")
+		(property "Reference" "R2"
+			(at 44.45 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "330"
+			(at 44.45 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 44.45 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 44.45 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07330RL"
+			(at 44.45 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "25d5f4ef-2abf-52da-9667-f1ba5a97db51"))
+		(pin "2" (uuid "3ccfbdb6-801a-5764-b5a5-37dc5594c5da"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 39.37 134.62)
+			(xy 25.4 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89313ba0-5b87-5ea6-b8c3-fec8df95177d")
+	)
+	(label "V3"
+		(at 25.4 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5d3eaba9-b8fb-5986-8a1a-f4fb694d7abb")
+	)
+	(wire
+		(pts
+			(xy 49.53 134.62)
+			(xy 63.5 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8a557fc-90ed-5b91-88c1-1c996e1c8213")
+	)
+	(label "FREE_LED"
+		(at 63.5 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cae35da3-262b-5334-9b04-bdaa0f1e2b50")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 127 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "df6d3426-58fc-5370-8dc7-57ea83c48345")
+		(property "Reference" "R3"
+			(at 127 96.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "68k"
+			(at 127 97.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 127 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 127 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
+			(at 127 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f1709240-e94c-5ad0-a161-606e03761e24"))
+		(pin "2" (uuid "7cc83302-6bb4-5832-8f37-887de21c5592"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 121.92 100.33)
+			(xy 107.95 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31f3c131-f727-51cf-a491-fd11eae5a079")
+	)
+	(label "V3"
+		(at 107.95 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2b52abdd-9e49-5475-8d9d-cf5a0567e413")
+	)
+	(wire
+		(pts
+			(xy 132.08 100.33)
+			(xy 146.05 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80d3b018-88f2-5407-8639-f5aff1fa129b")
+	)
+	(label "LOCK_C"
+		(at 146.05 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "99a1192f-bad9-580b-a0e3-2787ad2c3a0b")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 127 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5917bb76-6cf2-52ed-aa9c-08b2e5764ba0")
+		(property "Reference" "R4"
+			(at 127 115.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "68k"
+			(at 127 116.71 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 127 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 127 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0768KL"
+			(at 127 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e34f75d2-1cf7-5428-8fcc-64674bd72b54"))
+		(pin "2" (uuid "978a4af8-3133-5971-b2e6-5dcdcfa1e09c"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 121.92 119.38)
+			(xy 107.95 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1cd2015d-7c52-569b-88b4-2d33f68367d8")
+	)
+	(label "V3"
+		(at 107.95 119.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "15fef438-6107-53a3-b741-a932f7b256dc")
+	)
+	(wire
+		(pts
+			(xy 132.08 119.38)
+			(xy 146.05 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5dd04a7-1a0a-5f45-b2ad-73ce577e0e02")
+	)
+	(label "FREE_C"
+		(at 146.05 119.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0a9a0cbc-537a-5333-a787-5f672a5c1f1b")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 213.36 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9c688919-dcde-5ce5-8c17-8099c835845f")
+		(property "Reference" "R5"
+			(at 213.36 96.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1k"
+			(at 213.36 97.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 213.36 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 213.36 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 213.36 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0ed57d13-00c4-5b58-8f61-343934410d56"))
+		(pin "2" (uuid "9e667ea5-a3d3-503e-9bf6-8d9269f38727"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 208.28 100.33)
+			(xy 194.31 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89ef1b26-697d-599d-9ff7-07bb790e2ec9")
+	)
+	(label "LOCK_DRIVE"
+		(at 194.31 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e3fb6423-42e3-575a-8175-82aa6ac1ef42")
+	)
+	(wire
+		(pts
+			(xy 218.44 100.33)
+			(xy 232.41 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb24eed2-5b5e-561a-b8e4-e4cf9201bec6")
+	)
+	(label "Z_LOCK"
+		(at 232.41 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "69bf7033-158f-5924-aead-498ed027be9a")
+	)
+	(symbol
+		(lib_id "Brake:R")
+		(at 213.36 119.38 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4df98de3-cfa2-5846-acc3-7ca23e5963ae")
+		(property "Reference" "R6"
+			(at 213.36 115.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1k"
+			(at 213.36 116.71 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:R_0805_2012Metric"
+			(at 213.36 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 213.36 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 213.36 119.38 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7064d72a-57dd-5ace-b5d1-0cb066fe55c5"))
+		(pin "2" (uuid "8f211ec6-7d0d-5471-b586-7c173899ec09"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 208.28 119.38)
+			(xy 194.31 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "821ce06f-b343-53b5-a185-84237377e1ca")
+	)
+	(label "FREE_DRIVE"
+		(at 194.31 119.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "597b1fb7-a322-5871-8637-8ea01422837f")
+	)
+	(wire
+		(pts
+			(xy 218.44 119.38)
+			(xy 232.41 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "38ccca2b-c0b2-5c96-8191-9650aac5188d")
+	)
+	(label "Z_FREE"
+		(at 232.41 119.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "aeffbc83-b1a3-5c56-a5e6-14652a2a3b36")
+	)
+	(symbol
+		(lib_id "Brake:C")
+		(at 137.16 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3b1ea661-d3f9-524e-81d9-58b9fff05c5a")
+		(property "Reference" "C1"
+			(at 137.16 140.71 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 137.16 142.11 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Brake:C_0805_2012Metric"
+			(at 137.16 144.78 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 137.16 144.78 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H104KA01L"
+			(at 137.16 144.78 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c9cf29bc-7119-58df-9136-fb38585edeb2"))
+		(pin "2" (uuid "32f9ef1e-95ae-5df3-b1f8-8fac2f443cae"))
+		(instances
+			(project "index-brake"
+				(path "/7b2174b9-7308-5bb2-b06d-e813368c2bcb"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 132.08 144.78)
+			(xy 118.11 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aa6cf509-a1e9-51a7-a3cb-375d2846fdb8")
+	)
+	(label "V3"
+		(at 118.11 144.78 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bf1460f5-b002-5975-8a07-896399437071")
+	)
+	(wire
+		(pts
+			(xy 142.24 144.78)
+			(xy 156.21 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bf40f21-68f2-5aa8-87b6-49ed83c46b95")
+	)
+	(label "HRET"
+		(at 156.21 144.78 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ff06041b-6506-5480-bc1f-e2a5fe6ba458")
+	)
+	(text "INDEX BRAKE   /   DUAL OPTICAL READOUT"
+		(exclude_from_sim no)
+		(at 28 24 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "0f79c177-ec06-5025-91d5-58a5e3a83212")
+	)
+	(text "Q1 applied and Q2 released are mounted on the board underside at the two retained vane windows."
+		(exclude_from_sim no)
+		(at 28 32 0)
+		(effects
+			(font (size 1.35 1.35))
+			(justify left)
+		)
+		(uuid "98648be9-3bcf-569c-91f2-507d9dedb8a3")
+	)
+	(text "J1 cable to loader: 1 J6.1 V3 | 2 J6.2 HRET | 3 J6.8 LOCK | 4 J7.7 FREE. Both inputs pulled down at loader."
+		(exclude_from_sim no)
+		(at 28 166 0)
+		(effects
+			(font (size 1.26 1.26))
+			(justify left)
+		)
+		(uuid "bf0ebbd2-1d96-5140-9d96-564b9122d19b")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

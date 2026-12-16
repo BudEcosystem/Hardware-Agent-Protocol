@@ -1,0 +1,86 @@
+{
+ "result": {
+  "state_root": "/tmp/bhms-modular-Rfu8j8/smoke-state/tmpanp_nbvc",
+  "fdatasync_600B": {
+   "n": 300,
+   "failures": 0,
+   "min_ms": 1.7789,
+   "p50_ms": 2.8002,
+   "p95_ms": 3.2852,
+   "p99_ms": 5.9292,
+   "max_ms": 9.0313,
+   "throughput_per_s": 344.5567
+  },
+  "fdatasync_4096B": {
+   "n": 300,
+   "failures": 0,
+   "min_ms": 1.9512,
+   "p50_ms": 2.8999,
+   "p95_ms": 3.8771,
+   "p99_ms": 4.4399,
+   "max_ms": 6.1737,
+   "throughput_per_s": 339.2889
+  },
+  "fsync_600B": {
+   "n": 300,
+   "failures": 0,
+   "min_ms": 1.8807,
+   "p50_ms": 2.8008,
+   "p95_ms": 5.8812,
+   "p99_ms": 5.9957,
+   "max_ms": 6.6718,
+   "throughput_per_s": 331.0251
+  },
+  "fsync_4096B": {
+   "n": 300,
+   "failures": 0,
+   "min_ms": 1.9191,
+   "p50_ms": 2.894,
+   "p95_ms": 3.3944,
+   "p99_ms": 4.2249,
+   "max_ms": 6.0287,
+   "throughput_per_s": 343.0965
+  },
+  "sqlite_wal_commit": {
+   "NORMAL": {
+    "p50_ms": 0.0237,
+    "p99_ms": 0.0495
+   },
+   "FULL": {
+    "p50_ms": 2.8937,
+    "p99_ms": 6.1751
+   }
+  },
+  "load": {
+   "before": {
+    "load1": 5.93115234375,
+    "load5": 5.6845703125,
+    "load15": 5.4345703125,
+    "t": 1796070424.6253545
+   },
+   "after": {
+    "load1": 6.49755859375,
+    "load5": 5.80615234375,
+    "load15": 5.4755859375,
+    "t": 1796070429.3998787
+   }
+  },
+  "reference": {
+   "fsync_p50_ms": 2.8002,
+   "fsync_p99_ms": 5.9292
+  }
+ },
+ "seconds": 4.8,
+ "load_around": {
+  "before": [
+   5.93115234375,
+   5.6845703125,
+   5.4345703125
+  ],
+  "after": [
+   6.49755859375,
+   5.80615234375,
+   5.4755859375
+  ]
+ }
+}

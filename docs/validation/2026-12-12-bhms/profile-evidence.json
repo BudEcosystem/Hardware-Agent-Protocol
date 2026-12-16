@@ -1,0 +1,221 @@
+{
+  "gateway": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "devices": "simulated",
+    "transport": "ws",
+    "implementation": {
+      "name": "conformance-gateway",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "profiles": {
+      "core": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [
+          "BHMS-LIF-022",
+          "BHMS-LIF-053",
+          "BHMS-LIF-071",
+          "BHMS-TRN-013",
+          "BHMS-TRN-021",
+          "BHMS-TRN-050",
+          "BHMS-DEV-031",
+          "BHMS-DEV-035",
+          "BHMS-DEV-050",
+          "BHMS-DEV-051",
+          "BHMS-OPS-036",
+          "BHMS-AUTH-027",
+          "BHMS-ERR-002",
+          "BHMS-SEC-002",
+          "BHMS-SEC-004",
+          "BHMS-SEC-007",
+          "BHMS-SEC-042",
+          "BHMS-CNF-001",
+          "BHMS-CNF-002",
+          "BHMS-CNF-003",
+          "BHMS-CNF-004",
+          "BHMS-CNF-005",
+          "BHMS-CNF-006",
+          "BHMS-CNF-007"
+        ],
+        "blockedBy": []
+      },
+      "leases": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": [
+          "core"
+        ]
+      },
+      "events": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": [
+          "core"
+        ]
+      },
+      "programs": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": [
+          "core"
+        ]
+      },
+      "registry": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": [
+          "core",
+          "programs"
+        ]
+      },
+      "authority": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [
+          "BHMS-AUTH-015"
+        ],
+        "blockedBy": [
+          "core"
+        ]
+      },
+      "ws": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": []
+      },
+      "gateway": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": [
+          "core",
+          "authority"
+        ]
+      }
+    }
+  },
+  "agent-bridge": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "devices": "simulated",
+    "transport": "mcp",
+    "implementation": {
+      "name": "bhms",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "deviceServer": {
+      "name": "conformance-device",
+      "version": "0.1.0"
+    },
+    "profiles": {
+      "agent": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [
+          "BHMS-AGT-033"
+        ],
+        "blockedBy": []
+      }
+    }
+  },
+  "compact-gateway": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "devices": "simulated",
+    "transport": "unix",
+    "implementation": {
+      "name": "compact-conformance",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "profiles": {
+      "compact": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [
+          "BHMS-CMP-036",
+          "BHMS-CMP-052",
+          "BHMS-CMP-053",
+          "BHMS-CMP-061",
+          "BHMS-SEC-050"
+        ],
+        "blockedBy": []
+      }
+    }
+  },
+  "gateway:http": {
+    "protocolVersion": "2027-01-15",
+    "schemaDigest": "sha256:e6da06845a457b8f24aab59611674a41bd95c0149e7dbf4534a6ade3af08c88f",
+    "seed": 7,
+    "devices": "simulated",
+    "transport": "http",
+    "implementation": {
+      "name": "conformance-gateway",
+      "version": "0.1.0",
+      "commit": "unknown"
+    },
+    "profiles": {
+      "http": {
+        "claimable": false,
+        "automatedMustPassed": true,
+        "completeIndex": true,
+        "missingEvidence": [
+          "implementation.commit"
+        ],
+        "outstanding": [],
+        "blockedBy": []
+      }
+    }
+  }
+}

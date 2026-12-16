@@ -2014,6 +2014,70 @@
   }
  ],
  "valid": {
+  "verified_position": {
+   "bhmsProgram": "2027-01-15",
+   "name": "verified_position",
+   "description": "Do not pulse unless the measured position is verified.",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   },
+   "maxDurationMs": 10000,
+   "steps": [
+    {
+     "kind": "invoke",
+     "deviceId": "{{axis}}",
+     "action": "move_to",
+     "arguments": {
+      "position": 24
+     },
+     "require": {
+      "effect": "verified"
+     }
+    },
+    {
+     "kind": "invoke",
+     "deviceId": "{{axis}}",
+     "action": "pulse",
+     "arguments": {
+      "count": 1
+     }
+    }
+   ]
+  },
+  "verified_position": {
+   "bhmsProgram": "2027-01-15",
+   "name": "verified_position",
+   "description": "Do not pulse unless the measured position is verified.",
+   "input": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+   },
+   "maxDurationMs": 10000,
+   "steps": [
+    {
+     "kind": "invoke",
+     "deviceId": "{{axis}}",
+     "action": "move_to",
+     "arguments": {
+      "position": 24
+     },
+     "require": {
+      "effect": "verified"
+     }
+    },
+    {
+     "kind": "invoke",
+     "deviceId": "{{axis}}",
+     "action": "pulse",
+     "arguments": {
+      "count": 1
+     }
+    }
+   ]
+  },
   "ordered": {
    "bhmsProgram": "2026-11-13",
    "name": "conf_ordered",

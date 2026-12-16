@@ -6,6 +6,7 @@ Spec: BHMS-LSE-001/002/003/005/011/013, AUTH-013.
 from __future__ import annotations
 
 import asyncio
+import time
 
 import pytest
 
@@ -149,9 +150,17 @@ async def test_a_lost_upstream_lease_revokes_the_gateway_lease_on_renew(tmp_path
 async def test_expiry_releases_the_upstream_parts(tmp_path):  # BHMS-LSE-006
     async with rig(tmp_path, conformance=True, gateway_kw={"lease_min_ttl_ms": 50}) as r:
         client = await r.client()
-        lease = (await client.leases_acquire([CLAMP, PLUNGER], 100)).lease
-        assert len(upstream_leases(r, "a")) == 1
-        await asyncio.sleep(0.4)
+        # Start the short expiry window after both grants. The peers would
+        # keep their parts for five seconds without the gateway's releases.
+        lease = (await client.leases_acquire([CLAMP, PLUNGER], 5000)).lease
+        assert all(len(upstream_leases(r, name)) == 1 for name in ("a", "b"))
+        manager = r.gateway.leases.manager
+        local = manager.get(lease.lease_id)
+        local.expires_mono = time.monotonic() + .100
+        manager._arm(local)
+        async with asyncio.timeout(2):
+            while local.state == "active" or upstream_leases(r, "a") or upstream_leases(r, "b"):
+                await asyncio.sleep(.01)
         assert r.gateway.leases.manager.get(lease.lease_id).state == "expired"
         assert upstream_leases(r, "a") == [] and upstream_leases(r, "b") == []
         with pytest.raises(BhmsError) as exc:
@@ -189,3 +198,81 @@ async def test_revoking_the_lease_scope_revokes_the_leases(tmp_path):  # BHMS-AU
         assert r.gateway.leases.manager.get(lease.lease_id).state == "revoked"
         await asyncio.sleep(0.1)
         assert upstream_leases(r, "a") == []
+
+
+async def test_delegation_enforces_actions_and_preserves_the_parent_reservation(tmp_path):
+    async with rig(tmp_path, conformance=True) as r:
+        owner = await r.client()
+        worker = await r.client(token=TOKENS["agent-b"])
+        root = (await owner.leases_acquire([CLAMP], 10000)).lease
+        upstream = upstream_leases(r, "a")[0]
+        grant = await owner.leases_delegate(root.lease_id, "agent-b", allowed_actions=[], ttl_ms=3000)
+        child = grant["lease"]["leaseId"]
+        assert grant["lease"]["allowedActions"] == []
+        for call in (worker.actions_invoke, worker.actions_dry_run):
+            with pytest.raises(BhmsError) as denied:
+                await call("a/axis-1", "clamp", {"force": 1}, lease_id=child)
+            assert denied.value.bhms_code == "UNAUTHORIZED"
+        with pytest.raises(BhmsError) as denied:
+            await worker.leases_delegate(child, "agent-b", allowed_actions=["a/axis-1/clamp"])
+        assert denied.value.bhms_code == "UNAUTHORIZED"
+        grandchild = (await worker.leases_delegate(child, "agent-b"))["lease"]
+        assert grandchild["allowedActions"] == []
+        assert (await worker.leases_renew(child, 20000)).lease.ttl_ms <= root.ttl_ms
+        assert upstream.ttl_ms == 10000
+        await worker.leases_release(child)
+        assert not (await worker.leases_list())["leases"]
+        assert upstream_leases(r, "a") == [upstream]
+        grant = await owner.leases_delegate(root.lease_id, "agent-b", allowed_actions=["a/axis-1/clamp"])
+        op = await worker.actions_invoke("a/axis-1", "clamp", {"force": 1}, lease_id=grant["lease"]["leaseId"],
+                                         wait_ms=2000)
+        assert op.operation.state == "completed"
+        await owner.leases_release(root.lease_id)
+        assert not upstream_leases(r, "a")
+        assert not (await worker.leases_list())["leases"]
+
+
+@pytest.mark.parametrize("point", ["reply", "timer", "journal", "renew"])
+async def test_no_grant_when_local_ttl_ends_during_upstream_work(tmp_path, monkeypatch, point):
+    async with rig(tmp_path, conformance=True) as r:
+        client = await r.client()
+        manager = r.gateway.leases.manager
+        peer = r.gateway.upstreams["b"]
+        request = peer.call
+        save = r.gateway.store.meta_set
+        method = "leases/renew" if point == "renew" else "leases/acquire"
+
+        def expire():
+            # Emulate the monotonic deadline passing before the timer callback
+            # has a chance to run, or the timer already having fired.
+            grant, = manager.active()
+            grant.expires_mono = 0
+            if point == "timer":
+                manager.get(grant.lease_id)
+
+        async def delayed(name, *args, **kwargs):
+            result = await request(name, *args, **kwargs)
+            if name == method and point != "journal":
+                expire()
+            return result
+
+        def delayed_save(key, value):
+            save(key, value)
+            if point == "journal" and key.startswith("uplease:b:"):
+                expire()
+
+        monkeypatch.setattr(peer, "call", delayed)
+        monkeypatch.setattr(r.gateway.store, "meta_set", delayed_save)
+        if point == "renew":
+            initial = (await client.leases_acquire([CLAMP, PLUNGER], 5000)).lease
+        with pytest.raises(BhmsError) as ended:
+            if point == "renew":
+                await client.leases_renew(initial.lease_id, 5000)
+            else:
+                await client.leases_acquire([CLAMP, PLUNGER], 5000)
+        assert ended.value.bhms_code == "LEASE_EXPIRED" and not ended.value.may_have_acted
+        assert not manager.active()
+        async with asyncio.timeout(2):
+            while upstream_leases(r, "a") or upstream_leases(r, "b") or r.gateway.store.meta_prefix("uplease:"):
+                await asyncio.sleep(.01)
+        assert not r.gateway.leases._upstream and not r.gateway.leases._reverse

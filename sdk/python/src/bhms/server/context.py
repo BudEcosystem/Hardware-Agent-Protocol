@@ -34,12 +34,13 @@ Thread-safety: a context belongs to one operation on the server's event loop.
 from __future__ import annotations
 
 import asyncio
+import inspect
 import threading
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-from bhms.protocol.errors import CODES
+from bhms.protocol.errors import CODES, BhmsError
 
 if TYPE_CHECKING:
     from bhms.server.device import Device
@@ -213,8 +214,23 @@ class ActionContext:
 
     @property
     def cancel_reason(self) -> str | None:
-        """Why ``cancelled`` was set (``operations/cancel``, ``deadline``, ``lease-lost``, ``stop``)."""
+        """Why ``cancelled`` was set (``operations/cancel``, ``deadline``, ``lease-lost``, ``hold``, ``stop``)."""
         return self._execution.cancel_reason
+
+    def check_before_send(self) -> None:
+        """Recheck after an asynchronous driver preparation step, immediately before the first device command.
+
+        Call on the server loop only while no effect is possible. A refusal reports proof that the driver
+        has not sent anything. Never use this for retransmission or after touching the device.
+        """
+        execution = self._execution
+        refusal = execution.server.executor._before_handler(execution)
+        if refusal is not None:
+            state, code, reason = refusal[1]
+            if state == "canceled":
+                raise Canceled(effect="none", detail="canceled during preparation; no command was sent")
+            raise DeviceFault(reason, code=code.bhms_code if isinstance(code, BhmsError) else code,
+                              effect="none", proof="driver refused before sending the first device command")
 
     async def running(self, detail: str | None = None) -> None:
         """Record that the device reports it is executing (``dispatching`` -> ``running``)."""
@@ -249,14 +265,22 @@ class ActionContext:
         return await self._execution.server.observations.read(self.device, property, max_age_ms=max_age_ms,
                                                               fresh=fresh, internal=True)
 
-    async def verify(self, property: str, check: Callable[[Any], bool] | None = None, *,
+    async def verify(self, property: str, check: Callable[[Any], bool | Awaitable[bool]] | None = None, *,
                      max_age_ms: int | None = None) -> Any:
-        """Measure ``property`` now and attach it as evidence when it confirms the effect; returns its value."""
-        observation = await self.read(property, max_age_ms=max_age_ms, fresh=max_age_ms is None)
-        value = observation.get("value")
-        confirmed = observation["quality"] == "valid" and observation["evidence"] == "measured"
-        if confirmed and check is not None:
-            confirmed = bool(check(value))
+        """Acquire a new reading, await the check and return its value. All checks must confirm the effect."""
+        # max_age_ms bounds acquisition latency. A retained value may predate dispatch.
+        try:
+            observation = await self.read(property, max_age_ms=max_age_ms, fresh=True)
+            value = observation.get("value")
+            confirmed = observation["quality"] == "valid" and observation["evidence"] == "measured"
+            if confirmed and check is not None:
+                verdict = check(value)
+                confirmed = bool(await verdict if inspect.isawaitable(verdict) else verdict)
+        except Exception:
+            # A driver may catch the read error and still return a partial result.
+            # An earlier successful check alone cannot then verify the whole operation.
+            self._execution.confirmed.append(False)
+            raise
         self._execution.add_evidence(property, observation, confirmed)
         return value
 

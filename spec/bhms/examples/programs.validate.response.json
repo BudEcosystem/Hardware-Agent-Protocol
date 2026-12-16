@@ -1,0 +1,14 @@
+{
+  "$comment": "programs/validate response (v0.4).",
+  "against": "#/$defs/ProgramsValidateResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 30,
+    "result": {
+      "resultType": "complete",
+      "valid": true,
+      "digest": "sha256:d664364d3cd14a395cafacdb45248dfe1e911e0704fe27c06e7a1f40a35d1dc2",
+      "issues": []
+    }
+  }
+}

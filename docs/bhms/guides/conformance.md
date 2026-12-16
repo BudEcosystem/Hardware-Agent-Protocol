@@ -7,7 +7,7 @@ the full claims take one to two minutes each and run in the slow test (`python3 
 
 ## Claims and reports
 
-A **claim** names the protocol version (`2026-11-15`; a run tests the newest version the target and the runner share,
+A **claim** names the protocol version (`2027-01-15`; a run tests the newest version the target and the runner share,
 or the one given with `--protocol-version`, and marks requirements added after it not applicable, BHMS-CNF-007) and the
 profiles it covers: `core` (every server), `leases`,
 `events`, `programs`, `registry`, `authority`, `gateway`, `compact`, `ws`, `http`, `agent`. The runner always checks the
@@ -18,6 +18,24 @@ reason). A profile is supported only when every row passed or is not applicable:
 checks that prove "no effect" and "exactly one effect" need the **conformance device**, a fixture that counts every
 physical command it receives and declares itself with the `org.bhms/conformance` extension. Against other devices the
 runner produces a **generic report**, which never supports a claim.
+
+In the JSON report, `automatedMustPassed` records whether the automated mandatory checks
+for that profile support it. A formal `claimable` result also requires complete evidence for
+the profile and its prerequisites in chapter 14. Check `outstanding` for every incomplete
+row, `needsReview` for mandatory inspections and `blockedBy` for missing or incomplete
+prerequisite profiles. A zero exit status can still leave evidence outstanding.
+
+Use `--commit` to identify the implementation build. The default `unknown` leaves
+`implementation.commit` in `missingEvidence`. A claim needs a complete report and one
+row per indexed requirement (`completeIndex`). An entire profile excluded on the tested
+transport cannot qualify. For a bridge, `implementation` identifies the MCP server and
+`deviceServer` names the BHMS server it fronts.
+
+The built-in fixtures use simulated devices. For a separately hosted simulator, including
+a custom device process, pass `--simulated`. This records the device type and grants no
+permission to change devices. Use `--physical` for a hardware target. The runner rejects
+both flags together. Selecting `--physical` on a built-in simulator retains the additional
+restrictions on actions and records that the device was simulated.
 
 | Exit status | Meaning |
 |---|---|
@@ -36,7 +54,7 @@ bhms conformance --coverage --profile leases
 ```text output
 ID LEVEL PROFILE METHOD STATUS CHECKS / REASON
 BHMS-LSE-014 MUST leases wire covered leases.held-lease-blocks-everyone
-covered: 9
+covered: 10
 ```
 
 ## Your own server: the generic report
@@ -53,7 +71,7 @@ bhms conformance examples/bhms/pump_server.py
 ```text output
 requirements: ... passed, 0 failed, ... skipped, ... not-applicable MUST failures: 0
 generic report: the target does not host the conformance device ...
-claim core: NOT supported (0 MUST failed, ... MUST unproven); 19 MUST rows need review evidence
+claim core: NOT supported (0 MUST failed, ... MUST unproven) (19 MUST rows need review evidence)
 ```
 
 `0 MUST failed` is what a generic report can tell you: nothing your server answered contradicts the protocol. It is not
@@ -73,19 +91,30 @@ checks:
 | `compact-gateway` | compact, with `--profile compact` (builds `sdk/c` with cmake) | 15 s |
 | `agent-bridge`, `mcp:<bridge command>` | agent | 5 s |
 
+Use `--gateway-command` with a gateway fixture to test another implementation against the same simulated
+upstreams. The runner splits the command into arguments without invoking a shell, resolves relative file paths
+from your working directory and appends the generated TOML configuration path. The gateway must accept that
+configuration, connect to the two Unix simulators, use the assigned state directory and credentials, and
+support the selected listener. The runner can terminate and restart that process. The
+[Node test launcher](../../validation/2026-12-12-bhms/fixture_ts_gateway.mjs) accepts the WebSocket and HTTP
+loopback configurations. Its use of Python to read the runner's TOML is specific to this test fixture.
+
 The agent profile, for the reference MCP bridge:
 
 ```sh run timeout=300
-bhms conformance agent-bridge --json agent-report.json
+bhms conformance agent-bridge --seed 7 --json agent-report.json
 ```
 
 ```text output
 requirements: 22 passed, 0 failed, 1 skipped, 0 not-applicable MUST failures: 0
-claim agent: supported
+claim agent: automated MUST checks passed, evidence incomplete
 ```
 
 The JSON report (`--json FILE`, or `--json -` for stdout) has the claim per profile, every requirement with its status,
-the schema digest, the seed and the exact command, so a claim can be reproduced:
+the schema digest, the seed and a command for rerunning the checks. That command omits the
+report destination and the bearer argument. When `credentialEnvironment` is present, set
+`BHMS_TOKEN` privately for the rerun. Keep credentials out of target URLs and embedded
+device or gateway launch commands, which the report records.
 
 ```python run
 import json
@@ -98,8 +127,8 @@ print(report["exitCode"])
 ```
 
 ```text output
-2026-11-15 conformance simulated bhms conformance agent-bridge --json agent-report.json
-{'agent': True}
+2027-01-15 conformance simulated bhms conformance agent-bridge --seed 7 --profile core --commit unknown
+{'agent': False}
 0
 ```
 
@@ -110,11 +139,11 @@ bhms conformance conformance-device
 ```
 
 ```text output
-claim core: supported; 19 MUST rows need review evidence
-claim leases: supported
-claim events: supported
-claim programs: supported
-claim registry: supported
+claim core: automated MUST checks passed, evidence incomplete (19 MUST rows need review evidence)
+claim leases: automated MUST checks passed, evidence incomplete
+claim events: automated MUST checks passed, evidence incomplete
+claim programs: automated MUST checks passed, evidence incomplete
+claim registry: automated MUST checks passed, evidence incomplete
 ```
 
 ```sh run slow timeout=600
@@ -123,9 +152,9 @@ bhms conformance gateway
 ```
 
 ```text output
-claim authority: supported
-claim ws: supported
-claim gateway: supported
+claim authority: automated MUST checks passed, evidence incomplete
+claim ws: automated MUST checks passed, evidence incomplete
+claim gateway: automated MUST checks passed, evidence incomplete
 ```
 
 "19 MUST rows need review evidence" are `inspection` requirements (documentation, configuration, code review): no test
@@ -142,11 +171,11 @@ bhms conformance compact-gateway --profile compact
 
 ```text output
 requirements: ... passed, 0 failed, 5 skipped, ... not-applicable MUST failures: 0
-claim compact: supported; 4 MUST rows need review evidence
+claim compact: automated MUST checks passed, evidence incomplete (4 MUST rows need review evidence)
 ```
 
-The fixture's endpoints are the reference C endpoints the runner builds and drives itself, so the run is a declared
-conformance run and the compact profile is claimable from it (v0.2). The rows that need review evidence are
+The fixture builds and drives the reference C endpoints. Its automated results contribute to
+the compact profile. The rows that need review evidence are
 `inspection` rows: BHMS-SEC-050 (an exclusive link is a deployment fact) and three v0.2 gateway rules the reference
 endpoints cannot provoke (BHMS-CMP-036, 052, 053; the Python SDK's tests show them).
 
@@ -164,8 +193,8 @@ bhms conformance conformance-device:principals --device-command "node sdk/typesc
 ```
 
 ```text output
-claim core: supported; 19 MUST rows need review evidence
-claim authority: supported
+claim core: automated MUST checks passed, evidence incomplete (19 MUST rows need review evidence)
+claim authority: automated MUST checks passed, evidence incomplete
 ```
 
 ## Other options
@@ -177,6 +206,7 @@ claim authority: supported
 | `--strict` | validate every message against the JSON Schema |
 | `--allow-effects` | let generic checks execute actions on devices that are not the conformance device |
 | `--physical`, `--physical-ok` | state that devices are physical; allow checks that move or change them |
+| `--simulated` | identify an externally hosted simulator for the report |
 | `--conformance-device ID` | behind a gateway: assert that a device is a conformance device (repeatable) |
 | `--upstream NS=TARGET` | behind a gateway: reach the conformance device directly to inject faults |
 | `--device TARGET` | agent profile: the BHMS target the bridge fronts (fault injection, counters) |

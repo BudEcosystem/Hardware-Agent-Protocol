@@ -337,7 +337,44 @@ static void test_stop_message_and_hold(void) {
     CHECK(find(f, n, BHMS_MSG_RESULT) != 0);
 }
 
+static void test_hold_for_active_handle(void) {
+    board b;
+    bhms_host_frame f[10];
+    bhms_hold_ack ha;
+    bhms_hello hello;
+    uint8_t p[16], a[16];
+    int n;
+    uint16_t old;
+    const bhms_host_frame *ack;
+    bring_up(&b);
+    send(&b, p, bhms_enc_hello_req_v(p, 3, 0, 19));
+    n = drain(&b, f, 10);
+    ack = must(find(f, n, BHMS_MSG_HELLO), "v3 HELLO");
+    CHECK(bhms_dec_hello(ack->payload, ack->length, &hello) == 0);
+    CHECK(hello.v3_caps & BHMS_V3_HOLD_HANDLE);
+    invoke(&b, ARM_ACT_MOVE_JOINTS, 8, a, move_args(a, -100, 60, 80, 30, 50, 30));
+    old = g_handle;
+    drain(&b, f, 10);
+    pump(&b, 100);
+    send(&b, p, bhms_enc_hold_handle(p, old, 9));
+    expect_error(&b, BHMS_E_FENCED, -1);
+    CHECK(b.dev.op_handle == old);
+    send(&b, p, bhms_enc_hold_handle(p, old, 8));
+    n = drain(&b, f, 10);
+    ack = must(find(f, n, BHMS_MSG_HOLD_ACK), "scoped HOLD_ACK");
+    CHECK(bhms_dec_hold_ack(ack->payload, ack->length, &ha) == 0);
+    CHECK(ha.handle == old && ha.resource_mask == 1 && ha.status == BHMS_HOLD_REPORTED);
+    CHECK(find(f, n, BHMS_MSG_RESULT) && !b.dev.op_handle && !b.a.traj_active);
+    pump(&b, 100);
+    invoke(&b, ARM_ACT_MOVE_JOINTS, 9, a, move_args(a, 0, 30, 90, 45, 0, 50));
+    drain(&b, f, 10);
+    send(&b, p, bhms_enc_hold_handle(p, old, 8));
+    expect_error(&b, BHMS_E_HANDLE_UNKNOWN, -1);
+    CHECK(b.dev.op_handle == g_handle);
+}
+
 int main(void) {
+    test_hold_for_active_handle();
     test_hello_and_tables();
     test_leases_and_refusals();
     test_limits_over_the_wire();

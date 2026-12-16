@@ -1,0 +1,38 @@
+{
+  "stallMs": 350,
+  "inline": true,
+  "trials": [
+    {
+      "target": "server",
+      "phase": "action",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 355.312,
+      "handlerMs": 355.381,
+      "replyMs": 357.468,
+      "releasedMs": 354.443
+    },
+    {
+      "target": "gateway",
+      "phase": "action",
+      "events": [
+        "expose",
+        "stop"
+      ],
+      "stop": "confirmed",
+      "result": "completed",
+      "revoked": 1,
+      "remaining": 0,
+      "receivedMs": 355.926,
+      "handlerMs": 362.064,
+      "replyMs": 365.684,
+      "releasedMs": 355.477
+    }
+  ]
+}

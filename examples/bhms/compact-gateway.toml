@@ -16,6 +16,11 @@
 #   sidecar   the description JSON, relative to this file; `python sdk/c/tools/bhms_digest.py <sidecar> --check` validates
 #             it and prints the digest8 the firmware must report
 #
+# Optional connection policy in a Compact upstream
+#   prefer_v3 = true            request v3 and a session tag, allow older peers
+#   require_session_tag = true  require a tag, even when the boot counter is persistent
+# A tag can detect a restart on the next exchange. Keep the serial link exclusive.
+#
 # Optional link timing, milliseconds (defaults suit a 115200 baud line to a small board):
 #   reply_timeout_ms = 1000      wait for one reply before retransmitting (persistent-epoch boards) or asking with QUERY
 #   retries = 3                  further tries before an operation is recorded `unknown`

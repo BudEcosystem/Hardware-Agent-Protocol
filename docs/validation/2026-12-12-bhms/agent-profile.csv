@@ -1,0 +1,13 @@
+check,requirements,python,typescript_first,typescript_final
+agent.tool-surface,BHMS-AGT-001 BHMS-AGT-051 BHMS-AGT-031,passed,passed,passed
+agent.no-authority-from-arguments,BHMS-AGT-002 BHMS-SEC-031,passed,passed,passed
+agent.results-and-summaries,BHMS-AGT-010 BHMS-AGT-011 BHMS-AGT-012 BHMS-AGT-013 BHMS-OPS-055,passed,failed,passed
+agent.refusals,BHMS-AGT-020 BHMS-AGT-021,passed,failed,passed
+agent.find-no-match,BHMS-AGT-015,passed,failed,passed
+agent.describe-topic,BHMS-AGT-016,passed,passed,passed
+agent.freshness-and-keys,BHMS-AGT-014 BHMS-AGT-030 BHMS-AGT-041,passed,passed,passed
+agent.wait-and-leases,BHMS-AGT-032 BHMS-AGT-040,passed,passed,passed
+agent.programs-and-stop,BHMS-AGT-001 BHMS-OPS-055,passed,passed,passed
+agent.function-tools-equal-mcp,BHMS-AGT-050,passed,passed,passed
+agent.hostile-text-is-data,BHMS-SEC-020,passed,passed,passed
+agent.describe-shows-budgets,BHMS-AGT-017,passed,failed,passed

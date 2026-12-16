@@ -1,0 +1,127 @@
+{
+  "schema": "tendobrick-bench-qual-v1",
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "test_id": "B5_PHYSICAL_HIL",
+  "test_name": "ESP32 PTY/Serial BHMS-Compact v3 + Live bhms hil IQ/OQ/PQ Commissioning",
+  "timestamp_utc": "2026-12-16T03:10:30Z",
+  "execution_mode": "HIL_EMULATED_DRY_RUN",
+  "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+  "unit_serial": "TB-V131-UNIT-001",
+  "operator": "automated-bench-qual",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.14.3"
+  },
+  "primary_unit_passed": true,
+  "negative_control_properly_rejected": true,
+  "hardware_probe": {
+    "status": "NO_USB_SERIAL_OR_VIDEO_DETECTED",
+    "serial_ports": [],
+    "video_devices": [],
+    "usbtmc_devices": []
+  },
+  "bhms_compact_v3_wire_commissioning": {
+    "transport": "unix_pty:/dev/pts/6",
+    "overall_passed": true,
+    "failed_steps": [],
+    "commands_verified": [
+      "HELLO",
+      "READ_OBS",
+      "REARM",
+      "SET_TARGET",
+      "SWAP_TOOL",
+      "TSA_FORCE",
+      "ESTOP"
+    ],
+    "steps": {
+      "1_hello_discover": {
+        "passed": true,
+        "version": 3,
+        "boot_epoch": 7,
+        "nonce_echo_hex": "0xcafebabe",
+        "device_digest8": "54420140a4b3c2d1",
+        "v3_caps_hex": "0x47"
+      },
+      "2_read_obs_boot_lockout": {
+        "passed": true,
+        "stop_lockout": true,
+        "fault_name": "BOOT_LOCKOUT",
+        "vm_motor_v": 11.8,
+        "passive_bin": 1
+      },
+      "3_rearm_safety_token": {
+        "passed": true,
+        "bad_magic_rejected": true,
+        "armed_stop_lockout": false,
+        "armed_fault": "NONE"
+      },
+      "4_set_target_and_guards": {
+        "passed": true,
+        "max_joint_motion_rad": 0.2454,
+        "stale_fence_rejected": true,
+        "nan_target_rejected": true,
+        "corrupted_crc_dropped": true
+      },
+      "5_swap_tool_cold_switch": {
+        "passed": true,
+        "cold_switch_pins_safe": true,
+        "kdock_state_post_swap": "PASSIVE_LOCKED",
+        "passive_bin_post_swap": 2
+      },
+      "6_tsa_force_control": {
+        "passed": true,
+        "commanded_force_n": 25.0,
+        "collaborative_clamp_verified": true,
+        "tsa_stroke_mm": 0.774,
+        "tsa_est_force_n": 7.446,
+        "ina219_vm3_a": 0.065
+      },
+      "7_estop_and_lockout_inhibit": {
+        "passed": true,
+        "stop_ack_confirmed": true,
+        "stop_lockout": true,
+        "fault_name": "SW_ESTOP",
+        "motion_inhibited_in_estop": true,
+        "pwm_zeroed": true,
+        "tb_stby_low": true
+      },
+      "8_hw_cat0_relay_drop": {
+        "passed": true,
+        "vm_motor_dropped_v": 0.0,
+        "fault_name": "HW_ESTOP",
+        "rearm_blocked_while_estop_pressed": true
+      }
+    }
+  },
+  "bhms_hil_iq_oq_pq": {
+    "cli_returncode": 0,
+    "target_url": "ws://127.0.0.1:40665",
+    "overall": "passed",
+    "counts": {
+      "passed": 10,
+      "failed": 0,
+      "warning": 1,
+      "skipped": 0
+    },
+    "devices_mode": "simulated",
+    "report_digest": "sha256:d60075ea0cda769fabbeaea36c597cee758a9c93f2117c6760c00def95bf7a78",
+    "json_out": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b5_bhms_hil_report.json",
+    "md_out": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b5_bhms_hil_cert.md",
+    "passed": true
+  },
+  "negative_control_failed_estop": {
+    "unit_label": "DEFECTIVE_FAILED_ESTOP_NEG_CTRL",
+    "pty_slave": "/dev/pts/6",
+    "estop_held_lockout": false,
+    "motion_blocked_after_estop": false,
+    "overall_passed": false,
+    "failed_gates": [
+      "estop_lockout_latch",
+      "estop_motion_inhibit"
+    ],
+    "expected_outcome": "REJECT",
+    "verification_passed": true
+  },
+  "firmware_libtendobrick_sha256": "sha256:9df9904b21b1c6ef3e8ff6387596a0be822d2495c6f8f62f427d8fca71073ce4",
+  "report_sha256": "sha256:b3eb55a8feb5e2db49578b5b9afcea7f85d2cafc4ac234a0a4451db02bb8f643"
+}

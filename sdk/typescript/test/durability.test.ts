@@ -107,6 +107,10 @@ class SyncCountingStore extends JournalStore {
     this.order.push(`write:${rec.op.state}`);
     super.writeOp(rec, sync);
   }
+  protected override syncFileAsync(): Promise<void> {
+    this.order.push("fsync");
+    return super.syncFileAsync();
+  }
   protected override syncFile(): void {
     this.order.push("fsync");
     super.syncFile();
@@ -215,11 +219,17 @@ test("kill -9 mid-operation: after restart the operation is unknown (DEADLINE_EX
     send(3, "actions/invoke", { deviceId: "axis-1", action: "pulse", arguments: { count: 2 }, operationKey: "crash-2" });
     for (let i = 0; i < 100 && lines.length < 3; i++) await sleep(20);
     assert.equal(lines.length, 3, "both invokes were admitted; the second is queued behind the first");
-    const opId = (JSON.parse(lines[1]) as { result: { operation: { operationId: string; state: string } } }).result.operation.operationId;
+    // A concurrent queued admission can answer before the first dispatch sync returns.
+    const replies = lines.map(line => JSON.parse(line) as { id: number; result: { operation: { operationId: string; state: string } } });
+    const first = replies.find(row => row.id === 2)!.result.operation;
+    const queuedReply = replies.find(row => row.id === 3)!.result.operation;
+    assert.ok(["dispatching", "running"].includes(first.state));
+    assert.equal(queuedReply.state, "accepted");
+    const opId = first.operationId;
+    const queuedId = queuedReply.operationId;
     child.kill("SIGKILL");
     await new Promise((r) => child.once("exit", r));
 
-    const queuedId = (JSON.parse(lines[2]) as { result: { operation: { operationId: string; state: string } } }).result.operation.operationId;
     const srv = new DeviceServer("conformance-device", { stateDir, log: () => undefined });
     const dev = srv.device("axis-1", { resources: ["axis-1/motion"] });
     dev.action("pulse", { effect: "reversible", idempotency: "relative", maxDurationMs: 1000, input: { count: { type: "integer", "x-bhms-unit": "1" } } }, async () => ({}));

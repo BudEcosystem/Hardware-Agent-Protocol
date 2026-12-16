@@ -1210,9 +1210,13 @@ static void press_step(arm *a, uint32_t now) {
     }
 }
 
-/* ---- Freeze after an abort of a tool motion ------------------------------------------ */
+/* ---- Freeze after an abort of a joint or tool motion -------------------------------- */
 static void freeze_step(arm *a, uint32_t now) {
     unsigned s;
+    if (a->freeze_joints) {
+        if (!arm_servos_powered(a) || !a->torque_on || write_freeze_at_measured(a))
+            a->freeze_joints = 0;
+    }
     if (a->freeze_servo == 0 || !arm_servos_powered(a)) {
         a->freeze_servo = 0;
         return;
@@ -1237,7 +1241,7 @@ static void stop_check(arm *a, uint32_t now) {
     if (!a->stop_pending) return;
     if (a->ina_ok && a->rail_mv < PWR_RAIL_DEAD_MV && !a->pwr.rail_cmd) {
         safe = 1; /* no power: nothing can move (measured from the rail) */
-    } else if (arm_servos_powered(a) && a->op == ARM_OP_NONE && !a->freeze_servo) {
+    } else if (arm_servos_powered(a) && a->op == ARM_OP_NONE && !a->freeze_servo && !a->freeze_joints) {
         safe = 1;
         for (s = 0; s < ARM_NUM_SERVOS && safe; ++s) {
             if (!scan_eligible(a, s)) continue;
@@ -1492,7 +1496,9 @@ arm_refusal arm_cmd_calibrate(arm *a, uint8_t *detail) {
     int r;
     *detail = ARM_WHY_NONE;
     if (a->op != ARM_OP_NONE) return ARM_REFUSE_BUSY;
-    if (a->state != ARM_ST_DISABLED && a->state != ARM_ST_NO_POWER && a->state != ARM_ST_ESTOP) {
+    if (a->state != ARM_ST_DISABLED && a->state != ARM_ST_NO_POWER && a->state != ARM_ST_ESTOP &&
+        !(a->state == ARM_ST_FAULT && !a->calibrated && !a->pwr.rail_cmd && !a->limit_latched &&
+          !a->pwr.hard_fault)) {
         *detail = ARM_WHY_NOT_DISABLED;
         return ARM_REFUSE_PRECONDITION;
     }
@@ -1742,6 +1748,12 @@ int arm_cancel(arm *a, int report) {
         a->op = ARM_OP_NONE;
         break;
     default:
+        /* C4A: Freeze all 5 arm joint servo goals at their present measured position
+         * so servos cannot keep driving up to kFollowErrDeg toward the last waypoint. */
+        if (arm_servos_powered(a) && a->torque_on &&
+            (k == ARM_OP_MOVE || k == ARM_OP_HOME || k == ARM_OP_RELEASE)) {
+            a->freeze_joints = 1u;
+        }
         a->op = ARM_OP_NONE;
         break;
     }

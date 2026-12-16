@@ -1,0 +1,1395 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "6a918e8b-d48c-534c-92de-2e074cb6b538")
+	(paper "A4")
+	(title_block
+		(title "Dedicated Pico motor-rotor reader carrier")
+		(rev "A")
+		(company "TriAct")
+	)
+	(lib_symbols
+		(symbol "Bridge:U1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 30.67 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "Pico RP2040"
+				(at 0 28.67 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U1_0_1"
+				(rectangle
+					(start -6.35 26.67)
+					(end 6.35 -26.67)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U1_1_1"
+				(pin passive line
+					(at -8.89 24.13 0)
+					(length 2.54)
+					(name "GP0" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 21.59 0)
+					(length 2.54)
+					(name "GP1" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 19.05 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 16.51 0)
+					(length 2.54)
+					(name "GP2" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 13.97 0)
+					(length 2.54)
+					(name "GP3" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 11.43 0)
+					(length 2.54)
+					(name "GP4" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 8.89 0)
+					(length 2.54)
+					(name "GP5" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 6.35 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "GP6" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "GP7" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "GP8" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "GP9" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -6.35 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -8.89 0)
+					(length 2.54)
+					(name "GP10" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -11.43 0)
+					(length 2.54)
+					(name "GP11" (effects (font (size 0.82 0.82))))
+					(number "15" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -13.97 0)
+					(length 2.54)
+					(name "GP12" (effects (font (size 0.82 0.82))))
+					(number "16" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -16.51 0)
+					(length 2.54)
+					(name "GP13" (effects (font (size 0.82 0.82))))
+					(number "17" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -19.05 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "18" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -21.59 0)
+					(length 2.54)
+					(name "GP14" (effects (font (size 0.82 0.82))))
+					(number "19" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -24.13 0)
+					(length 2.54)
+					(name "GP15" (effects (font (size 0.82 0.82))))
+					(number "20" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 24.13 180)
+					(length 2.54)
+					(name "GP16" (effects (font (size 0.82 0.82))))
+					(number "21" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 21.59 180)
+					(length 2.54)
+					(name "GP17" (effects (font (size 0.82 0.82))))
+					(number "22" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 19.05 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "23" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 16.51 180)
+					(length 2.54)
+					(name "GP18" (effects (font (size 0.82 0.82))))
+					(number "24" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 13.97 180)
+					(length 2.54)
+					(name "GP19" (effects (font (size 0.82 0.82))))
+					(number "25" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 11.43 180)
+					(length 2.54)
+					(name "GP20" (effects (font (size 0.82 0.82))))
+					(number "26" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 8.89 180)
+					(length 2.54)
+					(name "GP21" (effects (font (size 0.82 0.82))))
+					(number "27" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 6.35 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "28" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "GP22" (effects (font (size 0.82 0.82))))
+					(number "29" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "RUN" (effects (font (size 0.82 0.82))))
+					(number "30" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "GP26" (effects (font (size 0.82 0.82))))
+					(number "31" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "GP27" (effects (font (size 0.82 0.82))))
+					(number "32" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -6.35 180)
+					(length 2.54)
+					(name "AGND" (effects (font (size 0.82 0.82))))
+					(number "33" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -8.89 180)
+					(length 2.54)
+					(name "GP28" (effects (font (size 0.82 0.82))))
+					(number "34" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -11.43 180)
+					(length 2.54)
+					(name "ADCREF" (effects (font (size 0.82 0.82))))
+					(number "35" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -13.97 180)
+					(length 2.54)
+					(name "3V3" (effects (font (size 0.82 0.82))))
+					(number "36" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -16.51 180)
+					(length 2.54)
+					(name "3V3EN" (effects (font (size 0.82 0.82))))
+					(number "37" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -19.05 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "38" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -21.59 180)
+					(length 2.54)
+					(name "VSYS" (effects (font (size 0.82 0.82))))
+					(number "39" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -24.13 180)
+					(length 2.54)
+					(name "VBUS" (effects (font (size 0.82 0.82))))
+					(number "40" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Bridge:J1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "Head loom"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J1_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J1_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "3V3" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "RTN" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "SDA0" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "SCL0" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "SDA1" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "SCL1" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Bridge:R"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "R"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Bridge:U1")
+		(at 67.31 72.39 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "39a976a5-8a55-5d04-8304-a4ba6e308427")
+		(property "Reference" "U1"
+			(at 67.31 43.02 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "Pico RP2040"
+			(at 67.31 44.42 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:Pico_Headers"
+			(at 67.31 72.39 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.raspberrypi.com/products/raspberry-pi-pico/"
+			(at 67.31 72.39 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SC0915"
+			(at 67.31 72.39 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "046293bc-f682-5d82-99a9-b9c5c09a8777"))
+		(pin "2" (uuid "4482e8f1-f597-5b8e-99f5-75c9c0c58f85"))
+		(pin "3" (uuid "6e5ce64f-d2a5-5168-b810-eaf72c942d34"))
+		(pin "4" (uuid "412177bb-adf4-5f20-834c-ef46f4b47e31"))
+		(pin "5" (uuid "27adef87-77ad-5611-b43d-36d226ace4a5"))
+		(pin "6" (uuid "9adb4bca-63d8-5586-a6dd-a1e0bc9356a2"))
+		(pin "7" (uuid "1bc9bbf2-1176-506d-9910-5c2c93eab965"))
+		(pin "8" (uuid "7255d765-47d9-5dbd-bc7d-c26458654a41"))
+		(pin "9" (uuid "7f34f213-7070-5098-b2b3-4254558a8ae9"))
+		(pin "10" (uuid "33a5fda1-0674-543a-aa97-3bf38865f451"))
+		(pin "11" (uuid "2423b50b-0f6f-51a1-b371-50021a5c55ff"))
+		(pin "12" (uuid "2615ab46-0844-567a-80d4-b3b824f1f9e1"))
+		(pin "13" (uuid "0178bd0c-6a18-520e-b93f-9707282b0558"))
+		(pin "14" (uuid "f4b0e802-99a1-554a-8e55-091187e4df48"))
+		(pin "15" (uuid "4efaa545-b36d-57cf-a62c-c736f8f8d3d2"))
+		(pin "16" (uuid "a938c822-91b4-5272-a303-f222e448733e"))
+		(pin "17" (uuid "40988b4f-c35f-56f4-bb30-7d3e74123451"))
+		(pin "18" (uuid "7b359830-fcd8-5541-8f11-22ebcc1ba0a2"))
+		(pin "19" (uuid "98cfc488-5ac4-5de6-b98a-a6ba5090798e"))
+		(pin "20" (uuid "fb9f9e4e-d0a9-5dbc-a731-0dd6d0cf02e2"))
+		(pin "21" (uuid "992c4979-94c8-576e-824d-86e14de635b2"))
+		(pin "22" (uuid "a02471cf-1e63-5639-821f-fe7f4fa7e0e4"))
+		(pin "23" (uuid "87ea19f1-44c9-55bd-ad20-7442133336b7"))
+		(pin "24" (uuid "410d6267-b9eb-563d-8730-f307e3e5c019"))
+		(pin "25" (uuid "0ebb9cb8-f2c5-58f2-878e-cbdb8c6e63f0"))
+		(pin "26" (uuid "5ab7748a-1c71-5f28-8455-cee897c00882"))
+		(pin "27" (uuid "b89c59b7-d79e-5a0a-b221-e47c174c1fd1"))
+		(pin "28" (uuid "adf1b19d-361e-5b7a-b22e-2d3f2b8122a1"))
+		(pin "29" (uuid "d8c61e7a-ce20-5dea-be88-e6f463db92f1"))
+		(pin "30" (uuid "0ce428f3-a8a3-53a2-bc44-4e7872c437a1"))
+		(pin "31" (uuid "2ec66506-c9df-5d42-b8e9-d6b73c6a4674"))
+		(pin "32" (uuid "6ef3e9da-74fa-5f89-9e13-e8bcb351fe10"))
+		(pin "33" (uuid "89ddfcdf-407e-5568-ac72-9a911f6e2d32"))
+		(pin "34" (uuid "1bbbd79b-af6e-5484-ae7f-cccfae5a2df7"))
+		(pin "35" (uuid "ad59291e-2f3c-588d-8dad-ce0a9cbfab07"))
+		(pin "36" (uuid "85f6814f-4f44-5799-8aca-61e45a96b150"))
+		(pin "37" (uuid "b3423fda-2827-5b84-a1b5-33e89ca70c3f"))
+		(pin "38" (uuid "b6f2fdc0-5d42-59c9-b75e-5ca040b6a66c"))
+		(pin "39" (uuid "4443e6b0-65fa-55b5-8b3d-eef2c4eecba1"))
+		(pin "40" (uuid "9aa47ac1-58c3-5e1d-bb58-78846ada890a"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 58.42 48.26)
+		(uuid "abe77e00-42af-5f48-91e8-5554dc61d989")
+	)
+	(no_connect
+		(at 58.42 50.8)
+		(uuid "66a3744f-7be0-5e1c-94f4-42ace8d5b021")
+	)
+	(wire
+		(pts
+			(xy 58.42 53.34)
+			(xy 44.45 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b198eb3-0f3c-5536-a82b-2bc67f785438")
+	)
+	(label "RTN"
+		(at 44.45 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6690d514-ca62-5eae-a535-07b57c397eb3")
+	)
+	(no_connect
+		(at 58.42 55.88)
+		(uuid "531998c5-f887-5c2e-9d29-d289ff7c14f1")
+	)
+	(no_connect
+		(at 58.42 58.42)
+		(uuid "994230bf-a23f-543d-afee-501d04e91d0d")
+	)
+	(wire
+		(pts
+			(xy 58.42 60.96)
+			(xy 44.45 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4d9eb6b1-652d-5371-b4c4-10da66a02155")
+	)
+	(label "SDA0"
+		(at 44.45 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c5128b5b-700f-5a1a-89ff-95b65713a138")
+	)
+	(wire
+		(pts
+			(xy 58.42 63.5)
+			(xy 44.45 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50f32d37-e2d2-5267-bc3c-1f2807597b56")
+	)
+	(label "SCL0"
+		(at 44.45 63.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4441ad61-7800-54dc-9da4-5e5fdc30efa9")
+	)
+	(wire
+		(pts
+			(xy 58.42 66.04)
+			(xy 44.45 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33b1c208-192a-5e88-a2bf-0a86a9315b84")
+	)
+	(label "RTN"
+		(at 44.45 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c4bae826-1424-57e4-b3a1-aa81b2ea053c")
+	)
+	(wire
+		(pts
+			(xy 58.42 68.58)
+			(xy 44.45 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "994eb887-e1b4-5e97-83cd-7af8e56e8f2d")
+	)
+	(label "SDA1"
+		(at 44.45 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bf440828-c2a0-5f44-a023-3cc9826c1151")
+	)
+	(wire
+		(pts
+			(xy 58.42 71.12)
+			(xy 44.45 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d47fa87-ea61-5294-b588-4697e8c42337")
+	)
+	(label "SCL1"
+		(at 44.45 71.12 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "862f6cf1-aeaa-5051-a89b-3b3c800c440b")
+	)
+	(no_connect
+		(at 58.42 73.66)
+		(uuid "a666bee4-6df5-59c8-8cb3-419ecb47c806")
+	)
+	(no_connect
+		(at 58.42 76.2)
+		(uuid "c3496a16-b990-5530-932c-e2a2d7fe78a5")
+	)
+	(wire
+		(pts
+			(xy 58.42 78.74)
+			(xy 44.45 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8a5a6f8-adb1-50be-ad68-701aeb6f2312")
+	)
+	(label "RTN"
+		(at 44.45 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5b6bb00f-59bc-56b1-a59f-79b962b27fbd")
+	)
+	(no_connect
+		(at 58.42 81.28)
+		(uuid "d6fc3c4e-a1ee-541f-b8b3-6efc95b35381")
+	)
+	(no_connect
+		(at 58.42 83.82)
+		(uuid "9eed2155-9756-5ee3-bf05-b7303db64ce6")
+	)
+	(no_connect
+		(at 58.42 86.36)
+		(uuid "d2c53e00-397c-52a8-9ea5-4ee7197011be")
+	)
+	(no_connect
+		(at 58.42 88.9)
+		(uuid "09123ef4-d0bd-53fa-85b6-12ce8fdb776d")
+	)
+	(wire
+		(pts
+			(xy 58.42 91.44)
+			(xy 44.45 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f6df152-77f2-50d0-9364-388e7dfd9221")
+	)
+	(label "RTN"
+		(at 44.45 91.44 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d2d0cb00-781b-513d-b808-69ef8d08219e")
+	)
+	(no_connect
+		(at 58.42 93.98)
+		(uuid "e599bc09-0eb4-5f2c-b8c0-634fd0e6371b")
+	)
+	(no_connect
+		(at 58.42 96.52)
+		(uuid "76b4fbe4-b1a8-5443-b3a1-ea105f2449d2")
+	)
+	(no_connect
+		(at 76.2 48.26)
+		(uuid "83b9a763-9d20-5560-a9bc-e654ef12df47")
+	)
+	(no_connect
+		(at 76.2 50.8)
+		(uuid "7f173ab6-e5e2-515d-9c8f-96d76bf49841")
+	)
+	(wire
+		(pts
+			(xy 76.2 53.34)
+			(xy 90.17 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3d5b648-e6e9-5585-af38-9a24b587efa9")
+	)
+	(label "RTN"
+		(at 90.17 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a653d64c-6fda-553c-8532-cf8cec86241b")
+	)
+	(no_connect
+		(at 76.2 55.88)
+		(uuid "50494ce0-601c-5e66-82eb-1f052de16616")
+	)
+	(no_connect
+		(at 76.2 58.42)
+		(uuid "2a11be08-3ada-5ff6-a2d8-ce17ca409671")
+	)
+	(no_connect
+		(at 76.2 60.96)
+		(uuid "a658efab-ecf3-54bc-a81d-e6dc9c9ce9b3")
+	)
+	(no_connect
+		(at 76.2 63.5)
+		(uuid "06f64ab5-4ad4-5bb7-9cd8-279dfe13e2ab")
+	)
+	(wire
+		(pts
+			(xy 76.2 66.04)
+			(xy 90.17 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2923c548-79a5-505e-ac35-65231f961a5c")
+	)
+	(label "RTN"
+		(at 90.17 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cf5fb90e-3662-594b-ad07-e7290e3130a3")
+	)
+	(no_connect
+		(at 76.2 68.58)
+		(uuid "6e4904ba-8b50-5bb8-8cc4-421d86833521")
+	)
+	(no_connect
+		(at 76.2 71.12)
+		(uuid "9c21ece1-9564-5011-9d79-814e485ebdcc")
+	)
+	(no_connect
+		(at 76.2 73.66)
+		(uuid "0c301774-c2b4-5215-a685-f8e5b7852c5c")
+	)
+	(no_connect
+		(at 76.2 76.2)
+		(uuid "9d9c9060-9073-52a6-95f5-8474b49ac01d")
+	)
+	(wire
+		(pts
+			(xy 76.2 78.74)
+			(xy 90.17 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "83afcc4a-5c94-5ee1-ab27-9d3c3617be57")
+	)
+	(label "RTN"
+		(at 90.17 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8a6d13b9-a542-53a7-9560-559cfc690ee6")
+	)
+	(no_connect
+		(at 76.2 81.28)
+		(uuid "a9cb030d-c044-57f4-981d-64ec50d0a2ea")
+	)
+	(no_connect
+		(at 76.2 83.82)
+		(uuid "208cad02-2e0c-50d4-b33c-124d80fb98d9")
+	)
+	(wire
+		(pts
+			(xy 76.2 86.36)
+			(xy 90.17 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbcb0b3a-09fd-54c8-9829-ef7a5797ead7")
+	)
+	(label "3V3"
+		(at 90.17 86.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1fc313fd-bd8e-51be-8656-9c3d5c529d2a")
+	)
+	(no_connect
+		(at 76.2 88.9)
+		(uuid "2bce22e7-661d-5ba1-86fe-7e7c6b7d4058")
+	)
+	(wire
+		(pts
+			(xy 76.2 91.44)
+			(xy 90.17 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b7692e9-2529-50d0-b286-b638df70d400")
+	)
+	(label "RTN"
+		(at 90.17 91.44 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "64965cf1-81ef-5213-a0e3-2c1e016e68e8")
+	)
+	(no_connect
+		(at 76.2 93.98)
+		(uuid "53db187f-1099-59f8-93c1-64fce14e7535")
+	)
+	(no_connect
+		(at 76.2 96.52)
+		(uuid "b6e42415-7ea9-5665-ac7a-23f29cad68e6")
+	)
+	(symbol
+		(lib_id "Bridge:J1")
+		(at 195.58 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7e43c4f5-6e4f-5f4f-9036-b6ebf77a4961")
+		(property "Reference" "J1"
+			(at 195.58 58.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "Head loom"
+			(at 195.58 59.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal"
+			(at 195.58 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 195.58 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SM06B-GHS-TB(LF)(SN)"
+			(at 195.58 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2e2cd30e-1480-5468-ba13-ea377da5747e"))
+		(pin "2" (uuid "50f6eb80-af0e-5aad-9ee3-9b55d4ac03cb"))
+		(pin "3" (uuid "7e3c34ca-9835-50ab-a262-12a602eaae2d"))
+		(pin "4" (uuid "760ec2db-5cee-5320-9229-5ebacc045cff"))
+		(pin "5" (uuid "aea77c7a-e0f9-5e60-835d-2325c027c6d7"))
+		(pin "6" (uuid "9f219868-ed3d-539d-9e66-9b61178a9380"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 186.69 63.5)
+			(xy 172.72 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bc8973c-313e-513a-90a9-6893f5ec099c")
+	)
+	(label "3V3"
+		(at 172.72 63.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e967ac38-df4c-5301-840d-4196955cc3b4")
+	)
+	(wire
+		(pts
+			(xy 186.69 66.04)
+			(xy 172.72 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73728918-34ac-5398-a2ec-928ab5496639")
+	)
+	(label "RTN"
+		(at 172.72 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f5d1afb2-231b-53e1-bb26-50f7b33b3ec2")
+	)
+	(wire
+		(pts
+			(xy 186.69 68.58)
+			(xy 172.72 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6257286d-7ddd-5178-bdd2-6eda85cd5c2d")
+	)
+	(label "SDA0"
+		(at 172.72 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bad86ea6-17c5-5212-9e96-ac93c5aa36e4")
+	)
+	(wire
+		(pts
+			(xy 204.47 63.5)
+			(xy 218.44 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e03f555-0843-5f10-be84-b70682b973bd")
+	)
+	(label "SCL0"
+		(at 218.44 63.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e98c01fc-f208-514f-a891-2302b70dc5be")
+	)
+	(wire
+		(pts
+			(xy 204.47 66.04)
+			(xy 218.44 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23584224-d0d2-5629-84e9-199690351684")
+	)
+	(label "SDA1"
+		(at 218.44 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ac498da7-9174-5783-8233-79bddee8ecbb")
+	)
+	(wire
+		(pts
+			(xy 204.47 68.58)
+			(xy 218.44 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6461488f-84ca-5ab6-8b46-5d24d8905885")
+	)
+	(label "SCL1"
+		(at 218.44 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c1e8cb7d-7d35-58ac-b573-d276a4b2217a")
+	)
+	(symbol
+		(lib_id "Bridge:R")
+		(at 64.77 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5867b831-afca-5d5e-8c82-d95977e69ba3")
+		(property "Reference" "R1"
+			(at 64.77 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "2.2 kΩ"
+			(at 64.77 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:R_0603_1608Metric"
+			(at 64.77 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip"
+			(at 64.77 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-072K2L"
+			(at 64.77 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "5653ff06-b4e6-566a-88b3-496ec89a13d3"))
+		(pin "2" (uuid "a22472fe-bc35-5829-9967-fa6e4f3e4680"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 59.69 134.62)
+			(xy 45.72 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb2b5c0c-f28e-54b7-97cb-ff06679d8dcc")
+	)
+	(label "3V3"
+		(at 45.72 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "db8f7a8e-3d05-5fa0-82fe-90e735b814c5")
+	)
+	(wire
+		(pts
+			(xy 69.85 134.62)
+			(xy 83.82 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bd758c7-5f09-5c54-9943-56066a29320e")
+	)
+	(label "SDA0"
+		(at 83.82 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "21e32e48-8385-547a-8844-9f59dca96899")
+	)
+	(symbol
+		(lib_id "Bridge:R")
+		(at 134.62 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "52b95924-5aaf-593e-9e09-36b22fcf6b37")
+		(property "Reference" "R2"
+			(at 134.62 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "2.2 kΩ"
+			(at 134.62 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:R_0603_1608Metric"
+			(at 134.62 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip"
+			(at 134.62 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-072K2L"
+			(at 134.62 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "95a832a5-93a1-5a61-b945-da047444391e"))
+		(pin "2" (uuid "8f951289-b331-5a34-8dfe-7710eedbd5e8"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 134.62)
+			(xy 115.57 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c40822e8-0e1a-5752-9f86-d275ba0013eb")
+	)
+	(label "3V3"
+		(at 115.57 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "108b7d78-3e42-55ac-b9cb-82bf1445135a")
+	)
+	(wire
+		(pts
+			(xy 139.7 134.62)
+			(xy 153.67 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4faca4f-0b98-5718-99ae-c7a3e613d2e1")
+	)
+	(label "SCL0"
+		(at 153.67 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "177a2af5-9edb-53ea-82f9-ed816a62117b")
+	)
+	(symbol
+		(lib_id "Bridge:R")
+		(at 204.47 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fb1a736d-4a93-574c-97fc-8cb5db1b431a")
+		(property "Reference" "R3"
+			(at 204.47 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "2.2 kΩ"
+			(at 204.47 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:R_0603_1608Metric"
+			(at 204.47 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip"
+			(at 204.47 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-072K2L"
+			(at 204.47 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9a0cf474-2b9c-55ad-9055-0dafd34e2472"))
+		(pin "2" (uuid "53ec2382-715d-5ece-aee3-f3c241e5c588"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 199.39 134.62)
+			(xy 185.42 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c98e1bb-c7e1-50d8-8143-bdb16d0b3488")
+	)
+	(label "3V3"
+		(at 185.42 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c14634f6-d638-5c96-97da-02f3ac3b384a")
+	)
+	(wire
+		(pts
+			(xy 209.55 134.62)
+			(xy 223.52 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d0117da-af12-5236-ae15-afce438ddd77")
+	)
+	(label "SDA1"
+		(at 223.52 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6efc5ab0-c06b-5ffd-859d-9de31ccd6902")
+	)
+	(symbol
+		(lib_id "Bridge:R")
+		(at 139.7 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2c2213f6-9d44-5034-b650-49d858be6a3e")
+		(property "Reference" "R4"
+			(at 139.7 155.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "2.2 kΩ"
+			(at 139.7 157.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Bridge:R_0603_1608Metric"
+			(at 139.7 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/en/Product/Index/rchip"
+			(at 139.7 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-072K2L"
+			(at 139.7 160.02 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f98fd2d3-4c88-59b4-ba30-f2d87470ca40"))
+		(pin "2" (uuid "d648cfce-a328-5159-b196-470bfe0f6cec"))
+		(instances
+			(project "rotor-bridge"
+				(path "/6a918e8b-d48c-534c-92de-2e074cb6b538"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 134.62 160.02)
+			(xy 120.65 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "741ab790-6ef4-553c-84b3-42c7165892fc")
+	)
+	(label "3V3"
+		(at 120.65 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "22e46d7a-2821-51cc-ba45-75e61fde4c03")
+	)
+	(wire
+		(pts
+			(xy 144.78 160.02)
+			(xy 158.75 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25a6e3af-19b6-5a59-9963-1ff6d6799e88")
+	)
+	(label "SCL1"
+		(at 158.75 160.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9ca15f45-9de5-5d7a-b85b-7378a0e1ef90")
+	)
+	(text "Dedicated USB CDC rotor reader. Independent 100 kHz I2C buses. No motor-domain connection."
+		(exclude_from_sim no)
+		(at 28 20 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "e8fef1f7-d502-53ce-9cef-897f6e1fc8c8")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

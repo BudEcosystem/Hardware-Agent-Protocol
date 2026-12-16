@@ -289,6 +289,13 @@ async def cursors(c: Context) -> None:
     everything = await c.devices(refresh=True)
     ids = [d["deviceId"] for d in everything]
     c.expect(ids == sorted(ids), f"devices must be ordered by deviceId (code point): {ids[:6]}")
+    if len(ids) > 1:
+        # A late device matches more words than the first. Core lists must still be in ID order.
+        first, last = ids[0][:60], ids[-1][:60]
+        query = f"{first} {last} {last[:-1]}".strip()
+        filtered = await c.ok("devices/list", {"filter": {"text": query}, "limit": 100})
+        order = [d["deviceId"] for d in filtered["devices"]]
+        c.expect(order == sorted(order), "text filtering changed the core device list order", ("BHMS-LIF-062",))
     paged: list[str] = []
     cursor, pages = None, 0
     while True:

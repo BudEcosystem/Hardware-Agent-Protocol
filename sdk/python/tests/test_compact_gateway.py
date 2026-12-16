@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 from helpers.compact_rig import BENCH, LED, compact_gateway
+from helpers.wal import Pause
 
 from bhms.gateway import ConfigError, load_config
 from bhms.protocol.errors import BhmsError
@@ -338,3 +339,45 @@ async def test_a_gateway_that_restarts_between_the_proof_and_the_lift_lifts_only
                 assert still.value.bhms_code == "STALE" and after["operationId"] in still.value.message
         finally:
             await gateway.close()
+
+
+@pytest.mark.parametrize("phase", ["forward", "intent", "handle"])
+async def test_compact_stop_preempts_durable_barriers(tmp_path, native, monkeypatch, phase):
+    async with compact_gateway(tmp_path, native) as rig:
+        store = rig.gateway.store if phase == "forward" else rig.bridge.server.store
+        gate = Pause(monkeypatch, store, 2 if phase == "handle" else 1)
+        task = asyncio.create_task(rig.invoke("rig/bench-rig", "set_level", {"value": 10.0}, operation_key="level"))
+        try:
+            await gate.wait()
+            result, = (await rig.client.stop("cancel", scope="all", wait_ms=2000)).stops
+            assert result.outcome == "confirmed" and result.evidence == "measured"
+            assert not gate.finished.is_set() and rig.endpoint.count("STOP") == 1
+        finally:
+            gate.resume.set()
+        if phase == "forward":
+            with pytest.raises(BhmsError) as exc:
+                await task
+            assert not exc.value.may_have_acted and exc.value.bhms_code == "DEVICE_UNAVAILABLE"
+        else:
+            op = await task
+            assert op["state"] == "canceled" and op["effect"] == "none"
+        assert not rig.wire.sent(cp.Invoke, TO_DEVICE) and not rig.endpoint.count("SET")
+
+
+@pytest.mark.parametrize("lost", ["request", "reply"])
+async def test_compact_stop_prevents_retransmitting_an_unanswered_command(tmp_path, native, lost):
+    async with compact_gateway(tmp_path, native) as rig:
+        if lost == "request":
+            rig.wire.drop(TO_DEVICE, match=lambda m: isinstance(m, cp.Invoke))
+        else:
+            rig.wire.drop(TO_GATEWAY, match=lambda m: isinstance(m, cp.Result))
+        task = asyncio.create_task(rig.invoke("rig/bench-rig", "set_level", {"value": 10.0}, operation_key="lost"))
+        async with asyncio.timeout(2):
+            while not rig.wire.sent(cp.Invoke, TO_DEVICE) or lost == "reply" and not rig.wire.sent(cp.Result, TO_GATEWAY):
+                await asyncio.sleep(.002)
+        result, = (await rig.client.stop("no further effects", scope="all", wait_ms=2000)).stops
+        assert result.outcome == "confirmed"
+        op = await task
+        assert len(rig.wire.sent(cp.Invoke, TO_DEVICE)) == 1 and rig.wire.sent(cp.Query, TO_DEVICE)
+        assert op["state"] == ("completed" if lost == "reply" else "unknown")
+        assert rig.endpoint.count("SET") == int(lost == "reply")

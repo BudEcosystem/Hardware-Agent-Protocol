@@ -196,3 +196,95 @@ async def test_an_operation_that_settled_just_before_the_stop_is_annotated_but_n
         touched = [*stop.canceled_operations, *(stop.cancel_requested_operations or [])]
         assert done.operation_id not in touched, stop
         assert running.operation_id in touched, stop
+
+
+async def test_gateway_uses_the_active_peer_wait_ceiling(tmp_path):
+    async with rig(tmp_path, conformance=True, devices_kw={"max_wait_ms": 0},
+                   principals_doc=principals(agent_scopes=["stop:a/*"])) as r:
+        client = await r.client(strict=True)
+        stops = (await client.stop("end trial", scope="all", wait_ms=5000)).stops
+        assert {s.device_id: s.outcome for s in stops} == {"a/axis-1": "confirmed", "a/pump-1": "unsupported"}
+        assert r.axes["a"].stops == 1 and r.axes["b"].stops == 0
+
+
+@pytest.mark.parametrize("fault", ["missing", "duplicate", "no_evidence"])
+async def test_bad_stop_report_is_local_and_cannot_release_inhibition(tmp_path, monkeypatch, fault):
+    async with rig(tmp_path, names=("a",), conformance=True) as r:
+        stopper = await r.client(token=TOKENS["stopper"], strict=True)
+        upstream = r.gateway.upstreams["a"]
+        original = upstream.call
+        lifted = []
+        monkeypatch.setattr(r.gateway.router, "_lift_inhibition", lifted.append)
+
+        async def damaged(method, params, **kw):
+            result = await original(method, params, **kw)
+            if method == "stop":
+                rows = result["stops"]
+                axis = next(s for s in rows if s["deviceId"] == "axis-1")
+                if fault == "missing":
+                    rows.remove(axis)
+                elif fault == "duplicate":
+                    rows.append(dict(axis, outcome="initiated", evidence="none"))
+                else:
+                    axis["evidence"] = "none"
+            return result
+
+        monkeypatch.setattr(upstream, "call", damaged)
+        stops = (await stopper.stop("end trial", scope="all", wait_ms=100)).stops
+        axis, pump = sorted(stops, key=lambda s: s.device_id)
+        assert (axis.outcome, axis.evidence) == ("failed", "none")
+        assert axis.error.bhms_code == "DEVICE_UNAVAILABLE" and axis.error.may_have_acted
+        assert pump.outcome == "unsupported" and not lifted and r.axes["a"].stops == 1
+
+
+async def test_only_a_gateway_may_forward_an_exact_stop(tmp_path):
+    from bhms.protocol.stop_scope import STOP_SCOPE, supports_exact_targets
+
+    async with rig(tmp_path, names=("a",), conformance=True) as r:
+        admin = await r.client(token=TOKENS["admin"], strict=True)
+        assert supports_exact_targets(admin.server)
+        with pytest.raises(BhmsError) as exc:
+            await admin.request("stop", {"deviceIds": ["a/axis-1"], "reason": "pause",
+                                         "_meta": {STOP_SCOPE: {"exactTargets": True}}})
+        assert exc.value.bhms_code == "UNAUTHORIZED"
+        assert r.axes["a"].stops == 0
+
+
+def test_coupled_batches_preserve_nested_ids_and_bound_only_the_partial_pair():
+    from types import SimpleNamespace
+
+    from bhms.gateway.catalog import gateway_description
+    from bhms.gateway.stop import stop_batches, stop_ids
+
+    entries = []
+    for role in ("a", "b"):
+        for i in range(130):
+            local = f"inner/{role}{i}"
+            desc = gateway_description("rack", {"deviceId": local, "topology": {
+                "stopCoupledWith": {f"inner/a{i}": [f"inner/b{i}"]}}})
+            entries.append(SimpleNamespace(description=desc, device_id=desc["deviceId"], upstream_id=local))
+    batches = stop_batches(entries[:-1], entries)
+    assert [(len(stop_ids(batch)), exact) for batch, exact in batches] == [(256, False), (2, False), (1, True)]
+    assert stop_ids(batches[-1][0]) == ["inner/a129"]
+    for batch, _ in batches[:-1]:
+        assert set(stop_ids(batch)) == {local.replace("/a", "/b") if "/a" in local else local.replace("/b", "/a")
+                                        for local in stop_ids(batch)}
+
+
+async def test_direct_instrument_stop_revokes_the_gateway_lease_and_only_its_parts(tmp_path):
+    async with rig(tmp_path, conformance=True) as r:
+        client = await r.client(token=TOKENS["admin"], strict=True)
+        combined = (await client.leases_acquire(["a/axis-1/clamp", "b/pump-1/plunger"], 10000)).lease
+        other = (await client.leases_acquire(["a/pump-1/plunger"], 10000)).lease
+        async with await client.subscribe(events={"types": ["stop"]}) as sub:
+            async with await Client.connect(f"unix:{tmp_path}/a.sock") as operator:
+                await operator.stop("local stop", device_ids=["axis-1"])
+            assert (await asyncio.wait_for(anext(sub), 2)).params.event.device_id == "a/axis-1"
+        assert r.gateway.leases.manager.get(combined.lease_id).state == "revoked"
+        assert r.gateway.leases.manager.get(other.lease_id).state == "active"
+        async with asyncio.timeout(2):
+            while r.servers["b"].leases.active():
+                await asyncio.sleep(.01)
+        assert r.axes["a"].stops == 1
+        replacement = (await client.leases_acquire(combined.resources, 10000)).lease
+        assert replacement.fence > combined.fence

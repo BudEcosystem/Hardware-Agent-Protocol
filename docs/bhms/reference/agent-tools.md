@@ -7,72 +7,77 @@ The eight model-facing tools that the MCP bridge (`bhms mcp`), the OpenAI adapte
 
 | Tool | MCP hints | Description |
 |---|---|---|
-| [`bhms_find`](#bhms_find) | readOnlyHint=true, idempotentHint=true | Find devices (and saved programs) by text, capability, tag or status; with no arguments it lists every device. |
-| [`bhms_describe`](#bhms_describe) | readOnlyHint=true, idempotentHint=true | Describe one device: its actions with argument units and bounds, properties, effects, lease and stop behaviour. |
-| [`bhms_read`](#bhms_read) | readOnlyHint=true | Read a device property. |
-| [`bhms_invoke`](#bhms_invoke) | readOnlyHint=false, destructiveHint=true, idempotentHint=false | Invoke a device action and wait up to wait_ms for the outcome. |
-| [`bhms_operation`](#bhms_operation) | readOnlyHint=true, idempotentHint=true | Get an operation's current state, or wait up to wait_ms for it to settle. |
-| [`bhms_cancel`](#bhms_cancel) | readOnlyHint=false, destructiveHint=true, idempotentHint=true | Ask one operation to stop. |
+| [`bhms_find`](#bhms_find) | readOnlyHint=true, idempotentHint=true | Find devices and saved programs. |
+| [`bhms_describe`](#bhms_describe) | readOnlyHint=true, idempotentHint=true | Inspect a device or saved program. |
+| [`bhms_read`](#bhms_read) | readOnlyHint=false, destructiveHint=true, idempotentHint=false | Read evidence, quality and age. |
+| [`bhms_invoke`](#bhms_invoke) | readOnlyHint=false, destructiveHint=true, idempotentHint=false | Invoke one action with a fresh operation_key. |
+| [`bhms_operation`](#bhms_operation) | readOnlyHint=true, idempotentHint=true | Get or wait. |
+| [`bhms_cancel`](#bhms_cancel) | readOnlyHint=false, destructiveHint=true, idempotentHint=true | Request cancellation and check cancel.state. |
 | [`bhms_stop`](#bhms_stop) | readOnlyHint=false, destructiveHint=true, idempotentHint=true | Stop devices now: runs their stop procedure, ends their operations and revokes their leases. |
-| [`bhms_run_program`](#bhms_run_program) | readOnlyHint=false, destructiveHint=true, idempotentHint=false | Run a bounded program (inline or by program_digest from bhms_find) as one operation. |
+| [`bhms_run_program`](#bhms_run_program) | readOnlyHint=false, destructiveHint=true, idempotentHint=false | Run a bounded program inline or by program_digest with a fresh operation_key. |
 
 ## bhms_find
 
-Find devices (and saved programs) by text, capability, tag or status; with no arguments it lists every device. Start here.
+Find devices and saved programs. Only text filters programs. Include the program name and location in text. With no arguments list all. Page with cursor or program_cursor.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
-| `text` | string | no | Words; a device matches when any word occurs in its id, name, summary, tags or capabilities. |
+| `text` | string | no | Match any word in id, name, summary, tags, capabilities or program description. |
 | `capability` | string | no | Capability id, a prefix ending in .*, or * for any |
 | `tag` | string | no | Free-form label. |
 | `status` | "online" \| "offline" \| "degraded" \| "unknown" | no |  |
 | `cursor` | string | no | Opaque server-minted cursor. |
+| `program_cursor` | string | no | Opaque server-minted cursor. |
 
 ## bhms_describe
 
-Describe one device: its actions with argument units and bounds, properties, effects, lease and stop behaviour. Give exactly one of device_id or topic.
+Inspect a device or saved program. Give exactly one of device_id, topic or program_digest.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
 | `device_id` | string | no | Device identifier. |
-| `topic` | "program-grammar" | no | A guide instead of a device: program-grammar is the bhms_run_program format. |
+| `topic` | "program-grammar" | no |  |
+| `program_digest` | string | no | sha256 over RFC 8785 canonical JSON. |
 
 ## bhms_read
 
-Read a device property. The result says how the value was obtained (measured, reported, commanded...), its quality and age. Without max_age_ms the bridge asks for a reading at most 1000 ms old.
+Read evidence, quality and age. A challenge forces fresh sampling. Transaction reads can consume samples. Give exactly one of property or properties. Passive reads default to at most 1000 ms old.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
 | `device_id` | string | yes | Device identifier. |
-| `property` | string | yes | Action, property or program name (snake_case). |
+| `property` | string | no | Action, property or program name (snake_case). |
 | `max_age_ms` | integer | no | Maximum acceptable age. |
 | `fresh` | boolean | no | Require a new measurement. |
+| `properties` | array of string | no |  |
+| `challenge` | string | no |  |
 
 ## bhms_invoke
 
-Invoke a device action and wait up to wait_ms for the outcome. Pass operation_key when you may retry; after a timeout call bhms_operation, or repeat this call with the SAME operation_key and identical arguments: it returns the original operation instead of acting twice.
+Invoke one action with a fresh operation_key. After timeout call bhms_operation with the id or original operation_key on the same server and account. Do not repeat uncertain work.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
 | `device_id` | string | yes | Device identifier. |
 | `action` | string | yes | Action, property or program name (snake_case). |
 | `arguments` | object | yes | Arguments per the action's input schema; numbers in the declared unit, or {value, unit}. |
-| `operation_key` | string | no | Optional idempotency key. Reuse the same key with identical arguments to retry safely. |
-| `wait_ms` | integer | no | Milliseconds to wait for the outcome (default 5000, max 60000). |
+| `operation_key` | string | no | Reuse only for identical intent and arguments. |
+| `wait_ms` | integer | no | Wait in ms. Default 5000. |
 | `require_verified` | boolean | no | Fail unless the effect is verified by measurement. |
 
 ## bhms_operation
 
-Get an operation's current state, or wait up to wait_ms for it to settle. Use this instead of re-invoking.
+Get or wait. Key lookup requires server support. A miss leaves the outcome unknown. Give exactly one of operation_id or operation_key.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
-| `operation_id` | string | yes | Opaque server-minted identifier (operationId, leaseId). |
-| `wait_ms` | integer | no | Milliseconds to wait for the outcome (default 5000, max 60000). |
+| `operation_id` | string | no | Opaque server-minted identifier (operationId, leaseId). |
+| `operation_key` | string | no | Idempotency key chosen by a model; d- and g- prefixes are reserved (BHMS-OPS-037). |
+| `wait_ms` | integer | no | Wait in ms. Default 5000. |
 
 ## bhms_cancel
 
-Ask one operation to stop. Cancellation is a request: check the returned cancel.state. Use bhms_stop to halt a device.
+Request cancellation and check cancel.state. Use bhms_stop to halt a device.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
@@ -91,12 +96,12 @@ Stop devices now: runs their stop procedure, ends their operations and revokes t
 
 ## bhms_run_program
 
-Run a bounded program (inline or by program_digest from bhms_find) as one operation. The whole program is validated before any step runs. Give exactly one of program or program_digest. Program grammar: bhms_describe {"topic":"program-grammar"}; it also comes with any refusal of a malformed program.
+Run a bounded program inline or by program_digest with a fresh operation_key. Check lost replies with bhms_operation. Give exactly one of program or program_digest. Grammar via bhms_describe {"topic":"program-grammar"}.
 
 | Argument | Type | Required | Description |
 |---|---|---|---|
-| `program` | object | no | A bounded BHMS program. Grammar: bhms_describe {"topic":"program-grammar"}; a malformed program is refused with the failing step path and the grammar. |
+| `program` | object | no | Bounded program. Grammar via bhms_describe {"topic":"program-grammar"}. |
 | `program_digest` | string | no | sha256 over RFC 8785 canonical JSON. |
 | `arguments` | object | yes |  |
-| `operation_key` | string | no | Optional idempotency key. Reuse the same key with identical arguments to retry safely. |
-| `wait_ms` | integer | no | Milliseconds to wait for the outcome (default 5000, max 60000). |
+| `operation_key` | string | no | Reuse only for identical intent and arguments. |
+| `wait_ms` | integer | no | Wait in ms. Default 5000. |

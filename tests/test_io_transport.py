@@ -3,13 +3,16 @@
 No native endpoint, acquired controller, physical I/O or virtual clock is used.
 Observed host timings establish these executions only, not pulse/stop bounds.
 """
+import contextlib
 import copy
 import hashlib
 import json
 from pathlib import Path
 import select
+import shutil
 import signal
 import socket
+import sqlite3
 import stat
 import subprocess
 import sys
@@ -63,6 +66,21 @@ def json_value(value):
         except (ValueError, UnicodeError):
             return {'hex': value.hex()}
     return value
+
+
+def stopped_snapshot_path(path, scratch):
+    """Read the committed state of a reaped DELETE-journal database."""
+    journal = path.with_name(path.name + '-journal')
+    if not journal.exists():
+        return path
+    # A process can die after SQLite spills uncommitted pages to the main file.
+    # Reading that pair requires rollback. Preserve both originals for the restart.
+    copied = scratch / path.name
+    shutil.copyfile(path, copied)
+    shutil.copyfile(journal, scratch / journal.name)
+    with contextlib.closing(sqlite3.connect(copied.resolve().as_uri() + '?mode=rw', uri=True)) as db:
+        db.execute('SELECT count(*) FROM sqlite_master').fetchone()
+    return copied
 
 
 class IoDaemon:
@@ -235,18 +253,111 @@ class IoDaemon:
             'resources': 'SELECT resource,state FROM io_resources ORDER BY resource LIMIT 129',
             'metadata': "SELECT key,value FROM io_meta WHERE key IN ('authority','board','ownerEpoch','session') ORDER BY key",
         }
-        result = {'scope': 'Daemon stopped; retained original SQLite model state, not physical evidence.'}
-        for board, group in ((False, queries), (True, board_queries)):
-            for name, sql in group.items():
-                rows = self.rows(sql, board=board)
-                assert len(rows) <= 128, 'Test snapshot bound exceeded'
-                result[name] = [[json_value(value) for value in row] for row in rows]
+        result = {'scope': 'Committed SQLite state after the daemon exited. Any rollback uses a private copy.'}
+        with tempfile.TemporaryDirectory(dir=self.base) as scratch:
+            for db_name, group in (('authority.db', queries), (self.board_name, board_queries)):
+                original = self.state / db_name
+                source = stopped_snapshot_path(original, Path(scratch))
+                for name, sql in group.items():
+                    entry = {'database': db_name, 'snapshotCopy': source != original}
+                    self.report['observerReads'].append(entry)
+                    rows = readonly_rows(source, sql, report=entry)
+                    assert len(rows) <= 128, 'Test snapshot bound exceeded'
+                    result[name] = [[json_value(value) for value in row] for row in rows]
         self.report['snapshots'][label] = result
         return result
 
 
+class StoppedSnapshotTests(unittest.TestCase):
+    def test_hot_rollback_preserves_original_for_restart(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / 'authority.db'
+            journal = root / 'authority.db-journal'
+            with contextlib.closing(sqlite3.connect(path)) as db:
+                db.execute('PRAGMA journal_mode=DELETE')
+                db.execute('CREATE TABLE sample (payload BLOB)')
+                db.executemany('INSERT INTO sample VALUES (zeroblob(4096))', [()] * 256)
+                db.commit()
+            # Exit with dirty pages evicted and the rollback journal still hot.
+            subprocess.run([sys.executable, '-c', """
+import os, sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+db.execute('PRAGMA cache_size=5')
+db.execute('PRAGMA synchronous=FULL')
+db.execute('BEGIN IMMEDIATE')
+db.execute('UPDATE sample SET payload=randomblob(4096)')
+os._exit(0)
+""", str(path)], check=True)
+            original = path.read_bytes(), journal.read_bytes()
+            query = 'SELECT count(*) FROM sample WHERE payload=zeroblob(4096)'
+            with self.assertRaises(sqlite3.OperationalError) as error:
+                readonly_rows(path, query)
+            self.assertEqual(error.exception.sqlite_errorname, 'SQLITE_READONLY_ROLLBACK')
+            scratch = root / 'observer'
+            scratch.mkdir()
+            self.assertEqual(readonly_rows(stopped_snapshot_path(path, scratch), query), [(256,)])
+            self.assertEqual((path.read_bytes(), journal.read_bytes()), original)
+            with contextlib.closing(sqlite3.connect(path)) as restarted:
+                self.assertEqual(restarted.execute(query).fetchone(), (256,))
+
+
+class TransportResultObserver:
+    """Retain native failure evidence when a runner exposes callbacks only."""
+
+    def __init__(self, result):
+        self.result = result
+        self.failures = []
+        self.errors = []
+
+    def __getattr__(self, name):
+        # Only advertise optional methods (such as addSubTest) if the runner
+        # supports them. All result callbacks still reach the original runner.
+        callback = getattr(self.result, name)
+        if name not in ('addError', 'addFailure', 'addSubTest'):
+            return callback
+
+        def record(*args):
+            error = args[-1]
+            if error is not None:
+                target = args[1] if name == 'addSubTest' else args[0]
+                records = self.errors if name == 'addError' else self.failures
+                records.append((target, ''.join(traceback.format_exception(*error))))
+            return callback(*args)
+
+        return record
+
+
+class TransportResultObserverTests(unittest.TestCase):
+    def test_callback_only_runner_receives_and_retains_original_failure(self):
+        class CallbackResult:
+            def __init__(self):
+                self.received = []
+
+            def addFailure(self, test, error):
+                self.received.append((test, error))
+
+        sink = CallbackResult()
+        observed = TransportResultObserver(sink)
+        try:
+            raise AssertionError('transport witness')
+        except AssertionError:
+            error = sys.exc_info()
+            observed.addFailure(self, error)
+        self.assertEqual(sink.received, [(self, error)])
+        self.assertIs(observed.failures[0][0], self)
+        self.assertIn('AssertionError: transport witness', observed.failures[0][1])
+        self.assertFalse(hasattr(observed, 'addSubTest'))
+
+
 @unittest.skipUnless(sys.platform == 'linux' and hasattr(socket, 'SO_PEERCRED'), 'Linux UDS peer credentials required')
 class IoTransportTests(unittest.TestCase):
+    def run(self, result=None):
+        if result is None or (hasattr(result, 'failures') and hasattr(result, 'errors')):
+            return super().run(result)
+        super().run(TransportResultObserver(result))
+        return result
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix='hms-io-transport-')
         self.addCleanup(self.temp.cleanup)

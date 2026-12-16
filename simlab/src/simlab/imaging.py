@@ -42,13 +42,22 @@ def make_specimen(rng: np.random.Generator) -> np.ndarray:
     return np.clip(image + texture * (image > 0), 0.0, 1.0)
 
 
+def gaussian_weights(sigma: float) -> np.ndarray:
+    """Normalized weights used by the reference and compiled blur implementations."""
+    if sigma < 0.05:
+        return np.ones(1, dtype=np.float64)
+    radius = int(min(60, np.ceil(4 * sigma)))
+    kernel = np.exp(-0.5 * (np.arange(-radius, radius + 1) / sigma) ** 2)
+    kernel /= kernel.sum()
+    return kernel
+
+
 def _gaussian_blur(image: np.ndarray, sigma: float) -> np.ndarray:
     """Separable Gaussian blur with edge replication; sigma in pixels."""
     if sigma < 0.05:
         return image
-    radius = int(min(60, np.ceil(4 * sigma)))
-    kernel = np.exp(-0.5 * (np.arange(-radius, radius + 1) / sigma) ** 2)
-    kernel /= kernel.sum()
+    kernel = gaussian_weights(sigma)
+    radius = len(kernel) // 2
     out = image
     for axis in (0, 1):
         padded = np.pad(out, [(radius, radius) if a == axis else (0, 0) for a in (0, 1)], mode="edge")
@@ -68,6 +77,14 @@ def defocus_sigma_px(dz_um: float, magnification: float) -> float:
 def render_frame(specimen: np.ndarray | None, *, x_um: float, y_um: float, dz_um: float, magnification: float,
                  exposure_ms: float, rng: np.random.Generator) -> np.ndarray:
     """One camera frame (uint16, 12-bit). ``specimen=None`` renders the empty field."""
+    counts = expected_counts(specimen, x_um=x_um, y_um=y_um, dz_um=dz_um,
+                             magnification=magnification, exposure_ms=exposure_ms)
+    return sample_counts(counts, rng)
+
+
+def expected_counts(specimen: np.ndarray | None, *, x_um: float, y_um: float, dz_um: float,
+                    magnification: float, exposure_ms: float, blur=_gaussian_blur) -> np.ndarray:
+    """Noiseless response of the specimen and optics at one pose and exposure."""
     if specimen is None:
         signal = np.zeros((FRAME_PX, FRAME_PX), np.float32)
     else:
@@ -75,11 +92,22 @@ def render_frame(specimen: np.ndarray | None, *, x_um: float, y_um: float, dz_um
         axis = np.arange(FRAME_PX) - FRAME_PX / 2
         cols = np.clip(np.round(x_um + axis * um_per_px).astype(int), 0, SPECIMEN_PX - 1)
         rows = np.clip(np.round(y_um + axis * um_per_px).astype(int), 0, SPECIMEN_PX - 1)
-        signal = _gaussian_blur(specimen[np.ix_(rows, cols)], defocus_sigma_px(dz_um, magnification))
+        signal = blur(specimen[np.ix_(rows, cols)], defocus_sigma_px(dz_um, magnification))
     scale = exposure_ms / REFERENCE_EXPOSURE_MS
-    counts = scale * (BACKGROUND_COUNTS + PEAK_COUNTS * signal)
-    noisy = counts + rng.normal(0.0, 1.0, counts.shape) * np.sqrt(np.maximum(counts, 0.0)) * 0.3 \
-        + rng.normal(0.0, READ_NOISE_COUNTS, counts.shape)
+    return scale * (BACKGROUND_COUNTS + PEAK_COUNTS * signal)
+
+
+def sensor_noise(shape, rng: np.random.Generator) -> tuple[np.ndarray, np.ndarray]:
+    """One fresh pair of shot and read noise samples for a sensor exposure."""
+    return rng.normal(0.0, 1.0, shape), rng.normal(0.0, READ_NOISE_COUNTS, shape)
+
+
+def sample_counts(counts: np.ndarray, rng: np.random.Generator, *, noise=None) -> np.ndarray:
+    """Apply shot and read noise, then digitize one exposure."""
+    shot, read = sensor_noise(counts.shape, rng) if noise is None else noise
+    if shot.shape != counts.shape or read.shape != counts.shape:
+        raise ValueError("noise samples must cover the complete sensor field")
+    noisy = counts + shot * np.sqrt(np.maximum(counts, 0.0)) * 0.3 + read
     return np.clip(np.round(noisy), 0, FULL_SCALE).astype(np.uint16)
 
 

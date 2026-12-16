@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<export version="E">
+  <design>
+    <source>/home/bud/Desktop/bud/hms/hardware/actuator/modular/index_gauge/line_board/index-line.kicad_sch</source>
+    <date>2026-12-02T23:02:45+0530</date>
+    <tool>Eeschema 9.0.9-9.0.9~ubuntu24.04.1</tool>
+    <sheet number="1" name="/" tstamps="/">
+      <title_block>
+        <title>Index sensor line termination</title>
+        <company>BHMS project</company>
+        <rev>A</rev>
+        <date/>
+        <source>index-line.kicad_sch</source>
+        <comment number="1" value="Values shown FIELD / CABINET. Pin 1 line, pin 2 +24V / 0V, pin 3 PNP / AI."/>
+        <comment number="2" value=""/>
+        <comment number="3" value=""/>
+        <comment number="4" value=""/>
+        <comment number="5" value=""/>
+        <comment number="6" value=""/>
+        <comment number="7" value=""/>
+        <comment number="8" value=""/>
+        <comment number="9" value=""/>
+      </title_block>
+    </sheet>
+  </design>
+  <components>
+    <comp ref="J1">
+      <value>MKDS 1.5/3</value>
+      <footprint>IndexLine:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal</footprint>
+      <fields>
+        <field name="MPN">1715734</field>
+        <field name="Manufacturer">Phoenix Contact</field>
+        <field name="Footprint">IndexLine:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="IndexLine" part="Terminal" description=""/>
+      <property name="MPN" value="1715734"/>
+      <property name="Manufacturer" value="Phoenix Contact"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="index-line.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>3544771b-f5af-53bb-9318-3df81bcd9a2a</tstamps>
+    </comp>
+    <comp ref="R1">
+      <value>4k7 / 3k3</value>
+      <footprint>IndexLine:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">field / cabinet</field>
+        <field name="Manufacturer">see assembly BOM</field>
+        <field name="Footprint">IndexLine:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="IndexLine" part="R" description=""/>
+      <property name="MPN" value="field / cabinet"/>
+      <property name="Manufacturer" value="see assembly BOM"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="index-line.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>92641fbf-b669-55b4-ba1f-f968de26db28</tstamps>
+    </comp>
+    <comp ref="R2">
+      <value>1k5 / 10k</value>
+      <footprint>IndexLine:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">field / cabinet</field>
+        <field name="Manufacturer">see assembly BOM</field>
+        <field name="Footprint">IndexLine:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="IndexLine" part="R" description=""/>
+      <property name="MPN" value="field / cabinet"/>
+      <property name="Manufacturer" value="see assembly BOM"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="index-line.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>08a59067-48ab-5dee-8854-4dff645cb8b1</tstamps>
+    </comp>
+    <comp ref="R3">
+      <value>DNP / 3k9</value>
+      <footprint>IndexLine:R_2512_6332Metric</footprint>
+      <fields>
+        <field name="MPN">field / cabinet</field>
+        <field name="Manufacturer">see assembly BOM</field>
+        <field name="Footprint">IndexLine:R_2512_6332Metric</field>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="IndexLine" part="R" description=""/>
+      <property name="MPN" value="field / cabinet"/>
+      <property name="Manufacturer" value="see assembly BOM"/>
+      <property name="Sheetname" value=""/>
+      <property name="Sheetfile" value="index-line.kicad_sch"/>
+      <sheetpath names="/" tstamps="/"/>
+      <tstamps>81afa41b-7bb4-50fb-8ea4-f8fe2131cfd5</tstamps>
+    </comp>
+  </components>
+  <libparts>
+    <libpart lib="IndexLine" part="R">
+      <fields>
+        <field name="Reference">R</field>
+        <field name="Value">R</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="1" type="passive"/>
+        <pin num="2" name="2" type="passive"/>
+      </pins>
+    </libpart>
+    <libpart lib="IndexLine" part="Terminal">
+      <fields>
+        <field name="Reference">J</field>
+        <field name="Value">Terminal</field>
+        <field name="Footprint"/>
+        <field name="Datasheet"/>
+        <field name="Description"/>
+      </fields>
+      <pins>
+        <pin num="1" name="LINE" type="passive"/>
+        <pin num="2" name="P2" type="passive"/>
+        <pin num="3" name="P3" type="passive"/>
+      </pins>
+    </libpart>
+  </libparts>
+  <libraries>
+    <library logical="IndexLine">
+      <uri>/home/bud/Desktop/bud/hms/hardware/actuator/modular/index_gauge/line_board/IndexLine.kicad_sym</uri>
+    </library>
+  </libraries>
+  <nets>
+    <net code="1" name="/LINE" class="Default">
+      <node ref="J1" pin="1" pinfunction="LINE" pintype="passive"/>
+      <node ref="R1" pin="1" pinfunction="1" pintype="passive"/>
+      <node ref="R2" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="2" name="/P2" class="Default">
+      <node ref="J1" pin="2" pinfunction="P2" pintype="passive"/>
+      <node ref="R1" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R3" pin="1" pinfunction="1" pintype="passive"/>
+    </net>
+    <net code="3" name="/P3" class="Default">
+      <node ref="J1" pin="3" pinfunction="P3" pintype="passive"/>
+      <node ref="R2" pin="2" pinfunction="2" pintype="passive"/>
+      <node ref="R3" pin="2" pinfunction="2" pintype="passive"/>
+    </net>
+  </nets>
+</export>

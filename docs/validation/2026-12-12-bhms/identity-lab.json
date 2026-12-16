@@ -1,0 +1,174 @@
+{
+  "fixture": "simulated photometry",
+  "instrumentExposureCounters": {
+    "blank": 6,
+    "control": 4,
+    "dark": 6,
+    "sample": 4
+  },
+  "node": {
+    "initial": {
+      "blocked": {},
+      "exposures": 4,
+      "lux": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "online": [
+        "blank/meter",
+        "control/meter",
+        "dark/meter",
+        "sample/meter"
+      ],
+      "priorKeyRetries": {},
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 8,
+        "bhms_read": 4
+      },
+      "transmission": {
+        "control": 0.25,
+        "sample": 0.625
+      }
+    },
+    "interrupted": {
+      "blocked": {
+        "control": "DEVICE_UNAVAILABLE",
+        "sample": "DEVICE_UNAVAILABLE"
+      },
+      "exposures": 2,
+      "lux": {
+        "blank": 405,
+        "dark": 5
+      },
+      "online": [
+        "blank/meter",
+        "dark/meter"
+      ],
+      "priorKeyRetries": {},
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 6,
+        "bhms_read": 2
+      },
+      "transmission": {}
+    },
+    "reviewed": {
+      "blocked": {},
+      "exposures": 4,
+      "lux": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "online": [
+        "blank/meter",
+        "dark/meter",
+        "reviewed-control/meter",
+        "reviewed-sample/meter"
+      ],
+      "priorKeyRetries": {
+        "control": "KEY_CONFLICT",
+        "sample": "KEY_CONFLICT"
+      },
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 10,
+        "bhms_read": 4
+      },
+      "transmission": {
+        "control": 0.25,
+        "sample": 0.625
+      }
+    }
+  },
+  "python": {
+    "initial": {
+      "blocked": {},
+      "exposures": 4,
+      "lux": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "online": [
+        "blank/meter",
+        "control/meter",
+        "dark/meter",
+        "sample/meter"
+      ],
+      "priorKeyRetries": {},
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 8,
+        "bhms_read": 4
+      },
+      "transmission": {
+        "control": 0.25,
+        "sample": 0.625
+      }
+    },
+    "interrupted": {
+      "blocked": {
+        "control": "UNKNOWN_DEVICE",
+        "sample": "UNKNOWN_DEVICE"
+      },
+      "exposures": 2,
+      "lux": {
+        "blank": 405,
+        "dark": 5
+      },
+      "online": [
+        "blank/meter",
+        "dark/meter"
+      ],
+      "priorKeyRetries": {},
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 6,
+        "bhms_read": 2
+      },
+      "transmission": {}
+    },
+    "reviewed": {
+      "blocked": {},
+      "exposures": 4,
+      "lux": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "online": [
+        "blank/meter",
+        "control/meter",
+        "dark/meter",
+        "sample/meter"
+      ],
+      "priorKeyRetries": {
+        "control": "original operation",
+        "sample": "original operation"
+      },
+      "toolCalls": {
+        "bhms_find": 1,
+        "bhms_invoke": 10,
+        "bhms_read": 4
+      },
+      "transmission": {
+        "control": 0.25,
+        "sample": 0.625
+      }
+    }
+  },
+  "servers": {
+    "blank": "node",
+    "control": "python",
+    "dark": "python",
+    "sample": "node"
+  },
+  "transport": "pinned WSS"
+}

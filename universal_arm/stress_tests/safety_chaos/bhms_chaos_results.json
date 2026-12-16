@@ -1,0 +1,150 @@
+{
+  "schema": "tendobrick.bhms_chaos_soak.v1",
+  "device_id": "tendobrick-arm",
+  "transport": "ws://127.0.0.1 (live WebSocket, 4 competing agents)",
+  "competing_agents": [
+    "agent-alpha",
+    "agent-beta",
+    "agent-gamma",
+    "safety-supervisor"
+  ],
+  "runtime_s": 7.899,
+  "all_passed": true,
+  "operations": {
+    "total_bhms_operations": 2505,
+    "breakdown": {
+      "disconnect_trigger_round": 3,
+      "dry_run": 22,
+      "emergency_stop": 9,
+      "idempotent_replay": 36,
+      "invoke_home": 13,
+      "invoke_move_pose": 13,
+      "invoke_rearm": 9,
+      "invoke_set_tsa_force": 41,
+      "invoke_swap_tool": 15,
+      "key_conflict_rejected": 6,
+      "leases_acquire_ok": 88,
+      "leases_release_ok": 77,
+      "properties_read": 1563,
+      "properties_read_batch": 400,
+      "rt_chunk_burst": 8,
+      "rt_close": 8,
+      "rt_open": 19,
+      "rt_setpoint": 164,
+      "rt_stats": 8,
+      "streams_open_close_on_disconnect": 3
+    },
+    "expected_contention_rejections": {
+      "FENCED": 8,
+      "LEASE_CONFLICT": 1156,
+      "PRECONDITION_FAILED": 8,
+      "STALE": 8
+    },
+    "total_contention_events": 1180,
+    "unhandled_race_errors": 0,
+    "unexpected_errors_sample": []
+  },
+  "wal_crash_recovery": {
+    "sqlite_journal_mode": "wal",
+    "sqlite_integrity_check_ok": true,
+    "wal_files_pre_restart": [
+      "tendobrick-arm-server.sqlite3",
+      "tendobrick-arm-server.sqlite3-shm",
+      "tendobrick-arm-server.sqlite3-wal",
+      "tendobrick-arm-server.sqlite3.lock"
+    ],
+    "wal_files_final": [
+      "tendobrick-arm-server.sqlite3",
+      "tendobrick-arm-server.sqlite3.lock"
+    ],
+    "wal_existed_live": true,
+    "db_bytes_live": 155648,
+    "wal_bytes_live": 2661552,
+    "committed_operations_replayed": 36,
+    "idempotent_replays_matched": 36,
+    "idempotent_replay_rate_pct": 100.0,
+    "conflicting_args_rejected": 6,
+    "conflicting_args_total": 6,
+    "duplicate_physical_actuations_on_replay": 0,
+    "duplicate_kdock_swaps_on_replay": 0,
+    "srv1_physical_actuations": {
+      "home": 10,
+      "move_pose": 10,
+      "set_tsa_force": 21,
+      "swap_tool": 12
+    },
+    "srv2_post_replay_physical_actuations": {
+      "home": 3,
+      "move_pose": 3,
+      "rearm": 9,
+      "set_tsa_force": 20,
+      "swap_tool": 3
+    }
+  },
+  "emergency_stop_and_disconnect": {
+    "stop_storm_rounds": 8,
+    "stop_vm_zero_verified": 8,
+    "stop_lease_revoked_verified": 8,
+    "stop_lockout_verified": 8,
+    "stop_rt_terminated_verified": 8,
+    "stop_hw_cutoff_latencies_ms": [
+      0.342,
+      0.565,
+      0.691,
+      0.296,
+      0.462,
+      0.36,
+      0.315,
+      0.972,
+      0.322
+    ],
+    "stop_hw_cutoff_min_ms": 0.296,
+    "stop_hw_cutoff_mean_ms": 0.481,
+    "stop_hw_cutoff_p95_ms": 0.972,
+    "stop_hw_cutoff_max_ms": 0.972,
+    "stop_hw_cutoff_under_5ms": true,
+    "stop_rpc_confirmed_latencies_ms": [
+      0.914,
+      1.379,
+      1.356,
+      0.853,
+      1.113,
+      1.059,
+      0.941,
+      2.244,
+      0.715
+    ],
+    "stop_rpc_confirmed_mean_ms": 1.175,
+    "stop_rpc_confirmed_p95_ms": 2.244,
+    "stop_rpc_confirmed_max_ms": 2.244,
+    "disconnect_trigger_rounds": 3,
+    "disconnect_deadman_150ms_verified": 3,
+    "disconnect_stream_closed_verified": 3,
+    "disconnect_lease_cleared_verified": 3,
+    "disconnect_deadman_latencies_ms": [
+      165.834,
+      142.702,
+      139.85
+    ],
+    "disconnect_architecture_note": "System-2 BHMS leases intentionally survive transient socket drops until TTL expiry or supervisor stop preemption; abrupt client disconnect during active control is caught autonomously by the 150 ms monotonic RT deadman watchdog (0 W HOLD_WORM_LOCK), close_on_disconnect stream cleanup, and <5 ms supervisor stop preemption."
+  },
+  "resource_leak_audit": {
+    "pre_server_open_fds": 80,
+    "baseline_active_open_fds": 95,
+    "mid_soak_open_fds": 96,
+    "srv2_baseline_open_fds": 94,
+    "end_active_open_fds": 96,
+    "post_shutdown_open_fds": 80,
+    "fd_delta_active_srv1_to_srv2": 1,
+    "fd_delta_steady_state": 0,
+    "fd_delta_shutdown": 0,
+    "zero_fd_leak": true,
+    "pre_server_rss_mb": 99.305,
+    "baseline_active_rss_mb": 101.863,
+    "mid_soak_rss_mb": 115.156,
+    "end_active_rss_mb": 117.047,
+    "post_shutdown_rss_mb": 117.012,
+    "rss_delta_active_mb": 15.184,
+    "rss_delta_total_mb": 17.707
+  }
+}

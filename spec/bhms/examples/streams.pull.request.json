@@ -1,0 +1,17 @@
+{
+  "$comment": "Pull buffered frames from an open stream.",
+  "against": "#/$defs/StreamsPullRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 25,
+    "method": "streams/pull",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2026-12-15"
+      },
+      "streamId": "str-01",
+      "maxFrames": 4,
+      "timeoutMs": 500
+    }
+  }
+}

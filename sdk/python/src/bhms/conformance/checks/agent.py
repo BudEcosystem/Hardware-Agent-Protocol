@@ -13,7 +13,9 @@ from typing import Any
 
 from bhms.conformance.context import Context
 from bhms.conformance.core import Skipped, check
+from bhms.conformance.wire import tested_version
 from bhms.protocol import schema as bhms_schema
+from bhms.protocol.lookup import LOOKUP_EXTENSION
 
 TOOLS = ("bhms_find", "bhms_describe", "bhms_read", "bhms_invoke", "bhms_operation", "bhms_cancel", "bhms_stop", "bhms_run_program")
 NEEDS = ("agent",)
@@ -174,6 +176,23 @@ async def find_no_match(c: Context) -> None:
     device = everything.structured["devices"][0]["deviceId"]
     by_id = await agent.call("bhms_find", {"text": device.upper()})
     c.expect(device in [d["deviceId"] for d in by_id.structured.get("devices", [])], f"bhms_find by device id must find {device}: {by_id.summary}")
+    # A raw devices/list response carries server-only fields. Even a correct summary can hide an invalid tool result.
+    for reply in (everything, nothing, by_id):
+        c.expect(bhms_schema.validator("AgentFindData").is_valid(reply.structured),
+                 "bhms_find structured content must match AgentFindData")
+    if not c.caps.get("programs", {}).get("registry"):
+        return
+    # Use existing visible programs, if any. Never register a procedure just to inspect it.
+    for info in everything.structured.get("programs", [])[:1]:
+        from bhms.protocol.canonical import digest
+
+        before = await c.operations_count()
+        described = await agent.call("bhms_describe", {"program_digest": info["digest"]})
+        c.expect(not described.is_error and bhms_schema.validator("ProgramsGetResult").is_valid(described.structured),
+                 f"program_digest must return the saved procedure: {described.summary}")
+        c.expect(described.structured["info"] == info and digest(described.structured["program"]) == info["digest"],
+                 "saved program must match the listed digest and metadata")
+        c.expect(await c.operations_count() == before, "inspecting a registered program created an operation")
 
 
 @check("agent.describe-topic", ["BHMS-AGT-016"], profile="agent", needs=NEEDS)
@@ -194,6 +213,9 @@ async def describe_topic(c: Context) -> None:
     c.expect(all(kind in text for kind in ("invoke", "read", "waitUntil", "assert", "sleep", "repeat")) and "maxDurationMs" in text,
              "the grammar must name the six step kinds and maxDurationMs")
     c.expect(text in grammar.text, "the grammar text must follow the summary line in the tool result")
+    if tested_version() >= "2027-01-15":
+        c.expect(all(member in text for member in ("require", "verified", "requireQuality", "maxSampleAgeMs", "convertTo")),
+                 "v0.4 grammar must explain measured completion, measurement quality, age limits and observation conversion")
     both = await agent.call("bhms_describe", {"device_id": c.axis(), "topic": "program-grammar"})
     c.expect(both.is_error and both.structured["error"]["bhmsCode"] == "INVALID_ARGUMENT", f"device_id and topic together must be refused: {both.summary}")
 
@@ -217,6 +239,14 @@ async def freshness_and_keys(c: Context) -> None:
              ("BHMS-AGT-041",))
     c.expect("replayed" in second.summary.lower(), f"a retry with the same key must say replayed: {second.summary}", ("BHMS-AGT-041",))
     c.expect(first.structured["operation"]["operationId"] == second.structured["operation"]["operationId"], "the retry must return the same operation", ("BHMS-AGT-041",))
+    if (c.caps.get("extensions") or {}).get(LOOKUP_EXTENSION, {}).get("lookup") is True:
+        found = await agent.call("bhms_operation", {"operation_key": key, "wait_ms": 0})
+        c.expect(not found.is_error and found.structured.get("operation", {}).get("operationId") ==
+                 first.structured["operation"]["operationId"], "key lookup must return the original operation",
+                 ("BHMS-AGT-031",))
+        missing = await agent.call("bhms_operation", {"operation_key": c.unique("absent")})
+        c.expect(missing.is_error and missing.structured.get("error", {}).get("mayHaveActed") is True,
+                 "a missing key cannot rule out a physical effect", ("BHMS-AGT-031",))
 
 
 @check("agent.wait-and-leases", ["BHMS-AGT-032", "BHMS-AGT-040"], profile="agent", needs=NEEDS)

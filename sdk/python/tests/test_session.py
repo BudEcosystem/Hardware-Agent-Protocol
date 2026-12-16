@@ -198,6 +198,39 @@ async def test_client_cancel_reaches_the_server_and_no_response_is_sent(rig):
     assert r.server.inflight == 0
 
 
+async def test_draining_replies_preserves_a_late_result_and_ignores_open_streams(rig):
+    entered, release, close = asyncio.Event(), asyncio.Event(), asyncio.Event()
+
+    async def handler(ctx):
+        async def feed():
+            yield Notification("notifications/event", {"n": 1})
+            await close.wait()
+
+        if ctx.method == "subscriptions/listen":
+            return feed()
+        entered.set()
+        await release.wait()
+        return {"resultType": "complete", "settled": True}
+
+    r = await rig(handler)
+    stream = await r.client.stream("subscriptions/listen", {})
+    await asyncio.wait_for(anext(stream), 2)
+    request = asyncio.create_task(r.client.request("slow", {}))
+    try:
+        await asyncio.wait_for(entered.wait(), 2)
+        await asyncio.wait_for(r.client.drain_replies(0.01), 2)
+        assert not request.done()
+        release.set()
+        await asyncio.wait_for(r.client.drain_replies(10), 2)
+        assert (await request)["settled"]
+        assert r.client.inflight == 1
+    finally:
+        release.set()
+        close.set()
+        await stream.cancel()
+        await asyncio.gather(request, return_exceptions=True)
+
+
 async def test_request_timeout_cancels_and_reports_outcome_unknown(rig):
     cancelled = asyncio.Event()
 

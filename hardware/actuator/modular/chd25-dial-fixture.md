@@ -1,0 +1,16 @@
+# Measure the torque delivered to a microscope dial
+
+This balanced plate bolts to the rear of the existing double-D socket. It allows two opposed, approximately tangential force readings while an independent reference watches the downstream dial. Use the fixture with the arm detached. The modeled plate needs 18.40 mm minimum clearance to the four bare indexed stations across a 25 mm withdrawal and all plate clock angles. The CAD check covers the plate only. Survey the fitted microscope, gauge clevises, leads, operator clearance and neighboring equipment before a measurement. [Machining drawing](gauge-plate-drawing.pdf) · [Tool assembly STEP](manual-torque-tool.step) · [BOM](fixture-bom.csv)
+
+1. Machine the plate to the drawing. The Ø5 CAD holes represent through taps for the four M6 screws. Confirm that the pickup seats flat. Measure each installed pin radius under take-up in the pull direction, including pin clearance and mounting eccentricity. Use a retained pin and clevis at each eye.
+2. Install two calibrated gauges. Keep both lines of pull in the plane normal to the spindle, with their tangents driving the same rotational sense. Record the signed departure from each local tangent; positive angles point towards that eye's outward radius. Match force magnitudes to limit net side load. Measure the tared instrument's bias through the test angle with a reference spindle or equivalent fixture and record its sign, uncertainty and file. Keep normal station friction in the loaded measurement.
+3. For light, stage X, stage Y and focus, record both directions at representative dial positions. Take up socket play, then record a stationary baseline and ramp the pulls slowly while watching the downstream dial. Synchronize gauges and shaft angle. Repeat at least three times for scatter. Record position, allowable station load, instrument ranges, environment, sample rate and raw readings. Use the instrument manufacturer's permitted load for the actual dial.
+4. Enter the first trace in a copy of [the trace template](trace-template.csv) and complete [its configuration](trace-config-template.json). Use unwrapped downstream angle in degrees. Direction is +1 or −1 in that reference. Radius, force, in-plane angle and tare uncertainties are absolute bounds over the acquisition. Set the sustained-motion threshold above the measured noise of the shaft reference. Run the reduction from this directory.
+
+```sh
+python3 chd25_dial_trace.py measured.csv measured-config.json
+```
+
+The result gives the peak measured torque from baseline through the first of three consecutive samples above the motion threshold. Both gauge torques add. The calculation subtracts tare expressed along the requested turn direction and reports net in-plane side force. The interval propagates the entered instrument bounds. Sampling lag, out-of-plane pull and station-to-station or cycle-to-cycle variability need their own allowance. Repeat at higher sample rate to assess missed peaks. A stationary or wrong-way trace fails the movement check. The tool measures the coupled arbor and dial together.
+
+Use the largest justified absolute torque bound with the arm load calculator. Qualifying other attachments and the jam or stop condition requires their own load evidence. No physical gauge readings have been entered.

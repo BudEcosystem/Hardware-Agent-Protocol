@@ -1,0 +1,24 @@
+* TendoBrick v1.3.1 — GPIO34 ESTOP_SENSE (100k/22k) PWM Crosstalk & SNR Audit (Ngspice-42)
+* Compares unmitigated high-Z ribbon pickup vs mitigated 100 nF bypass cap + twisted return
+V_pwm pwm_src 0 PULSE(0 11.8 10u 50n 50n 25u 50u)
+R_pwm_s pwm_src pwm_line 0.35
+L_pwm pwm_line pwm_end 220n
+R_mot_load pwm_end 0 11.8
+
+V_vm vm_rail 0 DC 11.8
+
+* Unmitigated GPIO34 ESTOP_SENSE (no bypass cap, C_adc=12 pF, C_mut=15 pF from adjacent PWM)
+R_top_u vm_rail estop_u 100000
+R_bot_u estop_u 0 22000
+C_adc_u estop_u 0 12p
+C_mut_u pwm_line estop_u 15p
+
+* Mitigated GPIO34 ESTOP_SENSE (100 nF ceramic cap right at GPIO34 + separated GND return C_mut=2.5 pF)
+R_top_m vm_rail estop_m 100000
+R_bot_m estop_m 0 22000
+C_filt_m estop_m 0 100n
+C_mut_m pwm_line estop_m 2.5p
+
+.tran 20n 120u uic
+.ic v(estop_u)=2.127869 v(estop_m)=2.127869
+.end

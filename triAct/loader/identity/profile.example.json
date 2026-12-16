@@ -1,0 +1,67 @@
+{
+  "schema": "triact.slide-identity/1",
+  "fixture": false,
+  "scope_id": "replace-with-installed-stand",
+  "mount_id": "replace-after-mount-survey",
+  "station_id": "replace-with-labelled-camera-station",
+  "qualification_id": "replace-with-physical-qualification-record",
+  "camera_id": "replace-with-enumerated-SDK-ID",
+  "camera_serial": "replace-with-separate-label-camera-serial",
+  "camera_endpoint": "unix:/run/triact/label-camera.sock",
+  "camera_output": "./label-camera-store",
+  "ports_file": "./instrument-sockets/ports.json",
+  "audit_state_dir": "./identity-journal",
+  "cassette_id": "replace-with-commissioned-cassette",
+  "registration_id": "replace-with-current-positional-registration",
+  "controller_boot": "0000000000000001",
+  "axes": {
+    "AX01": {
+      "uid": "000000000000000000000001",
+      "boot": 1,
+      "pulses": 0
+    },
+    "AX02": {
+      "uid": "000000000000000000000002",
+      "boot": 1,
+      "pulses": 0
+    },
+    "AX03": {
+      "uid": "000000000000000000000003",
+      "boot": 1,
+      "pulses": 0
+    },
+    "AX04": {
+      "uid": "000000000000000000000004",
+      "boot": 1,
+      "pulses": 0
+    },
+    "AX05": {
+      "uid": "000000000000000000000005",
+      "boot": 1,
+      "pulses": 0
+    }
+  },
+  "shape": [
+    1536,
+    2688
+  ],
+  "corners_px": [
+    [
+      1118.6552696228027,
+      801.5904235839844
+    ],
+    [
+      1290.642837524414,
+      636.9745788574219
+    ],
+    [
+      1565.7903900146484,
+      734.93994140625
+    ],
+    [
+      1400.9144668579102,
+      907.7618865966797
+    ]
+  ],
+  "position_tolerance_px": 6.0
+}

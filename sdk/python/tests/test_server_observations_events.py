@@ -314,6 +314,83 @@ async def test_devices_list_changed_and_shutdown_end_reason(env):  # BHMS-DEV-02
     assert sub.end_reason == "shutdown"
 
 
+async def test_callback_burst_bounds_the_feed_before_the_rpc_queue(env):  # BHMS-LIF-043
+    srv, _, clients = await env()
+    sub = await clients["reader"].subscribe(devices_list_changed=True)
+    feed, = srv.subscriptions._feeds
+    for _ in range(50_000):  # no yield to the RPC writer
+        srv.subscriptions.devices_changed()
+    assert len(feed.items) <= 1025
+    async with asyncio.timeout(5):
+        delivered = [note.method async for note in sub]
+    assert 0 < len(delivered) <= 1025 and set(delivered) == {"notifications/devices/listChanged"}
+    assert sub.end_reason == "overflow"
+    assert not srv.subscriptions._feeds and not srv.subscriptions._list_changed
+    assert (await clients["reader"].devices_list()).devices
+
+
+async def test_callback_burst_discards_oldest_observations_before_an_operation():
+    from bhms.server.listen import _Feed
+
+    feed = _Feed()
+    feed.push("notifications/operation", {"state": "completed"})
+    for value in range(2048):
+        feed.push("notifications/observation", {"value": value})
+    feed.push("notifications/operation", {"state": "failed"})
+    first, *middle, last = feed.items
+    assert first[1] == {"state": "completed"} and last[1] == {"state": "failed"}
+    assert [p["value"] for _, p in middle] == list(range(2048 - 1022, 2048))
+
+
+@pytest.mark.parametrize("change", ["revoke", "reassign", "reduce", "same"])
+async def test_refresh_policy_before_sending_queued_notifications(env, change):  # BHMS-LIF-042
+    srv, _, clients = await env()
+    sub = await clients["admin"].subscribe(devices_list_changed=True, operations={"all": True})
+    srv.subscriptions.devices_changed()  # still in the callback buffer
+    scopes = {"revoke": ["stop"], "reduce": ["read"], "same": ["admin"], "reassign": ["admin"]}
+    name = "other" if change == "reassign" else "admin"
+    srv.set_policy(Policy({name: {"tokens": [token_digest(TOKENS["admin"])], "scopes": scopes[change]}}))
+    if change == "same":
+        assert (await asyncio.wait_for(anext(sub), 2)).method == "notifications/devices/listChanged"
+        await sub.cancel()
+    else:
+        with pytest.raises(StopAsyncIteration):
+            await asyncio.wait_for(anext(sub), 2)
+        assert sub.end_reason == "unauthorized"
+
+
+async def test_policy_revocation_disallows_notifications_waiting_in_the_writer(env, monkeypatch):
+    from bhms.transport.websocket import WebSocketTransport
+
+    srv, _, clients = await env()
+    sub = await clients["reader"].subscribe(devices_list_changed=True)
+    held, resume = asyncio.Event(), asyncio.Event()
+    send = WebSocketTransport.send
+
+    async def pause_first(transport, data):
+        if b"notifications/devices/listChanged" in data and not held.is_set():
+            held.set()
+            await resume.wait()
+        return await send(transport, data)
+
+    monkeypatch.setattr(WebSocketTransport, "send", pause_first)
+    try:
+        srv.subscriptions.devices_changed()
+        await asyncio.wait_for(held.wait(), 2)
+        srv.subscriptions.devices_changed()
+        async with asyncio.timeout(2):
+            while not any(s._outbox for s in srv.rpc.sessions):
+                await asyncio.sleep(0)
+        srv.set_policy(Policy({}))
+    finally:
+        resume.set()
+    async with asyncio.timeout(3):
+        delivered = [note.method async for note in sub]
+    # The first notification was already handed to the transport. The second was still queued.
+    assert delivered == ["notifications/devices/listChanged"]
+    assert sub.end_reason == "unauthorized"
+
+
 async def test_policy_change_ends_subscription_unauthorized(env):  # BHMS-LIF-042, SEC-012
     srv, state, c = await env()
     sub = await c["reader"].subscribe(devices_list_changed=True)

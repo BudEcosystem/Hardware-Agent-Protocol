@@ -12,7 +12,7 @@ def default_arm_model() -> Path:
     """The Menagerie SO-ARM100 MJCF, found in the ``robot_descriptions`` cache without importing that package.
 
     ``robot_descriptions`` clones from GitHub on import, which is not wanted on a metered link; the cache layout is
-    stable, so the file is located directly. Override with ``SIMLAB_ARM_MODEL`` (the BHMS arm MJCF, Task 13) or pass
+    stable, so the file is located directly. Override with an SO-ARM100-compatible MJCF via ``SIMLAB_ARM_MODEL`` or pass
     ``arm_model=`` to :class:`simlab.world.World`.
     """
     override = os.environ.get("SIMLAB_ARM_MODEL")

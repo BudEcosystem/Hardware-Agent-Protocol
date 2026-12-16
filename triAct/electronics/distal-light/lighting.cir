@@ -1,0 +1,23 @@
+* Two constant-DC distal-reader lights. All values are in SI units.
+* Model parameters are engineering assumptions; the measured diode envelope is
+* checked independently in check.py. node 0 is the dedicated lighting return.
+.param VS=5 RFEED=.15 R7=220 R8=220 L7=.5 L8=.5
+.param OPEN7=1m OPEN8=1m SH7=1T SH8=1T
+Vsource supply 0 {VS}
+Rshared supply split {RFEED}
+V7 split axis7 0
+V8 split axis8 0
+Rlimit7 axis7 cable7 {R7}
+Rlimit8 axis8 cable8 {R8}
+Rloop7 cable7 lamp7 {L7}
+Rloop8 cable8 lamp8 {L8}
+Rcontinuity7 lamp7 led7 {OPEN7}
+Rcontinuity8 lamp8 led8 {OPEN8}
+D7 led7 0 WHITE
+D8 led8 0 WHITE
+Rfault7 lamp7 0 {SH7}
+Rfault8 lamp8 0 {SH8}
+.model WHITE D(IS=1.4f N=4 RS=4)
+.temp 25
+.op
+.end

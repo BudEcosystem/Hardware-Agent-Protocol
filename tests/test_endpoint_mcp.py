@@ -15,7 +15,6 @@ from pathlib import Path
 import select
 import signal
 import socket
-import sqlite3
 import stat
 import subprocess
 import sys
@@ -27,6 +26,7 @@ from jsonschema import Draft202012Validator
 
 from hms.endpoint_wire import Execution, Opcode, Operation, Receipt, Request, decode_response
 from protocol.serial.frame import Decoder
+from tests.sqlite_observer import readonly_rows
 from tests.test_endpoint_cli import ReplyGate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,9 +111,8 @@ class NativeHarness:
         else:
             assert not self.path.exists()
 
-    def rows(self, sql, parameters=()):
-        with sqlite3.connect(f'file:{self.state / "authority.db"}?mode=ro', uri=True, timeout=1) as db:
-            return db.execute(sql, parameters).fetchall()
+    def rows(self, sql, parameters=(), *, timeout=3.0):
+        return readonly_rows(self.state / 'authority.db', sql, parameters, timeout=timeout)
 
     def snapshot(self):
         assert self.daemon is None, 'Freeze host writes before retaining evidence'
@@ -343,7 +342,12 @@ async def completed(probe, harness, operation_id):
             raise harness.relay.error
         status = await probe.call('operation', {'operationId': operation_id})
         if status['executionState'] == 'completed' and not status['resourceClaims']:
-            if harness.rows('SELECT retired FROM ep_commands WHERE operation_id=?', (operation_id,)) == [(1,)]:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            retired = harness.rows('SELECT retired FROM ep_commands WHERE operation_id=?',
+                                   (operation_id,), timeout=min(3.0, remaining))
+            if retired == [(1,)] and time.monotonic() < deadline:
                 assert status['effectVerification'] == 'unverified'
                 assert status['result']['evidenceKind'] == 'simulation'
                 assert status['result']['output']['effectCommitted'] is True

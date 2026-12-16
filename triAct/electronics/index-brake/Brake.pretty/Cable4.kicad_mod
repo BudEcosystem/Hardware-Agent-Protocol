@@ -1,0 +1,86 @@
+(footprint "Cable4"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "a14efcbb-0de9-4843-b606-a307df475cbb")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Cable4"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "9f54e5e3-3c1e-4e12-9fcc-712e6d8773b0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "c86c1d13-abcd-403c-a2ed-ef14397895b0")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "b1b255aa-bff1-4c6f-85ff-77d8537dd7aa")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(pad "1" thru_hole circle
+		(at 0 -2.625)
+		(size 1.25 1.25)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ec3171fe-cd00-41ab-81dd-a56001d8c84c")
+	)
+	(pad "2" thru_hole circle
+		(at 0 -0.875)
+		(size 1.25 1.25)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "ff7fc513-aa65-42fe-885f-9ed1be06c0a4")
+	)
+	(pad "3" thru_hole circle
+		(at 0 0.875)
+		(size 1.25 1.25)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "25de1c09-0286-447d-96c0-9fdb309a87a6")
+	)
+	(pad "4" thru_hole circle
+		(at 0 2.625)
+		(size 1.25 1.25)
+		(drill 0.6)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "a3813846-a30f-4df2-b347-c26c3347a0ff")
+	)
+	(embedded_fonts no)
+)

@@ -553,11 +553,11 @@
       }
     },
     "torque_enabled": {
-      "description": "Whether the arm servos are holding torque.",
+      "description": "Whether the arm servos are holding torque (verified from INA219 rail and state).",
       "schema": {
         "type": "boolean"
       },
-      "evidence": "commanded",
+      "evidence": "measured",
       "observable": false,
       "readEffect": "none",
       "compact": {
@@ -589,7 +589,7 @@
         "minimum": 0,
         "maximum": 5
       },
-      "evidence": "reported",
+      "evidence": "measured",
       "observable": false,
       "readEffect": "none",
       "compact": {
@@ -679,7 +679,7 @@
       "schema": {
         "type": "boolean"
       },
-      "evidence": "reported",
+      "evidence": "measured",
       "observable": false,
       "readEffect": "none",
       "compact": {

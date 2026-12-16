@@ -60,6 +60,7 @@ CODES: dict[str, CodeSpec] = {
     "INVALID_ARGUMENT": CodeSpec(_INVALID_PARAMS, "never"),
     "OUT_OF_RANGE": CodeSpec(_INVALID_PARAMS, "never"),
     "UNIT_MISMATCH": CodeSpec(_INVALID_PARAMS, "never"),
+    "FRAME_MISMATCH": CodeSpec(_INVALID_PARAMS, "never"),
     "UNKNOWN_DEVICE": CodeSpec(-32001, "never"),
     "UNKNOWN_ACTION": CodeSpec(-32002, "never"),
     "UNSUPPORTED": CodeSpec(-32003, "never"),
@@ -77,6 +78,7 @@ CODES: dict[str, CodeSpec] = {
     "UNSUPPORTED_VERSION": CodeSpec(-32015, "never"),
     "UNVERIFIED": CodeSpec(-32016, "after-reconcile"),
     "DEVICE_FAULT": CodeSpec(-32017, "after-reconcile"),
+    "PRECONDITION_FAILED": CodeSpec(-32018, "never"),
 }
 
 # Codes that describe admitted work; never sent as JSON-RPC errors (BHMS-ERR-012).

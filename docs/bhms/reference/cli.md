@@ -5,9 +5,9 @@
 
 Every command of the `bhms` command line, its arguments and options, as the installed program defines them. `python -m bhms` is the same program without the console script.
 
-Targets (first argument of ls/describe/read/call/ops/wait/cancel/resolve/stop, or --url / BHMS_URL): unix:/path, ws://host:port, http://host:port/bhms, a server .py or a gateway .toml. Exit status: 0 ok, 1 refused or failed, 2 usage, 3 not settled (running or unknown).
+Targets (first argument of ls/describe/read/call/ops/wait/cancel/resolve/stop/discover/commission/unmount, or --url / BHMS_URL): unix:/path, ws://host:port, http://host:port/bhms, a server .py or a gateway .toml. Exit status: 0 ok, 1 refused or failed, 2 usage, 3 not settled (running or unknown).
 
-The one-shot commands (`call`, `cancel`, `describe`, `ls`, `ops`, `read`, `resolve`, `stop`, `wait`) accept the target as their first argument (`bhms call server.py stage-z move_to target=5`) or through `--url`/`BHMS_URL`.
+The one-shot commands (`call`, `cancel`, `commission`, `describe`, `discover`, `ls`, `ops`, `read`, `resolve`, `stop`, `unmount`, `wait`) accept the target as their first argument (`bhms call server.py stage-z move_to target=5`) or through `--url`/`BHMS_URL`.
 
 | Command | Summary |
 |---|---|
@@ -20,13 +20,24 @@ The one-shot commands (`call`, `cancel`, `describe`, `ls`, `ops`, `read`, `resol
 | [`bhms cancel`](#bhms-cancel) | Ask an operation to stop (a request: check the reported cancel state). |
 | [`bhms resolve`](#bhms-resolve) | For operators: ask the device again about an unknown operation, or resolve it with evidence. |
 | [`bhms stop`](#bhms-stop) | Stop devices now (their stop procedure, their operations, their leases). Not an emergency stop. |
+| [`bhms ble-pair`](#bhms-ble-pair) | Pair locally by comparing both displays. Stop the gateway before using its controller. |
+| [`bhms discover`](#bhms-discover) | List untrusted discovery candidates as JSON. Inspection may contact a server or query an installed SCPI endpoint. |
+| [`bhms commission`](#bhms-commission) | Approve a candidate interactively. Defaults to guest reads for the current gateway session. |
+| [`bhms unmount`](#bhms-unmount) | Revoke a commissioning grant and detach its devices. Outstanding physical effects can remain unknown. |
 | [`bhms doctor`](#bhms-doctor) | Check the environment and, with a target, connectivity, identity and device descriptions. |
 | [`bhms new`](#bhms-new) | Scaffold a device server and its test: `bhms new demo && bhms dev demo/server.py`. |
 | [`bhms dev`](#bhms-dev) | Start the interactive inspector: devices, describe, read, invoke with prompts, live operations and events. |
 | [`bhms gateway`](#bhms-gateway) | Run a gateway: aggregates device servers behind one endpoint with policy, leases and a journal. |
-| [`bhms mcp`](#bhms-mcp) | Serve the eight BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`. |
+| [`bhms mcp`](#bhms-mcp) | Serve the BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`. |
 | [`bhms conformance`](#bhms-conformance) | Run the BHMS conformance suite against a server, gateway or agent bridge. |
+| [`bhms agent-config`](#bhms-agent-config) | Generate ready-to-use MCP & skills config for Claude Code, Codex, OpenCode, or Pi. |
+| [`bhms hil`](#bhms-hil) | Run IQ/OQ/PQ Hardware-in-the-Loop commissioning checks against a BHMS server or gateway. |
+| [`bhms rt-bench`](#bhms-rt-bench) | Measure host OS real-time readiness, clock uncertainty (adjtimex), and loop jitter. |
+| [`bhms blobs`](#bhms-blobs) | Manage binary blobs (blobs/write, blobs/read, blobs/delete). |
+| [`bhms streams`](#bhms-streams) | Interact with flow-controlled device streams (open, pull, stats, close). |
 | [`bhms bench`](#bhms-bench) | Measure round-trip latency of a target. |
+| [`bhms manual`](#bhms-manual) | Create and validate standardized BHMS device.md Agent Manuals. |
+| [`bhms skill`](#bhms-skill) | Export and validate agent-ready BHMS device SKILL.md skills. |
 
 ## bhms ls
 
@@ -86,6 +97,8 @@ Read a property: value, unit, evidence, quality and age.
 | `--token` | `TEXT` |  | `BHMS_TOKEN` | Bearer token (prefer the environment). |
 | `--max-age-ms` | `INTEGER` |  |  | Maximum acceptable age. |
 | `--fresh` | flag |  |  | Require a new measurement. |
+| `--challenge` | `TEXT` |  |  | Anti-replay liveness challenge nonce. |
+| `--lease` | `TEXT` |  |  | Explicit leaseId to authorize the read. |
 | `--json` | flag |  |  | Machine-readable output: {summary, data \| error}. |
 
 
@@ -221,6 +234,77 @@ Stop devices now (their stop procedure, their operations, their leases). Not an 
 | `--json` | flag |  |  | Machine-readable output: {summary, data \| error}. |
 
 
+## bhms ble-pair
+
+```text no-run
+bhms ble-pair CONFIG ADDRESS
+```
+
+Pair locally by comparing both displays. Stop the gateway before using its controller.
+
+| Argument | Required | Help |
+|---|---|---|
+| `CONFIG` | yes | Gateway TOML with a dedicated BLE controller. |
+| `ADDRESS` | yes | Stable BLE address from a local scan. |
+
+
+## bhms discover
+
+```text no-run
+bhms discover [OPTIONS]
+```
+
+List untrusted discovery candidates as JSON. Inspection may contact a server or query an installed SCPI endpoint.
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--url`, `-u` | `TEXT` |  | `BHMS_URL` | Server URL, server .py or gateway .toml. |
+| `--token` | `TEXT` |  | `BHMS_TOKEN` | Bearer token (prefer the environment). |
+| `--cached` | flag |  |  | List known candidates without scanning. |
+| `--inspect` | `TEXT` |  |  | Inspect this candidate after listing. |
+
+
+## bhms commission
+
+```text no-run
+bhms commission [OPTIONS] CANDIDATE_ID
+```
+
+Approve a candidate interactively. Defaults to guest reads for the current gateway session.
+
+| Argument | Required | Help |
+|---|---|---|
+| `CANDIDATE_ID` | yes | Candidate ID from bhms discover. |
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--as` | `TEXT` |  |  | Gateway namespace. |
+| `--fingerprint` | `TEXT` |  |  | Verified SPKI or local binding fingerprint. |
+| `--tier` | `TEXT` | `guest-read` |  | guest-read, commissioned-bounded or operator-trusted. |
+| `--remember` | flag |  |  | Reconnect after gateway restart. |
+| `--follow-address` | flag |  |  | Allow verified mDNS address changes. |
+| `--url`, `-u` | `TEXT` |  | `BHMS_URL` | Server URL, server .py or gateway .toml. |
+| `--token` | `TEXT` |  | `BHMS_TOKEN` | Bearer token (prefer the environment). |
+
+
+## bhms unmount
+
+```text no-run
+bhms unmount [OPTIONS] NAME
+```
+
+Revoke a commissioning grant and detach its devices. Outstanding physical effects can remain unknown.
+
+| Argument | Required | Help |
+|---|---|---|
+| `NAME` | yes | Discovery-managed namespace. |
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--url`, `-u` | `TEXT` |  | `BHMS_URL` | Server URL, server .py or gateway .toml. |
+| `--token` | `TEXT` |  | `BHMS_TOKEN` | Bearer token (prefer the environment). |
+
+
 ## bhms doctor
 
 ```text no-run
@@ -305,7 +389,7 @@ long, and its devices are then missing from the report.
 bhms mcp [OPTIONS] TARGET
 ```
 
-Serve the eight BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`.
+Serve the BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms mcp demo/server.py`.
 
 | Argument | Required | Help |
 |---|---|---|
@@ -316,6 +400,16 @@ Serve the eight BHMS agent tools to any MCP client (Claude, Cursor, ...): `bhms 
 | `--http` | `HOST:PORT` |  |  | Serve Streamable HTTP instead of stdio (at /mcp). |
 | `--http-token` | `TEXT` |  | `BHMS_MCP_TOKEN` | Bearer token required from MCP HTTP clients. |
 | `--token` | `TEXT` |  | `BHMS_TOKEN` | Token for the BHMS target. |
+| `--init-operation-journal` | `FILE` |  |  | Create a new agent key journal for this target and exit. |
+| `--operation-journal` | `FILE` |  |  | Open an existing agent key journal. Recover repeated keys with read-only lookup. |
+| `--session-lease-tool` | flag |  |  | Expose bhms_lease for explicit session-wide resource leases. |
+| `--auto-lease-tool` | flag |  |  | Expose bhms_lease automatically once a lease-requiring device is described. |
+| `--stream-tools` | flag |  |  | Expose bhms_capture_frame for stream snapshot capture. |
+| `--manual-tool` | flag |  |  | Expose bhms_manual for server and device Agent Manuals (device.md). |
+| `--skill-tool` | flag |  |  | Expose bhms_skill for live device SKILL.md operating recipes. |
+| `--resolve-tool` | flag |  |  | Expose bhms_resolve for operator reconciliation of unknown operations. |
+| `--discovery-tool` | flag |  |  | Expose bhms_candidates for listing and scanning configured sources without approval authority. |
+| `--image-projection-max-bytes` | `INTEGER` | `4194304` |  | Maximum image size projected as ImageContent (0 disables). |
 
 
 ## bhms conformance
@@ -342,16 +436,94 @@ Run the BHMS conformance suite against a server, gateway or agent bridge.
 | `--device` | `TEXT` |  |  | Agent profile: a BHMS target serving the same devices the bridge fronts (fault injection, counters). |
 | `--keep-state` | `TEXT` |  |  | Directory for the state of fixtures the runner starts. |
 | `--physical` | flag |  |  | State in the report that the devices are physical. |
+| `--simulated` | flag |  |  | Identify an external simulator in the report. Does not authorize actions. |
 | `--commit` | `TEXT` | `unknown` |  | Implementation commit to record in the report. |
 | `--allow-unproven` | flag |  |  | Exit 0 although MUST rows that a check could have proven were skipped (the report still says the claim is unsupported). |
 | `--conformance-device` | `TEXT` (repeatable) |  |  | Device id asserted to be a conformance device (behind a gateway the extension is not visible); repeatable. |
 | `--upstream` | `TEXT` (repeatable) |  |  | NAMESPACE=TARGET: a direct connection to the conformance device behind a gateway namespace (fault injection); repeatable. |
 | `--function-tools` | `PATH` |  |  | Agent profile: JSON list of the OpenAI function-tool definitions of the bridge's adapter (BHMS-AGT-050). |
 | `--physical-ok` | flag |  |  | With --physical: allow checks that move or change the devices. |
+| `--gateway-command` | `TEXT` |  |  | For gateway fixtures, start this command with the generated gateway TOML path. The runner supplies the simulated upstream servers. |
 | `--device-command` | `TEXT` |  |  | With a conformance-device fixture: launch this command (split like a shell line) instead of this SDK's own device, e.g. "node dist/src/testing/conformanceDevice.js". It must accept [URL] [--state-dir DIR] [--memory] [--principals FILE]. Relative paths in it are resolved against the directory you run bhms conformance from. |
 | `--protocol-version` | `TEXT` |  |  | Test this protocol version (default: the newest one the target and the runner share; requirements added later are not applicable). |
 | `--verbose`, `-v` | flag |  |  | Also list passed checks' requirements and skipped rows. |
 | `--coverage` | flag |  |  | Print the requirement coverage table and exit. |
+
+
+## bhms agent-config
+
+```text no-run
+bhms agent-config [OPTIONS] HARNESS TARGET
+```
+
+Generate ready-to-use MCP & skills config for Claude Code, Codex, OpenCode, or Pi.
+
+| Argument | Required | Help |
+|---|---|---|
+| `HARNESS` | yes | Target harness: claude-code, codex, opencode, pi, mcp-json. |
+| `TARGET` | yes | BHMS target URL, gateway .toml, or server .py. |
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--name` | `TEXT` | `bhms` |  | MCP server name in config. |
+| `--state-dir` | `TEXT` |  |  | Explicit BHMS_STATE_DIR env var. |
+| `--skills-dir` | `TEXT` |  |  | Path to devices/ skills directory. |
+| `--stream-tools` | flag |  |  |  |
+
+
+## bhms hil
+
+```text no-run
+bhms hil [OPTIONS] TARGET
+```
+
+Run IQ/OQ/PQ Hardware-in-the-Loop commissioning checks against a BHMS server or gateway.
+
+| Argument | Required | Help |
+|---|---|---|
+| `TARGET` | yes | BHMS target URL, gateway .toml, or server .py. |
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--device`, `-d` | `TEXT` |  |  | Specific device ID to qualify. |
+| `--physical` | flag |  |  | Mark target as real physical hardware (BHMS-CNF-005). |
+| `--stream-soak` | `FLOAT` | `5.0` |  | PQ stream soak duration in seconds. |
+| `--stop-trials` | `INTEGER` | `3` |  | Number of software stop latency trials. |
+| `--json-out` | `PATH` |  |  | Write JSON HIL commissioning report to path. |
+| `--md-out` | `PATH` |  |  | Write Markdown Commissioning Certificate to path. |
+| `--token` | `TEXT` |  | `BHMS_TOKEN` |  |
+
+
+## bhms rt-bench
+
+```text no-run
+bhms rt-bench [OPTIONS]
+```
+
+Measure host OS real-time readiness, clock uncertainty (adjtimex), and loop jitter.
+
+| Option | Value | Default | Environment | Help |
+|---|---|---|---|---|
+| `--rate-hz` | `FLOAT` | `500.0` |  | Target loop frequency in Hz. |
+| `--ticks` | `INTEGER` | `250` |  | Number of periodic ticks to measure. |
+
+
+## bhms blobs
+
+```text no-run
+bhms blobs [OPTIONS] COMMAND [ARGS]...
+```
+
+Manage binary blobs (blobs/write, blobs/read, blobs/delete).
+
+
+## bhms streams
+
+```text no-run
+bhms streams [OPTIONS] COMMAND [ARGS]...
+```
+
+Interact with flow-controlled device streams (open, pull, stats, close).
 
 
 ## bhms bench
@@ -361,3 +533,21 @@ bhms bench [OPTIONS] COMMAND [ARGS]...
 ```
 
 Measure round-trip latency of a target.
+
+
+## bhms manual
+
+```text no-run
+bhms manual [OPTIONS] COMMAND [ARGS]...
+```
+
+Create and validate standardized BHMS device.md Agent Manuals.
+
+
+## bhms skill
+
+```text no-run
+bhms skill [OPTIONS] COMMAND [ARGS]...
+```
+
+Export and validate agent-ready BHMS device SKILL.md skills.

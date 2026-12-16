@@ -1,0 +1,115 @@
+{
+  "beforeJoin": {
+    "afterReplay": {
+      "blank": 1,
+      "control": 0,
+      "dark": 1,
+      "sample": 0
+    },
+    "beforeKill": {
+      "blank": 1,
+      "control": 0,
+      "dark": 1,
+      "sample": 0
+    },
+    "completedChildren": 2,
+    "completedSteps": 4,
+    "directCall": "UNAUTHORIZED",
+    "failure": "INTERNAL",
+    "grant": "reviewed program only",
+    "mayHaveActed": true,
+    "meters": {
+      "blank": "node",
+      "control": "python",
+      "dark": "python",
+      "sample": "node"
+    },
+    "online": [
+      "blank/meter",
+      "control/meter",
+      "dark/meter",
+      "sample/meter"
+    ],
+    "sameKeyReplayed": true,
+    "state": "failed"
+  },
+  "coordinator": "Python gateway",
+  "experiment": "simulated photometry",
+  "incident": "SIGKILL after parallel reference acquisitions",
+  "sampleReplaced": {
+    "afterReplay": {
+      "blank": 1,
+      "control": 0,
+      "dark": 1,
+      "sample": 0
+    },
+    "beforeKill": {
+      "blank": 1,
+      "control": 0,
+      "dark": 1,
+      "sample": 0
+    },
+    "completedChildren": 2,
+    "completedSteps": 5,
+    "directCall": "UNAUTHORIZED",
+    "failure": "INTERNAL",
+    "grant": "reviewed program only",
+    "mayHaveActed": true,
+    "meters": {
+      "blank": "node",
+      "control": "python",
+      "dark": "python",
+      "sample": "node"
+    },
+    "online": [
+      "blank/meter",
+      "control/meter",
+      "dark/meter"
+    ],
+    "sameKeyReplayed": true,
+    "state": "failed"
+  },
+  "transport": "pinned WSS upstream",
+  "unchanged": {
+    "afterReplay": {
+      "blank": 1,
+      "control": 1,
+      "dark": 1,
+      "sample": 1
+    },
+    "beforeKill": {
+      "blank": 1,
+      "control": 0,
+      "dark": 1,
+      "sample": 0
+    },
+    "completedChildren": 4,
+    "completedSteps": 11,
+    "directCall": "UNAUTHORIZED",
+    "grant": "reviewed program only",
+    "lux": {
+      "blank": 405,
+      "control": 105,
+      "dark": 5,
+      "sample": 255
+    },
+    "meters": {
+      "blank": "node",
+      "control": "python",
+      "dark": "python",
+      "sample": "node"
+    },
+    "online": [
+      "blank/meter",
+      "control/meter",
+      "dark/meter",
+      "sample/meter"
+    ],
+    "sameKeyReplayed": true,
+    "state": "completed",
+    "transmission": {
+      "control": 0.25,
+      "sample": 0.625
+    }
+  }
+}

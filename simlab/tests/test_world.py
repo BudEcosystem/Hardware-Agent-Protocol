@@ -2,6 +2,8 @@
 
 import asyncio
 
+import pytest
+
 from simlab.scene import BENCH
 from simlab.world import World
 
@@ -51,3 +53,10 @@ async def test_concurrent_waiters_share_one_timeline():
     await asyncio.gather(waiter("a", 0.5), waiter("b", 1.0), waiter("c", 0.5))
     assert sorted(n for n, _ in done[:2]) == ["a", "c"] and done[2][0] == "b"
     assert abs(w.time_s - 1.0) < 0.003  # not 2.0: the waiters did not each advance the world
+
+
+def test_incompatible_arm_reports_missing_tool_frame(tmp_path):
+    arm = tmp_path / "arm.xml"
+    arm.write_text('<mujoco><worldbody><body name="different_tool"/></worldbody></mujoco>')
+    with pytest.raises(ValueError, match="Fixed_Jaw body"):
+        World(BENCH, seed=1, arm_model=arm)

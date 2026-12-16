@@ -1,0 +1,17 @@
+{
+  "$comment": "Read a slice of an existing blob.",
+  "against": "#/$defs/BlobsReadRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 22,
+    "method": "blobs/read",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2026-12-15"
+      },
+      "blobId": "blob-01",
+      "offset": 0,
+      "length": 4
+    }
+  }
+}

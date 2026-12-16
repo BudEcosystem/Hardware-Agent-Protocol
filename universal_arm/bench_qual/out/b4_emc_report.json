@@ -1,0 +1,117 @@
+{
+  "schema": "tendobrick-bench-qual-v1",
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "test_id": "B4_EMC_EMI_ANALYZER",
+  "test_name": "Rigol/Siglent SCPI Oscilloscope & Ngspice-42 EMC/EMI Glitch Qualification",
+  "timestamp_utc": "2026-12-16T02:54:06Z",
+  "execution_mode": "HIL_EMULATED_DRY_RUN",
+  "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+  "unit_serial": "TB-V131-UNIT-001",
+  "operator": "automated-bench-qual",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.14.3"
+  },
+  "primary_unit_passed": true,
+  "negative_control_properly_rejected": true,
+  "primary_unit": {
+    "channel_set": "MITIGATED_100NF_TWISTED_NGSPICE42",
+    "overall_passed": true,
+    "failed_gates": [],
+    "acceptance_gates": {
+      "kdock_rid_pp_glitch_mv": {
+        "measured": 0.407,
+        "dc_v": 0.21064,
+        "min_v": 0.21058,
+        "max_v": 0.21099,
+        "limit": 10.0,
+        "operator": "<=",
+        "unit": "mV p-p",
+        "passed": true
+      },
+      "i2c1_vol_peak_v": {
+        "measured": 0.71695,
+        "dc_vol_v": 0.52901,
+        "margin_below_vil_v": 0.27305,
+        "limit": 0.99,
+        "operator": "<",
+        "unit": "V",
+        "passed": true
+      },
+      "estop_sense_snr_db": {
+        "measured": 80.19,
+        "dc_v": 2.12787,
+        "min_v": 2.12786,
+        "ripple_pp_mv": 0.296,
+        "trip_threshold_v": 1.4426,
+        "no_false_trip": true,
+        "limit": 30.0,
+        "operator": ">=",
+        "unit": "dB",
+        "passed": true
+      }
+    }
+  },
+  "negative_control_unmitigated_ribbon": {
+    "channel_set": "UNMITIGATED_RIBBON_NEG_CTRL",
+    "overall_passed": false,
+    "failed_gates": [
+      "kdock_rid_pp_glitch_mv",
+      "i2c1_vol_peak_v",
+      "estop_sense_snr_db"
+    ],
+    "acceptance_gates": {
+      "kdock_rid_pp_glitch_mv": {
+        "measured": 7164.052,
+        "dc_v": 0.21064,
+        "min_v": -3.36855,
+        "max_v": 3.7955,
+        "limit": 10.0,
+        "operator": "<=",
+        "unit": "mV p-p",
+        "passed": false
+      },
+      "i2c1_vol_peak_v": {
+        "measured": 1.59822,
+        "dc_vol_v": 0.52901,
+        "margin_below_vil_v": -0.60822,
+        "limit": 0.99,
+        "operator": "<",
+        "unit": "V",
+        "passed": false
+      },
+      "estop_sense_snr_db": {
+        "measured": 8.0,
+        "dc_v": 2.12787,
+        "min_v": -3.98294,
+        "ripple_pp_mv": 12221.645,
+        "trip_threshold_v": 1.4426,
+        "no_false_trip": false,
+        "limit": 30.0,
+        "operator": ">=",
+        "unit": "dB",
+        "passed": false
+      }
+    },
+    "expected_outcome": "REJECT",
+    "verification_passed": true
+  },
+  "crosstalk_attenuation_factor": 17602.1,
+  "spice_provenance": {
+    "crosstalk_raw_path": "/home/bud/.gemini/antigravity/plugin_data/cad/sessions/e1a45426-b95b-4aef-9dae-6c207cd3b45a/spice_897451_fa4f1519_8udtcnyl/spice_897451_fa4f1519.raw",
+    "crosstalk_raw_source": "existing_canonical_ngspice42_raw",
+    "crosstalk_raw_sha256": "sha256:f7dca214016ef6280a191a6eb0ecd77a08c5c2c4308c253bbf85d2599dddf783",
+    "crosstalk_points": 6079,
+    "estop_companion_raw_path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b4_estop_sense_emi.raw",
+    "estop_companion_raw_sha256": "sha256:744e585e8b00ac901072b436df41a1e332459abbc15de10eb377b79f1066b504"
+  },
+  "scpi_client_verification": {
+    "loopback_idn": "RIGOL TECHNOLOGIES,MSO5074,HIL-LOOPBACK-SELFTEST,00.01.03",
+    "points_captured": 1000,
+    "pp_original_mv": 0.4453,
+    "pp_scpi_parsed_mv": 0.4453,
+    "abs_quant_err_mv": 0.0,
+    "scpi_parser_verified": true
+  },
+  "report_sha256": "sha256:704c975a17d719ea76734fff29a6508374a476903a654fb41e625a5196657ee4"
+}

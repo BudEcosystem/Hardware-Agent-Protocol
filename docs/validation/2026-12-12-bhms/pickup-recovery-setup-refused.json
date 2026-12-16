@@ -1,0 +1,7 @@
+{
+  "action": "prepare_vision",
+  "state": "failed",
+  "message": "Model setup failed: No CPU pickup profile met the 2700 ms setup budget. Check vision_readiness.profileTrials and reduce compute load before retrying.",
+  "setupBudgetMs": 2700,
+  "profileTrials": null
+}

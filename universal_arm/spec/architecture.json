@@ -1,0 +1,2365 @@
+{
+  "standard": {
+    "name": "TendoBrick (Bud Universal Arm Primitives v1.4.0 — Stress-Hardened Production Candidate)",
+    "short_id": "TENDOBRICK-V1.4.0",
+    "version": "1.4.0",
+    "organization": "Bud HMS",
+    "status": "Stress-Hardened Production Candidate (All Round 4/4B Critic & Path A Multi-Physics Stress-Test Remediations Integrated, ₹0 BOM Delta)",
+    "protocol_binding": {
+      "name": "BHMS-Compact v3",
+      "frame_format": "HDLC-style HM frame (flags 0x7E, escape 0x7D, 20-byte BE header, <=192-byte LE payload, complemented FCS-16)",
+      "channels": {
+        "point_to_point": 1,
+        "multi_drop_parallel_arms": 2
+      },
+      "transports": [
+        "Wi-Fi TCP/WebSocket JSON-RPC 2.0 gateway bridge (primary — zero tether across J1 turret)",
+        "USB-UART (921.6 kbps braided umbilical exiting top turret cap)"
+      ],
+      "safety_semantics": "STOP bypasses leases and operation queues; hardware IEC 60204-1 Cat-0 E-stop overrides firmware independently"
+    },
+    "headline_metrics": {
+      "total_bom_inr": 9943,
+      "bom_ceiling_inr": 10000,
+      "bom_buffer_inr": 57,
+      "bom_buffer_below_10k_inr": 57,
+      "bom_item_count": 42,
+      "reach_mm": 500,
+      "link_spans_mm": {
+        "L1": 205.0,
+        "L2": 205.0,
+        "L3": 90.0
+      },
+      "rated_payload_g": 500,
+      "desktop_500g_j2_sf_cont_uncoupled": 1.366,
+      "desktop_500g_j2_sf_cont_barrett_wam_non_crossing": 1.567,
+      "max_continuous_static_payload_g": 795,
+      "max_clamped_1a_static_payload_g": 1529,
+      "industrial_2x_parallel_rated_payload_g": 3000,
+      "industrial_3kg_500mm_j2_sf_cont_uncoupled": 1.277,
+      "industrial_3kg_500mm_j2_sf_cont_barrett_wam_non_crossing": 1.479,
+      "industrial_3kg_100mm_wrist_offset_j2_sf_cont_uncoupled": 1.255,
+      "industrial_3kg_100mm_wrist_offset_j2_sf_cont_barrett_wam_non_crossing": 1.462,
+      "industrial_2x_parallel_max_continuous_static_payload_g": 3954,
+      "total_moving_arm_mass_g": 520,
+      "max_single_distal_structural_module_mass_g": 94,
+      "printed_petg_net_mass_g": 839,
+      "printed_petg_gross_with_15pct_scrap_g": 965,
+      "esp32_safe_output_gpios_used": 17,
+      "esp32_input_only_adc1_pins_used": 4,
+      "microscope_z_step_nm": 48.83,
+      "microscope_z_step_100um_knob_nm": 24.41,
+      "microscope_closed_loop_error_nm": 87.95,
+      "microscope_direct_diff_capstan_z_step_nm": 383.5,
+      "kdock_desktop_net_preload_N": 135.0,
+      "kdock_industrial_net_preload_N": 240.0,
+      "kdock_repeatability_coupling_plane_um": 6.5,
+      "kdock_repeatability_tcp_100mm_um": 15.2,
+      "kdock_blank_plate_cost_inr": 55,
+      "passive_estop_hold_power_w": 0.0,
+      "passive_estop_gravity_seated_static_sag_mm": 0.5,
+      "passive_estop_full_2deg_3axis_reversal_geom_sag_mm": 4.945,
+      "passive_estop_full_2deg_3axis_reversal_dynamic_ceiling_mm": 8.6,
+      "verified_device_coverage_count": 114,
+      "v1_4_0_p1_vented_pod_temp_40c_ambient_C": 61.19,
+      "v1_4_0_capstan_filleted_sf_delam": 3.131,
+      "v1_4_0_gpio36_crosstalk_100nf_mV_pp": 0.41,
+      "v1_4_0_i2c1_vol_shielded_V": 0.717,
+      "v1_4_0_iso15066_collab_tsa_clamp_N": 15.0,
+      "v1_4_0_iso15066_collab_tcp_speed_m_s": 0.25,
+      "v1_4_0_optional_kicad_pcb_inr": 250
+    }
+  },
+  "primitives": {
+    "P1_MUSCLE_POD": {
+      "id": "P1_MUSCLE_POD",
+      "name": "Base-Clustered Straddle-Mounted Brass-Hex Capstan Muscle Pod & Zero-Collision Local L3 Micro-Roll",
+      "bio_analog": "Human forearm extrinsic muscles clustered proximally on base carousel (with a 10 g intrinsic micro-actuator on distal L3 for zero-Bowden-drag coaxial roll)",
+      "category": "Actuator Cartridge Family",
+      "dof": 1,
+      "carousel_packaging_geometry": {
+        "carousel_outer_diameter_mm": 190.0,
+        "carousel_outer_radius_mm": 95.0,
+        "j1_motor_location": "Mounted inside stationary base pedestal below carousel driving J1 ring gear (frees carousel deck so only 4x JGY-370 pods occupy the rotating carousel)",
+        "lower_motor_deck_z_range_mm": [
+          0.0,
+          42.0
+        ],
+        "pod_footprint_layout": "4x right-angle JGY-370 pods (shafts // Y for X-Z sagittal tendon wrap: 77 mm [X] x 25 mm [Y] x 32 mm [Z] gearbox+motor + 32 mm [X] x 28 mm [Y] x 32 mm [Z] straddle two-zone brass-hex capstan/625ZZ pillow = 53 mm transverse along Y) in symmetric L-interlocked 2x2 bay (y_inner = ±13.0 mm clearing central Ø24 mm [r=12.0 mm] turret boss, 3.0 mm inter-pod X/Y gaps -> 114.0 x 132.0 mm envelope [±57.0 mm X, ±66.0 mm Y], worst-case corner radius r_max = sqrt(57^2 + 66^2) = 87.21 mm inside Ø190.0 mm [R=95.0 mm] deck -> 7.79 mm solid radial rim margin; fits cleanly inside 220x220 mm base pedestal). v1.4.0 Thermal Hardening: open-top ventilated P1 motor pod (front gearbox faceplate clamp + 1.5 mm radial air gap around Ø24.4 mm motor can -> Ø27.4 mm rear U-saddle; CalculiX *HEAT TRANSFER @ 40 C Indian ambient drops peak PETG from 71.47 C -> 61.19 C [-10.28 C, 13.81 C below 75 C PETG Tg], ~33% less pod plastic, ₹0 BOM delta)",
+        "controller_electronics_bay": "P6_CONTROLLER_CORE vertical 50x70 mm perfboard relocated strictly behind the R_j2 = 64 mm shoulder pulley on rear vertical saddle (x = -88 to -66 mm, y = ±25 mm, z = 42 to 112 mm; min X-clearance to R_j2 = 64 mm pulley & rear J2 tendon = 66 - 64 = 2.0 mm > 0 at ALL q2; max outer deck radius r_max = sqrt(88^2 + 25^2) = sqrt(8369) = 91.48 mm < 95.0 mm deck radius -> 3.52 mm margin inside Ø190 mm carousel; acts as counterweight and leaves upper front quadrant 100% clear)",
+        "z_shoulder_rel_mm": 115.0,
+        "j2_pulley_radius_mm": 64.0,
+        "j2_pulley_lowest_z_mm": 51.0,
+        "vertical_clearance_above_motor_deck_mm": 9.0,
+        "j1_hollow_turret_bearings": "2x 6002ZZ (15x32x9 mm, 5,850 N dynamic / 2,850 N static) spaced 30 mm apart fitting a 75 mm length of Ø15.0 mm OD / Ø11.0 mm ID 6061-T6 aluminum seamless hollow turret shaft (BOM Line 36; Z=235.5 mm^3 -> 16.8 MPa @ 3.95 N·m rated 500 g load [SF=16.4x], 38.2 MPa @ 9.0 N·m clamped peak [SF=7.2x] vs 276 MPa 6061-T6 yield — ZERO vertical PETG layer delamination!; 95.03 mm^2 bore area vs 20.52 mm^2 7-wire bundle [5 core + J1_M+ 20AWG + J1_M- 20AWG = 15.44 + 5.08 mm^2] = 21.6% < 35% fill factor)",
+        "j1_encoder_coupling": "Parallel solid-axis Ø5 mm AS5600 encoder shaft supported by PAIRED spaced 2x 625ZZ bearings (ZERO single-bearing cantilever tilt!), coupled 1:1 (R_enc1 = R_enc2 = 9.0 mm pitch, Ø20 mm flange over Ø15 mm aluminum turret tube with 1.5 mm radial wall; C_enc = 23.0 mm center distance -> 5.0 mm pitch clearance / 3.0 mm flange gap; L_enc = 23.0 mm tangent span; K_theta_enc = 49.79 N·m/rad) via positive-pinned tensioned Dyneema micro-capstan (zero backlash, <0.2 mm magnet eccentricity, unambiguous ±170 deg single-turn encoding)"
+      },
+      "variants": {
+        "P1_MUSCLE_POD_W23": {
+          "role": "Primary gravity-bearing & high-payload self-locking axes (J2 Shoulder Pitch, J3 Elbow Pitch, Parallel Industrial Stacking, Industrial J4/J5 Wrist)",
+          "motor_sku": "JGY-370 12V 23 RPM (260:1 all-metal single-start self-locking worm gearmotor)",
+          "vendor": "Robu.in (₹599 GST-incl)",
+          "gear_ratio": 260.0,
+          "shaft_spec": "6.0 mm steel D-shaft locked via QuartzComponents 6x18 mm Brass Hex Shaft Coupling (₹93/ea, BOM Line 6; 12 mm AF / 13.86 mm AC) seated inside Zone B reinforced Ø32.0 mm OD PETG cheek flange (h = 10.0 mm, 9.07 mm solid radial wall, ~22 perimeters, M4 axial clamp screw + SS fender washer; true 6-half-face normal-bearing stress @ 2.45 N·m stall = 6.81 MPa uniform [SF=7.35x] / 10.21 MPa peak linear-elastic [SF=4.90x], and 5.21 MPa peak @ 1.0 A clamp [SF=9.60x]) + outboard 625ZZ straddle pillow-block support bearing",
+          "encoder": "Direct solid-shaft AS5600 12-bit magnetic absolute encoder on J2/J3 output axle (4,096 CPR, ZERO motor-shaft encoder; eliminates 2.0 deg worm backlash and tendon stretch in closed loop)",
+          "no_load_rpm": 23.0,
+          "no_load_current_A": 0.08,
+          "rated_torque_mNm": 750.0,
+          "rated_current_A": 0.61,
+          "clamped_1a_torque_mNm": 1250.0,
+          "current_clamp_A": 1.0,
+          "stall_torque_mNm": 2450.0,
+          "stall_current_A": 1.8,
+          "output_shaft_backlash_deg": 2.0,
+          "dc_back_emf_params": {
+            "armature_resistance_ohm": 6.67,
+            "effective_kt_Nm_per_A": 1.4244,
+            "effective_ke_V_per_rad_s": 4.982,
+            "note": "Voltage/PWM-driven DC model I=(V-ke*omega_m)/R_a provides natural physical back-EMF damping without motor encoders and enables per-channel current splitting on shared high-side INA219 VM rails. All payload ratings grade strictly against continuous rated torque (750 mN·m) and 1.0 A clamp (1,250 mN·m), NEVER stall torque."
+          },
+          "mass_g": 185,
+          "passive_hold_module": "Integrated all-metal single-start worm gear (honest 370 armature worm d_w=5.5 mm, m=0.50 mm -> tan(lambda)=0.09091 < mu_s=0.12 < mu_eff=0.12770 -> SF_lock=1.32x conservative / 1.405x 20-deg flank at I=0 A, 0.0 W static hold; honest 2.0 deg [±1.0 deg] commercial gearbox backlash)",
+          "unit_addon_cost_inr": 895
+        },
+        "P1_MUSCLE_POD_W40": {
+          "role": "Desktop self-locking 1:1 differential wrist axes (J4 Wrist Pitch / J5 Wrist Yaw — eliminates wrist E-stop collapse in all SO(3) poses) & Industrial J1/J6",
+          "motor_sku": "JGY-370 12V 40 RPM (150:1 all-metal single-start self-locking worm gearmotor)",
+          "vendor": "Robu.in (₹599 GST-incl)",
+          "gear_ratio": 150.0,
+          "shaft_spec": "6.0 mm steel D-shaft locked via QuartzComponents 6x18 mm Brass Hex Shaft Coupling (₹93/ea, BOM Line 6; 12 mm AF / 13.86 mm AC) inside Zone B reinforced Ø32.0 mm OD PETG cheek flange (9.07 mm solid radial wall + M4 axial clamp screw & SS fender washer) + outboard 625ZZ straddle pillow-block support bearing",
+          "encoder": "Direct solid-shaft AS5600 12-bit magnetic absolute encoders mounted on paired-625ZZ-supported left/right solid lateral differential bevel stubs q_A, q_B (recovers q_4=(q_A+q_B)/2, q_5=(q_A-q_B)/2 with zero hollow-bore conflict, zero cantilever tilt, and zero motor-shaft encoders)",
+          "no_load_rpm": 40.0,
+          "no_load_current_A": 0.06,
+          "rated_torque_mNm": 350.0,
+          "rated_current_A": 0.53,
+          "clamped_1a_torque_mNm": 700.0,
+          "current_clamp_A": 1.0,
+          "stall_torque_mNm": 1079.0,
+          "stall_current_A": 1.5,
+          "output_shaft_backlash_deg": 2.0,
+          "datasheet_realism_note": "Honest commercial JGY-370 40 RPM datasheet: 11.0 kg·cm (1,079 mN·m) stall, 3.57 kg·cm (350 mN·m) conservative continuous rated (within 2.2-4.5 kg·cm datasheet band), 700 mN·m @ 1.0 A clamp, and 2.0 deg commercial backlash.",
+          "dc_back_emf_params": {
+            "armature_resistance_ohm": 8.0,
+            "effective_kt_Nm_per_A": 0.7493,
+            "effective_ke_V_per_rad_s": 2.865
+          },
+          "mass_g": 185,
+          "passive_hold_module": "Integrated all-metal single-start worm gear (d_w=5.5 mm, m=0.50 mm -> tan(lambda)=0.09091 < mu_eff=0.12770 -> SF_lock=1.405x at I=0 A, 0.0 W static hold; honest 2.0 deg commercial backlash)",
+          "unit_addon_cost_inr": 895
+        },
+        "P1_MUSCLE_POD_S": {
+          "role": "Non-gravity-bearing stationary pedestal base yaw axis (J1 ±170 deg) & optional 7th-DOF humeral roll",
+          "motor_sku": "12V 60 RPM Center-Shaft Metal Geared DC Motor (MTR-QC6224, ~100:1 metal spur gearbox, 6.0 mm steel shaft with factory cross-pin bore)",
+          "vendor": "QuartzComponents.com (₹135 GST-incl)",
+          "gear_ratio": 100.0,
+          "shaft_spec": "6.0 mm steel shaft locked via steel cross-pin hub collar inside stationary base pedestal driving J1 R=60 mm carousel ring",
+          "encoder": "Parallel solid-axis 1:1 positive-pinned Dyneema micro-capstan AS5600 (4,096 CPR, R_enc=9.0 mm, C_enc=23.0 mm, L_enc=23.0 mm) supported on PAIRED 2x 625ZZ bearings flanking the 6061-T6 aluminum hollow Ø15/11 mm J1 turret tube",
+          "no_load_rpm": 60.0,
+          "no_load_current_A": 0.06,
+          "rated_torque_mNm": 196.0,
+          "rated_current_A": 0.3,
+          "clamped_0p8a_torque_mNm": 450.0,
+          "current_clamp_A": 0.8,
+          "stall_torque_mNm": 785.0,
+          "stall_current_A": 1.4,
+          "dc_back_emf_params": {
+            "armature_resistance_ohm": 8.57,
+            "effective_kt_Nm_per_A": 0.586,
+            "effective_ke_V_per_rad_s": 1.91
+          },
+          "gearbox_backlash_deg": 2.0,
+          "spur_passive_friction_mNm": 15.0,
+          "mass_g": 135,
+          "passive_hold_module": "None required on vertical J1 yaw (zero gravity torque)",
+          "unit_addon_cost_inr": 410
+        },
+        "P1_LOCAL_J6_MICRO": {
+          "role": "Distal L3-mounted zero-collision, zero-Bowden-drag coaxial roll actuator (J6 ±180 deg) for sub-50 nm microscope focusing and rotary tools",
+          "why_local_on_L3": "Routing J6 from the base across 240 deg of PTFE Bowden conduit creates 0.151-0.302 N·m of Euler-Eytelwein friction (consuming up to 71% of torque and blowing microscope focus error to 16.19 um). Mounting a 10 g N20 12V 60 RPM locally on L3 (90 mm wrist-to-flange -> 52.0 mm axial clearance between 24 mm wrist and 14 mm K-DOCK) with a zero-collision 4:1 open-air capstan drops Bowden drag to exactly 0.000 N·m.",
+          "motor_sku": "N20 12V 60 RPM (298:1) Micro Metal Gearmotor (Robu.in ₹229 GST-incl)",
+          "vendor": "Robu.in (₹229 GST-incl)",
+          "gear_ratio": 298.0,
+          "local_capstan_ratio": 4.0,
+          "j6_zero_collision_geometry": {
+            "pinion_pitch_radius_r1_mm": 5.0,
+            "pinion_pitch_diameter_mm": 10.0,
+            "pinion_flange_od_mm": 12.0,
+            "barrel_drum_pitch_radius_R2_mm": 20.0,
+            "barrel_drum_pitch_diameter_mm": 40.0,
+            "barrel_drum_flange_od_mm": 42.0,
+            "center_to_center_C_j6_mm": 29.0,
+            "radial_pitch_clearance_mm": 4.0,
+            "flange_to_flange_gap_mm": 2.0,
+            "outer_radial_reach_mm": 35.0,
+            "kdock_outer_radius_mm": 37.0,
+            "outer_envelope_margin_mm": 2.0,
+            "exact_tangent_span_L_j6_mm": 24.819,
+            "exact_tangent_span_formula": "sqrt(29^2 - (20 - 5)^2) = sqrt(841 - 225) = sqrt(616) = 24.819 mm",
+            "axial_bay_clearance_L3_mm": 52.0,
+            "axial_bay_formula": "L3 (90.0 mm) - wrist clevis half (24.0 mm) - K-DOCK master (14.0 mm) = 52.0 mm",
+            "uhmwpe_0p50mm_EA_N": 7069.0,
+            "cable_axial_stiffness_k_j6_N_per_m": 284822.0,
+            "dual_strand_torsional_stiffness_K_theta_j6_Nm_per_rad": 227.86,
+            "single_strand_torsional_stiffness_Nm_per_rad": 113.93
+          },
+          "parallel_encoder_zero_collision_geometry": {
+            "encoder_pulley_pitch_radius_R_enc1_mm": 9.0,
+            "encoder_pulley_pitch_radius_R_enc2_mm": 9.0,
+            "encoder_pulley_pitch_diameter_mm": 18.0,
+            "encoder_pulley_flange_od_mm": 20.0,
+            "radial_wall_over_15mm_al_barrel_mm": 1.5,
+            "center_to_center_C_enc_mm": 23.0,
+            "radial_pitch_clearance_mm": 5.0,
+            "flange_to_flange_gap_mm": 3.0,
+            "outer_radial_reach_mm": 33.0,
+            "kdock_outer_radius_mm": 37.0,
+            "outer_envelope_margin_mm": 4.0,
+            "exact_tangent_span_L_enc_mm": 23.0,
+            "cable_axial_stiffness_k_enc_N_per_m": 307348.0,
+            "dual_strand_torsional_stiffness_K_theta_enc_Nm_per_rad": 49.79,
+            "paired_625zz_bearing_drag_conservative_mNm": 1.0,
+            "windup_on_200um_knob_at_1mNm_nm": 0.64,
+            "windup_on_200um_knob_at_0p5mNm_nm": 0.32
+          },
+          "local_capstan_radii_mm": [
+            5.0,
+            20.0
+          ],
+          "local_open_air_span_mm": 24.819,
+          "local_transmission_efficiency": 0.92,
+          "bowden_drag_Nm": 0.0,
+          "shaft_spec": "3.0 mm steel D-shaft coupled via brass D-hub insert to r1=5.0 mm (Ø10 mm pitch, Ø12 mm flange) brass-bushed pinion driving 75 mm 6061-T6 aluminum seamless Ø15.0 mm OD / Ø11.0 mm ID J6 hollow barrel (supported on 2x 6802ZZ thin-section bearings; R2=20.0 mm drum, C_j6=29.0 mm -> 2.0 mm flange gap, 35.0 mm < 37.0 mm K-DOCK radius) via 4:1 open-air tensioned Dyneema capstan",
+          "encoder": "Parallel solid-axis Ø5 mm AS5600 counter-shaft supported by PAIRED spaced 2x 625ZZ bearings (ZERO cantilever tilt!) coupled 1:1 (R_enc1=R_enc2=9.0 mm pitch, Ø20 mm flange over Ø15 mm Al barrel with 1.5 mm radial wall, C_enc=23.0 mm -> 3.0 mm flange gap, L_enc=23.0 mm, K_theta_enc=49.79 N·m/rad -> 0.64 nm wind-up @ 1.0 mN·m paired bearing drag, 0.000 deg backlash) via positive-pinned tensioned Dyneema micro-capstan (100% clears central Ø11.0 mm ID hollow aluminum bore for swiveled Ø5 mm TSA rod + 4 K-DOCK wires = 29.4% < 35% fill!)",
+          "no_load_rpm": 60.0,
+          "no_load_current_A": 0.06,
+          "rated_torque_mNm": 100.0,
+          "rated_current_A": 0.26,
+          "clamped_0p5a_torque_mNm": 220.0,
+          "current_clamp_A": 0.5,
+          "stall_torque_mNm": 350.0,
+          "stall_current_A": 0.75,
+          "gearbox_backlash_deg": 3.0,
+          "spur_passive_friction_mNm": 8.0,
+          "dc_back_emf_params": {
+            "armature_resistance_ohm": 16.0,
+            "effective_kt_Nm_per_A": 0.5072,
+            "effective_ke_V_per_rad_s": 1.91
+          },
+          "mass_g": 10,
+          "unit_addon_cost_inr": 320
+        }
+      },
+      "capstan_drive": {
+        "drum_pitch_radius_mm": 8.0,
+        "drum_pitch_diameter_mm": 16.0,
+        "helical_wraps": 6,
+        "two_zone_brass_hex_hub": {
+          "coupling_sku": "6 mm x 18 mm Brass Hex Shaft Coupling (12 mm AF / 13.86 mm AC, live-verified ₹93/ea on QuartzComponents.com = ₹372 for 4x, BOM Line 6)",
+          "zone_a_winding_drum": "14.0 mm axial width, Ø16.0 mm pitch (r_c = 8.0 mm) helical V-grooved Dyneema winding drum (6 wraps)",
+          "zone_b_reinforced_cheek_flange": "10.0 mm axial thickness, Ø32.0 mm OD reinforced side cheek flange positioned OUTSIDE the Ø16 mm winding zone, broached for the 12.0 mm AF (13.86 mm AC) brass hex coupling + M4 axial clamping screw & stainless fender washer",
+          "solid_radial_petg_wall_mm": 9.07,
+          "radial_wall_formula": "(32.0 - 13.86) / 2 = 9.07 mm (~22 solid 0.4 mm PETG perimeters!)",
+          "hex_engagement_height_h_mm": 10.0,
+          "hex_half_flat_width_a_mm": 3.464,
+          "hex_half_flat_squared_exact_mm2": 12.0,
+          "active_half_face_count": 6,
+          "stall_torque_Nm": 2.45,
+          "clamped_1a_torque_Nm": 1.25,
+          "bearing_stress_mechanics_note": "Normal bearing pressure acts perpendicular to each hex flat (its r_flat=6.0 mm component has zero cross-product with the flat normal), so torque is resisted solely by moment arm x in [0, a] (a = s/2 = r_flat/sqrt(3) = 3.464 mm, a^2 = r_flat^2/3 = 12.0 mm^2 exact) across the 6 active half-faces: T = 3*p_unif*h*a^2 = p_unif*h*r_flat^2 (uniform) and T = 2*p_max*h*a^2 = (2/3)*p_max*h*r_flat^2 (linear-elastic peak).",
+          "petg_hex_uniform_bearing_stress_at_stall_MPa": 6.81,
+          "petg_hex_peak_linear_elastic_stress_at_stall_MPa": 10.21,
+          "petg_hex_peak_linear_elastic_stress_at_1a_clamp_MPa": 5.21,
+          "petg_yield_strength_MPa": 50.0,
+          "hub_structural_sf_uniform_at_stall": 7.35,
+          "hub_structural_sf_peak_linear_elastic_at_stall": 4.9,
+          "hub_structural_sf_peak_linear_elastic_conservative_45MPa": 4.41,
+          "hub_structural_sf_peak_linear_elastic_at_1a_clamp": 9.6
+        },
+        "torque_hub": "QuartzComponents 6x18 mm Brass Hex Shaft Couplings (₹93x4 = ₹372, BOM Line 6; 12 mm AF / 13.86 mm AC) mounted inside Zone B reinforced Ø32.0 mm OD x 10.0 mm thick PETG cheek flange OUTSIDE Zone A Ø16 mm winding drum -> 9.07 mm solid radial PETG wall (~22 perimeters) + M4 axial clamp screw & SS fender washer (exact 6-half-face normal-bearing stress @ 2.45 N·m stall: 6.81 MPa uniform [SF=7.35x] / 10.21 MPa peak linear-elastic [SF=4.90x] vs 50 MPa PETG yield, and 5.21 MPa peak @ 1.0 A clamp [SF=9.60x]!); 6 mm steel cross-pin collar on J1; 3 mm brass D-hub insert on local J6 N20",
+        "petg_key_uniform_bearing_stress_at_stall_MPa": 6.81,
+        "petg_key_peak_linear_elastic_stress_at_stall_MPa": 10.21,
+        "petg_yield_strength_MPa": 50.0,
+        "hub_structural_sf_uniform_at_stall": 7.35,
+        "hub_structural_sf_peak_linear_elastic_at_stall": 4.9,
+        "hub_structural_sf_peak_linear_elastic_at_1a_clamp": 9.6,
+        "outboard_support_bearing": "Straddle-mounted 625ZZ (5x16x5 mm, 430 N static / 1,140 N dynamic radial rating) pillow block on free end of all 4 base worm capstan drums (J2, J3, J4/J5-A, J4/J5-B); reacts >50% of 170 N radial pretension and eliminates cantilevered bending moment on gearbox sleeve bushing",
+        "anchor": "Positive M3 stainless pinch-washer clamp on Zone B Ø32 mm drum cheek flange (zero drilling through 6 mm steel motor shaft)",
+        "eytelwein_conservative_mu": 0.07,
+        "eytelwein_hold_gain_6wraps_mu007": 14.0,
+        "eytelwein_taylor4_certified_6wraps_mu007": 12.2,
+        "eytelwein_hold_gain_6wraps_mu008": 20.41,
+        "v1_4_0_capstan_root_fillet_mm": 2.5,
+        "v1_4_0_capstan_top_chamfer_deg": 45.0,
+        "v1_4_0_capstan_sf_delam_calculix_1p5mm": 3.131,
+        "v1_4_0_capstan_support_free_overhang_pct": 3.96,
+        "material": "Textured V-grooved Numakers PETG-HS two-zone drum with v1.4.0 2.5 mm conical root fillet (z=10..12.5 mm) & 45-deg support-free top chamfer (SF_delam 2.855 -> 3.131 >= 3.0, overhang 3.96% <= 5.0%, ₹0 delta) over 12 mm AF brass hex coupling with M3 SS wedge-turnbuckle tensioner"
+      },
+      "current_torque_and_overcurrent_protection": {
+        "sensor": "3x INA219 high-side I2C current/voltage sensor modules (CJMCU-219, live-verified ₹86/ea QuartzComponents = ₹258, BOM Line 13; ZERO LM358, ZERO low-side shunts!) on 400 kHz I2C0 (GPIO21/22), each wired strictly in series with an independent 11.8 V TB6612FNG-MOD VM rail (valid 0-26 V high-side common-mode sensing; zero TB6612 PGND short issue; zero external gain resistors/RC filters; zero ADC1 pins consumed!)",
+        "ina219_rail_allocation": {
+          "INA219_1_0x40": "VM1 high-side powering TB6612 #1 (J2 Shoulder + J3 Elbow)",
+          "INA219_2_0x41": "VM2 high-side powering TB6612 #2 (J4/J5-A + J4/J5-B)",
+          "INA219_3_0x44": "VM3 high-side powering TB6612 #3 (P2 TSA Booster + Local L3 J6 Roll)",
+          "TB6612_4_VM4_no_shunt_honesty": "TB6612 #4 (VM4: J1 Base Yaw + Aux 7th-DOF) explicitly has NO physical current shunt — protected by a dedicated 1.1 A PTC resettable polyfuse + deterministic back-EMF voltage current clamp (|V_cmd - K_e * omega| <= I_lim * R_arm)"
+        },
+        "shared_vm_per_channel_splitting": "Each INA219 measures exact real-time sum current I_VM_k = I_A + I_B on TB6612 #k at 1 kHz; the firmware back-EMF observer splits I_VM_k into individual channel currents I_A_hat, I_B_hat using I_i_model = (V_i - K_e_i * omega_i_hat) / R_a_i (and during P2 TSA gripping when J6 is idle, I_J6 = 0 so INA219 #3 measures I_TSA directly at 0.8 mA resolution!)",
+        "resolution_mA": 0.8,
+        "sub_ms_transient_protection": "TB6612FNG hardware 3.2 A peak rating + internal thermal shutdown absorbs sub-ms inrush spikes safely (JGY-370 stall 1.5-1.8 A < 3.2 A), backed by per-motor 1.1 A hold / 2.2 A trip PTC resettable polyfuses (5x total: J1/Aux, J2, J3, J4/J5-A, J4/J5-B in BOM Line 15)",
+        "firmware_rms_clamp": "1 kHz local current/back-EMF loop enforces <= 1.0 A continuous RMS clamp on J2/J3/J4/J5, <= 0.8 A deterministic back-EMF clamp on J1, and <= 0.5 A on local J6 N20"
+      }
+    },
+    "P2_TSA_BOOSTER": {
+      "id": "P2_TSA_BOOSTER",
+      "name": "Forearm-Mounted Twisted-String Actuator (TSA) Booster Pod",
+      "bio_analog": "Fast-twitch high-force flexor tendon unit mounted proximally on forearm right behind elbow to avoid Bowden friction while minimizing shoulder moment arm",
+      "category": "Distal Linear High-Force Micro-Actuator (5-50 N Continuous)",
+      "dof": 1,
+      "mass_g": 38,
+      "mount_distance_from_j2_mm": 260,
+      "mass_breakdown_g": {
+        "n20_motor": 10,
+        "bearing_625zz_thrust_decoupler": 5,
+        "petg_pod_housing_and_plunger": 16,
+        "spool_hall_emi_cap_fasteners_uhmwpe": 7
+      },
+      "why_forearm_mounted": "Proximal forearm mounting at x=260 mm (55 mm past J3 @ 205 mm) eliminates arm Bowden losses completely while adding only 0.0969 N·m to J2 gravity torque. Drives T1 gripper jaws (5-50 N), T2 3-jaw drawbar collet clamp (6-10 N -> 14-22 N radial), T3 piggyback triggers (up to 35 N via floating handle-anchored Bowden sheath with 0.0 N net recoil-slide force), and T5 20 mL vacuum syringe.",
+      "motor_sku": "N20 12V 600 RPM Micro Metal Gearmotor (Robu.in ₹229)",
+      "motor_no_load_rpm": 600.0,
+      "motor_rated_torque_mNm": 21.6,
+      "motor_stall_torque_mNm": 78.5,
+      "emi_suppression": "100 nF ceramic capacitor soldered directly across N20 terminals + clip-on ferrite bead + twisted motor power pair routed on opposite truss chord from shielded I2C1 bus",
+      "axial_thrust_decoupler": {
+        "bearing": "625ZZ deep-groove ball bearing (5x16x5 mm, 430 N static radial / >300 N axial load rating)",
+        "coupling": "Pinned 5 mm steel spool shaft through 625ZZ reacts 100% of 50 N string tension into housing; N20 D-shaft transmits pure torque via floating dog-clutch"
+      },
+      "string_mechanics": {
+        "untwisted_length_mm": 90.0,
+        "strands": "Twin 0.50 mm braided UHMWPE (effective bundle radius r_eff = 0.30 mm)",
+        "efficiency": 0.72,
+        "nominal_stroke_mm": 15.0,
+        "max_stroke_mm": 20.0,
+        "max_helix_angle_deg": 38.9,
+        "continuous_force_at_15mm_N": 78.2,
+        "continuous_force_at_20mm_N": 64.1,
+        "rated_regulated_force_range_N": [
+          5.0,
+          50.0
+        ],
+        "closing_time_15mm_s": 2.64,
+        "closing_time_loaded_35N_s": 2.85,
+        "closing_time_20mm_s": 3.0,
+        "operating_current_A": [
+          0.25,
+          0.4
+        ]
+      },
+      "closed_loop_sensing": {
+        "force_sensor": "INA219 #3 (0x44) high-side VM3 shunt current monitor on 400 kHz I2C0 (0.8 mA resolution, tau_m = kt*(I_TSA - I0); direct single-channel reading when J6 idle, back-EMF split when simultaneous)",
+        "stroke_sensor": "A3144E open-collector Hall revolution counter (4-magnet spool ring, 4 pulses/rev in v1.4.0) powered from 5.0 V distal logic rail with 10 kOhm pull-up strictly to 3.3 V feeding ESP32 ADC1/input GPIO35 (100% safe for 3.3 V ESP32 GPIO; tracks x(theta) = L0 - sqrt(L0^2 - (theta*r_eff)^2) AND drives direct v1.4.0 TB_FAULT_TSA_STALL=10 open-circuit/dead-TSA watchdog: |V_tsa| >= 4.5 V for >= 65 ticks [260 ms] with < 2 Hall pulses delta -> immediate Cat-0 lockout!)"
+      },
+      "mechanical_output_interface": "Central spring-return Ø5 mm linear dog-pushrod with coaxial 625ZZ thrust-swivel collar passing cleanly through the Ø11.0 mm ID 6061-T6 aluminum hollow J6 wrist barrel (2x 6802ZZ bearings; 95.03 mm^2 bore vs 19.63 mm^2 Ø5 mm rod + 7.2-8.3 mm^2 4-pin K-DOCK wires = 28.2-29.4% < 35% bore fill!) into docked P5_KDOCK adapters (T1 gripper, T2 drawbar collet, T3 piggyback trigger, T5 syringe vacuum)"
+    },
+    "P3_JOINT_CONDYLE": {
+      "id": "P3_JOINT_CONDYLE",
+      "name": "Bio-Inspired Condylar Revolute Joint with Flanged Coaxial 688ZZ Rolling Tendon Idlers & Non-Crossing Barrett-WAM Routing",
+      "bio_analog": "Human knee dual medial/lateral condyles flanking a flanged low-friction intercondylar tendon trochlea",
+      "category": "Distal Kinematic Joint Primitive",
+      "dof": 1,
+      "socket_to_socket_span_mm": 30.0,
+      "range_of_motion_deg": [
+        -110,
+        110
+      ],
+      "clocking_interface": "4-way 90-deg indexed bayonet collar matching widened P4_LINK_BONE trusses",
+      "flanged_coaxial_idler_stackup": {
+        "idler_bearing_spec": "688ZZ (8x16x5 mm) independent rolling idlers; exact tendon pitch radius r_idler = 8.0 + 0.25 = 8.25 mm",
+        "cable_flange_shims": "12x M8 x Ø19.0 x 0.5 mm stamped stainless steel flange shim washers (₹15 total, BOM Line 42; 1.5 mm radial overhang = 3.0x cable diameter above Ø16 mm bearing OD -> 0.50 mm Dyneema can NEVER walk off or jam between flat races!)",
+        "j2_condyle_stackup": {
+          "bearings": "6x 688ZZ (2x J3 + 4x J4/J5) = 30.0 mm",
+          "interleaved_shims": "7x 0.5 mm SS cable-flange shims = 3.5 mm",
+          "axial_clearance_mm": 1.5,
+          "intercondylar_span_mm": 35.0,
+          "outer_clevis_width_mm": 57.0,
+          "tendon_lateral_envelope_abs_y_mm": 15.25,
+          "matching_L1_truss_section_mm": "47.0 mm wide (±23.5 mm) x 24.0 mm deep twin-CFRP truss (rods at y = ±20.0 mm [40.0 mm spacing] with symmetric 1.5 mm outer PETG wall [20.0+2.0+1.5=23.5 mm] AND 1.5 mm inner PETG bonding wall -> ±16.50 mm clear inner corridor > 15.25 mm tendon envelope, rods at y = ±[18.0, 22.0] mm clear J2's ±16.75 mm outermost bearing race, and 47.0 mm < 57.0 mm J2 outer clevis)"
+        },
+        "j3_condyle_stackup": {
+          "bearings": "4x 688ZZ (4x J4/J5) = 20.0 mm",
+          "interleaved_shims": "5x 0.5 mm SS cable-flange shims = 2.5 mm",
+          "axial_clearance_mm": 1.5,
+          "intercondylar_span_mm": 24.0,
+          "outer_clevis_width_mm": 46.0,
+          "tendon_lateral_envelope_abs_y_mm": 10.25,
+          "matching_L2_truss_section_mm": "36.0 mm wide (±18.0 mm) x 24.0 mm deep twin-CFRP truss (rods at y = ±14.5 mm [29.0 mm spacing] with symmetric 1.5 mm outer PETG wall [14.5+2.0+1.5=18.0 mm] AND 1.5 mm inner PETG bonding wall -> ±11.00 mm clear inner corridor > 10.25 mm tendon envelope, 36.0 mm < 46.0 mm J3 outer clevis)"
+        }
+      },
+      "non_crossing_biarticular_routing_and_barrett_wam_coupling": {
+        "routing_rule": "STRICT NON-CROSSING (SAME-SIDE) BIARTICULAR ROUTING: upper lifting tendons of J3 and J4/J5 stay strictly on the upper (+r_idler = +8.25 mm) side of every proximal coaxial 688ZZ idler; lower antagonistic tendons stay strictly on the lower (-r_idler = -8.25 mm) side. ZERO mid-link figure-8 X-crossing, ZERO inter-strand chafing, exact ΔL_+ + ΔL_- = 0 pretension conservation for all poses, AND lifting tensions on J3/J4 exert helpful lifting assist on J2 rather than crossing parasitic drag!",
+        "idler_pitch_radius_r_i_mm": 8.25,
+        "wrist_differential_bevel_ratio": "1:1 symmetric 3-bevel differential (Z_out = Z_side, R_j5 = R_w): q_4 = Wrist Pitch (axis [0,-1,0]) = (q_A+q_B)/2, q_5 = Wrist Yaw (axis [0,0,1], orthogonal to coaxial J6 Wrist Roll [1,0,0]) = (q_A-q_B)/2; both wrist pods work in push-pull for pure J5 yaw (1,764 mN·m Desktop / 4,410 mN·m Industrial)",
+        "kinematic_coupling_equation": "theta_capstan = M * q, where q = [q2 (shoulder pitch), q3 (elbow pitch), q4 (wrist pitch), q5 (wrist yaw)]^T, theta_capstan = [theta_2, theta_3, theta_A, theta_B]^T, and M = (1/r_c) * [[R2, 0, 0, 0], [r_i, R3, 0, 0], [r_i, r_i, R_w, R_w], [r_i, r_i, R_w, -R_w]]",
+        "firmware_decoupling_laws": "Forward kinematics q = M^(-1) * theta_capstan; static torque decoupling tau_capstan = M^(-T) * tau_q (inverted in firmware/controller at 250 Hz/1 kHz)",
+        "desktop_M_matrix_Rw24": [
+          [8.0, 0.0, 0.0, 0.0],
+          [1.03125, 6.0, 0.0, 0.0],
+          [1.03125, 1.03125, 3.0, 3.0],
+          [1.03125, 1.03125, 3.0, -3.0]
+        ],
+        "desktop_M_inv_matrix_Rw24": [
+          [0.125, 0.0, 0.0, 0.0],
+          [-0.021484, 0.166667, 0.0, 0.0],
+          [-0.035583, -0.057292, 0.166667, 0.166667],
+          [0.0, 0.0, 0.166667, -0.166667]
+        ],
+        "desktop_joint_torque_decoupling_C_Rw24": [
+          [1.0, -0.171875, -0.284668, 0.0],
+          [0.0, 1.0, -0.34375, 0.0],
+          [0.0, 0.0, 0.5, 0.5],
+          [0.0, 0.0, 0.5, -0.5]
+        ],
+        "industrial_M_matrix_Rw28": [
+          [8.0, 0.0, 0.0, 0.0],
+          [1.03125, 6.0, 0.0, 0.0],
+          [1.03125, 1.03125, 3.5, 3.5],
+          [1.03125, 1.03125, 3.5, -3.5]
+        ],
+        "industrial_joint_torque_decoupling_C_Rw28": [
+          [1.0, -0.171875, -0.244001, 0.0],
+          [0.0, 1.0, -0.294643, 0.0],
+          [0.0, 0.0, 0.5, 0.5],
+          [0.0, 0.0, 0.5, -0.5]
+        ],
+        "j2_sf_verification": "Non-crossing routing preserves J2 SF >= 1.25x across BOTH tiers: Desktop 0.5 kg @ 500 mm = 1.366x uncoupled conservative / 1.567x exact Barrett-WAM (and 1.331x even inside 92 g T1 @ 580 mm TCP!); Industrial 3.0 kg @ 500 mm = 1.277x uncoupled / 1.479x exact Barrett-WAM (and @ 510 mm / 100 mm wrist offset = 1.255x uncoupled / 1.462x exact Barrett-WAM!). By contrast, bad figure-8 crossing would degrade J2 SF below 1.20x Desktop and 1.11x Industrial."
+      },
+      "rolling_idler_routing_breakthrough": "Open-air straight non-crossing tendon spans inside widened P4_LINK_BONE trusses roll over flanged coaxial 688ZZ (8x16x5 mm, r_idler=8.25 mm) ball bearings interleaved with 12x M8xØ19x0.5 mm SS cable-flange shims on J2 (6x 688ZZ + 7 shims in 35.0 mm span) and J3 (4x 688ZZ + 5 shims in 24.0 mm span). Effective rolling friction mu_roll=0.005 cuts total 4-strand wrist drag 18.9x (0.96 -> 0.0508 N·m = 2.9% of J4 cont torque) while exact Barrett-WAM non-crossing decoupling keeps J2 SF >= 1.25x on both Desktop and Industrial tiers.",
+      "modes": {
+        "MODE_A_608ZZ_ROLLING_IDLER_DESKTOP": {
+          "j2_moving_mass_g": 60,
+          "j3_installed_mass_g": 94,
+          "j3_mass_breakdown_g": {
+            "bearings_2x_608zz": 24,
+            "rolling_idlers_4x_688zz": 16,
+            "ss_cable_flange_shims_5x_0p5mm": 5,
+            "hollow_8x6mm_steel_axle_46mm": 7,
+            "petg_condyle_yoke_24mm_span": 13,
+            "reinforced_R48mm_spoked_pulley_rim": 18,
+            "as5600_pcb_magnet_hardware": 6,
+            "distal_j3_junction_board_pca9548a_74hc4053_ldo": 5
+          },
+          "j2_sector_structural_realism": "Reinforced 28 g spoked 240-deg PETG-HS sector rim (R_j2=64 mm, 10x4 mm solid perimeter rim + 5 tapered 6x5 mm spokes, SF > 6x at 155.3 N clamped tension); stationary 2x 608ZZ + 6x 688ZZ + 7x SS flange shims sit coaxially on stationary J2 axle (x=0 mm, 35.0 mm intercondylar span / 57.0 mm outer clevis)",
+          "sensing": "Direct solid-axis AS5600 12-bit absolute magnetic encoders (4,096 CPR) mounted on solid J2 and J3 outer axle end-caps (<0.2 mm magnet eccentricity)"
+        },
+        "MODE_B_ROLLING_CRUCIATE_PRO": {
+          "mass_g": 68,
+          "architecture": "Drop-in upgrade: dual equal rolling pitch cylinders (R_c=20-25 mm) with 52100 bearing-steel shims constrained by crossed dual-ply 0.06 mm spring-steel ACL/PCL flexure bands for zero kinematic coupling."
+        },
+        "MODE_C_HOLLOW_WRIST_AND_LOCAL_J6": {
+          "j4_j5_mass_g": 70,
+          "j4_j5_mass_breakdown_g": {
+            "paired_bearings_4x_625zz_both_diff_stubs": 20,
+            "petg_split_axle_clevis_and_diff_carriers": 26,
+            "two_R24mm_wrist_rims": 10,
+            "two_as5600_pcbs_and_magnets": 8,
+            "steel_stub_pins_and_fasteners": 6
+          },
+          "l3_j6_mass_g": 85,
+          "l3_j6_mass_breakdown_g": {
+            "open_frame_L3_housing_52mm_bay_petg": 14,
+            "hollow_6061_T6_Al_barrel_75mm_15x11mm": 17,
+            "R20mm_j6_drum_and_R9mm_enc_sleeves_petg": 10,
+            "thin_section_bearings_2x_6802zz": 14,
+            "local_n20_60rpm_and_r5mm_brass_bushed_pinion": 12,
+            "parallel_enc_paired_2x_625zz_shaft_as5600": 13,
+            "coaxial_625zz_tsa_swivel": 5
+          },
+          "j4_j5_architecture": "Split-axle paired-625ZZ 1:1 symmetric 3-bevel / cable differential wrist (70 g: J4 Wrist Pitch [axis 0,-1,0] + J5 Wrist Yaw [axis 0,0,1], orthogonal to distal coaxial J6 Wrist Roll [axis 1,0,0]; PAIRED 4x 625ZZ bearings — 2 spaced bearings per left/right solid differential stub axle eliminating all cantilever tilt! — flanking a central Ø14 mm intercondylar wire/TSA passage). Both wrist AS5600 magnets mount dead-on the SOLID left and right outer stub axles (q_A = q_4 + q_5, q_B = q_4 - q_5) with ZERO hollow-bore conflict!",
+          "j6_architecture": "Finite ±180 deg metal hollow-bore coaxial roll inside 52.0 mm L3 axial bay (L3 = 90.0 mm; 85 g total): 75 mm of Ø15.0 mm OD / Ø11.0 mm ID 6061-T6 aluminum seamless tube (BOM Line 36; SF = 18.4x–32.1x under wrist bending, ZERO PETG layer delamination!) riding on 2x 6802ZZ (15x24x5 mm) bearings, driven 4:1 by local 10 g N20 60 RPM (r1=5.0 mm pinion, R2=20.0 mm barrel drum, C_j6=29.0 mm -> 2.0 mm flange gap, 35.0 mm < 37.0 mm K-DOCK radius, L_j6=24.819 mm, K_theta=227.86 N·m/rad), and sensed by a PAIRED-625ZZ parallel solid-axis 1:1 AS5600 micro-capstan (R_enc=9.0 mm, C_enc=23.0 mm -> 3.0 mm flange gap, 33.0 mm < 37.0 mm radius, L_enc=23.0 mm, K_theta=49.79 N·m/rad). Central Ø11.0 mm ID bore carries ONLY Ø5 mm TSA rod + 4 K-DOCK wires (29.4% < 35% bore fill)!"
+        }
+      },
+      "creep_and_backlash_mitigation": "Three-layer honest creep & backlash defense (zero specialty ₹300 Belleville stacks): (1) Mandatory 24-hour 170 N deadweight pre-stretch conditioning before rigging removes >85% of braid constructional bedding-in; (2) Captive M3 stainless wedge-turnbuckle tensioners locked with standard DIN 127 M3 spring washers (>1,000 N/mm rigid seating) maintain 85 N shoulder pretension without softening joint stiffness; (3) Direct joint-shaft AS5600 closed-loop feedback compensates any residual micron stretch or 2.0 deg worm play.",
+      "multi_pod_stacking_grooves": "Outer lateral rim accommodates up to 4 parallel 1.5 mm tendon tracks so N=1..4 base P1_MUSCLE_PODs stack onto the exact same joint without mechanical redesign."
+    },
+    "P4_LINK_BONE": {
+      "id": "P4_LINK_BONE",
+      "name": "Widened Hollow Twin-CFRP / PETG-Truss Structural Vertebra (Flanged Open-Air Tendon Passage)",
+      "bio_analog": "Hollow avian long bone with widened internal straight non-crossing tendon corridor",
+      "category": "Distal Structural Link & Open-Air Tendon Passage",
+      "dof": 0,
+      "modular_lengths_mm": [
+        60,
+        115,
+        175
+      ],
+      "link_pitch_spans_mm": {
+        "L1_shoulder_to_elbow": 205.0,
+        "L2_elbow_to_wrist": 205.0,
+        "L3_wrist_to_kdock_flange": 90.0,
+        "total_reach": 500.0
+      },
+      "bare_bone_masses_g": {
+        "L1_175mm_47x24_truss_bone": 42,
+        "L2_175mm_36x24_truss_bone": 42,
+        "L3_open_bay_frame_52mm_clear": 14
+      },
+      "installed_masses_with_open_tendons_harness_g": {
+        "L1_205mm_span_installed": 52,
+        "L2_205mm_span_installed": 50,
+        "L3_90mm_span_with_6061Al_J6_localN20_2x625zz_parAS5600": 85
+      },
+      "cross_section": {
+        "L1_outer_envelope_mm": "47.0 mm wide (±23.5 mm) x 24.0 mm deep (twin Ø4.0 mm CFRP rods at y = ±20.0 mm [40.0 mm spacing] with symmetric 1.5 mm outer PETG wall [20.0+2.0+1.5=23.5 mm] and 1.5 mm inner PETG bonding wall -> ±16.50 mm clear interior enclosing all 6 J3/J4/J5 tendons at |y| <= 15.25 mm, rods clear J2's ±16.75 mm outermost bearing race, and 47.0 mm < 57.0 mm J2 outer clevis)",
+        "L2_outer_envelope_mm": "36.0 mm wide (±18.0 mm) x 24.0 mm deep (twin Ø4.0 mm CFRP rods at y = ±14.5 mm with symmetric 1.5 mm outer PETG wall [14.5+2.0+1.5=18.0 mm] and 1.5 mm inner PETG bonding wall -> ±11.00 mm clear interior enclosing all 4 J4/J5 wrist tendons at |y| <= 10.25 mm; 36.0 mm < 46.0 mm J3 outer clevis)",
+        "structural_spine": "Twin pultruded 4.0 mm OD CFRP rods bonded into Numakers PETG-HS diagonal Warren-truss exoskeleton (optional 22x19.6 mm hollow CFRP tube upgrade for 4x industrial loads)",
+        "internal_routing": "Straight zero-contact non-crossing open-air tendon passages between flanged coaxial 688ZZ rolling idlers + 13-conductor Ø4.8 mm ultra-flex silicone loom across J2 to the distal J3 PCA9548A/74HC4053 Elbow Junction Board (shielded I2C1 separated on opposite truss chord from twisted N20 TSA/J6 power pairs)"
+      },
+      "end_interface": "Tool-less snap-fit 4-way 90-deg clocked bayonet collars secured by 2x M3 cross-bolts; zero-play conical alignment seats",
+      "structural_margins": {
+        "desktop_cfrp_petg_truss_stiffness_safety_factor_at_500g": 9.2,
+        "pro_22mm_cfrp_tube_euler_buckling_kN": 126.0,
+        "pro_22mm_cfrp_tube_bending_sf_at_4kg": 15.9
+      }
+    },
+    "P5_KDOCK_COUPLER": {
+      "id": "P5_KDOCK_COUPLER",
+      "name": "K-DOCK Passive Maxwell Kinematic Auto-Tool-Changer with 74HC4053-Isolated Dual-Mode Bus",
+      "bio_analog": "Self-seating skeletal ball-and-socket articulation with passive mechanical breakaway protection",
+      "category": "Zero-Actuator Automatic Tool Changer (ATC) & Cold-Switched Electrical Bus",
+      "dof": 0,
+      "asymmetric_cost_principle": "All precision dowel pins, N52 pot magnets, gold spring pogo pins, and poka-yoke pusher live ONCE on the Robot Master Flange (71 g desktop / 114 g industrial); every Tool-Side Blank Plate carries zero actuators, zero magnets, and zero moving parts (52 g, ₹55 INR in 100-pc maker batches at ₹780/kg PETG / ₹27 INR at 1k volume).",
+      "kinematic_geometry": {
+        "type": "True 6-DOF Maxwell 3-Ball / 3-Radial-V-Groove Coupling",
+        "outer_diameter_mm": 74.0,
+        "outer_radius_mm": 37.0,
+        "axial_thickness_mm": 14.0,
+        "pitch_circle_diameter_mm": 60.0,
+        "pitch_radius_mm": 30.0,
+        "ball_angles_deg": [
+          90,
+          210,
+          330
+        ],
+        "ball_spec": "3x Ø8.0 mm AISI 52100 Chrome Steel Balls (ISO 3290 Grade G25, HRC 62-66)",
+        "ball_mechanical_retention": "Zero reliance on epoxy peel or plastic creep: each Ø8.0 mm chrome steel ball seats in pure compression against an M4 stainless steel backing washer (reducing PETG compressive stress to <4 MPa, <10% of yield) and is physically captured above its equator by a 3x M3 bolted retaining bezel (Ø6.8 mm chamfered aperture) aligned on the master V-groove fixture jig (<10 um triangle accuracy). Desktop plates print in standard Numakers PETG-HS.",
+        "v_groove_pins": "6x Ø4.0 x 10.0 mm Hardened AISI 52100 Dowel/Needle Pins (DIN 5402, HRC 62-66), center spacing 8.485 mm, clear gap 4.485 mm -> exact 45.0 deg contact normal",
+        "wrench_matrix_rank": 6,
+        "normalized_condition_number": 1.4142,
+        "poka_yoke_lug": "Non-contacting stainless orientation & cam-follower lug at -Y (0.35 mm radial clearance when seated -> 0 over-constraint, blocks 120/240 deg mismating by >4 mm)"
+      },
+      "magnetic_preload_tiers": {
+        "P5_KDOCK_DESKTOP": {
+          "included_in_standard_bom": true,
+          "master_flange_mass_g": 71,
+          "magnets": "3x Ø20 x 7 mm N52 steel-cup pot magnets (verified ~115 N each at 0.0 mm contact; IndiaMART/industrial magnet supplier ₹100/ea) interleaved at 30, 150, 270 deg on R_m=18.5 mm",
+          "keeper_discs": "3x Ø22 x 2.5 mm stamped CRCA mild-steel discs on tool plate (22.4 g total)",
+          "controlled_non_contact_air_gap_mm": 0.2,
+          "gap_retention_factor_conservative": 0.42,
+          "gross_magnetic_force_N": 145.0,
+          "pogo_spring_reaction_N": 7.2,
+          "net_preload_N": 135.0,
+          "nominal_force_per_ball_contact_N": 31.82,
+          "hertzian_peak_stress_nominal_GPa": 1.617,
+          "hertzian_peak_stress_3x_shock_GPa": 2.332,
+          "contact_elastic_deflection_um": 4.12,
+          "stiffness_xy_N_per_um": 17.35,
+          "stiffness_z_N_per_um": 34.72,
+          "stiffness_rx_ry_kNm_per_rad": 15.62,
+          "stiffness_rz_kNm_per_rad": 31.24,
+          "coupling_plane_3sigma_rss_um": 6.5,
+          "projected_tcp_100mm_3sigma_um": 15.2,
+          "wrench_capacity": {
+            "axial_compression_N": 500.0,
+            "axial_tension_N": 135.0,
+            "in_plane_shear_N": [
+              67.5,
+              77.9
+            ],
+            "pure_torsion_Nm": 4.05,
+            "tipping_moment_weak_axis_Nm": 2.025,
+            "tipping_moment_strong_axis_Nm": 4.05,
+            "sf_500g_in_t1_gripper_weak_axis": 2.44
+          }
+        },
+        "P5_KDOCK_INDUSTRIAL": {
+          "used_on": "2X_PARALLEL_INDUSTRIAL_3KG, 1.5 kg nail gun, and 12-25 N·m wrenching builds",
+          "master_flange_mass_g": 114,
+          "magnets": "3x Ø25 x 8 mm N52 steel-cup pot magnets (~200 N each at 0.0 mm contact; 41% retention at 0.20 mm air gap -> 247.2 N gross - 7.2 N pogo = 240.0 N net preload)",
+          "controlled_non_contact_air_gap_mm": 0.2,
+          "net_preload_N": 240.0,
+          "nominal_force_per_ball_contact_N": 56.57,
+          "magnetic_tipping_weak_axis_Nm": 3.6,
+          "magnetic_tipping_strong_axis_Nm": 7.2,
+          "mechanical_bayonet_safety_lock": "Quarter-turn perimeter bayonet lock ring engages after Maxwell magnetic seating for heavy power tools (1.5 kg nail gun, 3 kg payloads, 12-25 N·m wrenching), boosting positive retention >15.0 N·m while preserving exact 6-DOF Maxwell alignment"
+        }
+      },
+      "electrical_4pin_bus": {
+        "connector": "4x gold-plated 2.54 mm spring pogo pins (3 A cont / 5 A peak, 30 mOhm, 1.8 N @ 1.2 mm stroke) mating to gold-plated target-pad FR4 strips (panelized cut in BOM Line 32)",
+        "mux_74hc4053_analog_i2c_isolation": "1x 74HC4053 Triple SPDT High-Speed CMOS Analog Switch (live-verified ₹15 QuartzComponents, BOM Line 41; replaces high-R_ON CD4053B!) mounted on J3/wrist junction board and powered directly at VCC = 3.3 V (VEE = GND) from local J3 AMS1117-3.3 -> V_IH(min) = 2.31 V, directly driven non-inverting from 3.3 V SR3 Q2 KDOCK_I2C_MODE_SEL (10 kOhm pull-down to GND -> strictly 0.0 V LOW at boot, ZERO inverting 2N2222 level-shifter!): LOW physically isolates K-DOCK Pins 3 & 4 from the 2.2 kOhm I2C1 pull-ups and routes them exclusively to ESP32 ADC1 GPIO36 (VP) & GPIO39 (VN) for distortion-free R_id & Mode-Sense reads (R_ON ~120 ohm typ, full worst-case 3.3 V process/temp margin R_ON in [0, 300] ohm -> Mode-Sense = 3.30 V undocked / 0.000-0.010 V << 0.2 V passive / 1.650-1.653 V active; 24-bin E24 R_id ladder [1.2 kOhm..56 kOhm] with R_ref = 22 kOhm 1% metal film to 3.3 V spans [0.1675 V .. 2.3860 V] <= 2.40 V — strictly inside classic ESP32-WROOM-32 ADC1's 2.45 V linear calibrated ceiling with zero saturation! — achieving >= 24.94 mV [>= 41.7 LSB on 2.45 V / 12-bit scale] worst-case adjacent gap across ALL 23 pairs under ±1% R tolerances & R_ON in [0, 300] ohm, plus +914 mV open-circuit guard to 3.30 V above Bin 24); HIGH (asserted ONLY after Mode-Sense reads ~1.65 V) switches Pins 3 & 4 onto PCA9548A ch5 for active 100 kHz I2C tools (V_OL <= 0.396 V switch-only @ 300 ohm, <= 0.540 V full path incl. 100 ohm damping + 30 ohm slave << 0.99 V I2C V_IL max; still <= 0.735 V << 0.99 V even with parallel 4.7 kOhm tool pull-ups)!",
+        "cold_switch_bom_hardware": "Exact discrete BOM Line 15 (₹77): IRF9540N high-side P-MOSFET (₹22) + 2x 2N2222 NPN [1x IRF9540N cold-switch gate driver from 3.3 V SR3 Q1 + 1x spare; ZERO inverting level-shifter on 74HC4053!] (₹6) + SMBJ15A TVS diode (₹10) + 1x 2N7000 [T3 capacitive touch GND switch on controller-side KDOCK_RID_ADC net] (₹6) + 5x 1.1 A PTC polyfuses [J1/Aux, J2, J3, J4A, J4B] (₹25) + AMS1117-3.3 J3 local LDO & 100 kOhm/22 kOhm divider resistors (₹8)",
+        "pinout": {
+          "pin_1": "12V_SW (IRF9540N P-MOSFET soft-start 5 ms ramp controlled by 3.3 V SR3 Q1 KDOCK_12V_SW_EN via 2N2222, 3 A cont / 5 A peak, SMBJ15A TVS, 0 V / 0 A cold switching)",
+          "pin_2": "GND (+0.6 mm longer First-Mate-Last-Break pin)",
+          "pin_3": "R_id / T3-Touch (74HC4053 LOW -> GPIO36 VP, 100% isolated from I2C pull-ups; R_ref = 22 kOhm 1% to 3.3 V -> [0.1675..2.3860 V] <= 2.40 V) OR SDA (74HC4053 HIGH -> PCA9548A ch5 100 kHz I2C1 data)",
+          "pin_4": "Mode-Sense (74HC4053 LOW -> GPIO39 VN: Undocked 3.30 V >3.0 V; Passive 0.000-0.010 V <<0.2 V shorted to GND keeps 12V_SW OFF; Active 100 kOhm pull-down -> 1.650-1.653 V triggers 12V_SW ramp & 74HC4053 HIGH) OR SCL (74HC4053 HIGH -> PCA9548A ch5)"
+        },
+        "passive_resistor_id_bins": {
+          "count": 24,
+          "series": "E24 1% metal-film (1.2 kOhm to 56 kOhm)",
+          "exact_e24_bins_ohm": [1200, 1800, 2400, 3300, 4300, 5100, 6200, 7500, 9100, 11000, 13000, 15000, 18000, 20000, 22000, 24000, 27000, 30000, 33000, 36000, 43000, 47000, 51000, 56000],
+          "reference_pullup_ohm": 22000,
+          "mux_74hc4053_vcc_V": 3.3,
+          "mux_74hc4053_ron_typ_ohm": 120,
+          "mux_74hc4053_ron_band_3p3v_ohm": [0, 300],
+          "esp32_adc1_linear_calibrated_ceiling_V": 2.45,
+          "design_max_bin_voltage_ceiling_V": 2.4,
+          "verified_voltage_span_worst_case_V": [0.1675, 2.386],
+          "open_circuit_guard_above_bin24_mV": 914.0,
+          "i2c1_vol_worst_case_full_path_V": 0.54,
+          "i2c1_vil_max_spec_V": 0.99,
+          "adc_bits": 12,
+          "min_nominal_bin_step_mV": 57.46,
+          "min_nominal_bin_step_lsb_2p45v": 96.04,
+          "min_worst_case_inter_bin_gap_mV": 24.94,
+          "min_worst_case_inter_bin_guardband_lsb_2p45v": 41.69
+        },
+        "rated_mating_cycles": 50000
+      },
+      "static_undock_cam_rack": {
+        "actuators_required": 0,
+        "rack_mount_position": "Mounted along front base perimeter at R_rack = 260 mm, radially aligned (+X in J2/J3 sagittal plane, q2=50.64 deg, q3=-101.29 deg for L1=L2=205 mm — well inside ±110 deg ROM) — never uses weak tangential J1 yaw for undocking",
+        "mechanism": "Closed-Loop Dual-Rail 6.0-deg Captive Peel-Then-Drop Cam Rack: Master Flange shoulder roller rides on a rigid horizontal (0 deg) upper rack rail while the lower 6.0-deg peel cam pushes the Tool Plate ear downward. 100% of the 65.53 N vertical magnetic peel force closes internally inside the stationary rack frame, transmitting 0.0 N vertical pry load into J2/J3 and only pure horizontal +X wedge force into the arm.",
+        "stage1_differential_peel_vertical_force_N": 65.53,
+        "peak_horizontal_arm_force_roller_N": 7.87,
+        "peak_horizontal_arm_force_ptfe_N": 12.13,
+        "arm_continuous_radial_force_at_260mm_N": 22.51,
+        "undock_radial_sf_roller": 2.86,
+        "undock_radial_sf_ptfe": 1.86,
+        "wrist_j4_moment_during_undock_roller_Nm": 0.394,
+        "wrist_j4_moment_during_undock_ptfe_Nm": 0.607,
+        "wrist_j4_sf_cont_undock_ptfe": 2.91,
+        "mechanical_advantage_roller": 17.15,
+        "mechanical_advantage_ptfe": 11.13,
+        "parked_separation_mm": 5.5,
+        "parked_residual_magnetic_force_N": 6.0,
+        "swap_cycle_time_s": 3.5
+      }
+    },
+    "P6_CONTROLLER_CORE": {
+      "id": "P6_CONTROLLER_CORE",
+      "name": "Carousel-Mounted ESP32 Zero-Oracle Control, 3x High-Side INA219, Distal J3 PCA9548A/74HC4053 & Cat-0 Safety Core",
+      "bio_analog": "Spinal cord reflex loop (1 kHz 3x INA219 high-side + back-EMF DC loop + 250 Hz distal quantized AS5600 outer loop + hardware E-stop arc) bridged to high-level BHMS Gateway",
+      "category": "Embedded Control, Zero-Oracle Sensing, High-Side Current Monitoring & IEC Stop Cat-0 Safety Electronics",
+      "physical_mounting_and_carousel_wiring": "Mounted on the rear vertical saddle strictly behind the R_j2 = 64 mm shoulder pulley (50x70 mm perfboard envelope: x=-88..-66 mm, y=±25 mm, z=42..112 mm; min X-clearance 66 - 64 = 2.0 mm > 0 at ALL q2; max deck radius r_max=sqrt(88^2+25^2)=91.48 mm < 95.0 mm) of the rotating Ø190 mm J1 Base Carousel beside the 4x JGY-370 pods (keeps motor/driver harnesses stationary and leaves 9.0 mm vertical clearance below the R_j2=64 mm shoulder sector). Exactly 7 flexible silicone conductors (VM_MOTOR 16AWG, V_LOGIC 5V 20AWG, GND 16AWG, ESTOP_SENSE 24AWG, WATCHDOG 24AWG, plus J1_M+ 20AWG & J1_M- 20AWG between carousel-mounted TB6612 #4 and pedestal-mounted J1 motor; 15.44 + 5.08 = 20.52 mm^2 total) cross from the stationary base pedestal up through the 75 mm 6061-T6 aluminum hollow Ø15.0 mm OD / Ø11.0 mm ID turret tube riding in 2x 6002ZZ (15x32x9 mm) bearings inside a 1.5-turn spiral clock-spring flex loop (±170 deg mechanical stops, 20.52 / 95.03 = 21.6% < 35% bore fill, >100,000 cycles). Primary BHMS telemetry runs wirelessly over Wi-Fi (or optional top-cap USB umbilical).",
+      "mcu": {
+        "model": "ESP32-WROOM-32 38-Pin Dev Board (Dual-Core 240 MHz Xtensa LX6 + Hardware FPU, 4 MB Flash, 2x independent HW I2C controllers, 16-ch LEDC PWM, 12-bit ADC1 [Wi-Fi compatible], Wi-Fi/BLE; QuartzComponents ₹378)",
+        "dual_loop_rates_hz": {
+          "inner_current_clamp_and_voltage_pwm_loop_hz": 1000,
+          "outer_quantized_as5600_position_pid_loop_hz": 250
+        },
+        "zero_oracle_control_law": "Pure output-feedback voltage-mode DC motor control: reads ONLY quantized 12-bit AS5600 joint angles q_meas (250 Hz, ±1 LSB noise), causal filtered finite-difference velocity qd_hat derived strictly from q_meas (tau_f=15 ms), analytic arm-only self-weight feedforward tau_g_self(q_meas) transformed through the exact Barrett-WAM non-crossing decoupling matrix M^(-T) (NEVER oracle payload gravity bias!), and 3x high-side INA219 I2C0 rail current measurements + back-EMF per-channel observer. Physical armature back-EMF I=(V-ke*omega_m)/R_a provides natural motor-shaft damping with ZERO motor encoders and ZERO backlash sensors.",
+        "boot_state_hardware_safety": "All 24 latched outputs across 3x daisy-chained 3.3 V SN74HC595N shift registers share a hardware 10 kOhm pull-up to 3.3 V on /OE (GPIO33) PLUS local 10 kOhm pull-downs to GND on SR3 TB_STBY, KDOCK_12V_SW_EN, KDOCK_I2C_MODE_SEL (driving 3.3 V 74HC4053 directly, non-inverting!), and T3_TOUCH_EN, AND a hardware 10 kOhm pull-down on GPIO2 (SAFETY_WDT_EN). Every H-bridge, K-DOCK 12 V rail, 74HC4053 I2C switch, and Cat-0 safety relay is strictly hardware-clamped OFF/isolated during boot, reset, and brownout until firmware initializes shift registers.",
+        "optional_s3_or_pico_alternatives": "ESP32-S3-DevKitC-1 (+₹271) or RP2040 Pico wired (+₹44) drop into identical header footprint"
+      },
+      "esp32_pinout_and_shift_register_map": {
+        "safe_output_gpios_used": 17,
+        "safe_output_gpios_available": 18,
+        "unused_spare_output_gpio": "GPIO15",
+        "forbidden_pins_zero_used": [
+          "GPIO0 (boot strap)",
+          "GPIO1 (UART0 TX)",
+          "GPIO3 (UART0 RX)",
+          "GPIO6-GPIO11 (internal SPI flash)",
+          "GPIO12 (MTDI flash voltage strap)"
+        ],
+        "input_only_adc1_pins_used": 4,
+        "total_gpios_used": 21,
+        "ledc_pwm_outputs_8": {
+          "GPIO13": "PWM_J2 (TB6612 #1 PWMA — J2 Shoulder)",
+          "GPIO14": "PWM_J3 (TB6612 #1 PWMB — J3 Elbow; boot glitch blocked by TB_STBY=LOW)",
+          "GPIO16": "PWM_J4A (TB6612 #2 PWMA — J4/J5 Diff A)",
+          "GPIO17": "PWM_J4B (TB6612 #2 PWMB — J4/J5 Diff B)",
+          "GPIO18": "PWM_TSA (TB6612 #3 PWMA — Forearm P2 TSA Booster)",
+          "GPIO19": "PWM_J6 (TB6612 #3 PWMB — Local L3 J6 Roll)",
+          "GPIO23": "PWM_J1 (TB6612 #4 PWMA — J1 Base Pedestal Yaw)",
+          "GPIO25": "PWM_AUX (TB6612 #4 PWMB — Aux / 7th-DOF Humeral Roll)"
+        },
+        "shift_register_74hc595_pins_4": {
+          "GPIO26": "SR_SER (Serial data into SR1 -> QH' -> SR2 -> QH' -> SR3)",
+          "GPIO27": "SR_SRCLK (Shift clock)",
+          "GPIO32": "SR_RCLK (Storage latch clock)",
+          "GPIO33": "SR_nOE (Active-LOW output enable w/ hardware 10 kOhm pull-up -> boot Hi-Z)"
+        },
+        "i2c_dual_bus_pins_4": {
+          "GPIO21": "I2C0_SDA (Base 400 kHz: INA219 #1 0x40, INA219 #2 0x41, INA219 #3 0x44, J1 AS5600 0x36)",
+          "GPIO22": "I2C0_SCL (Base 400 kHz)",
+          "GPIO4": "I2C1_SDA (Arm 100 kHz -> J3 Elbow Junction Board PCA9548A 0x70)",
+          "GPIO5": "I2C1_SCL (Arm 100 kHz; strapping default HIGH, safe w/ 2.2 kOhm pull-up)"
+        },
+        "safety_watchdog_output_1": {
+          "GPIO2": "SAFETY_WDT_EN (IRLZ44N watchdog MOSFET gate w/ hardware 10 kOhm pull-down -> boot-safe LOW AND failsafe OFF!)"
+        },
+        "adc1_input_only_pins_4": {
+          "GPIO34": "ESTOP_SENSE (Post-relay VM_MOTOR divider — detects IEC Cat-0 E-stop open state)",
+          "GPIO35": "TSA_HALL (A3144E open-collector Hall sensor on forearm TSA spool, 10 kOhm pull-up to 3.3 V)",
+          "GPIO36_VP": "KDOCK_RID_ADC (K-DOCK Pin 3 R_id ladder via 3.3 V 74HC4053 LOW — 100% isolated from 2.2 kOhm I2C1 pull-ups)",
+          "GPIO39_VN": "KDOCK_MODE_ADC (K-DOCK Pin 4 Mode-Sense via 3.3 V 74HC4053 LOW — 100% isolated from 2.2 kOhm I2C1 pull-ups)"
+        },
+        "daisy_chained_3x_74hc595_24_outputs": {
+          "SR1_Q0_Q7": "TB6612 #1 & #2 direction bits: J2_AIN1/2, J3_BIN1/2, J4A_AIN1/2, J4B_BIN1/2 (all 3.3 V CMOS -> 3.3 V TB6612FNG VCC)",
+          "SR2_Q0_Q7": "TB6612 #3 & #4 direction bits: TSA_AIN1/2, J6_BIN1/2, J1_AIN1/2, AUX_BIN1/2 (all 3.3 V CMOS -> 3.3 V TB6612FNG VCC)",
+          "SR3_Q0": "TB_STBY (shared 3.3 V TB6612FNG standby; 10 kOhm pull-down -> boot OFF)",
+          "SR3_Q1": "KDOCK_12V_SW_EN (3.3 V -> 2N2222 -> IRF9540N soft-start 12V_SW; 10 kOhm pull-down -> boot OFF)",
+          "SR3_Q2": "KDOCK_I2C_MODE_SEL (direct non-inverting 3.3 V select to 3.3 V 74HC4053 at J3/wrist — ZERO level-shifter; 10 kOhm pull-down -> strictly 0.0 V boot LOW = isolated ADC1 mode)",
+          "SR3_Q3": "T3_TOUCH_EN (2N7000 capacitive touch GND switch on controller-side KDOCK_RID_ADC; 10 kOhm pull-down -> boot OFF)",
+          "SR3_Q4": "LED_R (Red fault / E-stop status LED)",
+          "SR3_Q5": "LED_G (Green ready / BHMS active LED)",
+          "SR3_Q6": "AUX_EN (Auxiliary digital enable / 7th-DOF accessory)",
+          "SR3_Q7": "SPARE (Reserved latched output)"
+        }
+      },
+      "motor_drivers": {
+        "selected": "4x TB6612FNG Dual MOSFET H-Bridge modules (8 bidirectional channels: #1 J2+J3 [VM1 via INA219 0x40], #2 J4A+J4B [VM2 via INA219 0x41], #3 TSA+J6 [VM3 via INA219 0x44], #4 J1+Aux [VM4 via 1.1 A PTC + back-EMF clamp, no shunt])",
+        "ratings": "VM operating max 13.5 V (abs max 15.0 V), 1.2 A continuous / 3.2 A peak per channel, RDS(on) ~0.5 ohm",
+        "thermal_margin_40c_india": "Honest continuous currents (W23: 0.61 A -> 0.184 W/ch; W40: 0.53 A -> 0.139 W/ch; local J6 N20: 0.26 A -> 0.034 W/ch) yield <=0.36 W per dual SSOP24 package -> <20 C temperature rise in 40 C Indian ambient (<60 C die vs 150 C thermal shutdown — huge thermal margin)",
+        "disqualified_alternatives": {
+          "DRV8833": "DISQUALIFIED at 12 V — TI datasheet max operating VM = 10.8 V (abs max 11.8 V).",
+          "L298N": "REJECTED — legacy BJT drops 1.8-3.2 V and dissipates 5x more heat."
+        }
+      },
+      "dual_i2c_and_distal_junction_architecture": {
+        "i2c0_base_400khz": "Short (<50 mm) local 3.3 V PCB traces inside carousel on GPIO21/22: 3.3 V INA219 #1 (0x40: VM1 J2+J3), 3.3 V INA219 #2 (0x41: VM2 J4A+J4B), 3.3 V INA219 #3 (0x44: VM3 TSA+J6), and 3.3 V J1 parallel-shaft AS5600 (0x36). All three CJMCU-219 onboard 10 kOhm pull-ups tie strictly to 3.3 V (net 3.33 kOhm to 3.3 V — ZERO 5 V pull-up hazard on non-5V-tolerant ESP32/AS5600!) while sensing 0-26 V high-side VM1-VM3 rails. All 4 devices read in ~325 us -> clean 1 kHz inner loop with ZERO LM358 and ZERO ADC1 channels consumed for current sensing!",
+        "i2c1_arm_100khz_distal_j3_mux": "Rugged 100 kHz Standard-Mode 3.3 V I2C on GPIO4/5 (4 wires across J2: SDA1, SCL1, 5V_LOGIC -> local J3 AMS1117-3.3, GND_20AWG) into 3.3 V PCA9548A (0x70, 3 g) + 3.3 V 74HC4053 (2 g) mounted distally on the J3 Elbow Junction Board (2.2 kOhm pull-ups to 3.3 V + 100 ohm series damping, 55 pF cable cap vs 400 pF spec -> 7.3x margin): ch0 = J2 AS5600 (short L1 return spur, zero J2 pivot crossing), ch1 = J3 AS5600 (local at J3), ch2 = J4A AS5600, ch3 = J4B AS5600, ch4 = J6 AS5600, ch5 = K-DOCK Active I2C (via 3.3 V 74HC4053 when KDOCK_I2C_MODE_SEL = HIGH, V_OL <= 0.54 V @ R_ON=300 ohm << 0.99 V), ch6 = free (7th-DOF humeral roll), ch7 = spare. Polls all 5 distal AS5600s in <2.6 ms -> clean 250 Hz outer position loop.",
+        "j2_harness_wire_budget": {
+          "j1_hollow_turret_conductors": 7,
+          "j1_hollow_turret_bundle_area_mm2": 20.52,
+          "j1_hollow_turret_bore_fill_pct": 21.6,
+          "j1_hollow_turret_wire_list": [
+            "1: VM_MOTOR (16 AWG)",
+            "2: V_LOGIC 5V (20 AWG)",
+            "3: GND (16 AWG)",
+            "4: ESTOP_SENSE (24 AWG)",
+            "5: WATCHDOG (24 AWG)",
+            "6-7: J1_M+, J1_M- (2x 20 AWG = 5.08 mm^2, carousel-mounted TB6612 #4 -> pedestal-mounted J1 motor)"
+          ],
+          "total_conductors_crossing_j2": 13,
+          "core_power_i2c_sensor_conductors": 12,
+          "mux_74hc4053_mode_select_conductor": 1,
+          "outer_loom_diameter_mm": 4.8,
+          "wire_list": [
+            "1-2: I2C1_SDA, I2C1_SCL (2x 26 AWG twisted shielded pair -> J3 PCA9548A)",
+            "3-4: 5V_LOGIC (26 AWG -> forearm A3144E Hall [4.5-24 V supply] & local J3 AMS1117-3.3 [powers PCA9548A, 74HC4053 & 5x AS5600 at 3.3 V]) + GND_COMMON (20 AWG star return)",
+            "5-6: TSA_M+, TSA_M- (2x 20/24 AWG twisted pair -> Forearm P2_TSA N20)",
+            "7-8: J6_M+, J6_M- (2x 20/24 AWG twisted pair -> Local L3 J6 N20)",
+            "9: KDOCK_12V_SW (20 AWG -> K-DOCK Pin 1)",
+            "10: TSA_HALL (26 AWG -> ESP32 GPIO35, 10 kOhm pull-up to 3.3 V)",
+            "11: KDOCK_RID_ADC (26 AWG -> ESP32 GPIO36 VP via 3.3 V 74HC4053 LOW)",
+            "12: KDOCK_MODE_ADC (26 AWG -> ESP32 GPIO39 VN via 3.3 V 74HC4053 LOW)",
+            "13: KDOCK_I2C_MODE_SEL (26 AWG <- 3.3 V SR3 Q2 direct to J3 3.3 V 74HC4053 select pins, non-inverting)"
+          ],
+          "l2_flex_harness_conductors": 13,
+          "l2_flex_harness_breakdown": "13-conductor L2 flex harness (3x AS5600 I2C pairs ch2/ch3/ch4 = 6, 3.3V, GND, J6_M+/M-, KDOCK_12V_SW, KDOCK_P3/P4; plus 4 short wires to proximal P2_TSA)",
+          "j6_hollow_barrel_bore_fill": "Inside the Ø11.0 mm ID (95.03 mm^2) 6061-T6 aluminum hollow J6 barrel run ONLY 4 wires (K-DOCK pins 1-4: 2x 20 AWG + 2x 26 AWG = 8.33 mm^2) + Ø5.0 mm TSA pushrod (19.63 mm^2) = 27.96 mm^2 -> 29.4% < 35% bore fill!"
+        },
+        "zero_homing_collision": "All 6 axes J1-J6 have physically valid solid-axis 12-bit absolute AS5600 encoders (paired 625ZZ shafts on hollow J1/J6 and J4/J5 diff stubs) — exact arm pose is known instantaneously at boot or after E-stop with zero blind homing sweeps and zero hollow-bore magnet impossibilities.",
+        "tsa_hall_sensor": "Single A3144E open-collector Hall sensor on forearm TSA spool powered from 5.0 V distal rail with 10 kOhm open-collector pull-up to 3.3 V feeding ESP32 GPIO35 (V_OH = 3.3 V safe for ESP32)."
+      },
+      "power_architecture": {
+        "smps": "12V 5A (60 W) Metal Body SMPS (QuartzComponents ₹352 + ₹48 AC cord = ₹400) with trimpot set to 11.8 V (+1.7 V margin below TB6612FNG 13.5 V op max)",
+        "surge_and_overcurrent_protection": "SMBJ12A TVS clamp + 2x 1000 uF 25V low-ESR bulk caps + 1N4007 relay flyback + 5 A main inline fuse + 5x 1.1 A hold PTC resettable polyfuses (J1/Aux, J2, J3, J4A, J4B) + 3x high-side INA219 VM monitors (VM1-VM3)",
+        "logic_rail": "Always-on LM2596 3A buck (11.8 V -> 5.0 V) feeds ONLY: (a) ESP32-WROOM-32 Dev Board 5V/VIN input, whose onboard 3.3 V regulator powers ALL carousel 3.3 V logic — 3x INA219 (3.0-5.5 V supply, 0-26 V high-side VM1-VM3 sensing, onboard 10 kOhm pull-ups strictly at 3.3 V = net 3.33 kOhm on I2C0), 3x SN74HC595N (2.0-6.0 V supply, V_IH=2.31 V), 4x TB6612FNG-MOD VCC (2.7-5.5 V supply, V_IH=0.7*3.3=2.31 V << 3.3 V ESP32 LEDC PWM & 74HC595 outputs), and J1 AS5600 (~30 mA total external 3.3 V draw, >400 mA headroom), and (b) distal 5V_LOGIC feeder across J2 to forearm A3144E Hall sensor (4.5-24 V supply, open-collector pulled up to 3.3 V) and J3 local AMS1117-3.3 (powers distal PCA9548A, 74HC4053, and 5x AS5600s strictly at 3.3 V). ZERO 5 V logic or pull-up contention anywhere on 3.3 V ESP32 GPIOs; absolute telemetry stays live during E-stop.",
+        "power_budget_W": {
+          "passive_worm_hold": 3.2,
+          "nominal_7axis_motion": 30.7,
+          "firmware_clamped_peak": 48.0
+        }
+      },
+      "hardware_estop_safety": {
+        "standard": "IEC 60204-1 Stop Category 0 (uncontrolled immediate power removal to actuators)",
+        "chain": "11.8 V SMPS -> 5 A Inline Fuse -> NO contacts of 12V 10A Sugar-Cube Safety Relay (SRD-12VDC-SL-C, 10 A @ 28 VDC = 2.0x over 5 A fuse, ₹25) -> VM_MOTOR rail (branching to VM1/INA219#1, VM2/INA219#2, VM3/INA219#3, VM4/PTC)",
+        "coil_interlock": "Energized ONLY when (1) 22 mm Red Latching Mushroom E-Stop NC contact is closed, AND (2) MCU watchdog IRLZ44N MOSFET on GPIO2 (10 kOhm pull-down -> boot-safe OFF) is asserted HIGH, AND (3) Momentary Green Reset latch has been acknowledged",
+        "cutoff_time_ms": 10.0,
+        "failure_behavior": "VM_MOTOR drops to 0 V independent of firmware while ALL FOUR gravity-bearing axes (J2 Shoulder, J3 Elbow, J4 Wrist Pitch, J5 Wrist Yaw) lock mechanically via all-metal single-start worms at 0.0 W (honest d_w=5.5 mm -> SF_lock=1.405x). Gravity-seated static & loaded-lift E-stop sag <=0.5 mm (<2.0 mm limit); worst-case simultaneous 3-axis full 2.0 deg commercial JGY-370 flank-reversal E-stop catch for L1=205/L2=205/L3=90 is 4.945 mm geometric / <=8.6 mm dynamic (<10.0 mm Cat-0 arrest ceiling vs >90 mm spur wrist collapse and >200 mm desk crash)."
+      },
+      "bhms_compact_v3_bridge": {
+        "hello_version": 3,
+        "flags": [
+          "FENCING",
+          "PERSISTENT_EPOCH",
+          "STOP_SUPPORTED"
+        ],
+        "replay_ring_size": 8,
+        "max_concurrent_ops": 4,
+        "exposed_actions": [
+          "arm.move_joints",
+          "arm.move_pose",
+          "arm.micro_focus_step",
+          "tsa.set_force",
+          "atc.swap_tool",
+          "arm.set_safety_mode",
+          "arm.home",
+          "arm.stop"
+        ],
+        "v1_4_0_firmware_hardening": {
+          "version": "1.4.0",
+          "tsa_hall_stall_watchdog": "TB_FAULT_TSA_STALL = 10: |v_tsa_cmd| >= 4.5 V continuously for >= 65 ticks (260 ms) with < 2 Hall pulses delta (4-magnet spool ring) -> latches Cat-0 lockout, immune to shared INA219 #3 VM3 = I_TSA + I_J6 masking",
+          "as5600_eccentricity_lut_cal": "tb_set_as5600_eccentricity_cal(ctrl, axis, amp_sin_rad, amp_cos_rad) subtracts a_sin*sin(q_raw) + a_cos*cos(q_raw) per axis -> collapses ±1.0 deg magnet placement eccentricity >10x to <0.08 deg (<0.06 um fine focus)",
+          "iso15066_dual_safety_modes": "tb_set_safety_mode(ctrl, TB_MODE_COLLABORATIVE | TB_MODE_WORKSHOP) + BHMS opcode 0x14: default TB_MODE_COLLABORATIVE caps TSA <= 15.0 N and TCP <= 0.25 m/s (10.67x below ISO/TS 15066 hand impact limit); TB_MODE_WORKSHOP unlocks 50.0 N / 0.65 m/s ONLY when light-curtain interlock is confirmed",
+          "derivative_lpf_60hz": "Digital 60 Hz first-order low-pass derivative filter (alpha_d = 0.60 @ 250 Hz) avoids exciting the 222.7 Hz unloaded L1 structural bending mode found by CalculiX modal FEA (>3.7x frequency separation)",
+          "emc_gpio36_and_i2c1_hardening": "Mandatory 100 nF ceramic filter cap on GPIO36 (KDOCK_RID_ADC, budgeted in BOM Line 20 TVS-EMI-KIT, ₹0 delta) + twisted/shielded I2C1 ground guard collapses 20 kHz PWM crosstalk 17,473x (7,164 mV -> 0.41 mV p-p < 10 mV) and I2C1 V_OL (1.598 V -> 0.717 V < 0.99 V)",
+          "optional_kicad_pcb_upgrade": "Optional ₹250 50x70 mm 2-layer KiCad PCB (electronics/pcb/tendobrick_v131.kicad_pcb; 63 nets, 114/114 routed, 0 DRC errors, 17.6 mm <= 22.0 mm saddle stack height); standard perfboard BOM stays ₹9,943"
+        },
+        "multi_controller_sync": "Channel 2 multi-drop enables synchronized twin P6_CONTROLLER_CORE nodes on the 2x-Parallel 3 kg Industrial Arm"
+      }
+    }
+  },
+  "adapters": {
+    "T1_SOFT_GRIPPER_TRIGGER": {
+      "id": "T1_SOFT_GRIPPER_TRIGGER",
+      "name": "Adaptive Parallel-to-Enveloping Soft Gripper & Trigger Finger",
+      "base_coupler": "P5_KDOCK_COUPLER",
+      "resistor_id_bin": "Bin 01 (1.2 kOhm, 1%)",
+      "manipulation_basis": "Bilateral force-closure pinch/enveloping grasp + distal hook pulling + programmable-pitch dual-probe clamping",
+      "operating_modes": {
+        "desktop_passive_tsa_mode": "Driven directly by forearm P2_TSA_BOOSTER linear dog-pushrod (15 mm stroke -> 1:1.2 bell-crank + return spring, 5-50 N regulated via high-side INA219 #3 [0x44], included in ₹9,943 standard BOM, 92 g mass)",
+        "pro_active_self_locking_mode": "Optional onboard 12V motor + TR6x2 LH/RH self-locking leadscrew (lambda=6.91 deg < phi_th=9.41 deg, 0 W static hold, 2-85 N grip force, 0-105 mm aperture, 210 g mass)"
+      },
+      "aperture_mm": [
+        0,
+        105
+      ],
+      "grip_force_N": {
+        "desktop_tsa_regulated": [
+          5.0,
+          50.0
+        ],
+        "pro_leadscrew_range": [
+          2.0,
+          85.0
+        ],
+        "passive_distal_hook_pull_desktop_k1_at_260mm_N": [
+          18.0,
+          22.5
+        ],
+        "passive_distal_hook_pull_industrial_or_k2_N": [
+          35.0,
+          60.0
+        ]
+      },
+      "fingers": "Dual-durometer ribbed silicone grip strips (BOM Line 33) on PETG Fin-Ray compliant fingers (+/-2.0 mm shear compliance, +/-8 deg conformal wrap); opposing V-grooves double as a 5-105 mm programmable-pitch differential multimeter probe holder and micropipette barrel lock",
+      "composability": "Standardized dorsal/ventral T-slot rail allows piggybacking T3_TACTILE_STYLUS_PUSHER (T1 ⊕ T3) for simultaneous body hold + independent thumb/trigger actuation",
+      "target_devices": [
+        "Bottles, cups, reagent flasks, PCBs, doorknobs, drawers, cabinet/microwave doors (18-22.5 N desktop; 35-60 N heavy fridge/oven seals on k>=2/Industrial), micropipette barrels, syringe barrels, multimeter dual probes, test tubes, curtains, latches"
+      ]
+    },
+    "T2_COMPLIANT_ROTARY_DRIVER": {
+      "id": "T2_COMPLIANT_ROTARY_DRIVER",
+      "name": "TSA-Actuated 3-Jaw Drawbar Rotary Driver & Sub-50 nm Zero-Collision Micro-Focus Nose",
+      "base_coupler": "P5_KDOCK_COUPLER",
+      "resistor_id_bin": "Bin 02 (1.8 kOhm, 1%)",
+      "manipulation_basis": "Zero-insertion-force TSA-actuated 3-jaw ER-style drawbar collet + sub-50 nm zero-collision, zero-Bowden-drag local-N20 J6 micro-focusing (+/-180 deg = 200 um continuous Z-stack) + true infinite n x 360 deg via active K-SPIN upgrade",
+      "operating_modes": {
+        "desktop_local_j6_driven_mode": "Driven coaxially by distal L3-mounted 10 g N20 12V 60 RPM via zero-collision 4:1 open-air capstan (r1=5.0 mm, R2=20.0 mm, C_j6=29.0 mm, L_j6=24.819 mm, K_theta=227.86 N·m/rad, 0.000 N·m Bowden drag!, 0.368 N·m cont / 0.810 N·m @ 0.5 A, ±180 deg = 200 um continuous Z-stack; paired-625ZZ parallel 1:1 solid-axis AS5600 4,096 CPR [R_enc=9.0 mm, C_enc=23.0 mm, K_theta_enc=49.79 N·m/rad] -> 48.83 nm/step on 200 um/rev knob, 24.41 nm/step on 100 um/rev knob, 87.95 nm worst-case closed-loop error; included in ₹9,943 BOM, 88 g mass). Multi-turn fasteners handled via ratcheting/re-grip indexing.",
+        "pro_active_kspin_infinite_turn_mode": "Optional active K-DOCK adapter (235 g) carrying onboard 12V gearmotor + onboard I2C H-bridge + post-gearbox 14-bit AS5048A encoder powered over the 74HC4053-switched 4-pin K-DOCK bus (12V_SW, GND, SDA, SCL) -> true continuous infinite n x 360 deg rotation (0.1-120 RPM, 2.2 N·m cont, 6.10 nm/step on 100 um/rev knob) with ZERO slip ring required.",
+        "differential_capstan_z_flexure_addon": "Snap-on 32 g parallel-flexure linear Z-stage (r1=10.0 mm, r2=9.5 mm -> dz/dphi=0.25 mm/rad -> 383.50 nm/step on J6 AS5600 4,096 CPR, <500 nm, +/-1.5 mm zero-stick-slip stroke)"
+      },
+      "active_tsa_drawbar_collet": {
+        "actuation_mechanism": "Internal return spring holds the 3-jaw rigid PETG split-collet wide open at Ø58 mm clear aperture during axial approach (0.0 N insertion force over any Ø8-55 mm knob!). Once seated, existing forearm P2_TSA_BOOSTER pulls 6-10 N through its coaxial 625ZZ thrust-swiveled pushrod onto a 15-deg ER-style drawbar taper cone (2.2x wedge amplification), applying 14-22 N controlled radial clamping force (0.203-0.320 N·m Coulomb slip threshold = 4.5x-7.1x over 0.045 N·m knob torque) while rotating freely with J6!",
+        "outer_collet_liner": "1.5 mm bonded Shore-60A EPDM friction pad strip (BOM Line 34; G=1.2 MPa, torsional stiffness k_theta=203.6 N·m/rad -> only 7.0 nm elastic twist at 0.045 N·m knob drag)",
+        "inner_chuck": "Coaxial 60 mm 1/4-inch (6.35 mm) steel magnetic hex bit extension (₹45 local tool shop, BOM Line 34) centered behind open jaws for screwdrivers, Allen keys, and M3-M8 socket drivers"
+      },
+      "passive_compliance": {
+        "radial_oldham_mm": 2.5,
+        "radial_stiffness_N_per_mm": 1.8,
+        "axial_thread_lead_float_mm": 4.0,
+        "axial_stiffness_N_per_mm": 2.0,
+        "angular_tilt_deg": 4.0
+      },
+      "target_devices": [
+        "Microscope coarse/fine coaxial focus knobs (24.4-48.8 nm/step desktop zero-Bowden, 6.1 nm/step Pro), XY stage micrometers, stove/washer/oscilloscope/multimeter rotary dials, child-resistant push-and-turn pill caps, screw-top jars, BNC/Luer locks, needle/gas valves, M3-M8 fasteners"
+      ]
+    },
+    "T3_TACTILE_STYLUS_PUSHER": {
+      "id": "T3_TACTILE_STYLUS_PUSHER",
+      "name": "Dual-Regime Tactile Impedance Stylus, Breaker Pusher & Closed-Loop Floating-Sheath Trigger",
+      "base_coupler": "P5_KDOCK_COUPLER",
+      "resistor_id_bin": "Bin 03 (2.4 kOhm, 1%)",
+      "manipulation_basis": "Unilateral wide-dynamic-range (175:1) axial force/impedance control, capacitive touch emulation, and zero-recoil-disturbance floating-sheath cascaded trigger pulling",
+      "force_range_N": {
+        "stage_a_delicate": [
+          0.2,
+          2.8
+        ],
+        "stage_b_piggyback_tsa_trigger": [
+          2.8,
+          35.0
+        ],
+        "stage_b_standalone_push_desktop_k1_at_260mm": [
+          2.8,
+          22.5
+        ],
+        "stage_b_standalone_push_k2_or_industrial": [
+          2.8,
+          35.0
+        ],
+        "peak_overload_N": 45.0,
+        "dynamic_range_ratio": 175
+      },
+      "dual_stage_series_compliance": {
+        "stage_a": "3.5 mm stroke at k1 = 0.80 N/mm (hard stop at 2.80 N, m_tip = 4 g, f_n = 71.2 Hz -> glass impact force at 25 mm/s is only 0.045 N, zero touchscreen fracture risk)",
+        "stage_b": "1.5 mm overload flexure at k2 = 25.0 N/mm; driven over 15 mm stroke by forearm P2_TSA_BOOSTER (desktop BOM, 74 g). On sliding recoil cradles (T4 Industrial), a 100 mm flexible Bowden loop anchors its outer compression sheath directly to the sliding nail-gun grip collar so the 35 N trigger tension and -35 N sheath compression close 100% internally on the gun body -> 0.0 N net force on the recoil slide!"
+      },
+      "tip_interface": "2N7000 FET-switched (SR3 Q3 T3_TOUCH_EN, BOM Line 15) capacitive GND Shore-30A conductive dome routed through 3.3 V 74HC4053 LOW-path to K-DOCK Pin 3 + quick-swap flat breaker pad, finger trigger hook (35 N), and P75 spring-loaded gold test probe (BOM Line 35)",
+      "dual_mounting": "Docks standalone on P5_KDOCK_COUPLER OR slides onto T1_SOFT_GRIPPER_TRIGGER / T4_HIGH_TORQUE_WRENCH_JAW dorsal rail as an independent trigger/plunger finger (T1 ⊕ T3, T4 ⊕ T3)",
+      "target_devices": [
+        "Smartphones/tablets/HMI capacitive screens (0.2-1.5 N), mechanical keyboards, rocker/toggle switches, domestic MCBs (<=22.5 N desktop) & industrial MCCBs (<=35 N on k>=2/Industrial), micropipette 1st/2nd stops (8.5/20 N internal piggyback), nail gun & drill triggers (28-35 N closed-loop floating sheath), staplers, appliance buttons"
+      ]
+    },
+    "T4_HIGH_TORQUE_WRENCH_JAW": {
+      "id": "T4_HIGH_TORQUE_WRENCH_JAW",
+      "name": "High-Torque Wrench Jaw, Universal Tool V-Cradle & Preloaded Recoil/RCC Bridge",
+      "base_coupler": "P5_KDOCK_COUPLER",
+      "resistor_id_bin": "Bin 04 (3.3 kOhm, 1%)",
+      "manipulation_basis": "6-DOF passive Remote Center Compliance (Whitney RCC), sagittal-plane lever-amplified wrenching, light desktop tool cradling (<400 g), and industrial preloaded spring-damper recoil attenuation (zero bottom-out under 35 N nose press, 35 N trigger, or 90 deg tilt)",
+      "mass_g": 140,
+      "industrial_recoil_cartridge_mass_g": 160,
+      "structural_modes": {
+        "wrench_lever_amplification_desktop_k1": "Clamps 250 mm wrench at L_tcp=50 mm in J2/J3 sagittal plane (NEVER J1 lateral yaw): at retracted R=250 mm, Desktop k=1 arm exerts 16-18 N continuous (28 N clamped) -> 4.0-4.5 N·m continuous (7.0 N·m clamped) bolt torque while Desktop K-DOCK sees only 0.80-1.40 N·m (<2.025 N·m weak / 4.05 N·m strong axis, SF=2.9-5.1x).",
+        "wrench_lever_amplification_industrial_3kg": "On 2X_PARALLEL_INDUSTRIAL_3KG (21.6 N·m J2 cont) with P5_KDOCK_INDUSTRIAL bayonet lock: pushing vertically in J2/J3 sagittal plane at R=300 mm delivers 48-60 N continuous -> 12.0-15.0 N·m continuous (up to 24 N·m clamped) bolt torque for M8-M16 fasteners.",
+        "desktop_light_tool_cradle_included_in_bom": "Serrated PETG V-block + 20 mm Velcro cinch strap (BOM Line 33) clamps light tools <400 g (Dremels, soldering irons, hot-glue guns).",
+        "pass_through_whitney_rcc_included_in_bom": "Quarter-turn lock collar switches between rigid torque lock and 3-pad angled Shore-35A silicone Whitney RCC grommets (BOM Line 33; L_c=84.8 mm forward elastic center, K_xy=6.36 N/mm, K_theta=0.926 N·m/deg) for jam-free USB/HDMI/key/peg-in-hole insertion (T4 ∘ T1/T2/T3).",
+        "industrial_preloaded_recoil_cartridge": "Included honestly in the 2X_PARALLEL_INDUSTRIAL_3KG BOM (₹420 T4_INDUSTRIAL_RECOIL_CARTRIDGE: 25 mm steel cam-buckle strap + twin Ø6 mm hardened guide rods + dual pre-compressed 500 N/m springs -> k_c=1,000 N/m preloaded to F_pre=40.0 N against Shore-60A elastomeric front bumper [k_stop=20,000 N/m, c_stop=350 N·s/m] + silicone shear damper c_c=50 N·s/m + 30.0 mm rear hard stop + handle-anchored floating trigger Bowden sheath). Because F_pre=40.0 N > 35.0 N contact-safety nose press (SF=1.14x) and > 14.72 N overhead 90 deg gun weight (SF=2.72x), and floating sheath exerts 0.0 N on the slide, ZERO recoil stroke is lost before firing! Under 1.5 kg / 0.60 N·s / 3 ms (314.16 N peak): peak gun travel = 2.11 mm (3.00 mm linear zero-sqrt bound < 30 mm stop = 10x margin), peak arm force = 54.9 N (5.72x shock cut vs 314.16 N rigid), settling time = 54.0 ms gun / <=225 ms arm (220.25 ms live MuJoCo 5B, <250 ms limit)!"
+      },
+      "target_devices": [
+        "M5-M6 fasteners & light valves (4-4.5 N·m Desktop), M8-M16 nuts & bolts (12-24 N·m Industrial), light Dremels/soldering/glue guns (Desktop), 1.5-1.8 kg cordless nail guns & 1.4 kg power drills (Industrial w/ T4 Preloaded Recoil Cartridge), USB-C/HDMI/AC plugs & deadbolt keys (via RCC stack)"
+      ]
+    },
+    "T5_UNIVERSAL_BLANK_MOUNT": {
+      "id": "T5_UNIVERSAL_BLANK_MOUNT",
+      "name": "₹55 Passive K-DOCK Universal Blank Plate & Syringe-Vacuum Surface Picker",
+      "base_coupler": "P5_KDOCK_COUPLER",
+      "resistor_id_bin": "Bins 05-24 (4.3 kOhm to 56 kOhm user-assignable custom tools)",
+      "manipulation_basis": "Ultra-low-cost passive mechanical/electrical blank adapter with mechanically trapped chrome balls (zero epoxy peel/creep) plus single-sided flat/fragile surface vacuum traction",
+      "blank_plate_mass_g": 52.0,
+      "blank_plate_cost_inr": {
+        "maker_100pc_batch": 55,
+        "volume_1000pc_injection_molded": 27,
+        "ceiling_inr": 60,
+        "itemized_maker_inr": {
+          "petg_hs_housing_and_bezel_18g_at_780_per_kg": 14,
+          "3x_8mm_g25_52100_balls": 12,
+          "3x_22x2p5mm_crca_keeper_discs": 8,
+          "4pad_gold_target_fr4_and_1pct_rid": 11,
+          "3x_m3_ss_bezel_screws_m4_backing_washers_captive_nuts": 10
+        }
+      },
+      "mounting_interface": "Standardized 4x M3 (36 mm square) & 3x M3 (44 mm BCD) captive-nut bolt pattern + central 12 mm TSA plunger bore + 4-pad gold-plated electrical breakout (12V_SW, GND, SDA/R_id, SCL/Mode-Sense)",
+      "integrated_vacuum_picker_options": {
+        "desktop_zero_pump_syringe_vacuum": "Included in ₹9,943 BOM (Line 35: ₹45): forearm P2_TSA_BOOSTER 50 N pull strokes a standard 20 mL medical syringe coupled to a Ø30 mm silicone suction cup — picks up phones, glass slides, cards, paper, and PCBs with zero electric vacuum pump",
+        "pro_active_dual_zone_kvac": "Optional 135 g self-contained 12V micro-diaphragm pump (-65 kPa) + <80 ms 3-way vent + concentric Ø12 mm micro-cup (3.7 N SWL) & Ø42 mm multi-fold silicone bellows (45.0 N SWL)"
+      },
+      "target_devices": [
+        "Microscope glass slides & coverslips, petri dish lids, silicon wafers, smartphones, single sheets of paper/mail, bare PCBs, ceramic plates/bowls, blister pill packs, plus arbitrary user-printed custom fixtures at ₹55/tool"
+      ]
+    },
+    "composition_algebra": {
+      "serial_rcc_stack": "T4 ∘ T_i (places L_c=84.8 mm Whitney RCC center at object tip for jam-free peg/plug/key insertion)",
+      "parallel_piggyback": "T1 ⊕ T3 or T4 ⊕ T3 (independent hold + 0.2-35 N internal/floating-sheath TSA trigger DOF for micropipettes, nail guns, drills, spray bottles)",
+      "sequential_rack_swap": "T_a -> T_b (~3.5 s zero-actuator closed-loop dual-rail 6 deg cam rack swap at R_rack=260 mm)",
+      "verified_domain_coverage": {
+        "home": 18,
+        "scientific_lab": 20,
+        "industrial_workshop": 20,
+        "kitchen": 16,
+        "medical_clinical": 16,
+        "office": 14,
+        "cascaded_multi_dof_tools": 10,
+        "total_distinct_devices": 114,
+        "tier_note": "98 devices run directly on Desktop 6-DOF (k=1, 500 g rated @ full 500 mm reach); 16 heavy industrial/power-tool devices (1.5 kg nail gun w/ ₹420 T4 Industrial Recoil Cartridge, 1.4 kg drill, 12-24 N·m M8-M16 wrenching, 35-60 N heavy appliance pulls/MCCBs) use the k>=2 / 2X_PARALLEL_INDUSTRIAL_3KG composition from the exact same primitives"
+      }
+    }
+  },
+  "arm_configs": {
+    "1_DOF_SPINDLE": {
+      "name": "1-DOF Direct-Shaft Continuous Rotary Spindle / Sub-50 nm Z-Focus Stage",
+      "dof": 1,
+      "topology": "P6_CONTROLLER_CORE -> P1_MUSCLE_POD_W40 (or _S) direct-shaft |> P3_JOINT_CONDYLE (Mode C axial + AS5600) |> P5_KDOCK_DESKTOP |> T2_COMPLIANT_ROTARY_DRIVER",
+      "primitive_counts": {
+        "P1_MUSCLE_POD_W40": 1,
+        "P3_JOINT_CONDYLE": 1,
+        "P4_LINK_BONE_60": 1,
+        "P5_KDOCK_DESKTOP": 1,
+        "P6_CONTROLLER_CORE": 1
+      },
+      "reach_mm": 90,
+      "moving_mass_g": 128,
+      "rated_torque_Nm": 0.882,
+      "clamped_1a_torque_Nm": 1.764,
+      "continuous_infinite_turn": true,
+      "microscope_z_step_nm": 48.83,
+      "estimated_bom_inr": 3550,
+      "primary_use_cases": [
+        "Automated microscope Z-stack autofocus (<50 nm step, 0 W worm hold)",
+        "Continuous n x 360 deg rotary knob/dial test bench",
+        "Precision desktop turntable / dispensing index"
+      ]
+    },
+    "3_DOF_PLANAR": {
+      "name": "3-DOF Planar / Vertical Articulated Manipulator",
+      "dof": 3,
+      "topology": "P6_CONTROLLER_CORE -> [2x P1_W23 + 1x P1_S] |> J1(6002ZZ + 6061 Al) |> L1(205 mm) |> J2(P3+688ZZ+shims) |> L2(205 mm) |> J3(P3) |> L3(90 mm) |> P5_KDOCK_DESKTOP",
+      "primitive_counts": {
+        "P1_MUSCLE_POD_W23": 2,
+        "P1_MUSCLE_POD_S": 1,
+        "P2_TSA_BOOSTER": 1,
+        "P3_JOINT_CONDYLE": 3,
+        "P4_LINK_BONE_175": 2,
+        "P4_LINK_BONE_60": 1,
+        "P5_KDOCK_DESKTOP": 1,
+        "P6_CONTROLLER_CORE": 1
+      },
+      "reach_mm": 500,
+      "moving_mass_g": 400,
+      "rated_payload_g": 500,
+      "max_continuous_static_payload_g": 865,
+      "estimated_bom_inr": 7150,
+      "primary_use_cases": [
+        "2D PCB probing & pick-and-place",
+        "Button/switch/breaker automation panel",
+        "Liquid handling / planar lab automation"
+      ]
+    },
+    "6_DOF_UNIVERSAL_DESKTOP": {
+      "name": "6-DOF Universal Desktop Arm (Canonical TendoBrick v1.4.0 Stress-Hardened Standard <=₹10,000 INR)",
+      "dof": 6,
+      "is_canonical_standard": true,
+      "topology": "Base Pedestal [J1:P1_S + 2x 6002ZZ + 75 mm Ø15x11 mm 6061 Al Hollow Turret (7 wires = 21.6% fill) + Paired-625ZZ Parallel 1:1 AS5600] |> Ø190 mm Rotating Carousel [P6_CONTROLLER_CORE Rear Saddle (x=-88..-66, y=±25, z=42..112 mm; 2 mm > R_j2=64; 3.3 V Logic: 3x High-Side INA219, 3x 74HC595, 4x TB6612 VCC, 17-out ESP32) + 4x Interlocked Worm Pods w/ Two-Zone Ø32 mm Brass-Hex Hubs (J2:P1_W23, J3:P1_W23, J4/J5:2x P1_W40), z_shoulder_rel=115 mm] |> J2(35 mm Span: 6x 688ZZ + 7x SS Shims + AS5600) |> L1(205 mm, 47x24 mm Twin-CFRP Truss) |> J3(24 mm Span: 4x 688ZZ + 5x SS Shims + Distal 3.3 V PCA9548A/74HC4053 Board + AS5600) |> L2(205 mm, 36x24 mm Twin-CFRP Truss + 13-Conductor L2 Flex Harness + Proximal P2_TSA_BOOSTER @ 260 mm) |> J4/J5(Paired-625ZZ Split-Axle 1:1 Diff Wrist [J4 Pitch / J5 Yaw] + 2x Solid-Stub AS5600) |> L3(90 mm, 52 mm Clear Bay + 75 mm 6061 Al Hollow J6 + 2x 6802ZZ + Zero-Collision Local 10 g N20 [r1=5, R2=20, C=29] + Paired-625ZZ Parallel 1:1 AS5600 [R=9, C=23]) |> P5_KDOCK_DESKTOP |> Dual-Rail 6-deg Cam Rack @ R=260 mm (T1..T5)",
+      "primitive_counts": {
+        "P1_MUSCLE_POD_W23": 2,
+        "P1_MUSCLE_POD_W40": 2,
+        "P1_MUSCLE_POD_S": 1,
+        "P1_LOCAL_J6_MICRO": 1,
+        "P2_TSA_BOOSTER": 1,
+        "P3_JOINT_CONDYLE": 2,
+        "P3_HOLLOW_WRIST_DIFF_AND_ROLL": 1,
+        "P4_LINK_BONE_175": 2,
+        "P4_LINK_BONE_L3_BAY": 1,
+        "P5_KDOCK_DESKTOP": 1,
+        "P6_CONTROLLER_CORE": 1,
+        "T1_to_T5_ADAPTERS": 5
+      },
+      "reach_mm": 500,
+      "link_span_breakdown_mm": {
+        "L1_shoulder_to_elbow": 205,
+        "L2_elbow_to_wrist": 205,
+        "L3_wrist_to_kdock_flange": 90
+      },
+      "moving_mass_g": 520,
+      "self_weight_torque_j2_Nm": 1.4993,
+      "self_weight_torque_j3_Nm": 0.6174,
+      "self_weight_torque_j4_Nm": 0.0919,
+      "rated_payload_g": 500,
+      "payload_reach_honesty_statement": "500 g is strictly rated for FULL 500 mm (100% reach) under continuous torque ratings (J2 SF_cont = 1.366x uncoupled conservative / 1.567x exact Barrett-WAM non-crossing, J3 = 1.918x / 2.105x, J4 = 3.308x). Payloads of 1.0 kg and 1.5 kg EXCEED k=1 continuous rating at 500 mm (SF_cont = 0.843x and 0.610x uncoupled -> mandatory k=1 overload negative controls at 500 mm) and require either retracted reach (<=250 mm for 1.0 kg) or k>=2 parallel pods.",
+      "rated_payload_safety_factors_at_500mm_flange": {
+        "J2_shoulder_cont_uncoupled": 1.366,
+        "J2_shoulder_cont_barrett_wam_non_crossing": 1.567,
+        "J2_shoulder_clamped_1a_uncoupled": 2.277,
+        "J2_shoulder_clamped_1a_barrett_wam_non_crossing": 2.612,
+        "J3_elbow_cont_uncoupled": 1.918,
+        "J3_elbow_cont_barrett_wam_non_crossing": 2.105,
+        "J3_elbow_clamped_1a_uncoupled": 3.197,
+        "J4_wrist_pitch_cont": 3.308,
+        "J4_wrist_pitch_clamped_1a": 6.615
+      },
+      "rated_payload_safety_factors_500g_in_92g_t1_gripper_580mm_tcp": {
+        "J2_shoulder_cont_uncoupled": 1.119,
+        "J2_shoulder_cont_barrett_wam_non_crossing": 1.331,
+        "J3_elbow_cont_uncoupled": 1.438,
+        "J3_elbow_cont_barrett_wam_non_crossing": 1.652,
+        "J4_wrist_pitch_cont": 1.699
+      },
+      "max_continuous_static_payload_g": 795,
+      "max_clamped_1a_static_payload_g": 1529,
+      "microscope_z_step_nm": 48.83,
+      "verified_bom_inr": 9943,
+      "primary_use_cases": [
+        "98 desktop physical manipulation devices across home, lab, kitchen, medical, office, light workshop",
+        "Zero-actuator 5-tool automatic switching on closed-loop dual-rail 6 deg cam rack",
+        "Sub-50 nm zero-collision, zero-Bowden microscope autofocus + TSA active drawbar collet + 4-axis 0 W self-locking E-stop"
+      ]
+    },
+    "7_DOF_REDUNDANT": {
+      "name": "7-DOF Anthropomorphic Redundant Arm (Nullspace Obstacle Avoidance)",
+      "dof": 7,
+      "topology": "6_DOF_UNIVERSAL_DESKTOP + Mid-Humerus Coaxial Roll (J3_roll: 1x local N20 on existing TB6612 #4 Aux Ch 8 + 1x AS5600 on free J3 PCA9548A ch6 + 2x 6802ZZ + 6061 Al stub) splitting L1 into 115 mm + 60 mm + 30 mm joint",
+      "primitive_counts": {
+        "P1_MUSCLE_POD_W23": 2,
+        "P1_MUSCLE_POD_W40": 2,
+        "P1_MUSCLE_POD_S": 1,
+        "P1_LOCAL_J6_MICRO": 2,
+        "P2_TSA_BOOSTER": 1,
+        "P3_JOINT_CONDYLE": 2,
+        "P3_AXIAL_HUMERAL_ROLL": 1,
+        "P3_HOLLOW_WRIST_DIFF_AND_ROLL": 1,
+        "P4_LINK_BONE_175": 1,
+        "P4_LINK_BONE_115": 1,
+        "P4_LINK_BONE_60": 2,
+        "P5_KDOCK_DESKTOP": 1,
+        "P6_CONTROLLER_CORE": 1
+      },
+      "reach_mm": 530,
+      "moving_mass_g": 568,
+      "rated_payload_g": 500,
+      "j2_sf_cont_at_500g": 1.302,
+      "max_continuous_static_payload_g": 740,
+      "estimated_bom_inr": 10563,
+      "notes": "Uses free Aux Channel 8 of existing TB6612 #4 (VM4 back-EMF clamp + 1.1 A PTC) and free ch6 of distal J3 PCA9548A (+₹620 incremental over 6-DOF desktop standard)",
+      "primary_use_cases": [
+        "Reaching around fume-hood sashes, shelving, and cabinet frames via elbow swivel nullspace",
+        "Singularity-free biomimetic trajectory tracking"
+      ]
+    },
+    "2X_PARALLEL_INDUSTRIAL_3KG": {
+      "name": "2x-Parallel High-Payload (3 kg @ FULL 500 mm Reach & 100 mm Wrist Offset) All-Worm Industrial Arm",
+      "dof": 6,
+      "topology": "Dual parallel twin-limb kinematic bridge (2x [J2(P3+688ZZ+shims) |> L1(205 mm) |> J3(P3+688ZZ+shims) |> L2(205 mm)] fused at heavy paired-625ZZ twin-track differential wrist + 6061 Al hollow J6 [L3=90 mm] + P5_KDOCK_INDUSTRIAL with bayonet safety lock + ₹420 T4_INDUSTRIAL_RECOIL_CARTRIDGE) using EXACTLY 13x P1_MUSCLE_POD_W cartridges (ZERO secret wrist doubling!): 2x P1_W40 on J1 (4.725 N·m cont), 4x P1_W23 on J2 (21.60 N·m cont), 4x P1_W23 on J3 (15.84 N·m cont), STRICTLY 2x P1_W23 on J4/J5 wrist w/ R_w=28 mm & flanged 688ZZ rolling idlers (4.410 N·m cont!), and 1x P1_W40 on J6 (0.882 N·m cont), driven by 2x P6_CONTROLLER_CORE synchronized over BHMS-Compact v3 Channel 2 multi-drop",
+      "primitive_counts": {
+        "P1_MUSCLE_POD_W23": 10,
+        "P1_MUSCLE_POD_W40": 3,
+        "P2_TSA_BOOSTER": 1,
+        "P3_JOINT_CONDYLE": 4,
+        "P3_HEAVY_WRIST_DIFF_AND_ROLL": 1,
+        "P4_LINK_BONE_175": 4,
+        "P4_LINK_BONE_L3_BAY": 1,
+        "P5_KDOCK_INDUSTRIAL": 1,
+        "T4_INDUSTRIAL_RECOIL_CARTRIDGE": 1,
+        "P6_CONTROLLER_CORE": 2
+      },
+      "strict_wrist_pod_count": 2,
+      "reach_mm": 500,
+      "moving_mass_g": 842,
+      "moving_mass_breakdown_g": {
+        "2x_J2_moving_halves_sectors_as5600": 120,
+        "2x_L1_bones_47mm_truss_open_tendons_harness": 104,
+        "2x_J3_elbow_condyles_8x688zz_10shims_mux_as5600": 188,
+        "2x_L2_bones_36mm_truss_open_tendons_harness": 100,
+        "P2_TSA_BOOSTER_proximal_L2": 38,
+        "Heavy_J4_J5_diff_wrist_4x625zz_2xAS5600": 88,
+        "Heavy_L3_hollow_6061Al_J6_2x6802zz_2x625zz_roll": 90,
+        "P5_KDOCK_INDUSTRIAL_master": 114
+      },
+      "self_weight_torque_j2_Nm": 2.2013,
+      "self_weight_torque_j3_Nm": 0.8357,
+      "self_weight_torque_j4_Nm": 0.127,
+      "j1_continuous_torque_Nm": 4.725,
+      "j2_continuous_torque_Nm": 21.6,
+      "j2_clamped_1a_torque_Nm": 36.0,
+      "j3_continuous_torque_Nm": 15.84,
+      "j3_clamped_1a_torque_Nm": 26.4,
+      "j4_continuous_torque_Nm": 4.41,
+      "j4_clamped_1a_torque_Nm": 7.35,
+      "j5_continuous_torque_Nm": 4.41,
+      "j5_clamped_1a_torque_Nm": 7.35,
+      "j6_continuous_torque_Nm": 0.882,
+      "rated_payload_g": 3000,
+      "rated_payload_safety_factors_3kg_at_full_500mm_flange": {
+        "J2_shoulder_cont_uncoupled": 1.277,
+        "J2_shoulder_cont_barrett_wam_non_crossing": 1.479,
+        "J2_shoulder_clamped_1a_uncoupled": 2.128,
+        "J2_shoulder_clamped_1a_barrett_wam_non_crossing": 2.465,
+        "J3_elbow_cont_uncoupled": 1.664,
+        "J3_elbow_cont_barrett_wam_non_crossing": 1.821,
+        "J4_wrist_pitch_cont": 1.589
+      },
+      "rated_payload_safety_factors_3kg_at_510mm_exact_100mm_wrist_offset": {
+        "J2_shoulder_cont_uncoupled": 1.255,
+        "J2_shoulder_cont_barrett_wam_non_crossing": 1.462,
+        "J2_shoulder_clamped_1a_uncoupled": 2.092,
+        "J2_shoulder_clamped_1a_barrett_wam_non_crossing": 2.437,
+        "J3_elbow_cont_uncoupled": 1.614,
+        "J3_elbow_cont_barrett_wam_non_crossing": 1.778,
+        "J4_wrist_pitch_cont": 1.437
+      },
+      "max_continuous_static_payload_g": 3954,
+      "single_limb_pod_scaling_table_at_500mm_exact_floor_g": {
+        "k1_pod_W23": {
+          "j2_cont_Nm": 5.4,
+          "rated_payload_sf1p25_g": 575,
+          "canonical_rated_payload_g": 500,
+          "max_continuous_static_g": 795
+        },
+        "k2_pods_W23": {
+          "j2_cont_Nm": 10.8,
+          "rated_payload_sf1p25_g": 1455,
+          "max_continuous_static_g": 1896
+        },
+        "k3_pods_W23": {
+          "j2_cont_Nm": 16.2,
+          "rated_payload_sf1p25_g": 2336,
+          "max_continuous_static_g": 2997
+        },
+        "k4_pods_W23": {
+          "j2_cont_Nm": 21.6,
+          "rated_payload_sf1p25_g": 3217,
+          "max_continuous_static_g": 4098
+        }
+      },
+      "estimated_bom_inr": 22850,
+      "industrial_recoil_addon_included_inr": 420,
+      "primary_use_cases": [
+        "Heavy cascaded power tools (1.5 kg cordless nail gun w/ preloaded F_pre=40 N recoil cartridge, 1.4 kg cordless drill, 12-24 N·m sagittal wrenching)",
+        "3 kg industrial machine tending, palletizing, and heavy valve/MCCB actuation at FULL 500 mm reach & exact 100 mm wrist CoM offset (J2 SF >= 1.255x uncoupled / 1.462x Barrett-WAM!)",
+        "100% self-locking across ALL 6 axes J1-J6 using identical P1_MUSCLE_POD_W primitives"
+      ]
+    },
+    "3_DOF_DELTA_BONUS": {
+      "name": "3-DOF Self-Locking Parallel Delta (Bonus Composition)",
+      "dof": 3,
+      "topology": "3x radial P1_W40 @ 120 deg -> ||_{k=1..3}[ P3_CONDYLE |> P4_115 |> Twin P4_175 Parallelogram ] -> P5_KDOCK tri-platform",
+      "reach_envelope_diameter_mm": 320,
+      "moving_mass_per_limb_g": 255,
+      "rated_payload_g": 1200,
+      "estimated_bom_inr": 8550
+    }
+  },
+  "physics_params": {
+    "gravity_m_s2": 9.81,
+    "gravity_mm_s2_exact_int": 9810,
+    "geometry_mm": {
+      "bone_lengths_modular_mm": [
+        60,
+        115,
+        175
+      ],
+      "condyle_socket_span_mm": 30,
+      "L1_shoulder_to_elbow_mm": 205,
+      "L2_elbow_to_wrist_mm": 205,
+      "L3_wrist_to_kdock_mm": 90,
+      "L3_axial_bay_clearance_mm": 52,
+      "total_reach_mm": 500,
+      "carousel_outer_diameter_mm": 190,
+      "carousel_outer_radius_mm": 95.0,
+      "carousel_interlocked_2x2_pod_envelope_mm": [114.0, 132.0],
+      "carousel_pod_max_corner_radius_mm": 87.21,
+      "carousel_pod_radial_rim_margin_mm": 7.79,
+      "p6_saddle_x_range_mm": [-88.0, -66.0],
+      "p6_saddle_y_half_mm": 25.0,
+      "p6_saddle_z_range_mm": [42.0, 112.0],
+      "p6_min_x_clearance_to_j2_pulley_mm": 2.0,
+      "p6_max_outer_deck_radius_mm": 91.48,
+      "z_shoulder_rel_mm": 115,
+      "j2_pulley_bottom_clearance_above_motor_deck_mm": 9,
+      "j2_intercondylar_span_mm": 35.0,
+      "j2_outermost_bearing_race_half_mm": 16.75,
+      "j2_outer_clevis_width_mm": 57.0,
+      "L1_truss_width_x_depth_mm": [47.0, 24.0],
+      "L1_cfrp_rod_y_offset_mm": 20.0,
+      "L1_outer_petg_wall_mm": 1.5,
+      "L1_inner_petg_wall_mm": 1.5,
+      "L1_clear_inner_corridor_half_mm": 16.5,
+      "j3_intercondylar_span_mm": 24.0,
+      "j3_outer_clevis_width_mm": 46.0,
+      "L2_truss_width_x_depth_mm": [36.0, 24.0],
+      "L2_cfrp_rod_y_offset_mm": 14.5,
+      "L2_outer_petg_wall_mm": 1.5,
+      "L2_inner_petg_wall_mm": 1.5,
+      "L2_clear_inner_corridor_half_mm": 11.0,
+      "j1_hollow_shaft_material": "6061-T6 Aluminum Seamless Tube (75 mm)",
+      "j1_hollow_shaft_od_mm": 15.0,
+      "j1_hollow_shaft_id_mm": 11.0,
+      "j1_bearing_bore_id_mm": 15.0,
+      "j6_hollow_barrel_material": "6061-T6 Aluminum Seamless Tube (75 mm)",
+      "j6_hollow_barrel_od_mm": 15.0,
+      "j6_hollow_barrel_id_mm": 11.0,
+      "j6_bearing_bore_id_mm": 15.0,
+      "j6_drive_pinion_r1_mm": 5.0,
+      "j6_drive_drum_R2_mm": 20.0,
+      "j6_drive_center_distance_C_mm": 29.0,
+      "j6_drive_tangent_span_L_mm": 24.819,
+      "j6_drive_radial_pitch_clearance_mm": 4.0,
+      "j6_drive_flange_gap_mm": 2.0,
+      "j6_drive_outer_reach_mm": 35.0,
+      "encoder_micro_capstan_R_enc_mm": 9.0,
+      "encoder_micro_capstan_flange_od_mm": 20.0,
+      "encoder_micro_capstan_C_enc_mm": 23.0,
+      "encoder_micro_capstan_tangent_span_L_enc_mm": 23.0,
+      "encoder_micro_capstan_radial_clearance_mm": 5.0,
+      "encoder_micro_capstan_flange_gap_mm": 3.0,
+      "encoder_micro_capstan_outer_reach_mm": 33.0,
+      "coaxial_688zz_idler_radius_mm": 8.25,
+      "cable_flange_shim_od_mm": 19.0,
+      "cable_flange_shim_thickness_mm": 0.5
+    },
+    "mass_budget_g": {
+      "honest_distal_components": [
+        {
+          "name": "J2_moving_condyle_sector_28g_as5600",
+          "mass_g": 60,
+          "com_x_from_j2_mm": 15
+        },
+        {
+          "name": "L1_bone175_47mm_truss_open_tendon_harness",
+          "mass_g": 52,
+          "com_x_from_j2_mm": 103
+        },
+        {
+          "name": "J3_elbow_condyle_4x688zz_5shims_mux_74hc4053_as5600",
+          "mass_g": 94,
+          "com_x_from_j2_mm": 205
+        },
+        {
+          "name": "L2_bone175_36mm_truss_open_tendon_harness",
+          "mass_g": 50,
+          "com_x_from_j2_mm": 308
+        },
+        {
+          "name": "P2_TSA_BOOSTER_proximal_L2",
+          "mass_g": 38,
+          "com_x_from_j2_mm": 260
+        },
+        {
+          "name": "J4_J5_diff_wrist_4x625zz_solid_stubs_2xAS5600",
+          "mass_g": 70,
+          "com_x_from_j2_mm": 410
+        },
+        {
+          "name": "L3_hollow_6061Al_J6_2x6802zz_localN20_2x625zz_parAS5600",
+          "mass_g": 85,
+          "com_x_from_j2_mm": 455
+        },
+        {
+          "name": "P5_KDOCK_desktop_master_flange",
+          "mass_g": 71,
+          "com_x_from_j2_mm": 488
+        }
+      ],
+      "total_distal_moving_arm_mass_g": 520,
+      "P5_KDOCK_blank_tool_plate_g": 52,
+      "exact_int_sum_mx_j2_g_mm": 152829,
+      "exact_int_sum_mx_j3_g_mm": 62933,
+      "exact_int_sum_mx_j4_g_mm": 9363,
+      "exact_int_self_weight_torque_j2_nNm": 1499252490,
+      "exact_int_self_weight_torque_j3_nNm": 617372730,
+      "exact_int_self_weight_torque_j4_nNm": 91851030,
+      "self_weight_torque_j2_mNm": 1499.25,
+      "self_weight_torque_j3_mNm": 617.37,
+      "self_weight_torque_j4_mNm": 91.85,
+      "comparison_sts3215_honest_mass_g": 730,
+      "comparison_sts3215_exact_int_sum_mx_j2_g_mm": 237395,
+      "comparison_sts3215_self_weight_torque_j2_mNm": 2328.84,
+      "comparison_distal_370_honest_mass_g": 1133,
+      "comparison_distal_370_exact_int_sum_mx_j2_g_mm": 386964,
+      "comparison_distal_370_self_weight_torque_j2_mNm": 3796.12,
+      "comparison_distal_370_allworm_exact_int_sum_mx_j2_g_mm": 409714,
+      "comparison_distal_370_7act_allworm_exact_int_sum_mx_j2_g_mm": 462964,
+      "gravity_torque_reduction_vs_sts3215_x": 1.553,
+      "gravity_torque_reduction_vs_370_joint_mounted_x": 2.532,
+      "gravity_torque_reduction_vs_370_allworm_x": 2.681,
+      "gravity_torque_reduction_vs_370_7act_allworm_x": 3.029
+    },
+    "printed_petg_mass_budget_g": {
+      "filament_spec": "1x 1,000 g Numakers PETG-HS 1.75 mm spool (₹780 GST-incl, BOM Line 28)",
+      "scrap_brim_support_allowance_pct": 15.0,
+      "total_net_printed_petg_g": 839,
+      "total_gross_printed_petg_g": 965,
+      "spool_capacity_g": 1000,
+      "remaining_spool_margin_g": 35,
+      "per_part_breakdown": [
+        {
+          "part": "Base pedestal 6002ZZ turret housing, J1 motor mount & J1 R=60 mm ring",
+          "mass_g": 82
+        },
+        {
+          "part": "Rotating Ø190 mm skeletonized J1 carousel deck, J2 towers & rear P6 saddle",
+          "mass_g": 140
+        },
+        {
+          "part": "4x P1_MUSCLE_POD cradles, 625ZZ straddle pillows & two-zone Ø16/Ø32 mm hex drums (4x 24 g)",
+          "mass_g": 96
+        },
+        {
+          "part": "J2 moving condyle yoke + reinforced 28 g R=64 mm sector + AS5600 cap",
+          "mass_g": 42
+        },
+        {
+          "part": "L1 P4_175 47x24 mm twin-CFRP Warren-truss skeleton (PETG only, 1.5 mm inner/outer rod walls; +12 g CFRP rods)",
+          "mass_g": 30
+        },
+        {
+          "part": "J3 moving condyle yoke (13 g) + R=48 mm spoked rim (18 g) + AS5600/mux mounts (3 g)",
+          "mass_g": 34
+        },
+        {
+          "part": "L2 P4_175 36x24 mm twin-CFRP Warren-truss skeleton (PETG only, 1.5 mm inner/outer rod walls; +12 g CFRP rods)",
+          "mass_g": 30
+        },
+        {
+          "part": "P2_TSA_BOOSTER forearm housing, guide & plunger",
+          "mass_g": 16
+        },
+        {
+          "part": "J4/J5 split-axle differential wrist clevis/carriers (26 g) + 2x R=24 mm rims (10 g)",
+          "mass_g": 36
+        },
+        {
+          "part": "L3 open-frame J6 housing (14 g) + R=20 mm barrel drum (8 g) + R=9 mm enc pulleys (4 g)",
+          "mass_g": 26
+        },
+        {
+          "part": "P5_KDOCK_DESKTOP master flange PETG body & pogo carrier",
+          "mass_g": 24
+        },
+        {
+          "part": "T1 Soft Gripper (18 g blank plate + 24 g Fin-Ray fingers & bell-crank)",
+          "mass_g": 42
+        },
+        {
+          "part": "T2 Rotary Driver (18 g blank plate + 20 g 3-jaw ER drawbar collet & Oldham body)",
+          "mass_g": 38
+        },
+        {
+          "part": "T3 Tactile Stylus (18 g blank plate + 14 g dual-stage flexure & T-slot)",
+          "mass_g": 32
+        },
+        {
+          "part": "T4 Wrench/V-Cradle (18 g blank plate + 26 g serrated V-block & RCC collar)",
+          "mass_g": 44
+        },
+        {
+          "part": "T5 Universal Blank + Syringe Clip (18 g blank plate + 8 g syringe bracket)",
+          "mass_g": 26
+        },
+        {
+          "part": "5-Bay Closed-Loop Dual-Rail 6-deg Static Undock Cam Rack (skeletonized perimeter rails)",
+          "mass_g": 75
+        },
+        {
+          "part": "J1 parallel encoder bracket, strain-relief clips & wedge-turnbuckle blocks",
+          "mass_g": 26
+        }
+      ]
+    },
+    "actuators_and_transmission": {
+      "JGY370_23RPM_pod_W23": {
+        "gear_ratio": 260.0,
+        "no_load_rpm": 23.0,
+        "no_load_current_A": 0.08,
+        "rated_torque_mNm": 750.0,
+        "rated_current_A": 0.61,
+        "clamped_1a_torque_mNm": 1250.0,
+        "current_clamp_A": 1.0,
+        "stall_torque_mNm": 2450.0,
+        "stall_current_A": 1.8,
+        "output_shaft_backlash_deg": 2.0,
+        "capstan_radius_mm": 8.0,
+        "J2_pulley_radius_mm": 64.0,
+        "J2_capstan_ratio": 8.0,
+        "J2_transmission_efficiency": 0.9,
+        "J2_joint_cont_torque_mNm": 5400.0,
+        "J2_joint_clamped_1a_torque_mNm": 9000.0,
+        "J2_max_no_load_speed_deg_per_s": 17.25,
+        "J3_pulley_radius_mm": 48.0,
+        "J3_capstan_ratio": 6.0,
+        "J3_transmission_efficiency_688zz_rolling_idlers": 0.88,
+        "J3_joint_cont_torque_mNm": 3960.0,
+        "J3_joint_clamped_1a_torque_mNm": 6600.0,
+        "J3_max_no_load_speed_deg_per_s": 23.0,
+        "Industrial_J4_pulley_radius_mm": 28.0,
+        "Industrial_J4_capstan_ratio": 3.5,
+        "Industrial_J4_efficiency_688zz_rolling_idlers": 0.84,
+        "Industrial_J4_2pod_diff_cont_torque_mNm": 4410.0,
+        "Industrial_J4_2pod_diff_clamped_1a_torque_mNm": 7350.0,
+        "Industrial_J5_2pod_diff_yaw_cont_torque_mNm": 4410.0,
+        "Industrial_J5_2pod_diff_yaw_clamped_1a_torque_mNm": 7350.0,
+        "joint_shaft_encoder_cpr": 4096,
+        "joint_shaft_resolution_deg": 0.0879,
+        "joint_shaft_tip_resolution_at_500mm_mm": 0.77
+      },
+      "JGY370_40RPM_pod_W40": {
+        "gear_ratio": 150.0,
+        "no_load_rpm": 40.0,
+        "no_load_current_A": 0.06,
+        "rated_torque_mNm": 350.0,
+        "rated_current_A": 0.53,
+        "clamped_1a_torque_mNm": 700.0,
+        "current_clamp_A": 1.0,
+        "stall_torque_mNm": 1079.0,
+        "stall_current_A": 1.5,
+        "output_shaft_backlash_deg": 2.0,
+        "capstan_radius_mm": 8.0,
+        "wrist_pulley_radius_mm": 24.0,
+        "wrist_capstan_ratio": 3.0,
+        "wrist_efficiency_688zz_rolling_idlers": 0.84,
+        "wrist_differential_bevel_ratio": 1.0,
+        "J4_diff_pitch_cont_torque_mNm": 1764.0,
+        "J4_diff_pitch_clamped_1a_torque_mNm": 3528.0,
+        "J5_diff_yaw_cont_torque_mNm": 1764.0,
+        "J5_diff_yaw_clamped_1a_torque_mNm": 3528.0,
+        "J4_J5_max_no_load_speed_deg_per_s": 80.0,
+        "joint_shaft_encoder_cpr": 4096,
+        "joint_shaft_resolution_deg": 0.0879
+      },
+      "MTR_QC6224_60RPM_pod_S_J1": {
+        "gear_ratio": 100.0,
+        "no_load_rpm": 60.0,
+        "no_load_current_A": 0.06,
+        "rated_torque_mNm": 196.0,
+        "rated_current_A": 0.3,
+        "clamped_0p8a_torque_mNm": 450.0,
+        "current_clamp_A": 0.8,
+        "stall_torque_mNm": 785.0,
+        "stall_current_A": 1.4,
+        "gearbox_backlash_deg": 2.0,
+        "passive_spur_friction_mNm": 15.0,
+        "capstan_radius_mm": 8.0,
+        "J1_pulley_radius_mm": 60.0,
+        "J1_capstan_ratio": 7.5,
+        "J1_efficiency": 0.9,
+        "J1_joint_cont_torque_mNm": 1323.0,
+        "J1_joint_clamped_0p8a_torque_mNm": 3037.5,
+        "J1_max_no_load_speed_deg_per_s": 48.0,
+        "J1_range_deg": [
+          -170,
+          170
+        ],
+        "J1_parallel_1to1_as5600_cpr": 4096,
+        "J1_parallel_1to1_as5600_resolution_deg": 0.0879
+      },
+      "N20_60RPM_local_J6": {
+        "gear_ratio": 298.0,
+        "no_load_rpm": 60.0,
+        "no_load_current_A": 0.06,
+        "rated_torque_mNm": 100.0,
+        "rated_current_A": 0.26,
+        "clamped_0p5a_torque_mNm": 220.0,
+        "current_clamp_A": 0.5,
+        "stall_torque_mNm": 350.0,
+        "stall_current_A": 0.75,
+        "gearbox_backlash_deg": 3.0,
+        "passive_spur_friction_mNm": 8.0,
+        "local_capstan_pinion_radius_mm": 5.0,
+        "J6_pulley_radius_mm": 20.0,
+        "J6_center_distance_mm": 29.0,
+        "J6_tangent_span_mm": 24.819,
+        "J6_capstan_ratio": 4.0,
+        "J6_local_open_air_efficiency": 0.92,
+        "J6_bowden_drag_Nm": 0.0,
+        "J6_roll_cont_torque_mNm": 368.0,
+        "J6_roll_clamped_0p5a_torque_mNm": 809.6,
+        "J6_max_no_load_speed_deg_per_s": 90.0,
+        "J6_range_deg": [
+          -180,
+          180
+        ],
+        "J6_limited": true,
+        "J6_parallel_1to1_solid_as5600_cpr": 4096,
+        "J6_parallel_1to1_solid_as5600_resolution_deg": 0.0879
+      },
+      "N20_TSA_booster": {
+        "no_load_rpm": 600.0,
+        "rated_torque_mNm": 21.6,
+        "stall_torque_mNm": 78.5,
+        "untwisted_length_mm": 90.0,
+        "effective_string_radius_mm": 0.3,
+        "tsa_efficiency": 0.72,
+        "force_at_10mm_stroke_N": 100.6,
+        "force_at_15mm_stroke_N": 78.2,
+        "force_at_20mm_stroke_N": 64.1,
+        "time_to_15mm_stroke_no_load_s": 2.64,
+        "time_to_15mm_stroke_35N_loaded_s": 2.85,
+        "thrust_bearing_static_axial_rating_N": 300.0
+      }
+    },
+    "tendon_mechanics": {
+      "material": "4X Braided UHMWPE (Dyneema) 0.50 mm (24h pre-stretched at 170 N before rigging)",
+      "effective_conditioned_braid_modulus_GPa": 60.0,
+      "braid_fill_factor": 0.6,
+      "single_strand_EA_N": 7069.0,
+      "single_strand_breaking_strength_N": 445.0,
+      "twin_strand_j2_breaking_strength_N": 890.0,
+      "j2_twin_effective_area_mm2": 0.2356,
+      "j2_open_span_mm": 180.0,
+      "j2_axial_stiffness_kN_per_m": 78.5,
+      "j2_joint_angular_stiffness_Nm_per_rad": 643.4,
+      "wrist_single_span_mm": 640.0,
+      "wrist_single_axial_stiffness_kN_per_m": 11.05,
+      "j6_local_short_span_mm": 24.819,
+      "j6_local_axial_stiffness_N_per_m": 284822.0,
+      "j6_local_axial_stiffness_kN_per_m": 284.82,
+      "j6_drive_dual_strand_torsional_stiffness_Nm_per_rad": 227.86,
+      "j6_drive_single_strand_torsional_stiffness_Nm_per_rad": 113.93,
+      "j6_parallel_encoder_span_mm": 23.0,
+      "j6_parallel_encoder_axial_stiffness_N_per_m": 307348.0,
+      "j6_parallel_encoder_torsional_stiffness_Nm_per_rad": 49.79,
+      "j2_pulley_radius_mm": 64.0,
+      "j2_nominal_pretension_T0_N": 85.0,
+      "j2_max_cont_delta_T_N": 84.375,
+      "j2_cont_tight_tension_N": 127.19,
+      "j2_cont_slack_tension_N": 42.81,
+      "j2_cont_tension_ratio": 2.971,
+      "j2_cont_breaking_sf": 7.0,
+      "j2_clamped_1a_delta_T_N": 140.625,
+      "j2_clamped_1a_tight_tension_N": 155.31,
+      "j2_clamped_1a_slack_tension_N": 14.69,
+      "j2_clamped_1a_tension_ratio": 10.574,
+      "j2_clamped_1a_breaking_sf": 5.73,
+      "j3_nominal_pretension_T0_N": 60.0,
+      "wrist_nominal_pretension_T0_N": 35.0,
+      "wrist_industrial_pretension_T0_N": 55.0,
+      "wrist_pretension_v1_4_0_note": "Increased from 25 N -> 35 N (Desktop) and 45 N -> 55 N (Industrial) in v1.4.0 to preserve strictly positive slack-side tension even under 1.5% Dyneema constructional creep + heavy wrist loads (quarter_turn_ball_valve / nail_gun); 4-strand 688ZZ rolling-idler drag remains only 0.0711 N·m (4.03% of 1.764 N·m cont).",
+      "j6_local_pretension_T0_N": 12.0,
+      "capstan_wraps": 6,
+      "capstan_friction_mu_ultra_conservative": 0.07,
+      "capstan_friction_mu_nominal_petg": 0.08,
+      "capstan_eytelwein_gain_6wraps_mu007": 14.0,
+      "capstan_taylor4_certified_6wraps_mu007_min_gain": 12.2,
+      "capstan_eytelwein_gain_6wraps_mu008": 20.41,
+      "coaxial_688zz_rolling_idler_mu_conservative": 0.005,
+      "j3_rolling_idler_120deg_efficiency": 0.99,
+      "j3_rolling_idler_total_drag_Nm": 0.0606,
+      "wrist_rolling_idler_240deg_efficiency": 0.979,
+      "wrist_rolling_idler_drag_per_strand_N": 0.529,
+      "wrist_rolling_idler_total_4strand_drag_Nm": 0.0508,
+      "wrist_drag_reduction_vs_ptfe_bowden_x": 18.9,
+      "j6_bowden_drag_Nm": 0.0,
+      "j2_stretch_at_500g_load_mm": 0.393,
+      "j2_open_loop_sag_deg": 0.352,
+      "j2_as5600_closed_loop_accuracy_deg": 0.088
+    },
+    "worm_self_locking_estop": {
+      "self_locking_axes": [
+        "J2_shoulder_pitch",
+        "J3_elbow_pitch",
+        "J4_wrist_pitch",
+        "J5_wrist_yaw"
+      ],
+      "worm_starts_zw": 1,
+      "worm_module_mm": 0.5,
+      "worm_pitch_diameter_mm": 5.5,
+      "tan_lead_angle": 0.09091,
+      "lead_angle_lambda_deg": 5.19,
+      "static_friction_mu_s_greased_steel_bronze": 0.12,
+      "friction_angle_phi_deg": 6.84,
+      "normal_pressure_angle_deg": 20.0,
+      "effective_friction_angle_20deg_flank_deg": 7.28,
+      "mu_eff_20deg_flank": 0.1277,
+      "self_locking_safety_factor_conservative": 1.32,
+      "self_locking_safety_factor_20deg_flank": 1.405,
+      "shigley_lowering_to_lifting_torque_ratio": 0.1683,
+      "worm_motor_shaft_backlash_deg": 2.0,
+      "worm_backlash_commercial_band_deg": [
+        1.5,
+        3.0
+      ],
+      "gravity_seated_static_and_lift_estop_sag_limit_mm": 2.0,
+      "expected_gravity_seated_static_sag_mm": 0.5,
+      "worst_case_3axis_2deg_reversal_geom_sag_mm": 4.945,
+      "worst_case_3axis_2deg_reversal_dynamic_ceiling_mm": 8.6,
+      "cat0_arrest_ceiling_mm": 10.0,
+      "backdrivable_spur_wrist_collapse_reference_mm": 90.0,
+      "estop_relay_cutoff_ms": 10.0,
+      "passive_hold_power_W": 0.0
+    },
+    "maxwell_coupler_kdock": {
+      "pitch_circle_diameter_mm": 60.0,
+      "pitch_radius_mm": 30.0,
+      "ball_diameter_mm": 8.0,
+      "dowel_pin_diameter_mm": 4.0,
+      "contact_normal_angle_deg": 45.0,
+      "magnet_air_gap_mm": 0.2,
+      "desktop_net_preload_N": 135.0,
+      "desktop_contact_force_per_point_N": 31.82,
+      "desktop_hertzian_stress_nominal_GPa": 1.617,
+      "desktop_hertzian_stress_3x_shock_GPa": 2.332,
+      "desktop_repeatability_coupling_plane_3sigma_um": 6.5,
+      "desktop_repeatability_tcp_100mm_3sigma_um": 15.2,
+      "spec_ceiling_um": 50.0,
+      "desktop_torsion_capacity_Nm": 4.05,
+      "desktop_tipping_weak_axis_Nm": 2.025,
+      "desktop_tipping_strong_axis_Nm": 4.05,
+      "industrial_net_preload_N": 240.0,
+      "industrial_tipping_weak_axis_magnetic_Nm": 3.6,
+      "industrial_tipping_strong_axis_magnetic_Nm": 7.2,
+      "industrial_bayonet_lock_capacity_Nm": 15.0,
+      "undock_peel_cam_angle_deg": 6.0,
+      "undock_rack_radius_mm": 260.0,
+      "undock_q2_deg": 50.64,
+      "undock_q3_deg": -101.29,
+      "undock_horizontal_force_roller_N": 7.87,
+      "undock_horizontal_force_ptfe_N": 12.13,
+      "undock_arm_continuous_radial_capacity_N": 22.51
+    },
+    "microscope_focus": {
+      "target_ceiling_nm": 500.0,
+      "nyquist_dof_half_40x_0p65na_550nm_nm": 650.0,
+      "proximal_axes_hold_mode": "J2, J3, J4, and J5 passively worm-locked at I=0 A, 0.0 W (zero servo jitter, cogging, or thermal drift)",
+      "actuator_and_drag_architecture": "Distal L3-mounted 10 g N20 12V 60 RPM driving 6061-T6 aluminum hollow J6 barrel (2x 6802ZZ) via zero-collision 4:1 open-air capstan (r1=5.0 mm, R2=20.0 mm, C_j6=29.0 mm -> 2.0 mm flange gap, 35.0 mm < 37.0 mm K-DOCK radius, L_j6=24.819 mm, k_j6=284,822 N/m, K_theta_j6=227.86 N·m/rad) -> 0.000 N·m Bowden drag and 0.368 N·m continuous torque (8.18x margin over 0.045 N·m microscope knob drag)",
+      "sensor_architecture": "Paired-625ZZ parallel solid-axis 1:1 positive-pinned Dyneema micro-capstan AS5600 (4,096 CPR, R_enc=9.0 mm over Ø15 mm Al barrel w/ 1.5 mm radial wall, C_enc=23.0 mm -> 3.0 mm flange gap, 33.0 mm < 37.0 mm radius, L_enc=23.0 mm, K_theta_enc=49.79 N·m/rad -> 0.64 nm wind-up @ conservative 1.0 mN·m paired bearing drag, 0.000 deg backlash) flanking the Ø11.0 mm ID hollow J6 aluminum bore — 100% physically compatible with AS5600 solid diametric magnet geometry, ZERO cantilever tilt, and ZERO oracle sensors",
+      "collet_clamping_architecture": "Active P2_TSA_BOOSTER 15-deg ER-style drawbar 3-jaw collet: 0.0 N insertion force at Ø58 mm open aperture -> 6-10 N TSA pull generates 14-22 N radial clamp across Ø8-55 mm knobs",
+      "friction_liner_compliance": "Thin 1.5 mm Shore-60A EPDM liner inside rigid 3-jaw PETG collet (k_theta = 203.6 N·m/rad -> 7.0 nm elastic twist at 0.045 N·m knob torque, 14.07 nm full reversal; 0.203-0.320 N·m Coulomb slip threshold = 4.5x-7.1x safety margin)",
+      "anti_backlash_protocol": "Standard microscopy monotonic unidirectional Z-approach (5 um pre-approach overshoot on reverse)",
+      "mode_1a_desktop_j6_as5600_on_200um_knob_nm": 48.83,
+      "mode_1a_desktop_j6_as5600_on_100um_knob_nm": 24.41,
+      "mode_1a_encoder_micro_capstan_windup_nm": 0.64,
+      "mode_1a_worst_case_closed_loop_error_nm": 87.95,
+      "mode_1b_pro_active_kspin_as5048a_on_100um_knob_nm": 6.1,
+      "mode_2_direct_diff_capstan_flexure_j6_as5600_nm": 383.5,
+      "mode_2_diff_capstan_radii_mm": [
+        10.0,
+        9.5
+      ]
+    },
+    "nail_gun_trigger_and_recoil": {
+      "required_arm_config": "2X_PARALLEL_INDUSTRIAL_3KG (with strict 2x P1_W23 wrist pods [4.410 N·m cont], P5_KDOCK_INDUSTRIAL bayonet lock, and ₹420 T4_INDUSTRIAL_RECOIL_CARTRIDGE)",
+      "tool_mass_g": 1500,
+      "t4_cradle_mass_g": 160,
+      "tool_com_from_j4_mm": 116,
+      "tool_com_from_j2_mm": 526,
+      "safety_nose_press_required_N": 35.0,
+      "tool_overhead_gravity_N": 14.715,
+      "trigger_force_required_N": 35.0,
+      "floating_trigger_sheath_net_slide_force_N": 0.0,
+      "p2_tsa_trigger_force_cap_at_15mm_N": 78.2,
+      "p2_tsa_loaded_pull_time_s": 2.85,
+      "trigger_force_safety_factor": 2.23,
+      "recoil_impulse_nominal_Ns": 0.6,
+      "recoil_pulse_duration_ms": 3.0,
+      "recoil_kinetic_energy_J": 0.12,
+      "series_compliance_preload_F_pre_N": 40.0,
+      "preload_safety_factor_vs_35N_nose_press": 1.143,
+      "preload_safety_factor_vs_overhead_gravity": 2.718,
+      "series_compliance_stiffness_N_per_m": 1000.0,
+      "series_compliance_damping_Ns_per_m": 50.0,
+      "front_stop_elastomer_stiffness_N_per_m": 20000.0,
+      "front_stop_elastomer_damping_Ns_per_m": 350.0,
+      "nose_press_elastomer_deflection_mm": 1.75,
+      "series_compliance_max_stroke_mm": 30.0,
+      "peak_gun_slide_linear_zero_sqrt_bound_mm": 3.0,
+      "peak_gun_slide_undamped_exact_mm": 2.9,
+      "peak_gun_slide_dynamic_rk4_mm": 2.11,
+      "peak_gun_slide_1p1kg_rk4_mm": 2.65,
+      "anti_bottom_out_margin_mm": 27.0,
+      "arm_kdock_max_displacement_spec_mm": 5.0,
+      "gun_slide_settling_time_rk4_ms": 54.0,
+      "recoil_arm_settle_bound_ms": 225.0,
+      "settling_time_spec_limit_ms": 250.0,
+      "peak_recoil_force_compliant_rk4_N": 54.9,
+      "peak_return_rebound_force_rk4_N": 5.1,
+      "peak_recoil_force_conservative_bound_N": 58.0,
+      "rigid_mount_3ms_half_sine_force_N": 314.16,
+      "recoil_shock_reduction_factor": 5.72,
+      "industrial_4pod_j2_combined_torque_Nm": 12.689,
+      "industrial_4pod_j2_capacity_Nm": 21.6,
+      "industrial_4pod_j2_sf_cont": 1.702,
+      "industrial_j4_static_torque_Nm": 2.016,
+      "industrial_j4_peak_recoil_torque_Nm": 3.937,
+      "industrial_j4_capacity_cont_Nm": 4.41,
+      "industrial_j4_sf_cont_peak": 1.12,
+      "industrial_kdock_combined_gravity_plus_recoil_tipping_Nm": 2.917,
+      "industrial_kdock_magnetic_weak_axis_Nm": 3.6,
+      "industrial_kdock_magnetic_liftoff_sf": 1.234,
+      "industrial_kdock_bayonet_lock_Nm": 15.0,
+      "industrial_kdock_bayonet_sf": 5.14
+    },
+    "formal_verification_and_simulation_contract": {
+      "lean4_version": "v4.37.0 (zero Mathlib, zero sorryAx, <5.0 s compile)",
+      "mujoco_version": "4.1.0 (double precision, dt=0.0005 s RK4, REAL collision/contact physics enabled on floor, links, K-DOCK, and microscope knob)",
+      "anti_cheat_simulation_invariants": [
+        "STRICT ZERO-ORACLE CONTROLLER: Controller methods are FORBIDDEN from accessing data.qpos[m_*], data.qpos[bl_*], data.qvel[*], or data.qfrc_bias[*]. Commands MUST be computed solely from quantized 12-bit AS5600 joint angles q_meas (250 Hz + ±1 LSB noise), causal filtered finite-difference velocity qd_hat(q_meas), analytic arm-only self-weight feedforward tau_g_self(q_meas) decoupled through Barrett-WAM M^(-T), and 3x high-side INA219 I2C0 current readings (ZERO LM358) + back-EMF observer. Motors run in physical voltage/PWM mode I=(V-ke*omega_m)/R_a (clamped to I_clamp).",
+        "TRUE 4-QUADRANT SHIGLEY WORM PHYSICS: Passive worm callback MUST NOT release gravity into free-fall on tiny negative commands (lowering requires active |u_em| >= 0.1683 * |tau_ext| against Shigley lowering friction) AND MUST NOT inject free static holding torque (lock_cap) during active upward lifting/holding. Unpowered lock (|u_em|==0) caps at honest tau_stall with realistic 2.0 deg (±1.0 deg) JGY-370 backlash.",
+        "CALIBRATED BACKLASH-COUPLED SPATIAL TENDON: Spatial J2 tendon MUST measure exact zero-pose length L0_actual via mj_forward at q=0, set springlength = L0_actual - T0_j2/k_j2 (asserting |T_zero_load - 85.0 N| < 0.5 N!), AND couple the spatial spool slider to BOTH m_j2_p1 + bl_j2_p1.",
+        "ZERO-COLLISION J6 & FLANGED NON-CROSSING BIARTICULAR ROUTING: J3/J4/J5 tendons model real flanged coaxial 688ZZ rolling-idler drag (r_i=8.25 mm, mu_roll=0.005 -> 0.0508 N·m on J4/J5) with non-crossing Barrett-WAM decoupling; J6 models zero-collision local N20 60 RPM on L3=90 mm (r1=5, R2=20, C=29, L=24.819 mm, k=284.82 kN/m, K_theta=227.86 N·m/rad, 0.000 N·m Bowden drag) and paired-625ZZ parallel 1:1 AS5600 (R_enc=9, C_enc=23, K_theta_enc=49.79 N·m/rad, 0.64 nm wind-up -> 87.95 nm closed-loop error < 500 nm).",
+        "REAL NAIL-GUN RECOIL & FLOATING-SHEATH PHYSICS: Nail-gun test verifies 35 N safety-nose press AND 90 deg overhead tilt zero bottom-out on F_pre=40 N, k_c=1,000 N/m, c_c=50 N·s/m buffer, <1 N floating-sheath trigger disturbance, <8.0 mm gun slide, AND <250 ms settling on BOTH 1.1 kg and 1.5 kg cases.",
+        "HONEST FULL-REACH & STRICT MOTOR-COUNT ENVELOPES: Desktop k=1 500 g runs at full 500 mm (L1=205, L2=205, L3=90; J2 SF=1.366x uncoupled / 1.567x Barrett-WAM); 1.0/1.5 kg at 500 mm are k=1 overload negative controls. Industrial 3.0 kg runs at FULL 500 mm reach AND exact 100 mm wrist CoM offset (510 mm) with STRICTLY 2x wrist pods (J2 SF=1.255x uncoupled / 1.462x Barrett-WAM >= 1.25x!).",
+        "REAL COLLISION GEOMETRY, ELECTRICAL PINOUT & ZERO DRIFT: contype/conaffinity != 0 on floor, links, Maxwell 3-ball/6-pin drop-in, and condim=3 microscope knob; automated audit verifies 17 safe ESP32 outputs <= 18, 3.3 V carousel logic rail (3x INA219, 3x 74HC595, 4x TB6612 VCC, J1 AS5600), 3.3 V 74HC4053 mux (R_ON in [0, 300] ohm, V_OL <= 0.54 V << 0.99 V, R_ref = 22 kOhm 24-bin E24 R_id span [0.1675..2.3860 V] <= 2.40 V inside ESP32 ADC1 2.45 V linear limit, worst-case gap >= 24.94 mV / >= 41.7 LSB), Ø190 mm carousel (pod r_max=87.21 < 95.0 mm; P6 saddle x=-88..-66, y=±25, z=42..112 mm -> +2.0 mm behind R_j2=64 mm & r_max=91.48 < 95.0 mm), 7-wire J1 turret (20.52 mm^2 = 21.6% < 35% fill) & 13-conductor L2 harness, 47x24 mm L1 & 36x24 mm L2 trusses (symmetric 1.5 mm walls), 839 g net / 965 g gross PETG <= 1,000 g, 42-line BOM = ₹9,943 <= ₹10,000 INR, and 0.0 drift across architecture.json, Lean 4, and MuJoCo (including FULL 4x4 M and C Barrett-WAM matrices!)."
+      ],
+      "theorems_and_tests": [
+        "T1 / MJ-T1: Honest 520 g distal mass (L1=205, L2=205, L3=90; sum_mx=152,829 g·mm -> 1.4993 N·m; incl. 28 g J2 sector, 10x 688ZZ + 12x SS shims, J3 PCA9548A/74HC4053 board, paired 4x 625ZZ J4/J5 stubs, 75 mm 6061 Al J6 barrel, 2x 6802ZZ, local 10 g N20, paired 2x 625ZZ parallel AS5600; 1.55x vs 730 g STS3215, 2.53x vs 1,133 g mixed distal-370, 2.68x vs all-worm 370, 3.03x vs 7-act all-worm 370)",
+        "T2 / MJ-T2: Two-zone Ø16/Ø32 mm Brass-Hex capstan hub (9.07 mm radial wall, true 6-half-face normal-bearing stress @ 2.45 N·m stall = 6.81 MPa uniform [SF=7.35x] / 10.21 MPa peak linear-elastic [SF=4.90x], 5.21 MPa peak @ 1.0 A clamp [SF=9.60x]), 1:1 J4 Pitch / J5 Yaw differential (1,764 mN·m each Desktop / 4,410 mN·m Industrial), zero-slack [14.69, 155.31] N up to 1.0 A clamp, mu=0.07 Taylor-4 Eytelwein (12.20 > 10.57), and calibrated spatial tendon active lift with non-crossing Barrett-WAM decoupling",
+        "T3 / MJ-T3: Super-linear single-limb pod scaling (exact floor 795/1,896/2,997/4,098 g @ 500 mm) + honest 842 g twin-limb 2X_PARALLEL_INDUSTRIAL_3KG (STRICTLY 2x wrist pods!) lifting 3.0 kg @ FULL 500 mm flange (J2=1.277x uncoupled / 1.479x Barrett-WAM) AND exact 100 mm wrist offset (510 mm: J2=1.255x uncoupled / 1.462x Barrett-WAM >= 1.25x, J3=1.614x / 1.778x, J4=1.437x)",
+        "T4 / MJ-T4: Zero-collision local N20 J6 (r1=5, R2=20, C=29 -> 2 mm flange gap, 35 < 37 mm radius, L=24.819 mm, K_theta=227.86 N·m/rad, 0.000 N·m drag) + paired-625ZZ parallel 1:1 solid AS5600 (R_enc=9, C_enc=23 -> 3 mm flange gap, 33 < 37 mm radius, K_theta_enc=49.79 N·m/rad, 48.83 nm/step, 0.64 nm wind-up) + TSA drawbar collet -> <=87.95 nm closed-loop error (<500 nm) with ZERO oracle sensors",
+        "T5 / MJ-T5: Maxwell 6-DOF full-rank screw theory (135 N Desktop / 240 N Industrial + 15 N·m bayonet), dual-rail 6 deg undocking @ R=260 mm (q2=50.64 deg, q3=-101.29 deg; 7.87-12.13 N vs 22.51 N radial J3 -> SF=1.86-2.86x, J4 SF=2.91x), and 3.3 V 74HC4053-isolated 24-bin E24 R_id ladder (R_ref=22 kOhm, [0.1675..2.3860 V] <= 2.40 V inside ESP32 ADC1 2.45 V linear ceiling, +914 mV open-circuit guard, V_OL <= 0.54 V @ 300 ohm << 0.99 V; worst-case gap >= 24.94 mV / >= 41.7 LSB across R_ON in [0,300] ohm + ±1% R_id/R_ref)",
+        "T6 / MJ-T6: Honest 4-axis Shigley worm self-locking (J2/J3/J4 Pitch/J5 Yaw, d_w=5.5 mm -> SF_lock=1.405x, lowering ratio 0.1683) with 2.0 deg commercial backlash: gravity-seated static E-stop sag <=0.5 mm (<2.0 mm); simultaneous 3-axis full 2.0 deg reversal catch for 205/205/90 = 4.945 mm geom / <=8.6 mm dynamic (<10.0 mm Cat-0 ceiling)",
+        "T7 / MJ-T7: Preloaded Industrial nail-gun buffer (F_pre=40 N > 35 N nose & 14.72 N tilt, k_c=1,000 N/m, c_c=50 N·s/m, floating sheath 0 N slide pull): x<=3.00 mm (2.11 mm RK4), F_peak<=58 N (54.9 N RK4, 5.72x cut), settling 54 ms gun / <=225 ms arm (220.25 ms live MuJoCo 5B, <250 ms), J4 SF=1.120x @ 116 mm, J2 SF=1.702x, K-DOCK mag SF=1.234x / bayonet 5.14x",
+        "T8 / MJ-T8: Exact integer 42-line exploded Indian retail BOM = ₹9,943 <= ₹10,000 INR (3.3 V 3x INA219 zero-LM358, 4x ₹93 Brass Hex, 3.3 V 3x 74HC595, 3.3 V 74HC4053 [₹15], 12x SS shims, 15x 625ZZ, 150 mm 6061 Al tube, ₹780 PETG) + blank plate ₹55 <= ₹60 + Ø190 mm carousel (pod r_max=87.21 < 95.0 mm; P6 saddle x=-88..-66, y=±25, z=42..112 mm -> 2.0 mm > R_j2=64 mm, r_max=91.48 < 95.0 mm) + 47x24 mm L1 & 36x24 mm L2 trusses (symmetric 1.5 mm walls) + 7-wire J1 turret (20.52 mm^2 = 21.6% < 35% fill) & 13-conductor L2 harness + 839 g net / 965 g gross PETG <= 1,000 g + 17/18 safe ESP32 outputs + 6061 Al hollow bore compatibility (15 mm >= 15 mm OD > 11 mm ID, 29.4% < 35% J6 fill) + FULL 4x4 Barrett-WAM M & C zero-drift parity",
+        "T13 (v1.4.0 Stress-Hardened Production Candidate): Open-top vented P1 pod (71.47 -> 61.19 C < 75 C PETG Tg, -10.28 C), 2.5 mm conical capstan root fillet + 45 deg chamfer (SF_delam 2.855 -> 3.131 >= 3.0, overhang 3.96% <= 5.0%), mandatory 100 nF GPIO36 cap + shielded I2C1 (7,164 -> 0.41 mV p-p [17,473x], I2C1 V_OL 1.598 -> 0.717 V < 0.99 V), increased wrist pretension (25->35 N Desktop, 45->55 N Industrial), ISO/TS 15066 collaborative clamp (<= 15 N <= 135 N, <= 0.25 m/s, 26.25 N padded impact = 10.67x below 280 N limit) vs guarded workshop profile (<= 50 N, <= 0.65 m/s), 60 Hz derivative LPF vs 222.7 Hz L1 modal bending (>3.7x separation), AS5600 1-rev eccentricity LUT (<0.08 deg, >10x cut), A3144E TSA Hall-stall watchdog (260 ms), optional ₹250 KiCad PCB (0 DRC errors), and strictly ₹0 BOM delta (42 lines = ₹9,943 <= ₹10,000 INR)"
+      ]
+    },
+    "v1_4_0_stress_hardening_remediations": {
+      "version": "1.4.0",
+      "bom_delta_inr": 0,
+      "verified_bom_inr": 9943,
+      "remediations": [
+        {
+          "id": "R1_VENTED_P1_POD",
+          "title": "Open-Top Ventilated P1 Motor Pod (Thermal Hardening)",
+          "design_change": "Front 32x32 mm gearbox faceplate clamp + 1.5 mm radial air gap around Ø24.4 mm JGY-370 motor can (Ø27.4 mm open-top rear U-saddle)",
+          "solver_verification": "CalculiX *HEAT TRANSFER @ 40 C Indian ambient: peak PETG dropped 71.47 C -> 61.19 C (-10.28 C, 13.81 C below 75 C PETG Tg), ~33% less pod plastic, ₹0 BOM delta",
+          "metric_before": 71.47,
+          "metric_after": 61.19,
+          "limit": 75.0,
+          "units": "degC"
+        },
+        {
+          "id": "R2_FILLETED_CAPSTAN_DRUM",
+          "title": "2.5 mm Conical Root Fillet + 45-deg Support-Free Top Chamfer on P1 Capstan Drum",
+          "design_change": "Conical transition r=10.5->8.0 mm over z=10.0..12.5 mm at Zone B->Zone A root + 45-deg support-free upper chamfer (z=23.5..27.5 mm)",
+          "solver_verification": "CalculiX 1.5 mm C3D10 FEA (1.21% mesh drift, 0.04734 mm disp): anisotropic Z-delam stress 7.006 -> 6.387 MPa, SF_delam 2.855 -> 3.131 >= 3.0, overhang 3.96% <= 5.0%, ₹0 BOM delta",
+          "metric_before": 2.855,
+          "metric_after": 3.131,
+          "limit": 3.0,
+          "overhang_pct": 3.96,
+          "units": "SF_delam"
+        },
+        {
+          "id": "R3_EMC_GPIO36_CAP_AND_SHIELDED_I2C1",
+          "title": "Mandatory 100 nF Ceramic Cap on GPIO36 (KDOCK_RID_ADC) + Twisted/Shielded I2C1 Ground Guard",
+          "design_change": "100 nF ceramic decoupling cap directly from GPIO36 (KDOCK_RID_ADC) to star GND (budgeted inside BOM Line 20 TVS-EMI-KIT ₹60 -> ₹0 delta) + twisted/shielded I2C1 ground guard",
+          "solver_verification": "Ngspice-42 transient EMC simulation: 20 kHz PWM crosstalk collapsed 17,473x (7,164 mV -> 0.41 mV p-p < 10 mV) and I2C1 V_OL spike collapsed 1.598 V -> 0.717 V < 0.99 V (V_IL max)",
+          "crosstalk_before_mV_pp": 7164.05,
+          "crosstalk_after_mV_pp": 0.41,
+          "crosstalk_attenuation_x": 17473,
+          "i2c1_vol_before_V": 1.598,
+          "i2c1_vol_after_V": 0.717,
+          "i2c1_vil_max_V": 0.99
+        },
+        {
+          "id": "R4_WRIST_PRETENSION_UPGRADE",
+          "title": "Increased Wrist Tendon Pretension (Creep & Heavy-Load Margin)",
+          "design_change": "Raised nominal wrist pretension 25 N -> 35 N (Desktop; 1,581 Hz @ 175 mm / 1,350 Hz @ 205 mm) and 45 N -> 55 N (Industrial)",
+          "solver_verification": "Preserves strictly non-zero slack-side wrist tension even under 1.5% Dyneema constructional creep + heavy loads (quarter_turn_ball_valve / nail_gun); rolling-idler drag only 0.0711 N·m (4.03% of J4 cont), ₹0 BOM delta",
+          "desktop_before_N": 25.0,
+          "desktop_after_N": 35.0,
+          "industrial_before_N": 45.0,
+          "industrial_after_N": 55.0
+        },
+        {
+          "id": "R5_FIRMWARE_HARDENING_V140",
+          "title": "C99 Firmware Hardening: AS5600 1-Rev Eccentricity LUT + A3144E TSA Hall-Stall + 60 Hz LPF + UVLO + Tendon-Snap",
+          "design_change": "4-magnet TSA Hall spool ring (TB_FAULT_TSA_STALL=10 @ >=4.5 V for 260 ms / <2 pulses), per-axis first-harmonic AS5600 LUT calibration, 60 Hz derivative LPF (alpha_d=0.60 @ 250 Hz vs 222.7 Hz L1 modal bending), UVLO <9.8 V, and following-error tendon-snap lockout",
+          "solver_verification": "11/11 C99 unit tests (ASan+UBSan, -Werror, 0 leaks) + 10/10 live MuJoCo 4.1.0 FIL fault-injection tests PASS; AS5600 eccentricity reduced >10x (1.035 deg -> 0.053 deg, <0.06 um focus)",
+          "l1_modal_bending_hz": 222.7,
+          "deriv_lpf_cutoff_hz": 60.0,
+          "tsa_stall_trip_ms": 260
+        },
+        {
+          "id": "R6_ISO15066_DUAL_PROFILES_AND_OPTIONAL_PCB",
+          "title": "ISO/TS 15066 Dual Operating Profiles (Collaborative vs Workshop) & Optional ₹250 2-Layer KiCad PCB",
+          "design_change": "Default collaborative profile (<=0.25 m/s TCP, <=15.0 N TSA, T1 1.5 cm^2 pads, <=500 g desktop -> 26.25 N padded hand impact = 10.67x below 280 N ISO limit, 15.09 N pinch = 8.94x below 135 N limit); explicit workshop profile (<=0.65 m/s, <=50.0 N TSA, T4/cascaded tools) requires optical light curtain wired in series with Cat-0 E-stop SW1 -> K1. Optional ₹250 50x70 mm 2-layer KiCad PCB (63 nets, 114/114 routed, 0 DRC errors, 17.6 mm <= 22.0 mm stack height).",
+          "collaborative_tcp_max_m_s": 0.25,
+          "collaborative_tsa_max_N": 15.0,
+          "collaborative_padded_impact_N": 26.25,
+          "iso15066_hand_transient_limit_N": 280.0,
+          "iso15066_finger_qs_limit_N": 135.0,
+          "workshop_tcp_max_m_s": 0.65,
+          "workshop_tsa_max_N": 50.0,
+          "optional_kicad_pcb_cost_inr": 250,
+          "optional_kicad_pcb_drc_errors": 0
+        }
+      ]
+    }
+  },
+  "bom_inr": {
+    "currency": "INR",
+    "pricing_basis": "Live-verified 2025/2026 Indian GST-inclusive retail exploded across 42 transparent line items (ZERO underpriced catch-all bundles; ZERO LM358; live QuartzComponents ₹93 Brass Hex, ₹86 INA219, ₹15 74HC4053; Robu.in FREE >₹499 [₹3,859 order]; consolidated Pan-India courier ₹220)",
+    "hard_ceiling_inr": 10000,
+    "target_band_inr": [
+      9850,
+      9950
+    ],
+    "total_inr": 9943,
+    "buffer_below_hard_ceiling_inr": 57,
+    "buffer_below_10k_inr": 57,
+    "items": [
+      {
+        "line": 1,
+        "primitive": "P1_MUSCLE_POD_W23",
+        "category": "motors",
+        "description": "JGY-370 12V 23 RPM (260:1) All-Metal Self-Locking Worm Gearmotor (J2 Shoulder, J3 Elbow)",
+        "sku": "JGY-370-12V-23RPM",
+        "vendor": "Robu.in",
+        "qty": 2,
+        "unit_inr": 599,
+        "subtotal_inr": 1198
+      },
+      {
+        "line": 2,
+        "primitive": "P1_MUSCLE_POD_W40",
+        "category": "motors",
+        "description": "JGY-370 12V 40 RPM (150:1) All-Metal Self-Locking Worm Gearmotor (J4/J5 Self-Locking Diff Wrist)",
+        "sku": "JGY-370-12V-40RPM",
+        "vendor": "Robu.in",
+        "qty": 2,
+        "unit_inr": 599,
+        "subtotal_inr": 1198
+      },
+      {
+        "line": 3,
+        "primitive": "P1_MUSCLE_POD_S",
+        "category": "motors",
+        "description": "12V 60 RPM Center-Shaft Metal Geared DC Motor (J1 Stationary Base Pedestal Yaw, 6 mm Cross-Pinned Shaft)",
+        "sku": "MTR-QC6224",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 135,
+        "subtotal_inr": 135
+      },
+      {
+        "line": 4,
+        "primitive": "P1_LOCAL_J6_MICRO",
+        "category": "motors",
+        "description": "N20 12V 60 RPM (298:1) Micro Metal Gearmotor (10 g, Zero-Collision Local L3 J6 Roll — Zero Bowden Drag)",
+        "sku": "N20-12V-60RPM",
+        "vendor": "Robu.in",
+        "qty": 1,
+        "unit_inr": 229,
+        "subtotal_inr": 229
+      },
+      {
+        "line": 5,
+        "primitive": "P2_TSA_BOOSTER",
+        "category": "motors",
+        "description": "N20 12V 600 RPM Micro Metal Gearmotor (10 g, Proximal Forearm 5-50 N TSA Booster)",
+        "sku": "N20-12V-600RPM",
+        "vendor": "Robu.in",
+        "qty": 1,
+        "unit_inr": 229,
+        "subtotal_inr": 229
+      },
+      {
+        "line": 6,
+        "primitive": "P1_MUSCLE_POD",
+        "category": "shaft_couplers",
+        "description": "6 mm x 18 mm Brass Hex Shaft Couplings (12 mm AF / 13.86 mm AC, Live-Verified QuartzComponents ₹93/ea, Mounted in Zone B Ø32x10 mm PETG Flange, 9.07 mm Wall, 6-Half-Face Stress 6.81 MPa Unif [SF=7.35x] / 10.21 MPa Peak [SF=4.90x] @ Stall, 5.21 MPa [SF=9.60x] @ 1 A Clamp, J2-J5)",
+        "sku": "QC-BRASS-HEX-6X18",
+        "vendor": "QuartzComponents.com",
+        "qty": 4,
+        "unit_inr": 93,
+        "subtotal_inr": 372
+      },
+      {
+        "line": 7,
+        "primitive": "P1_MUSCLE_POD",
+        "category": "shaft_couplers",
+        "description": "1x 6 mm Steel Cross-Pin Hub Collar (J1 Pedestal, ₹30) + 1x 3 mm Brass D-Shaft Hub Insert (Local J6 N20 r1=5 mm Pinion, ₹20)",
+        "sku": "HUB-COLLAR-6MM-3MM",
+        "vendor": "Local Hardware",
+        "qty": 1,
+        "unit_inr": 50,
+        "subtotal_inr": 50
+      },
+      {
+        "line": 8,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "mcu",
+        "description": "ESP32-WROOM-32 38-Pin Dev Board (Dual-Core 240 MHz FPU, 2x HW I2C, 17 Safe Outputs + 4 ADC1 Inputs Used, Wi-Fi/BLE)",
+        "sku": "ESP32-38PIN",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 378,
+        "subtotal_inr": 378
+      },
+      {
+        "line": 9,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "drivers",
+        "description": "TB6612FNG Dual MOSFET H-Bridge Motor Driver Module (4x = 8 ch across independent VM1-VM4 rails; VCC strictly powered at 3.3 V -> V_IH=2.31 V << 3.3 V ESP32 LEDC PWM; DRV8833 disqualified)",
+        "sku": "TB6612FNG-MOD",
+        "vendor": "QuartzComponents.com",
+        "qty": 4,
+        "unit_inr": 131,
+        "subtotal_inr": 524
+      },
+      {
+        "line": 10,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "drivers",
+        "description": "3x SN74HC595N Daisy-Chained Shift Registers (VCC=3.3 V, 24 Latched 3.3 V Outputs: 16 Dir + 8 System Enables) + DIP-16 Sockets + Boot-Safe 10 kOhm /OE Pull-Up to 3.3 V & Enable Pull-Downs",
+        "sku": "SN74HC595N-3X-KIT",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 60,
+        "subtotal_inr": 60
+      },
+      {
+        "line": 11,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "sensors",
+        "description": "PCA9548A 8-Channel I2C Multiplexer (Distal J3 Elbow Junction Board, 100 kHz I2C1) + 2.2 kOhm Pull-Ups + 100 ohm Series Damping Resistors",
+        "sku": "CJMCU-9548",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 65,
+        "subtotal_inr": 65
+      },
+      {
+        "line": 12,
+        "primitive": "P3_JOINT_CONDYLE",
+        "category": "sensors",
+        "description": "AS5600 12-Bit Magnetic Absolute Encoder + Diametric Magnet (ALL 6 Axes: Solid Direct J2/J3/J4A/J4B + Paired-625ZZ Parallel 1:1 Solid Shafts on Hollow J1/J6)",
+        "sku": "AS5600-MOD",
+        "vendor": "QuartzComponents.com",
+        "qty": 6,
+        "unit_inr": 122,
+        "subtotal_inr": 732
+      },
+      {
+        "line": 13,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "sensors",
+        "description": "3x INA219 High-Side I2C Current/Voltage Sensor Modules (CJMCU-219, Powered at VCC=3.3 V so Onboard 10 kOhm Pull-Ups Tie Strictly to 3.3 V; 0-26 V High-Side VM1 [0x40: J2+J3], VM2 [0x41: J4A+J4B], VM3 [0x44: TSA+J6] on I2C0 — ZERO LM358!)",
+        "sku": "CJMCU-219",
+        "vendor": "QuartzComponents.com",
+        "qty": 3,
+        "unit_inr": 86,
+        "subtotal_inr": 258
+      },
+      {
+        "line": 14,
+        "primitive": "P2_TSA_BOOSTER",
+        "category": "sensors",
+        "description": "A3144E Open-Collector Hall Sensor TO-92 (Forearm TSA Spool Rev Counter, 5 V Supply w/ 3.3 V Pull-Up to GPIO35 + Spare)",
+        "sku": "A3144E",
+        "vendor": "QuartzComponents.com",
+        "qty": 2,
+        "unit_inr": 8,
+        "subtotal_inr": 16
+      },
+      {
+        "line": 15,
+        "primitive": "P5_KDOCK_COUPLER",
+        "category": "kdock_electronics",
+        "description": "Exact Discrete K-DOCK Cold-Switch, PTC & J3 LDO Kit: IRF9540N (₹22), 2x 2N2222 [1x IRF9540N cold-switch gate + 1x spare; ZERO level-shifter on 3.3 V 74HC4053!] (₹6), SMBJ15A (₹10), 2N7000 T3 Touch (₹6), 5x 1.1 A PTC Polyfuses [J1-J5] (₹25), AMS1117-3.3 & Dividers (₹8)",
+        "sku": "KDOCK-EFUSE-PTC-KIT",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 77,
+        "subtotal_inr": 77
+      },
+      {
+        "line": 16,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "psu",
+        "description": "12V 5A (60 W) Metal Body SMPS Module (trimmed to 11.8 V, ₹352 QuartzComponents) + AC Mains Cord (₹48)",
+        "sku": "SMPS-12V-5A-60W",
+        "vendor": "QuartzComponents + Local",
+        "qty": 1,
+        "unit_inr": 400,
+        "subtotal_inr": 400
+      },
+      {
+        "line": 17,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "psu",
+        "description": "LM2596 3A DC-DC Buck Converter Module (11.8 V -> 5.0 V Always-On Logic Rail)",
+        "sku": "LM2596-MOD",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 53,
+        "subtotal_inr": 53
+      },
+      {
+        "line": 18,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "estop",
+        "description": "22 mm Red Latching Mushroom Emergency Stop Switch (NC Contact, IEC 60204-1 Stop Cat-0)",
+        "sku": "XB2-ES542",
+        "vendor": "Local Switchgear",
+        "qty": 1,
+        "unit_inr": 70,
+        "subtotal_inr": 70
+      },
+      {
+        "line": 19,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "estop",
+        "description": "12V 10A Sugar-Cube Safety Relay (SRD-12VDC-SL-C, 10 A @ 28 VDC, ₹25) + IRLZ44N Watchdog MOSFET (₹20) + Green Reset Pushbutton (₹10) + 5 A Inline Fuse & Holder (₹15)",
+        "sku": "SRD-12VDC-ESTOP-KIT",
+        "vendor": "QuartzComponents + Local",
+        "qty": 1,
+        "unit_inr": 70,
+        "subtotal_inr": 70
+      },
+      {
+        "line": 20,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "psu",
+        "description": "Surge & EMI Kit: SMBJ12A TVS + 2x 1000 uF 25V Low-ESR Caps + 1N4007 + 2x 100 nF N20 EMI Caps + 2x Clip-On Ferrites",
+        "sku": "TVS-EMI-KIT",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 60,
+        "subtotal_inr": 60
+      },
+      {
+        "line": 21,
+        "primitive": "P3_J1_TURRET",
+        "category": "bearings",
+        "description": "6002ZZ Deep Groove Ball Bearings (15x32x9 mm: 2x Hollow-Bore J1 Turret fitting Ø15 OD / Ø11 ID 6061 Al Shaft, Local ₹35/ea)",
+        "sku": "6002ZZ",
+        "vendor": "Local Bearing Shop",
+        "qty": 2,
+        "unit_inr": 35,
+        "subtotal_inr": 70
+      },
+      {
+        "line": 22,
+        "primitive": "P3_J6_HOLLOW_ROLL",
+        "category": "bearings",
+        "description": "6802ZZ Thin-Section Hollow-Bore Bearings (15x24x5 mm, 7 g ea: 2x Hollow 6061 Al J6 Roll Barrel fitting Ø5 mm TSA Rod + 4-Pin K-DOCK Loop)",
+        "sku": "6802ZZ",
+        "vendor": "Local Bearing / Omrook",
+        "qty": 2,
+        "unit_inr": 35,
+        "subtotal_inr": 70
+      },
+      {
+        "line": 23,
+        "primitive": "P3_JOINT_CONDYLE",
+        "category": "bearings",
+        "description": "608ZZ Deep Groove Ball Bearings (8x22x7 mm: 2x J2 Shoulder Condyle, 2x J3 Elbow Condyle)",
+        "sku": "608ZZ",
+        "vendor": "Local Bearing Shop",
+        "qty": 4,
+        "unit_inr": 15,
+        "subtotal_inr": 60
+      },
+      {
+        "line": 24,
+        "primitive": "P3_ROLLING_IDLERS",
+        "category": "bearings",
+        "description": "688ZZ Coaxial Rolling Tendon Idler Bearings (8x16x5 mm, r_i=8.25 mm: 6x on J2 Ø8 mm Axle [2xJ3+4xW], 4x on J3 Ø8 mm Axle [4xW] — Replaces Sliding PTFE Bowden)",
+        "sku": "688ZZ",
+        "vendor": "ElectronicsComp / Local",
+        "qty": 10,
+        "unit_inr": 15,
+        "subtotal_inr": 150
+      },
+      {
+        "line": 25,
+        "primitive": "P1_P2_P3",
+        "category": "bearings",
+        "description": "625ZZ Mini Ball Bearings (5x16x5 mm, 15x Total: 4x Capstan Pillows, 1x TSA Thrust, 1x TSA Swivel, 4x PAIRED J4/J5 Diff Stubs, 1x K-DOCK Cam Roller, 4x PAIRED J1 & J6 Solid Encoder Shafts — ZERO Single-Bearing Cantilever Tilt!)",
+        "sku": "625ZZ",
+        "vendor": "ElectronicsComp / Local",
+        "qty": 15,
+        "unit_inr": 15,
+        "subtotal_inr": 225
+      },
+      {
+        "line": 26,
+        "primitive": "P1_MUSCLE_POD",
+        "category": "dyneema_line",
+        "description": "100 m 4X Braided UHMWPE Dyneema PE Line (0.50 mm, 80 lb / 40 kg = 392-445 N single / 785-890 N twin; Firefox Super Braid)",
+        "sku": "PE-UHMWPE-050-100M",
+        "vendor": "Amazon.in",
+        "qty": 1,
+        "unit_inr": 299,
+        "subtotal_inr": 299
+      },
+      {
+        "line": 27,
+        "primitive": "P4_LINK_BONE",
+        "category": "ptfe_fairlead",
+        "description": "PTFE 2 mm ID x 4 mm OD Tubing (0.5 m Base Deck Exit Anti-Chafe Fairleads Only — Sliding Arm Bowden Eliminated)",
+        "sku": "PTFE-2X4-0P5M",
+        "vendor": "Robu.in",
+        "qty": 1,
+        "unit_inr": 35,
+        "subtotal_inr": 35
+      },
+      {
+        "line": 28,
+        "primitive": "P4_LINK_BONE",
+        "category": "petg_filament",
+        "description": "Numakers PETG-HS 1.75 mm 1 kg 3D Print Filament Spool (GST-Inclusive Retail on Robu.in, Free Shipping; 839 g Net [incl. Ø190 mm Carousel & 36x24 mm L2] + 15% Scrap = 965 g <= 1,000 g)",
+        "sku": "Numakers-PETG-1KG",
+        "vendor": "Robu.in",
+        "qty": 1,
+        "unit_inr": 780,
+        "subtotal_inr": 780
+      },
+      {
+        "line": 29,
+        "primitive": "P4_LINK_BONE",
+        "category": "carbon_rods",
+        "description": "Pultruded Carbon Fiber Rods 4 mm OD x 500 mm (Twin Internal P4_LINK_BONE Truss Spines for L1 47x24 & L2 36x24 w/ Symmetric 1.5 mm PETG Walls)",
+        "sku": "CFRP-ROD-4X500",
+        "vendor": "Robu.in",
+        "qty": 2,
+        "unit_inr": 95,
+        "subtotal_inr": 190
+      },
+      {
+        "line": 30,
+        "primitive": "P5_KDOCK_COUPLER",
+        "category": "magnets",
+        "description": "3x Ø20x7 mm N52 Steel-Cup Pot Magnets (135 N Net Preload @ 0.20 mm Air Gap, Industrial Magnet Supplier)",
+        "sku": "POT20X7-N52",
+        "vendor": "IndiaMART / MagnetStore",
+        "qty": 3,
+        "unit_inr": 100,
+        "subtotal_inr": 300
+      },
+      {
+        "line": 31,
+        "primitive": "P5_KDOCK_COUPLER",
+        "category": "steel_balls",
+        "description": "6x Ø4x10 mm AISI 52100 Dowel Pins + 15x Ø8 mm G25 Chrome Steel Balls + 15x Ø22x2.5 mm CRCA Keeper Discs (Master + 5 Tools)",
+        "sku": "KDOCK-52100-KIT",
+        "vendor": "Local Bearing / Stamping",
+        "qty": 1,
+        "unit_inr": 160,
+        "subtotal_inr": 160
+      },
+      {
+        "line": 32,
+        "primitive": "P5_KDOCK_COUPLER",
+        "category": "pogo_pins",
+        "description": "4-Pin 3 A Gold Spring Pogo Header + 5x 4-Pad Gold FR4 Target Strips (Panelized Cut) + 24x 1% E24 Metal-Film R_id Pack",
+        "sku": "POGO-4P-RID-KIT",
+        "vendor": "Probots / Local",
+        "qty": 1,
+        "unit_inr": 120,
+        "subtotal_inr": 120
+      },
+      {
+        "line": 33,
+        "primitive": "T1_T4_ADAPTERS",
+        "category": "adapter_hardware",
+        "description": "T1 Ribbed Silicone Grip Strips (₹40) + T4 Desktop 20 mm Velcro Light-Tool Cinch Strap (₹30) + 3x Shore-35A Silicone RCC Vibration Grommets (₹60)",
+        "sku": "T1-T4-DESKTOP-HW",
+        "vendor": "Local Hardware / FPV",
+        "qty": 1,
+        "unit_inr": 130,
+        "subtotal_inr": 130
+      },
+      {
+        "line": 34,
+        "primitive": "T2_ADAPTER",
+        "category": "adapter_hardware",
+        "description": "T2 60 mm 1/4-in (6.35 mm) Steel Magnetic Hex Bit Extension (₹45 Local Tool Store) + 1.5 mm Bonded Shore-60A EPDM Collet Liner Sheet (₹45)",
+        "sku": "T2-HEX-LINER-HW",
+        "vendor": "Local Tool Store",
+        "qty": 1,
+        "unit_inr": 90,
+        "subtotal_inr": 90
+      },
+      {
+        "line": 35,
+        "primitive": "T3_T5_ADAPTERS",
+        "category": "adapter_hardware",
+        "description": "T3 Conductive Capacitive Stylus Dome (₹25) + P75 Gold Spring Test Probe (₹25) + T5 20 mL Medical Syringe (₹20) + Ø30 mm Silicone Suction Cup (₹25)",
+        "sku": "T3-T5-DESKTOP-HW",
+        "vendor": "Probots / Local Pharmacy",
+        "qty": 1,
+        "unit_inr": 95,
+        "subtotal_inr": 95
+      },
+      {
+        "line": 36,
+        "primitive": "ALL",
+        "category": "fasteners_and_metal_tubes",
+        "description": "M3/M4/M5 SS Screws & Locknuts, 15x M4 SS Backing/Fender Washers, DIN 127 M3 Spring Washers, 2x Ø8 mm Hollow Steel Axles, Ø5 mm Shaft Pins, Return Springs (₹245) + 150 mm Ø15 mm OD x Ø11 mm ID 6061-T6 Aluminum Seamless Tube [75 mm J1 Hollow Turret + 75 mm J6 Hollow Barrel — ZERO PETG Tube Delamination!] (₹55)",
+        "sku": "FASTENERS-SHAFTS-AL15X11-KIT",
+        "vendor": "Local Fastener & Metal Tube Shop",
+        "qty": 1,
+        "unit_inr": 300,
+        "subtotal_inr": 300
+      },
+      {
+        "line": 37,
+        "primitive": "ALL",
+        "category": "consumables",
+        "description": "15 g Araldite 2-Part Epoxy (₹45) + 20 g Lithium Worm Grease Tube (₹35)",
+        "sku": "EPOXY-GREASE-KIT",
+        "vendor": "Local Hardware",
+        "qty": 1,
+        "unit_inr": 80,
+        "subtotal_inr": 80
+      },
+      {
+        "line": 38,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "wire_connectors",
+        "description": "5x7 cm Perfboards (Carousel + J3 Junction) & JST-XH/2.54 mm Headers (₹75) + 16/20/26 AWG Silicone Flex Wire & Shielded Twisted I2C1 Cable + Heat-Shrink (₹135) + 1 m USB Data Cable (₹70)",
+        "sku": "WIRING-USB-KIT",
+        "vendor": "Quartz / Local Electrical",
+        "qty": 1,
+        "unit_inr": 280,
+        "subtotal_inr": 280
+      },
+      {
+        "line": 39,
+        "primitive": "P6_CONTROLLER_CORE",
+        "category": "base_plate",
+        "description": "Weighted Base: 220x220x18 mm Local MDF/Plywood Offcut (₹65) + 2 kg Stone/Sand Ballast Pouch (₹20)",
+        "sku": "WEIGHTED-MDF-BASE",
+        "vendor": "Local Timber / Hardware",
+        "qty": 1,
+        "unit_inr": 85,
+        "subtotal_inr": 85
+      },
+      {
+        "line": 40,
+        "primitive": "ALL",
+        "category": "logistics",
+        "description": "Consolidated Pan-India Courier (Robu.in >₹499 FREE ₹0 [₹3,859 order]; QuartzComponents ₹79; Amazon.in ₹40; IndiaMART/Probots ₹101)",
+        "sku": "SHIPPING-IN-CONSOL",
+        "vendor": "Actual Courier",
+        "qty": 1,
+        "unit_inr": 220,
+        "subtotal_inr": 220
+      },
+      {
+        "line": 41,
+        "primitive": "P5_KDOCK_COUPLER",
+        "category": "kdock_electronics",
+        "description": "74HC4053 Triple SPDT High-Speed CMOS Analog Switch (Live-Verified QuartzComponents ₹15, Mounted at J3/Wrist Junction at VCC=3.3 V — Direct Non-Inverting Select from 3.3 V SR3 Q2, R_ON in [0, 300] ohm @ 3.3 V, V_OL <= 0.54 V << 0.99 V, R_ref=22 kOhm 24-Bin E24 R_id [0.1675..2.3860 V] <= 2.40 V w/ >= 24.94 mV [>= 41.7 LSB @ 2.45 V] Guardband!)",
+        "sku": "74HC4053-MUX",
+        "vendor": "QuartzComponents.com",
+        "qty": 1,
+        "unit_inr": 15,
+        "subtotal_inr": 15
+      },
+      {
+        "line": 42,
+        "primitive": "P3_ROLLING_IDLERS",
+        "category": "bearings",
+        "description": "12x M8 x Ø19.0 x 0.5 mm Stamped Stainless Steel Cable-Flange Shim Washers (7x Interleaved on J2, 5x on J3 — Prevents 0.50 mm Dyneema Walk-Off/Jamming Between 688ZZ Races)",
+        "sku": "SHIM-SS-M8X19X0P5",
+        "vendor": "Local Bearing / Fastener Shop",
+        "qty": 1,
+        "unit_inr": 15,
+        "subtotal_inr": 15
+      }
+    ],
+    "fallback_variants": {
+      "variant_1_robu_grade_a_j1": {
+        "description": "Upgrades J1 from QuartzComponents MTR-QC6224 (₹135) to Robu.in Grade-A 12V 60 RPM Center-Shaft Metal Gearmotor (₹249, +₹114) -> total ₹10,057 INR",
+        "total_inr": 10057
+      },
+      "variant_2_industrial_recoil_cartridge_addon": {
+        "description": "Adds T4_INDUSTRIAL_RECOIL_CARTRIDGE (25 mm steel cam-buckle strap ₹90 + twin Ø6 mm hardened guide rods ₹110 + dual 500 N/m pre-compressed springs & silicone shear damper ₹160 + floating Bowden trigger sheath ₹60 = ₹420; standard on 2X_PARALLEL_INDUSTRIAL_3KG)",
+        "addon_cost_inr": 420
+      }
+    },
+    "incremental_scaling_costs_inr": {
+      "extra_P1_MUSCLE_POD_W_for_parallel_stacking": 895,
+      "extra_P1_MUSCLE_POD_S": 410,
+      "extra_P1_LOCAL_J6_MICRO": 320,
+      "extra_T5_UNIVERSAL_BLANK_MOUNT_100pc_maker": 55,
+      "extra_T5_UNIVERSAL_BLANK_MOUNT_1000pc_volume": 27
+    },
+    "cost_breakthrough_vs_direct_drive_sts3215": {
+      "sts3215_7axis_system_cost_inr": [
+        21500,
+        24000
+      ],
+      "tendobrick_system_cost_inr": 9943,
+      "cost_reduction_factor": 2.29,
+      "j2_torque_per_rupee_sts3215_mNm_per_inr": 0.41,
+      "j2_torque_per_rupee_tendobrick_mNm_per_inr": 6.03,
+      "torque_per_rupee_improvement_factor": 14.7,
+      "grip_force_per_rupee_improvement_factor": 5.4
+    }
+  }
+}

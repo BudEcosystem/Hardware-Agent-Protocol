@@ -1,0 +1,28 @@
+{
+  "native_sha256": "786e4d5ab3d08a77b81a0df585ebef9b1927f2d57333e1a5166f0022e85648e3",
+  "sampled_independent_strokes_mm": [
+    0,
+    4,
+    8,
+    12,
+    16
+  ],
+  "minimum_jacket_gap_less_0p025mm_at_sampled_states_mm": 0.25611697421398094,
+  "hub_withdraw_mm": 0,
+  "tray_withdraw_mm": 0,
+  "nearest": "iris USB",
+  "nearest_segment_starts_mm": [
+    [
+      63.776987235749715,
+      181.64,
+      13.5
+    ],
+    [
+      64.33659904541102,
+      182.81248273025656,
+      8.26248078131949
+    ]
+  ],
+  "route_source": "loader-cable-guide/route.py, current physically guided EXT layout",
+  "method": "Exact minimum segment-to-segment distance after bounding-box and midpoint filters at 25 combinations. Subtract both jacket radii and a 0.025 mm local sagitta allowance. Physical sag, variation in jacket diameter, desk flatness and loose guides require independent measurement."
+}

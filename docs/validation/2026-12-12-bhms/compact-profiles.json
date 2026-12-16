@@ -1,0 +1,429 @@
+{
+  "compact": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "compact"
+      ],
+      "transport": "unix",
+      "target": "compact-gateway",
+      "implementation": {
+        "name": "compact-conformance",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 5,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 16
+    },
+    "nonPassingChecks": {},
+    "passedChecks": [
+      "compact.endpoint-frame-rules",
+      "compact.endpoint-sessions",
+      "compact.endpoint-replay-ring",
+      "compact.endpoint-fences",
+      "compact.endpoint-stop",
+      "compact.endpoint-value-quality",
+      "compact.gateway-refuses-lossy-values",
+      "compact.gateway-layout-indices",
+      "compact.gateway-handles-and-fences",
+      "compact.gateway-new-session-before-exhaustion",
+      "compact.gateway-observation-epoch",
+      "compact.gateway-lost-reply",
+      "compact.gateway-reboot-and-epochs",
+      "compact.gateway-restart-reconciles",
+      "compact.gateway-stop-token",
+      "compact.layout-rules"
+    ],
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": [
+      "BHMS-CMP-036",
+      "BHMS-CMP-052",
+      "BHMS-CMP-053",
+      "BHMS-SEC-050"
+    ]
+  },
+  "gateway": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry",
+        "authority",
+        "ws",
+        "gateway"
+      ],
+      "transport": "ws",
+      "target": "gateway",
+      "implementation": {
+        "name": "conformance-gateway",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 209,
+      "failed": 0,
+      "skipped": 25,
+      "not-applicable": 8,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 123,
+      "not-applicable": 6,
+      "skipped": 2
+    },
+    "nonPassingChecks": {
+      "authority.program-grant": "not-applicable",
+      "lifecycle.invalid-utf8-and-truncation": "skipped",
+      "operations.restart-recovery": "skipped",
+      "transport.stdio-exit-on-eof": "not-applicable",
+      "transport.socket-framing": "not-applicable",
+      "transport.ws-auth": "not-applicable",
+      "transport.stdio-opens-no-listeners": "not-applicable",
+      "transport.unix-socket-permissions": "not-applicable"
+    },
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": [
+      "BHMS-CNF-001",
+      "BHMS-CNF-002",
+      "BHMS-CNF-003",
+      "BHMS-CNF-005",
+      "BHMS-CNF-006",
+      "BHMS-CNF-007",
+      "BHMS-DEV-031",
+      "BHMS-DEV-050",
+      "BHMS-DEV-051",
+      "BHMS-ERR-002",
+      "BHMS-LIF-053",
+      "BHMS-LIF-071",
+      "BHMS-OPS-036",
+      "BHMS-SEC-002",
+      "BHMS-SEC-004",
+      "BHMS-SEC-007",
+      "BHMS-SEC-042",
+      "BHMS-TRN-021",
+      "BHMS-TRN-050"
+    ]
+  },
+  "http": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "http"
+      ],
+      "transport": "http",
+      "target": "gateway:http",
+      "implementation": {
+        "name": "conformance-gateway",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 3
+    },
+    "nonPassingChecks": {},
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": []
+  },
+  "agent": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "agent"
+      ],
+      "transport": "mcp",
+      "target": "agent-bridge",
+      "implementation": {
+        "name": "bhms",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 22,
+      "failed": 0,
+      "skipped": 1,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 12
+    },
+    "nonPassingChecks": {},
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": []
+  },
+  "nodegateway": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry",
+        "authority",
+        "ws",
+        "gateway"
+      ],
+      "transport": "ws",
+      "target": "gateway",
+      "implementation": {
+        "name": "conformance-gateway",
+        "version": "0.4.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "runner": "Node.js 24.22.1"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 209,
+      "failed": 0,
+      "skipped": 25,
+      "not-applicable": 8,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 123,
+      "not-applicable": 6,
+      "skipped": 2
+    },
+    "nonPassingChecks": {
+      "authority.program-grant": "not-applicable",
+      "lifecycle.invalid-utf8-and-truncation": "skipped",
+      "operations.restart-recovery": "skipped",
+      "transport.stdio-exit-on-eof": "not-applicable",
+      "transport.socket-framing": "not-applicable",
+      "transport.ws-auth": "not-applicable",
+      "transport.stdio-opens-no-listeners": "not-applicable",
+      "transport.unix-socket-permissions": "not-applicable"
+    },
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": [
+      "BHMS-CNF-001",
+      "BHMS-CNF-002",
+      "BHMS-CNF-003",
+      "BHMS-CNF-005",
+      "BHMS-CNF-006",
+      "BHMS-CNF-007",
+      "BHMS-DEV-031",
+      "BHMS-DEV-050",
+      "BHMS-DEV-051",
+      "BHMS-ERR-002",
+      "BHMS-LIF-053",
+      "BHMS-LIF-071",
+      "BHMS-OPS-036",
+      "BHMS-SEC-002",
+      "BHMS-SEC-004",
+      "BHMS-SEC-007",
+      "BHMS-SEC-042",
+      "BHMS-TRN-021",
+      "BHMS-TRN-050"
+    ]
+  },
+  "nodehttp": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "http"
+      ],
+      "transport": "http",
+      "target": "gateway:http",
+      "implementation": {
+        "name": "conformance-gateway",
+        "version": "0.4.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "simulated",
+      "seed": 7,
+      "strict": true,
+      "runner": "Node.js 24.22.1"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 3
+    },
+    "nonPassingChecks": {},
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "needsReview": []
+  },
+  "nodecore": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "core",
+        "leases",
+        "events",
+        "programs",
+        "registry"
+      ],
+      "transport": "stdio",
+      "target": "conformance-device",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "unknown",
+      "seed": 7,
+      "strict": true,
+      "runner": "Node.js 24.22.1"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 172,
+      "failed": 0,
+      "skipped": 24,
+      "not-applicable": 7,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 100,
+      "not-applicable": 8
+    },
+    "nonPassingChecks": {
+      "security.schema-validation-bounds": "not-applicable",
+      "transport.connection-close-keeps-state": "not-applicable",
+      "transport.socket-framing": "not-applicable",
+      "transport.ws-subprotocol": "not-applicable",
+      "transport.ws-auth": "not-applicable",
+      "transport.unix-socket-permissions": "not-applicable",
+      "security.credentials-required": "not-applicable",
+      "transport.credential-carrier": "not-applicable"
+    },
+    "missingEvidence": [
+      "devices",
+      "implementation.commit"
+    ],
+    "needsReview": [
+      "BHMS-CNF-001",
+      "BHMS-CNF-002",
+      "BHMS-CNF-003",
+      "BHMS-CNF-005",
+      "BHMS-CNF-006",
+      "BHMS-CNF-007",
+      "BHMS-DEV-031",
+      "BHMS-DEV-050",
+      "BHMS-DEV-051",
+      "BHMS-ERR-002",
+      "BHMS-LIF-053",
+      "BHMS-LIF-071",
+      "BHMS-OPS-036",
+      "BHMS-SEC-002",
+      "BHMS-SEC-004",
+      "BHMS-SEC-007",
+      "BHMS-SEC-042",
+      "BHMS-TRN-021",
+      "BHMS-TRN-050"
+    ]
+  },
+  "noderegistry": {
+    "conformance": {
+      "protocolVersion": "2027-01-15",
+      "profiles": [
+        "registry"
+      ],
+      "transport": "stdio",
+      "target": "conformance-device",
+      "implementation": {
+        "name": "conformance-device",
+        "version": "0.1.0",
+        "commit": "unknown"
+      },
+      "schemaDigest": "sha256:e3f1dc4ff099b99c300f7453a8292eefd53340692db9647dba4188a8e09e01e1",
+      "devices": "unknown",
+      "seed": 7,
+      "strict": true,
+      "runner": "Node.js 24.22.1"
+    },
+    "exitCode": 0,
+    "summary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "not-applicable": 0,
+      "mustFailed": 0,
+      "mustUnproven": 0
+    },
+    "checks": {
+      "passed": 1
+    },
+    "nonPassingChecks": {},
+    "missingEvidence": [
+      "devices",
+      "implementation.commit"
+    ],
+    "needsReview": []
+  }
+}

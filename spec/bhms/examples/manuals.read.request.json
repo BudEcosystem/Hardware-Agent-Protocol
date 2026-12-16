@@ -1,0 +1,17 @@
+{
+  "$comment": "manuals/read request (v0.4).",
+  "against": "#/$defs/ManualsReadRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 32,
+    "method": "manuals/read",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      },
+      "sections": [
+        "overview"
+      ]
+    }
+  }
+}

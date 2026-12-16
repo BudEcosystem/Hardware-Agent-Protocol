@@ -1,0 +1,36 @@
+Two independent brake optical witnesses, illustrative optoelectronic model
+.param SUP=3.30 CINPUT=100p CCABLE=1n RLO=1k RFR=1k
+VCC v3 0 {SUP}
+* Photocurrent controls are amps represented by volts. They describe measured or assumed optical response.
+VLOCK lock_ph 0 PWL(0 90u 2m 90u 2.01m 0 8m 0 8.01m 90u)
+VFREE free_ph 0 PWL(0 0 4m 0 4.01m 90u 6m 90u 6.01m 0)
+.model led D(Is=1e-12 N=2)
+.model hyst SW(Ron=.01 Roff=1e12 Vt=1.45 Vh=.45)
+.subckt channel v3 ph c drive
+RLED v3 an 330
+DLED an 0 led
+Rpull v3 c 68k
+Bphoto c 0 I=100n+V(ph)*max(0,min(1,V(c)/.25))
+Cphysical c 0 {CINPUT}
+* Ideal hysteresis plus finite output drive. Commission the real TI thresholds and waveforms.
+Rmemory v3 mem 10k
+Smemory mem 0 c 0 hyst
+Edrive vi 0 mem 0 1
+Rdriver vi drive 25
+.ends
+Xlock v3 lock_ph lock_c lock_drv channel
+Xfree v3 free_ph free_c free_drv channel
+Rslock lock_drv zlock {RLO}
+Rsfree free_drv zfree {RFR}
+Rhostlock zlock 0 10k
+Rhostfree zfree 0 10k
+Clock zlock 0 {CCABLE}
+Cfree zfree 0 {CCABLE}
+.control
+tran 2u 10m
+set wr_singlescale
+set wr_vecnames
+wrdata results.txt v(lock_c) v(free_c) v(zlock) v(zfree)
+quit
+.endc
+.end

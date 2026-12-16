@@ -1,0 +1,8108 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "42ee2fae-86d9-5be2-be3c-6b05c788aed3")
+	(paper "A2")
+	(title_block
+		(title "TriAct   /   AX09 dual-supply loader card")
+		(rev "A")
+		(company "TriAct")
+		(comment 1 "Separate HK and MOT inputs, common isolated pod return; externally protected SELV prototype")
+	)
+	(lib_symbols
+		(symbol "Axis:J1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 10.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "S7B-PH-K-S"
+				(at 0 8.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J1_0_1"
+				(rectangle
+					(start -6.35 6.35)
+					(end 6.35 -6.35)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J1_1_1"
+				(pin power_out line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "P1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "P2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "P3" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "P4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "P5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "P6" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "P7" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:J2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "S5B-PH-K-S"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J2_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J2_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "P1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "P2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "P3" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "P4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "P5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TMR 6-1212"
+				(at 0 8.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U1_0_1"
+				(rectangle
+					(start -6.35 6.35)
+					(end 6.35 -6.35)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U1_1_1"
+				(pin power_in line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "VIN-" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "VIN+" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "REMOTE" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "NC5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "VOUT+" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "VOUT-" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "NC8" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TSR 1-2433"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U2_1_1"
+				(pin power_in line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "VIN" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "VOUT" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 15.43 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "ISO1410DW"
+				(at 0 13.43 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U3_0_1"
+				(rectangle
+					(start -6.35 11.43)
+					(end 6.35 -11.43)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U3_1_1"
+				(pin power_in line
+					(at -8.89 8.89 0)
+					(length 2.54)
+					(name "VCC1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 6.35 0)
+					(length 2.54)
+					(name "GND1" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "R" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "/RE" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "DE" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -6.35 0)
+					(length 2.54)
+					(name "NC7" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -8.89 0)
+					(length 2.54)
+					(name "GND1" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 8.89 180)
+					(length 2.54)
+					(name "GND2" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 6.35 180)
+					(length 2.54)
+					(name "NC10" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "NC11" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin bidirectional line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin bidirectional line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "B" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "NC14" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -6.35 180)
+					(length 2.54)
+					(name "GND2" (effects (font (size 0.82 0.82))))
+					(number "15" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -8.89 180)
+					(length 2.54)
+					(name "VCC2" (effects (font (size 0.82 0.82))))
+					(number "16" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U4"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "ISO7710F"
+				(at 0 8.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U4_0_1"
+				(rectangle
+					(start -6.35 6.35)
+					(end 6.35 -6.35)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U4_1_1"
+				(pin power_in line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "VCC1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "IN" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "VCC1" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "GND1" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "GND2" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "OUT" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "NC" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "VCC2" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U5"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "ISO7710F"
+				(at 0 8.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U5_0_1"
+				(rectangle
+					(start -6.35 6.35)
+					(end 6.35 -6.35)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U5_1_1"
+				(pin power_in line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "VCC1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "IN" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "VCC1" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "GND1" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "GND2" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "OUT" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "NC" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -3.81 180)
+					(length 2.54)
+					(name "VCC2" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U6"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 16.7 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TPS26600PWP"
+				(at 0 14.7 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U6_0_1"
+				(rectangle
+					(start -6.35 12.7)
+					(end 6.35 -12.7)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U6_1_1"
+				(pin power_in line
+					(at -8.89 10.16 0)
+					(length 2.54)
+					(name "IN1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 7.62 0)
+					(length 2.54)
+					(name "IN2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 5.08 0)
+					(length 2.54)
+					(name "UVLO" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "NC4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "OVP" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "MODE" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -5.08 0)
+					(length 2.54)
+					(name "SHDN" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -7.62 0)
+					(length 2.54)
+					(name "RTN" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -10.16 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 10.16 180)
+					(length 2.54)
+					(name "IMON" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 7.62 180)
+					(length 2.54)
+					(name "ILIM" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 5.08 180)
+					(length 2.54)
+					(name "dVdT" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "NC13" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "nFLT" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "OUT1" (effects (font (size 0.82 0.82))))
+					(number "15" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -5.08 180)
+					(length 2.54)
+					(name "OUT2" (effects (font (size 0.82 0.82))))
+					(number "16" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -7.62 180)
+					(length 2.54)
+					(name "PAD" (effects (font (size 0.82 0.82))))
+					(number "17" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U7"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 16.7 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TPS26600PWP"
+				(at 0 14.7 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U7_0_1"
+				(rectangle
+					(start -6.35 12.7)
+					(end 6.35 -12.7)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U7_1_1"
+				(pin power_in line
+					(at -8.89 10.16 0)
+					(length 2.54)
+					(name "IN1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 7.62 0)
+					(length 2.54)
+					(name "IN2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 5.08 0)
+					(length 2.54)
+					(name "UVLO" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "NC4" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "OVP" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "MODE" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -5.08 0)
+					(length 2.54)
+					(name "SHDN" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -7.62 0)
+					(length 2.54)
+					(name "RTN" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 -10.16 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin output line
+					(at 8.89 10.16 180)
+					(length 2.54)
+					(name "IMON" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 7.62 180)
+					(length 2.54)
+					(name "ILIM" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 5.08 180)
+					(length 2.54)
+					(name "dVdT" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "NC13" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin open_collector line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "nFLT" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "OUT1" (effects (font (size 0.82 0.82))))
+					(number "15" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -5.08 180)
+					(length 2.54)
+					(name "OUT2" (effects (font (size 0.82 0.82))))
+					(number "16" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at 8.89 -7.62 180)
+					(length 2.54)
+					(name "PAD" (effects (font (size 0.82 0.82))))
+					(number "17" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:K1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "K"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "G5V-1 DC12"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "K1_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "K1_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "NC" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "COIL1" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "COM5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "COM6" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "COIL2" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "NO" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:Q1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "BSS138"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q1_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q1_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:D1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "1N4148W"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "D1_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "D1_1_1"
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:R"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "R"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:C"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "C"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.55 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy -0.55 -1.25)
+						(xy -0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 -1.25)
+						(xy 0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:J3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "HK pair"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J3_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J3_1_1"
+				(pin power_out line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "HK12" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "HRET" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:U8"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 10.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TMR 1212"
+				(at 0 8.35 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U8_0_1"
+				(rectangle
+					(start -6.35 6.35)
+					(end 6.35 -6.35)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U8_1_1"
+				(pin power_in line
+					(at -8.89 3.81 0)
+					(length 2.54)
+					(name "VIN-" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_in line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "VIN+" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin input line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "REMOTE" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -3.81 0)
+					(length 2.54)
+					(name "NC5" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin power_out line
+					(at 8.89 3.81 180)
+					(length 2.54)
+					(name "VOUT+" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "VOUT-" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "NC8" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:Q2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "BSS138"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q2_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:Q4"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "BSS138"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q4_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q4_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:Q3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "BSS84"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q3_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q3_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:D2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SS14"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "D2_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "D2_1_1"
+				(pin power_out line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "Axis:D3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SS14"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "D3_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "D3_1_1"
+				(pin power_out line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(text "Primary supply and carrier"
+		(exclude_from_sim no)
+		(at 15 15 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "fe05c656-3d6d-552d-b0d2-f68e1c08c47f")
+	)
+	(text "Keyed loader J1 carries motor and signals; J3 supplies HK only."
+		(exclude_from_sim no)
+		(at 15 20 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "2de61fb1-1216-5e52-9bb8-c8c582877892")
+	)
+	(symbol
+		(lib_id "Axis:J1")
+		(at 50.8 36.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83ca76d4-5d5e-5005-9a53-5435a38688e6")
+		(property "Reference" "J1"
+			(at 50.8 27.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "S7B-PH-K-S"
+			(at 50.8 29.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:JST_PH_S7B-PH-K_1x07_P2.00mm_Horizontal"
+			(at 50.8 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
+			(at 50.8 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "S7B-PH-K-S(LF)(SN)"
+			(at 50.8 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7c4be1d2-20c6-5072-aa62-799943641b3d"))
+		(pin "2" (uuid "cecd9c81-e88b-5ce1-a2a8-5e57a38d2158"))
+		(pin "3" (uuid "0b3baf43-1b58-5010-a746-514fce74be85"))
+		(pin "4" (uuid "b8133e2a-7778-5170-9bea-49b6cf87e608"))
+		(pin "5" (uuid "a0557b63-75c9-5273-a41f-fb2bd6da0827"))
+		(pin "6" (uuid "b202c4c7-7a20-54f0-abc1-0f4d7dfcdce2"))
+		(pin "7" (uuid "c00c4028-05a5-58b4-ad74-6cb28b2db91e"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 33.02)
+			(xy 27.94 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfed2fdd-d9e1-583c-8dc9-c3e8242a7b29")
+	)
+	(label "MOT12"
+		(at 27.94 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ae2e88bc-5bb7-5278-b09d-4d9215629b77")
+	)
+	(wire
+		(pts
+			(xy 41.91 35.56)
+			(xy 27.94 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bfd0438-2a60-53a6-b670-ea8690c7f85d")
+	)
+	(label "MRET"
+		(at 27.94 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7c534f66-6886-5524-950d-835c93f97b8c")
+	)
+	(wire
+		(pts
+			(xy 41.91 38.1)
+			(xy 27.94 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d09a75d-d26c-58f2-a311-5ba02705b2cf")
+	)
+	(label "V3_PRI"
+		(at 27.94 38.1 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ca14660c-6a80-564a-bfd2-14d0afb4e440")
+	)
+	(wire
+		(pts
+			(xy 41.91 40.64)
+			(xy 27.94 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6e0e838-c289-564e-9180-8a03d0592bb8")
+	)
+	(label "TXD"
+		(at 27.94 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fdf401d3-dff2-5e65-acc8-6e59e0b00233")
+	)
+	(wire
+		(pts
+			(xy 59.69 33.02)
+			(xy 73.66 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de059742-b2c7-5530-8948-d50ec3b8306a")
+	)
+	(label "RXD"
+		(at 73.66 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c332e475-c0d7-53e9-92a3-555beab45af5")
+	)
+	(wire
+		(pts
+			(xy 59.69 35.56)
+			(xy 73.66 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71ebd33b-4ade-55fe-a67e-9720999254a3")
+	)
+	(label "DIR_EN"
+		(at 73.66 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8f44735e-1c7a-5f88-93c0-9b781e16f5ef")
+	)
+	(wire
+		(pts
+			(xy 59.69 38.1)
+			(xy 73.66 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4fe2f935-fad7-5348-89aa-5a02030f7cd7")
+	)
+	(label "HARD_PERMIT"
+		(at 73.66 38.1 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "12f115e6-ee7a-5cc2-821b-5dda27bf1542")
+	)
+	(symbol
+		(lib_id "Axis:U1")
+		(at 135.89 36.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8a30f39-d3d6-535f-9a5b-41f708518ef9")
+		(property "Reference" "U1"
+			(at 135.89 27.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TMR 6-1212"
+			(at 135.89 29.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:Converter_DCDC_TRACO_TMR-xxxx_THT"
+			(at 135.89 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.tracopower.com/overview/tmr6"
+			(at 135.89 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TMR 6-1212"
+			(at 135.89 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "db3ce808-c90a-5d61-a107-c52af730c71b"))
+		(pin "2" (uuid "3e0013e8-6bb5-562b-be63-a1e6ab768482"))
+		(pin "3" (uuid "5d1d1819-06cd-544a-adc5-e67c47e7e64e"))
+		(pin "5" (uuid "678db1bd-7c71-58c8-a6d3-bd4baed50839"))
+		(pin "6" (uuid "f7c2fe5a-9ebb-5766-b8d7-787a8d3e40b7"))
+		(pin "7" (uuid "019c7d87-48ce-55f0-b617-9308f1878918"))
+		(pin "8" (uuid "205f003f-557c-5350-b1b6-f74a699569fb"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 33.02)
+			(xy 113.03 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bfee580a-275b-5eb6-ab00-9686b8368bff")
+	)
+	(label "MRET"
+		(at 113.03 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3452e390-a90a-5bfc-b305-5832757edf62")
+	)
+	(wire
+		(pts
+			(xy 127 35.56)
+			(xy 113.03 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a251ee8d-4bb7-5f70-9727-4a96922289ac")
+	)
+	(label "MOT_PROT"
+		(at 113.03 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f9d188d5-3924-597d-b635-85cb12bc2976")
+	)
+	(no_connect
+		(at 127 38.1)
+		(uuid "b82d82ac-fd1d-5133-a327-4d2e8561ae84")
+	)
+	(no_connect
+		(at 127 40.64)
+		(uuid "670005f9-39f6-558b-ab97-b28aeeb4216f")
+	)
+	(wire
+		(pts
+			(xy 144.78 33.02)
+			(xy 158.75 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a4660971-7758-5f09-ad75-9f86e5f266e7")
+	)
+	(label "MOT_ISO12"
+		(at 158.75 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c38f1f77-3601-5148-b640-f2a053b1a82a")
+	)
+	(wire
+		(pts
+			(xy 144.78 35.56)
+			(xy 158.75 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8c741a49-5f6b-5969-9a84-2d92b74d63e3")
+	)
+	(label "RTN"
+		(at 158.75 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "36d3d310-84ac-567a-8e5b-5932c558eda7")
+	)
+	(no_connect
+		(at 144.78 38.1)
+		(uuid "a3795098-8767-5e69-aafe-350cee6f1b47")
+	)
+	(symbol
+		(lib_id "Axis:J3")
+		(at 50.8 54.61 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b565f945-ba80-5cd4-b89f-cfd61214b2a3")
+		(property "Reference" "J3"
+			(at 50.8 49.37 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "HK pair"
+			(at 50.8 50.77 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
+			(at 50.8 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
+			(at 50.8 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B2B-PH-K-S(LF)(SN)"
+			(at 50.8 54.61 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ab30994a-3722-5e3c-9cdc-f9e03b5b395b"))
+		(pin "2" (uuid "1b832136-9f18-5e50-a233-0a06461af4c3"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "J3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 54.61)
+			(xy 27.94 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9a96fd3-8671-54c9-91ef-95aba9a6feba")
+	)
+	(label "HK12"
+		(at 27.94 54.61 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6c5961b4-3020-5949-81b1-5687bb0ff01e")
+	)
+	(wire
+		(pts
+			(xy 59.69 54.61)
+			(xy 73.66 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b4de4d1-fd5e-5a62-9202-180aa11e3a97")
+	)
+	(label "HRET"
+		(at 73.66 54.61 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "27bb28e3-2b56-5f26-a354-fa7ea7ee8a71")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d2f5dee9-07e6-50c5-952e-36091202119b")
+		(property "Reference" "R1"
+			(at 135.89 49.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 135.89 50.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 135.89 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "86f97223-ae40-5126-96c6-bfe95009a379"))
+		(pin "2" (uuid "3c5f797d-978a-5cea-be59-9a06473f45d2"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 53.34)
+			(xy 116.84 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6256fe90-6bf0-5a44-a808-bd3b63666994")
+	)
+	(label "HARD_PERMIT"
+		(at 116.84 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c4672c0a-c5a3-5824-b89f-b43d34df25c7")
+	)
+	(wire
+		(pts
+			(xy 140.97 53.34)
+			(xy 154.94 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "851ce757-ab23-5f2e-8a0d-3cd8274969f3")
+	)
+	(label "MRET"
+		(at 154.94 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "65ebb7d9-5c4d-5baf-b600-cf4a353395e0")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 135.89 66.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a2684c80-409f-5449-9c28-6472ce9b321b")
+		(property "Reference" "C15"
+			(at 135.89 61.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.7uF/25V"
+			(at 135.89 63.37 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_1206_3216Metric"
+			(at 135.89 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 135.89 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E475KA88L"
+			(at 135.89 66.04 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1973bb3f-c388-58be-af33-bf6a514a5346"))
+		(pin "2" (uuid "3ebdcbc6-456a-59e8-ab47-c248adc26fe8"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 66.04)
+			(xy 116.84 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1ec647d1-fdc1-5bac-987a-22a7ae2ee1cb")
+	)
+	(label "MOT_PROT"
+		(at 116.84 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d9384501-2f7f-5efa-90bf-02a6885c670b")
+	)
+	(wire
+		(pts
+			(xy 140.97 66.04)
+			(xy 154.94 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c30be3ee-e49e-56d5-a747-a798af8772ff")
+	)
+	(label "MRET"
+		(at 154.94 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b9290ea4-f8bf-5311-9269-c36522cdca65")
+	)
+	(symbol
+		(lib_id "Axis:D2")
+		(at 50.8 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a123e484-54b1-56ca-8857-51eb655a98cc")
+		(property "Reference" "D2"
+			(at 50.8 64.61 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SS14"
+			(at 50.8 66.01 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:D_SMA"
+			(at 50.8 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds13002.pdf"
+			(at 50.8 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SS14-13-F"
+			(at 50.8 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "92f2707f-824b-5200-b307-097f61b8e34c"))
+		(pin "2" (uuid "c36167a6-d697-57b5-a89a-16110b1d4787"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 69.85)
+			(xy 27.94 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ddcfd5b5-f0ad-585b-86cd-6c9935eb8f7d")
+	)
+	(label "HK_PROT"
+		(at 27.94 69.85 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9d325472-1d4f-5485-84e8-eb0192c0e734")
+	)
+	(wire
+		(pts
+			(xy 59.69 69.85)
+			(xy 73.66 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30493f0d-cdc0-5b75-809c-a414fb659864")
+	)
+	(label "HK12"
+		(at 73.66 69.85 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e3a42a45-3eb6-5bab-971d-4ae1bbd67eae")
+	)
+	(symbol
+		(lib_id "Axis:D3")
+		(at 135.89 78.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b2f166e4-30ba-5843-9797-754880d2a4bc")
+		(property "Reference" "D3"
+			(at 135.89 73.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SS14"
+			(at 135.89 74.9 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:D_SMA"
+			(at 135.89 78.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds13002.pdf"
+			(at 135.89 78.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SS14-13-F"
+			(at 135.89 78.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d24ab3fb-7e7e-5253-a3c5-c158f3a7dcd9"))
+		(pin "2" (uuid "7849b7c8-ca6c-5de6-8eb6-1cd3fd2d9a7e"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "D3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 78.74)
+			(xy 113.03 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fe19abd2-6737-568e-9674-6c605549beea")
+	)
+	(label "MOT_PROT"
+		(at 113.03 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "805685ba-bd9d-501b-95bd-98ba94539fda")
+	)
+	(wire
+		(pts
+			(xy 144.78 78.74)
+			(xy 158.75 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "190fbc9a-bfdd-520c-ae62-1b5cb1725838")
+	)
+	(label "MOT12"
+		(at 158.75 78.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "db44bbee-e664-577c-8da6-1330769e3e29")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 50.8 82.55 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "77a4ff55-42ea-5767-ac58-beb7d5643722")
+		(property "Reference" "C16"
+			(at 50.8 78.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.7uF/25V"
+			(at 50.8 79.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_1206_3216Metric"
+			(at 50.8 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 50.8 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71E475KA88L"
+			(at 50.8 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "08f9ff5e-6045-5b14-a113-c62ce720a893"))
+		(pin "2" (uuid "d8798ba2-3078-581e-b03a-ad2a977a99b9"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 82.55)
+			(xy 31.75 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0b1d512-81fa-5d10-846f-3494bb2e3e81")
+	)
+	(label "HK_PROT"
+		(at 31.75 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "23ff3c33-9db9-555b-9293-3585961d5f3c")
+	)
+	(wire
+		(pts
+			(xy 55.88 82.55)
+			(xy 69.85 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d49470d-a74f-574f-a267-39495efdc3be")
+	)
+	(label "HRET"
+		(at 69.85 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "37080516-7d22-5846-a13e-b5754c6a05d3")
+	)
+	(text "Isolated supply"
+		(exclude_from_sim no)
+		(at 206 15 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "86f79897-d60d-5b32-b943-4abee6303e90")
+	)
+	(text "U8 supplies pod logic and bus; U1 supplies only motor energy."
+		(exclude_from_sim no)
+		(at 206 20 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "554659fc-e5a8-5eed-86eb-061c5c593560")
+	)
+	(symbol
+		(lib_id "Axis:U8")
+		(at 242.57 36.83 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5004d305-0b6a-564e-a0d1-ae24cb7de13e")
+		(property "Reference" "U8"
+			(at 242.57 27.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TMR 1212"
+			(at 242.57 29.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:Converter_DCDC_TRACO_TMR-xxxx_THT"
+			(at 242.57 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.tracopower.com/tmr2-datasheet"
+			(at 242.57 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TMR 1212"
+			(at 242.57 36.83 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "aac06205-4f18-54ba-9ec5-e71373c71534"))
+		(pin "2" (uuid "3973132f-5ac3-507b-be21-2f215da92d80"))
+		(pin "3" (uuid "d802c50d-6dd2-5745-adda-0ef73c0a9cf6"))
+		(pin "5" (uuid "17b57659-60b4-5fce-90ef-2ae0ebe89dc3"))
+		(pin "6" (uuid "26e5f0bc-8538-53eb-8b63-2f7ab27d7882"))
+		(pin "7" (uuid "845ed871-5ea2-5217-bdd7-2f5b0a07341d"))
+		(pin "8" (uuid "6a7ff182-2c5c-539b-a9c1-8cf2a343d79c"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 33.02)
+			(xy 219.71 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a13c2515-aba1-580d-996f-93710ad5b309")
+	)
+	(label "HRET"
+		(at 219.71 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "01726988-92cc-5f12-a2aa-45fd02c6ae89")
+	)
+	(wire
+		(pts
+			(xy 233.68 35.56)
+			(xy 219.71 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b69c08ed-319c-55f0-ae6f-131dd0f5df20")
+	)
+	(label "HK_PROT"
+		(at 219.71 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "aeae78cb-12a4-5fdf-84fb-f48ef879c194")
+	)
+	(no_connect
+		(at 233.68 38.1)
+		(uuid "b453aea1-75bf-5281-a3b9-0f0408ea14bb")
+	)
+	(no_connect
+		(at 233.68 40.64)
+		(uuid "dc016ae5-89cd-5933-927b-e0c9241ceeee")
+	)
+	(wire
+		(pts
+			(xy 251.46 33.02)
+			(xy 265.43 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2885318b-ae1e-52aa-aca9-c1e6ad3cd0e1")
+	)
+	(label "HK_ISO12"
+		(at 265.43 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "69573aed-09d5-52c4-adb4-47685004de9a")
+	)
+	(wire
+		(pts
+			(xy 251.46 35.56)
+			(xy 265.43 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8dc97d27-2e99-53f8-b297-de8fb60dbecc")
+	)
+	(label "RTN"
+		(at 265.43 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fe02eb0b-7d43-5bb0-9e7d-05727077e7bd")
+	)
+	(no_connect
+		(at 251.46 38.1)
+		(uuid "af1ddb06-b3e5-5e71-b21e-e5f0b459126b")
+	)
+	(symbol
+		(lib_id "Axis:U2")
+		(at 326.39 34.29 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e9482765-7bb8-5ba1-b63e-b050e9f1bce1")
+		(property "Reference" "U2"
+			(at 326.39 27.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TSR 1-2433"
+			(at 326.39 29.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:Converter_DCDC_TRACO_TSR-1_THT"
+			(at 326.39 34.29 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.tracopower.com/sites/default/files/products/datasheets/tsr1_datasheet.pdf"
+			(at 326.39 34.29 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TSR 1-2433"
+			(at 326.39 34.29 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "3a3fae45-f845-5dd3-b010-2f06c2279ab6"))
+		(pin "2" (uuid "fbb547b2-098d-58a6-b81d-dfaee51ded72"))
+		(pin "3" (uuid "fa05f5ab-f439-5cb6-bc45-58817888c3c0"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 317.5 33.02)
+			(xy 303.53 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16ff26bf-daeb-51fa-812d-cee97640d22b")
+	)
+	(label "HK_ISO12"
+		(at 303.53 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c1f2cca6-6796-553d-a848-5fef116b1c3f")
+	)
+	(wire
+		(pts
+			(xy 317.5 35.56)
+			(xy 303.53 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbcf9757-36d1-54e3-82b9-6d2052810f24")
+	)
+	(label "RTN"
+		(at 303.53 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b2941885-74d2-5bde-9519-3ad2d100fb13")
+	)
+	(wire
+		(pts
+			(xy 335.28 33.02)
+			(xy 349.25 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90f569be-370b-59ff-b9ab-24032b46ca91")
+	)
+	(label "V3_SEC"
+		(at 349.25 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "42d6f37f-de5b-585e-ac04-852d999e12e1")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 326.39 48.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "802202ae-2faf-51c6-8adf-88a70cb191b5")
+		(property "Reference" "R15"
+			(at 326.39 44.19 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1k"
+			(at 326.39 45.59 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 326.39 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 326.39 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 326.39 48.26 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e7b9d9c9-e982-543a-b3ad-56eecd9b3eb4"))
+		(pin "2" (uuid "1e79aa6b-410e-57a9-9aeb-53e30c563105"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 48.26)
+			(xy 307.34 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7bc8f7aa-2fe3-5231-80ec-4b887abec421")
+	)
+	(label "V3_SEC"
+		(at 307.34 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c91190d8-5291-5d76-a072-3fce0cd197f0")
+	)
+	(wire
+		(pts
+			(xy 331.47 48.26)
+			(xy 345.44 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbe2ead1-3ebb-5821-a554-bd960aae340b")
+	)
+	(label "RTN"
+		(at 345.44 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e1a1e9d8-92b2-5e3d-8d41-5c6a642d4d6f")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 242.57 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "18c549c1-768d-5b5f-9776-a09a1a357ed9")
+		(property "Reference" "C11"
+			(at 242.57 49.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1uF/50V"
+			(at 242.57 50.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 242.57 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 242.57 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H105KA12L"
+			(at 242.57 53.34 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bacc45c3-b9f4-5e79-bf7c-e9db43b56e45"))
+		(pin "2" (uuid "3c1a492b-fddd-523c-a62e-d45536901c80"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 237.49 53.34)
+			(xy 223.52 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "206a2e62-de5b-5fcb-aec4-b6e3daa43461")
+	)
+	(label "HK_ISO12"
+		(at 223.52 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c3fc433a-2a59-5d23-8151-9f5b9a9f3951")
+	)
+	(wire
+		(pts
+			(xy 247.65 53.34)
+			(xy 261.62 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ed5e07c-9533-5cb7-a074-0300efbccf93")
+	)
+	(label "RTN"
+		(at 261.62 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4b39b629-9519-5a7d-9f0f-167c6ff882a9")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 326.39 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2a0354d9-1c60-5e82-9b18-f5f2c6c15c12")
+		(property "Reference" "C14"
+			(at 326.39 56.89 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.7uF"
+			(at 326.39 58.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 326.39 60.96 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 326.39 60.96 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71A475KA73L"
+			(at 326.39 60.96 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d29e9007-6f8f-5acb-b7d2-e7b2de1f1ff5"))
+		(pin "2" (uuid "14b60973-e5ff-5dfe-8205-eec4df149b52"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 60.96)
+			(xy 307.34 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eaed4be-3d9f-580b-b7d6-a5bfe8f71ff3")
+	)
+	(label "V3_SEC"
+		(at 307.34 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "38003b7c-fb25-56f7-a83b-e59fb059b725")
+	)
+	(wire
+		(pts
+			(xy 331.47 60.96)
+			(xy 345.44 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c734d966-f2d1-5657-b623-5e7dec763451")
+	)
+	(label "RTN"
+		(at 345.44 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c4e841e7-2c7e-55b2-880b-e455e03fed2e")
+	)
+	(text "Half-duplex link"
+		(exclude_from_sim no)
+		(at 397 15 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "be0eee2f-e33a-59fa-9018-5f0ec3023062")
+	)
+	(text "One pod, two endpoints. U3 ties DE and /RE to the same primary direction line."
+		(exclude_from_sim no)
+		(at 397 20 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "289886b7-7c11-50d2-b415-eeb8c99970a2")
+	)
+	(symbol
+		(lib_id "Axis:U3")
+		(at 433.07 41.91 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "40770853-d57f-5d7b-9784-5d7265def20f")
+		(property "Reference" "U3"
+			(at 433.07 27.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "ISO1410DW"
+			(at 433.07 29.18 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOIC-16W_7.5x10.3mm_P1.27mm"
+			(at 433.07 41.91 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/iso1410.pdf"
+			(at 433.07 41.91 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "ISO1410DWR"
+			(at 433.07 41.91 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "95ef0226-d542-5a9a-88a7-67f41e55949a"))
+		(pin "2" (uuid "300174d8-6e05-5e14-9c9c-5076cea017a2"))
+		(pin "3" (uuid "825a5916-a606-5dff-be41-e67548b6b2ef"))
+		(pin "4" (uuid "4a639bed-d31c-56b8-a3b3-6d9e90f4831d"))
+		(pin "5" (uuid "80308aa9-243e-58f4-8d0a-480097a03b6c"))
+		(pin "6" (uuid "f5bb511d-c748-582c-8c7e-8d0c5db40468"))
+		(pin "7" (uuid "0a135173-f883-5752-97b4-8d76440b3b66"))
+		(pin "8" (uuid "e5403573-3b61-5d38-8643-a5462a5c0dc3"))
+		(pin "9" (uuid "ba20d608-63e0-5acf-b4e4-d34670f5d8ea"))
+		(pin "10" (uuid "9e88742d-3aea-55ff-afb7-13db1506a2cd"))
+		(pin "11" (uuid "fd5a1207-6977-5a4d-a565-3b22c47f1fea"))
+		(pin "12" (uuid "c620051b-63c7-54d3-9df1-749bca8a02b6"))
+		(pin "13" (uuid "b161fd8b-28e3-5abe-b6db-309c1862d8ec"))
+		(pin "14" (uuid "8d3b7203-62eb-5b25-94a1-33245671fb21"))
+		(pin "15" (uuid "5b01c47e-c7c0-535c-8d53-4b87a085fc3d"))
+		(pin "16" (uuid "a99dc361-8eb6-5fa7-ae1f-1998c3bc36a6"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 424.18 33.02)
+			(xy 410.21 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01268b02-7d0c-5404-8e88-2c78953f104e")
+	)
+	(label "V3_PRI"
+		(at 410.21 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c7822934-0db8-5565-bda8-f2ced08e7a5a")
+	)
+	(wire
+		(pts
+			(xy 424.18 35.56)
+			(xy 410.21 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13bcca7f-cf99-52f9-b92a-eeed54c98525")
+	)
+	(label "MRET"
+		(at 410.21 35.56 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "41cc1246-f59d-53fb-ad01-ebef9f360b9a")
+	)
+	(wire
+		(pts
+			(xy 424.18 38.1)
+			(xy 410.21 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6404eec-e5f3-5e4f-87e5-f08187058fbd")
+	)
+	(label "RXD"
+		(at 410.21 38.1 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9b29066f-f4ac-5878-9e69-e0ad13aa01a8")
+	)
+	(wire
+		(pts
+			(xy 424.18 40.64)
+			(xy 410.21 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11d06cc4-8b77-593f-a21f-910ab75a506a")
+	)
+	(label "DIR_EN"
+		(at 410.21 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "07efccc9-a114-5a09-af35-6e29b78795cf")
+	)
+	(wire
+		(pts
+			(xy 424.18 43.18)
+			(xy 410.21 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7250618e-ce56-5dce-bcbf-cd395c60bde2")
+	)
+	(label "DIR_EN"
+		(at 410.21 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2cacfbc2-46e2-5490-8d85-79aeea189546")
+	)
+	(wire
+		(pts
+			(xy 424.18 45.72)
+			(xy 410.21 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f42c8dc-f040-58c5-8904-2ce0a04ed91d")
+	)
+	(label "TXD"
+		(at 410.21 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7f9b45a5-9945-55cc-8149-930c57ec8e2e")
+	)
+	(no_connect
+		(at 424.18 48.26)
+		(uuid "e07ef1e7-873d-569c-80fe-a87deb345f97")
+	)
+	(wire
+		(pts
+			(xy 424.18 50.8)
+			(xy 410.21 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8942f497-43d8-5c27-afd3-4d4b8b4101fb")
+	)
+	(label "MRET"
+		(at 410.21 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1dbf6f13-2141-5c63-8f5a-1f2b66dad9cc")
+	)
+	(wire
+		(pts
+			(xy 441.96 33.02)
+			(xy 455.93 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47737ca4-2def-5292-b5f8-355c22561222")
+	)
+	(label "RTN"
+		(at 455.93 33.02 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "87792ef2-45fb-5a27-9e12-214ce2c8703e")
+	)
+	(no_connect
+		(at 441.96 35.56)
+		(uuid "204e3183-ad4c-57ca-8b8e-c454976650e9")
+	)
+	(no_connect
+		(at 441.96 38.1)
+		(uuid "f57d26c9-29af-5f79-9623-ba69e12f6e0e")
+	)
+	(wire
+		(pts
+			(xy 441.96 40.64)
+			(xy 455.93 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbf1954a-7ed8-5d40-9cb2-50c38e015654")
+	)
+	(label "RS485_P"
+		(at 455.93 40.64 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "94025fbe-ed94-5285-a49c-72e419d932d6")
+	)
+	(wire
+		(pts
+			(xy 441.96 43.18)
+			(xy 455.93 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2bcc2fb9-0f7f-57df-8d59-c92ca0371705")
+	)
+	(label "RS485_N"
+		(at 455.93 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6bc0547f-0b70-5f23-9668-d73f5b7f144a")
+	)
+	(no_connect
+		(at 441.96 45.72)
+		(uuid "f98b4162-30ef-5776-b185-04afd3677a49")
+	)
+	(wire
+		(pts
+			(xy 441.96 48.26)
+			(xy 455.93 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05173554-0a8c-517d-ac51-255753106610")
+	)
+	(label "RTN"
+		(at 455.93 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8c0219ef-d617-5f4a-89d1-b297de6cfa95")
+	)
+	(wire
+		(pts
+			(xy 441.96 50.8)
+			(xy 455.93 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cfedee0-f5fd-5480-824e-7961a555f055")
+	)
+	(label "V3_SEC"
+		(at 455.93 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a5f7d19b-e851-56a7-a9cb-e6d303785f9c")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 518.16 31.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "cd94d846-e6c4-5659-ac41-9cc8547fd67b")
+		(property "Reference" "R2"
+			(at 518.16 27.68 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 518.16 29.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 518.16 31.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 518.16 31.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 518.16 31.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "06e24eb9-06b1-5419-ba23-2794dd38caa9"))
+		(pin "2" (uuid "815ca92e-13e9-5b82-ac48-c3e51c8c840d"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 31.75)
+			(xy 499.11 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd52bcf2-7140-5910-8c31-ff8a1e0470d8")
+	)
+	(label "DIR_EN"
+		(at 499.11 31.75 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8f3d3280-91dd-525e-9727-b3d9d045cf97")
+	)
+	(wire
+		(pts
+			(xy 523.24 31.75)
+			(xy 537.21 31.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6443a72c-ca38-5f4c-ac7e-d1cce0433a2b")
+	)
+	(label "MRET"
+		(at 537.21 31.75 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c3f64556-7e27-509b-969f-84c7cb9daeaf")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 518.16 43.18 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "65a7e339-0427-5e38-9706-57bd83f16fbe")
+		(property "Reference" "R3"
+			(at 518.16 39.11 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "120R"
+			(at 518.16 40.51 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 518.16 43.18 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 518.16 43.18 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07120RL"
+			(at 518.16 43.18 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a03c5921-727f-520b-aa82-b3794f7c4254"))
+		(pin "2" (uuid "40fcabbf-7139-5ed8-ab6a-d51c0d6d0810"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 43.18)
+			(xy 499.11 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08188c14-a0f0-56eb-8d03-675341111965")
+	)
+	(label "RS485_P"
+		(at 499.11 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e6515ef2-f8d2-5f1f-9440-d46844734944")
+	)
+	(wire
+		(pts
+			(xy 523.24 43.18)
+			(xy 537.21 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f3080e5-4c9f-57b4-9dec-20c014be0482")
+	)
+	(label "RS485_N"
+		(at 537.21 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e365bd1d-af3d-5d24-b099-f1a7f26c846d")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 518.16 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6c850154-c6af-5267-97ac-8787fb6ba472")
+		(property "Reference" "C1"
+			(at 518.16 51.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 518.16 53.21 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 518.16 55.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 518.16 55.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 518.16 55.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9d341d97-0f6a-513b-9455-d3b44bc8d27f"))
+		(pin "2" (uuid "84fb7bf7-f6f8-5de0-93e9-b87c49416bda"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 55.88)
+			(xy 499.11 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76dd55ce-d5dc-5e00-959c-a6ba08dbe89a")
+	)
+	(label "V3_PRI"
+		(at 499.11 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3d983898-afc5-5cd8-956a-a18110e6ecb4")
+	)
+	(wire
+		(pts
+			(xy 523.24 55.88)
+			(xy 537.21 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9d195150-43df-5130-8c49-1b00610f4c36")
+	)
+	(label "MRET"
+		(at 537.21 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "59c62317-b3dc-5f38-a7a0-f03077ebb727")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 433.07 63.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5ecb8237-b83a-5934-8132-690e599dc00a")
+		(property "Reference" "C2"
+			(at 433.07 59.43 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 433.07 60.83 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 433.07 63.5 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 433.07 63.5 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 433.07 63.5 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bcf91ae9-6099-5663-9ac5-0b9efc46b162"))
+		(pin "2" (uuid "6af71058-06fc-5608-ac28-2a5805516dd7"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 427.99 63.5)
+			(xy 414.02 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a0774306-213c-58f2-bc58-d29bc20afa30")
+	)
+	(label "V3_SEC"
+		(at 414.02 63.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d0b65aea-a1dd-54e0-a030-89f9f7115554")
+	)
+	(wire
+		(pts
+			(xy 438.15 63.5)
+			(xy 452.12 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da7f34f2-48fc-5466-8d3f-d32b6c6821c1")
+	)
+	(label "RTN"
+		(at 452.12 63.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5766a5d7-16b4-5362-9677-c3e0774ab2eb")
+	)
+	(text "Hardware permit paths"
+		(exclude_from_sim no)
+		(at 15 154 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "ec8482ac-f552-50dd-8f33-b3ce325563f4")
+	)
+	(text "Logic-source FET gates control motor-sourced shutdown and relay."
+		(exclude_from_sim no)
+		(at 15 159 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "5974fabc-0a6b-5420-88f5-0b666f6d738b")
+	)
+	(symbol
+		(lib_id "Axis:U4")
+		(at 50.8 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fd757f35-e972-5252-9c6d-e4c6bc3e345b")
+		(property "Reference" "U4"
+			(at 50.8 167.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "ISO7710F"
+			(at 50.8 168.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 50.8 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/iso7710.pdf"
+			(at 50.8 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "ISO7710FDR"
+			(at 50.8 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c55adaa0-9963-5ff1-8609-31705c6856df"))
+		(pin "2" (uuid "cfe04205-4a6a-53e2-80ea-f51f5b18062e"))
+		(pin "3" (uuid "5cfcd52f-6a03-51d6-9240-23e277effe37"))
+		(pin "4" (uuid "d6a4a745-d775-529e-8164-b13280300b77"))
+		(pin "5" (uuid "26f51194-3662-54fe-a381-eb3c759b6152"))
+		(pin "6" (uuid "5df77fd3-4cb4-5500-baaf-2120a7a7379a"))
+		(pin "7" (uuid "6b121899-9ed5-5ed4-93c3-6059948670d1"))
+		(pin "8" (uuid "a44cc079-9b19-510d-93d4-66a47626e8ac"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 172.72)
+			(xy 27.94 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d10bc717-2665-5aab-a12c-e1c1025655d4")
+	)
+	(label "V3_PRI"
+		(at 27.94 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "62573876-1b8e-58b0-8205-253d43e01d8b")
+	)
+	(wire
+		(pts
+			(xy 41.91 175.26)
+			(xy 27.94 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce11f37f-ea19-5e2a-8fb7-8250fc4119c6")
+	)
+	(label "HARD_PERMIT"
+		(at 27.94 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ceef1376-f554-53cc-b6ba-f5a2769bf3b7")
+	)
+	(wire
+		(pts
+			(xy 41.91 177.8)
+			(xy 27.94 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdee6557-7431-585d-ad9d-37b054f39717")
+	)
+	(label "V3_PRI"
+		(at 27.94 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "49534184-30af-5b3d-a904-1137fd4e83b1")
+	)
+	(wire
+		(pts
+			(xy 41.91 180.34)
+			(xy 27.94 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a80f8a8-4877-5dfe-8bb1-5b3f0f3d0491")
+	)
+	(label "MRET"
+		(at 27.94 180.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "89839a6a-4bed-53b7-aa98-08bf4ec9b008")
+	)
+	(wire
+		(pts
+			(xy 59.69 172.72)
+			(xy 73.66 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d3b206b4-a746-5d9a-a4bc-6298ba1d1136")
+	)
+	(label "RTN"
+		(at 73.66 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "13b6ad23-86f7-5337-81fa-7e95e0930ba3")
+	)
+	(wire
+		(pts
+			(xy 59.69 175.26)
+			(xy 73.66 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9cb9f41a-ba4a-5ff3-98f9-8ea63e23884b")
+	)
+	(label "VM_EN"
+		(at 73.66 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cc62bc3f-3607-5a9e-b988-99442dc19d20")
+	)
+	(no_connect
+		(at 59.69 177.8)
+		(uuid "313167bc-f79b-5271-9ea3-7557a1d29073")
+	)
+	(wire
+		(pts
+			(xy 59.69 180.34)
+			(xy 73.66 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e2934f9-4feb-5a34-ad23-54c02829ebf8")
+	)
+	(label "V3_SEC"
+		(at 73.66 180.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "06f11a5a-2cc3-5150-90ef-2dc11f093916")
+	)
+	(symbol
+		(lib_id "Axis:U5")
+		(at 135.89 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "84b6581a-e7cf-5a7e-bc42-74c3d9a7572a")
+		(property "Reference" "U5"
+			(at 135.89 167.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "ISO7710F"
+			(at 135.89 168.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 135.89 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/iso7710.pdf"
+			(at 135.89 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "ISO7710FDR"
+			(at 135.89 176.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f623d5fc-8f3b-58d0-baef-fda3f80c2105"))
+		(pin "2" (uuid "9ec524cc-4b81-50d2-a2e1-8bfd6dbd2d69"))
+		(pin "3" (uuid "2679a966-11bd-5908-b6ad-cfc385e27abb"))
+		(pin "4" (uuid "06788da5-680b-51de-acda-537b5c89917e"))
+		(pin "5" (uuid "2abf14d1-1346-53b2-9c9c-19ce6be45f4a"))
+		(pin "6" (uuid "7b189a05-4df8-53d4-92c5-7488c6273804"))
+		(pin "7" (uuid "313ba64f-7495-5577-b396-a34d6f7a5ee5"))
+		(pin "8" (uuid "3e44bffe-ec6e-557b-8ca5-59b98f8b4a1c"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 172.72)
+			(xy 113.03 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03102bfc-cec8-52bc-8ef7-7a4170088b92")
+	)
+	(label "V3_PRI"
+		(at 113.03 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5a43b13b-8d74-536e-a4af-e02cf26b688f")
+	)
+	(wire
+		(pts
+			(xy 127 175.26)
+			(xy 113.03 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33d96c9a-6064-56ca-b9d9-fafa342c66d0")
+	)
+	(label "HARD_PERMIT"
+		(at 113.03 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e6ca7a41-5d9a-5e29-b204-c3b8897e732e")
+	)
+	(wire
+		(pts
+			(xy 127 177.8)
+			(xy 113.03 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18fdec2c-1f9a-52b0-8477-898a7fa9e3f2")
+	)
+	(label "V3_PRI"
+		(at 113.03 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "37a922de-ddb2-5efc-b785-48f3a3dc6ab1")
+	)
+	(wire
+		(pts
+			(xy 127 180.34)
+			(xy 113.03 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b7fa902f-2e0f-5e94-9265-a5090f54d912")
+	)
+	(label "MRET"
+		(at 113.03 180.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "53be8905-cecb-58b2-b0c0-bf0aaf1fd059")
+	)
+	(wire
+		(pts
+			(xy 144.78 172.72)
+			(xy 158.75 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ab3aea7-ea2f-5cb0-bcec-6e5af3aa2b87")
+	)
+	(label "RTN"
+		(at 158.75 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "17d2d260-608c-5f26-9816-dfea60e2cb2b")
+	)
+	(wire
+		(pts
+			(xy 144.78 175.26)
+			(xy 158.75 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2261ef09-4542-50a1-8186-2a3a09cdeb54")
+	)
+	(label "RELAY_EN"
+		(at 158.75 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b02f1e71-60e6-5767-96cf-31ecdf968a16")
+	)
+	(no_connect
+		(at 144.78 177.8)
+		(uuid "313147a1-1b6e-56ef-a970-01e27de1d15b")
+	)
+	(wire
+		(pts
+			(xy 144.78 180.34)
+			(xy 158.75 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db225f11-48e4-5954-bd72-485e20094023")
+	)
+	(label "V3_SEC"
+		(at 158.75 180.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e2c7803a-45ac-5b10-a911-552a68c68dc1")
+	)
+	(symbol
+		(lib_id "Axis:Q2")
+		(at 50.8 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4f419d1b-9bb7-5bb7-af2c-bf1ebe6a9956")
+		(property "Reference" "Q2"
+			(at 50.8 189.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138"
+			(at 50.8 190.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOT-23"
+			(at 50.8 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf"
+			(at 50.8 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "BSS138LT1G"
+			(at 50.8 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "9aa55f2d-70e3-5057-819d-b0dc342bc934"))
+		(pin "2" (uuid "f3469914-e7e6-5d50-b428-dc461bd44b83"))
+		(pin "3" (uuid "47f8c3c9-489f-57b7-8da2-0031b1d610a5"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 194.31)
+			(xy 27.94 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6bf76ab5-b351-5360-8361-f5d147cede89")
+	)
+	(label "VM_EN"
+		(at 27.94 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "819d6bf2-6226-5adb-9fc0-54d2f48b6cc8")
+	)
+	(wire
+		(pts
+			(xy 41.91 196.85)
+			(xy 27.94 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb1c1328-7523-5bed-bde2-17e2a9bde087")
+	)
+	(label "LOGIC_OK_RETURN"
+		(at 27.94 196.85 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "dfc41443-c61f-50be-bd50-ed8488562d41")
+	)
+	(wire
+		(pts
+			(xy 59.69 194.31)
+			(xy 73.66 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "224c3dc1-bf92-5773-81e3-9c1786691ee3")
+	)
+	(label "MOT_GATE"
+		(at 73.66 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2e1bc4c8-2d31-52e0-92e8-d1250eec1e3d")
+	)
+	(symbol
+		(lib_id "Axis:Q3")
+		(at 135.89 195.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a8bf9de2-d21b-5070-9524-7a672a3318fe")
+		(property "Reference" "Q3"
+			(at 135.89 189.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS84"
+			(at 135.89 190.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOT-23"
+			(at 135.89 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss84lt1-d.pdf"
+			(at 135.89 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "BSS84LT1G"
+			(at 135.89 195.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "951acc06-1d06-5520-b27d-298162fd998b"))
+		(pin "2" (uuid "8d2abacc-fcfa-5b08-917a-089549cf1109"))
+		(pin "3" (uuid "bba3789c-28c1-5d93-bb5a-f8f19e1d1466"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 194.31)
+			(xy 113.03 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4d3dbed-cb1d-558d-9240-3092ced49d1d")
+	)
+	(label "MOT_GATE"
+		(at 113.03 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b57b7e7d-26ea-5801-865d-27e465d9bff3")
+	)
+	(wire
+		(pts
+			(xy 127 196.85)
+			(xy 113.03 196.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50347154-dce4-5f73-a3a2-ecef4dcd1072")
+	)
+	(label "MOT_ISO12"
+		(at 113.03 196.85 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6e2eb1e2-710f-57e7-adb7-583e41ac8d49")
+	)
+	(wire
+		(pts
+			(xy 144.78 194.31)
+			(xy 158.75 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f4fbd44-d900-5346-a3fd-f887a2f42534")
+	)
+	(label "MOT_LOCAL_EN"
+		(at 158.75 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7de06b30-fbd4-5f48-ad7b-8ce530f4d1ee")
+	)
+	(symbol
+		(lib_id "Axis:Q4")
+		(at 50.8 212.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1b79751e-6117-5698-bb68-5b28527b7eb5")
+		(property "Reference" "Q4"
+			(at 50.8 205.58 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138"
+			(at 50.8 206.98 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOT-23"
+			(at 50.8 212.09 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf"
+			(at 50.8 212.09 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "BSS138LT1G"
+			(at 50.8 212.09 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a71ee85e-7d67-516c-b7b8-4ad18c0c49b5"))
+		(pin "2" (uuid "28c03bc4-c5bc-5c79-9e18-bd3947dbc4bb"))
+		(pin "3" (uuid "2053dfc2-611d-502a-b608-c4d641289f7c"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 210.82)
+			(xy 27.94 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1867651d-f046-50e5-bfd0-341fc3ab636e")
+	)
+	(label "LOG_OK"
+		(at 27.94 210.82 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7acb192b-1bd6-5eae-a718-9903878d4af8")
+	)
+	(wire
+		(pts
+			(xy 41.91 213.36)
+			(xy 27.94 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16bcee81-8e2d-5ef5-b0ce-c498bbe2f322")
+	)
+	(label "RTN"
+		(at 27.94 213.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c364bec9-3c78-563d-943a-be66473e7553")
+	)
+	(wire
+		(pts
+			(xy 59.69 210.82)
+			(xy 73.66 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28b3af5f-5307-5117-8510-4622281fefca")
+	)
+	(label "LOGIC_OK_RETURN"
+		(at 73.66 210.82 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "140c21e2-8546-5002-9f4e-e0cda7a89816")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 209.55 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "65d51cae-2eb4-59a4-8300-95d9aaccaa4f")
+		(property "Reference" "R4"
+			(at 135.89 205.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 135.89 206.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 209.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 209.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 135.89 209.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "22c9dba0-b6de-519f-91f6-d5f2fb0342e2"))
+		(pin "2" (uuid "c244bab9-435c-568b-9bd2-dd1b2cdc811f"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 209.55)
+			(xy 116.84 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "37cc6c23-ffdf-5b74-9fa6-f8e709b58dbf")
+	)
+	(label "VM_EN"
+		(at 116.84 209.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c34e9103-cb86-5857-b9cf-7f4dcbc91934")
+	)
+	(wire
+		(pts
+			(xy 140.97 209.55)
+			(xy 154.94 209.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "933873a0-39c9-5068-95d8-ae0b9466bf79")
+	)
+	(label "RTN"
+		(at 154.94 209.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0be26179-2cce-5fb9-a175-3d077c595d26")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 135.89 220.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e123f8aa-18b3-51d9-9aff-b811d7ab3f26")
+		(property "Reference" "C3"
+			(at 135.89 216.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 135.89 218.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 135.89 220.98 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 135.89 220.98 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 135.89 220.98 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e96ba43f-82b1-5aee-97f9-7dd378751623"))
+		(pin "2" (uuid "890a3085-fdfe-578d-bf71-4d717955cd0a"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 220.98)
+			(xy 116.84 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08f75fd2-dd1f-5ed2-ab8c-140122a1d2fa")
+	)
+	(label "V3_PRI"
+		(at 116.84 220.98 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "81fdbd16-5635-5823-a8ae-7b0c5890f493")
+	)
+	(wire
+		(pts
+			(xy 140.97 220.98)
+			(xy 154.94 220.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28e4b136-deb4-53d9-b5ea-d261a4477577")
+	)
+	(label "MRET"
+		(at 154.94 220.98 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "eb1a8f8b-c926-5122-a768-bf69f2d59d6e")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 50.8 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ddb97aa8-75a7-5c71-875e-0d6b70524aa6")
+		(property "Reference" "C4"
+			(at 50.8 221.99 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 50.8 223.39 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 50.8 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 50.8 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 50.8 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "eeed248e-5252-574c-8d93-1353d663b913"))
+		(pin "2" (uuid "94ae8ebc-71b2-5a65-a9c9-6fde22a20930"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 226.06)
+			(xy 31.75 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6284434b-b727-59be-ae99-da511055d626")
+	)
+	(label "V3_SEC"
+		(at 31.75 226.06 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fc03eb72-95ef-55a8-8188-163a03c4a116")
+	)
+	(wire
+		(pts
+			(xy 55.88 226.06)
+			(xy 69.85 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5603d2da-be86-5603-a8b4-b25b53ea4e33")
+	)
+	(label "RTN"
+		(at 69.85 226.06 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "df42519e-2bb6-519f-9831-af519f2683f8")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 135.89 232.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1c2357a6-bc31-52b5-8760-4938e2b957d4")
+		(property "Reference" "C5"
+			(at 135.89 228.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 135.89 229.74 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 135.89 232.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 135.89 232.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 135.89 232.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ed596c09-a38e-5279-a219-ee502f28e795"))
+		(pin "2" (uuid "bedabd17-23be-5ec3-bee2-e6cca14a2952"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 232.41)
+			(xy 116.84 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a6b8dc3-7bd7-57e8-8ae7-8c76a293678e")
+	)
+	(label "V3_PRI"
+		(at 116.84 232.41 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1e0b7b61-8f81-5c88-869b-e3c15986a09a")
+	)
+	(wire
+		(pts
+			(xy 140.97 232.41)
+			(xy 154.94 232.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "baa3e06d-c3fe-53e7-b25f-8f8e2b696a5d")
+	)
+	(label "MRET"
+		(at 154.94 232.41 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "33096f89-3130-51e3-b2eb-aa0ba4c6c3a2")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 50.8 237.49 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bbee5438-596a-540d-b876-2b7adb11b16b")
+		(property "Reference" "C6"
+			(at 50.8 233.42 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 50.8 234.82 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 50.8 237.49 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 50.8 237.49 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H104KA93D"
+			(at 50.8 237.49 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "11f4ee20-a5be-50f9-976b-1e58e661f01b"))
+		(pin "2" (uuid "b7740417-cf7f-5836-aca1-c9891b48cb14"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 237.49)
+			(xy 31.75 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7cb760e-2130-595a-bc20-5ef3633737f4")
+	)
+	(label "V3_SEC"
+		(at 31.75 237.49 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8a709556-71c0-51ac-ab2a-b5d69504e609")
+	)
+	(wire
+		(pts
+			(xy 55.88 237.49)
+			(xy 69.85 237.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28d2bbf8-b29c-5a2e-acbc-8d3a1bb3874a")
+	)
+	(label "RTN"
+		(at 69.85 237.49 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "40bbfd55-0456-5852-b31d-ef23723d1269")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6e4b476e-c1b4-586b-8592-16ace705065f")
+		(property "Reference" "R17"
+			(at 135.89 239.77 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 135.89 241.17 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 243.84 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 243.84 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 135.89 243.84 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "b493d892-48d9-562a-99b2-d130f3f946b2"))
+		(pin "2" (uuid "1f9e8d26-bd86-5650-9f63-a4b2fa2c3b5a"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 243.84)
+			(xy 116.84 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "823cb793-828b-5650-bbbf-02ea897073bf")
+	)
+	(label "MOT_GATE"
+		(at 116.84 243.84 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d2e10a26-ca68-5466-8053-ccd513690dfc")
+	)
+	(wire
+		(pts
+			(xy 140.97 243.84)
+			(xy 154.94 243.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80d82f92-f5ca-5009-bd32-4cb8c0f582c0")
+	)
+	(label "MOT_ISO12"
+		(at 154.94 243.84 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7b2a8526-0c5f-5e78-9ce7-11d74758e873")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 50.8 248.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "55f44211-c9d8-5562-b652-a6d819ed50f3")
+		(property "Reference" "R18"
+			(at 50.8 244.85 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "27k"
+			(at 50.8 246.25 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 50.8 248.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 50.8 248.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0727KL"
+			(at 50.8 248.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2488851e-0878-5bcb-a3e3-95ed6deb0eaf"))
+		(pin "2" (uuid "b74b9721-4fd9-5477-a0e1-f1985f6df5cd"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 248.92)
+			(xy 31.75 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "45bbdc6f-e2b1-585d-b370-09936b864a2e")
+	)
+	(label "MOT_LOCAL_EN"
+		(at 31.75 248.92 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6b0cfe8a-4245-5506-bc97-fa92d24ad226")
+	)
+	(wire
+		(pts
+			(xy 55.88 248.92)
+			(xy 69.85 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "694ee5da-8799-52d7-9483-df097cf49813")
+	)
+	(label "MOTION_SHDN"
+		(at 69.85 248.92 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "36ff88c6-b5ac-560f-a2fa-23dbe6d7376d")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 255.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d6f86367-2406-5f71-8d7d-8b24e13dbf2a")
+		(property "Reference" "R19"
+			(at 135.89 251.2 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 135.89 252.6 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 255.27 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 255.27 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 135.89 255.27 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1708127c-4bd1-579e-a9a8-9e56b28ced36"))
+		(pin "2" (uuid "08283085-cc2f-5a5e-ad01-d118d9981219"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 255.27)
+			(xy 116.84 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d529e31e-f7ce-538b-99c9-18ac5db09184")
+	)
+	(label "MOTION_SHDN"
+		(at 116.84 255.27 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6ff00b10-aa90-5cb1-a11f-7239671e07ec")
+	)
+	(wire
+		(pts
+			(xy 140.97 255.27)
+			(xy 154.94 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b63e695c-50d4-5128-9b36-0c09ae76561f")
+	)
+	(label "RTN"
+		(at 154.94 255.27 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ab1a4a46-2b37-5da6-b002-5bb94e97d380")
+	)
+	(text "Protected housekeeping"
+		(exclude_from_sim no)
+		(at 206 154 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "4841afab-878a-57f4-8706-7e2191045999")
+	)
+	(text "0.10 A nominal; 402k selects active current limiting with latch-off."
+		(exclude_from_sim no)
+		(at 206 159 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "2e318987-2191-593d-aa79-c147d924bd42")
+	)
+	(symbol
+		(lib_id "Axis:U6")
+		(at 242.57 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b7b841dc-3707-5e68-ba0c-ee3cc13cba9d")
+		(property "Reference" "U6"
+			(at 242.57 167.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TPS26600PWP"
+			(at 242.57 168.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:TPS26600PWP"
+			(at 242.57 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2660.pdf"
+			(at 242.57 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS26600PWPR"
+			(at 242.57 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "56ae8e4a-53d5-5c1e-9d71-0d1b3002274e"))
+		(pin "2" (uuid "df73d315-0e7e-55fb-9da9-bf5bd71c0ea7"))
+		(pin "3" (uuid "43f997ce-6ada-5360-9afc-ffcdfd056a29"))
+		(pin "4" (uuid "4973f33b-e7d2-5cfd-a281-81c1123d942e"))
+		(pin "5" (uuid "93cc1450-9287-55f5-afdb-7f4bcd1b98b4"))
+		(pin "6" (uuid "0defd626-1db6-5dc7-bea6-ee161bfa87bc"))
+		(pin "7" (uuid "d046bea4-3cdf-58bf-9b87-6fd071651c41"))
+		(pin "8" (uuid "4a5093f2-f12f-5468-80c8-9bf80ebc4b92"))
+		(pin "9" (uuid "352d817a-c42c-5515-b193-8f3f3bab4d66"))
+		(pin "10" (uuid "aeae613f-4cf2-5cb2-83e0-6245bccc07fd"))
+		(pin "11" (uuid "5b05d4d7-07fe-541b-8007-912dfded43c6"))
+		(pin "12" (uuid "98acc689-8b67-5716-b32b-60177baee44d"))
+		(pin "13" (uuid "227babb2-221d-5ea0-9e1d-d5945a15a625"))
+		(pin "14" (uuid "ed9cb092-5c03-5683-a4c5-d0218465d5d4"))
+		(pin "15" (uuid "67ab1a66-a01f-516c-8aad-ee75c2af1d32"))
+		(pin "16" (uuid "eab865fc-fa8f-57e4-95ec-f78dd400b37a"))
+		(pin "17" (uuid "495bb05f-945f-5fc2-ace9-22af42883702"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 172.72)
+			(xy 219.71 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "056502f4-bd38-5228-b3a4-ad7d3880e79b")
+	)
+	(label "HK_ISO12"
+		(at 219.71 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7ca718d6-4d55-58ac-b4c8-bfa833127aa3")
+	)
+	(wire
+		(pts
+			(xy 233.68 175.26)
+			(xy 219.71 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a2ec8edf-9cb3-52a1-acd0-0fd813be419f")
+	)
+	(label "HK_ISO12"
+		(at 219.71 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4bfb2264-3d1a-5ef0-bf38-f6143a595ea3")
+	)
+	(wire
+		(pts
+			(xy 233.68 177.8)
+			(xy 219.71 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3721e1fc-872a-5cef-8981-4e01e54be42b")
+	)
+	(label "UV_L"
+		(at 219.71 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "98c2c621-7e2f-5cb4-8d55-153f52c48c9d")
+	)
+	(no_connect
+		(at 233.68 180.34)
+		(uuid "3451cb46-f13c-5e31-8ac1-875174496866")
+	)
+	(wire
+		(pts
+			(xy 233.68 182.88)
+			(xy 219.71 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1eab982f-350a-58f1-bcea-d55bbf186575")
+	)
+	(label "RTN"
+		(at 219.71 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "81a96dfa-b038-59a6-9212-f4fd3a3a48d5")
+	)
+	(wire
+		(pts
+			(xy 233.68 185.42)
+			(xy 219.71 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2865bf76-bea0-5a9e-9b01-0cc214a61cba")
+	)
+	(label "MODE_L"
+		(at 219.71 185.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "23135572-0b4c-5748-bfab-0c1963df1768")
+	)
+	(wire
+		(pts
+			(xy 233.68 187.96)
+			(xy 219.71 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f945b8b-2daa-5eb5-a92b-f69f61bbeae3")
+	)
+	(label "V3_SEC"
+		(at 219.71 187.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "add730c2-b166-5e82-9bf1-cf066ef5a665")
+	)
+	(wire
+		(pts
+			(xy 233.68 190.5)
+			(xy 219.71 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e56007b-17fd-57f0-a60c-ca0322e1b659")
+	)
+	(label "RTN"
+		(at 219.71 190.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b452c5b9-40a1-5291-8ecc-b351120ee446")
+	)
+	(wire
+		(pts
+			(xy 233.68 193.04)
+			(xy 219.71 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d0988bc-9727-5f2c-863a-9ce4b7f03152")
+	)
+	(label "RTN"
+		(at 219.71 193.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5391dbe9-38da-5806-8437-a04cc1c41643")
+	)
+	(no_connect
+		(at 251.46 172.72)
+		(uuid "9db459de-ee51-509d-8fb3-0bb16c394cbb")
+	)
+	(wire
+		(pts
+			(xy 251.46 175.26)
+			(xy 265.43 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8581cddf-0737-56d0-bf15-b8ebe568e31d")
+	)
+	(label "ILIM_L"
+		(at 265.43 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f6f1c0b9-36f8-5e9f-87b9-dc903375c17f")
+	)
+	(wire
+		(pts
+			(xy 251.46 177.8)
+			(xy 265.43 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c986c7a-efe3-5a2c-bd4b-463d28a91d3d")
+	)
+	(label "SLEW_L"
+		(at 265.43 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c603030a-34e9-5f89-861a-4b276b53761c")
+	)
+	(no_connect
+		(at 251.46 180.34)
+		(uuid "207e368b-7315-5978-a6d3-d68cb3713f32")
+	)
+	(no_connect
+		(at 251.46 182.88)
+		(uuid "d7387f40-538f-5160-a982-e1af4724e63c")
+	)
+	(wire
+		(pts
+			(xy 251.46 185.42)
+			(xy 265.43 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fcf8b2f8-f715-52fc-8a12-d2fa01a1f5fd")
+	)
+	(label "LOG12"
+		(at 265.43 185.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2af40056-691a-5d49-9491-a59481ded96d")
+	)
+	(wire
+		(pts
+			(xy 251.46 187.96)
+			(xy 265.43 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50f44d2e-060f-59c1-ae32-067699ff347e")
+	)
+	(label "LOG12"
+		(at 265.43 187.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "95c8fd86-fec7-5d2f-afcb-16f3cd32fe57")
+	)
+	(wire
+		(pts
+			(xy 251.46 190.5)
+			(xy 265.43 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c926c30-0dcb-5a20-b64b-4447c651d23d")
+	)
+	(label "RTN"
+		(at 265.43 190.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "67fc494a-01b7-5fa0-b929-959d52b9c21a")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 326.39 171.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2e6313af-2d8a-5f94-af9e-644e93271d70")
+		(property "Reference" "R7"
+			(at 326.39 167.38 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "61.9k"
+			(at 326.39 168.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 326.39 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 326.39 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0761K9L"
+			(at 326.39 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "54acc865-a9c0-521b-b997-decc1a47cf14"))
+		(pin "2" (uuid "ed67ff07-6cc5-5627-864b-92ec132336ac"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 171.45)
+			(xy 307.34 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a42784c2-bd08-599c-bccd-76b4521abd3a")
+	)
+	(label "HK_ISO12"
+		(at 307.34 171.45 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "898a34b4-0370-5020-80de-260b3aa0fd06")
+	)
+	(wire
+		(pts
+			(xy 331.47 171.45)
+			(xy 345.44 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bcbb47c7-8c7a-5c36-a96d-a548d949fee4")
+	)
+	(label "UV_L"
+		(at 345.44 171.45 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "28ad480d-35c3-58f8-bdd9-1d3626510ea4")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 326.39 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ef77be94-5550-53d3-a0aa-96d5a057a996")
+		(property "Reference" "R8"
+			(at 326.39 178.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 326.39 180.21 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 326.39 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 326.39 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 326.39 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "cd8ff491-701b-5850-b589-3b0ce9a4da6e"))
+		(pin "2" (uuid "e4d071ca-26af-5d4f-9763-5cd936679f3d"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 182.88)
+			(xy 307.34 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9fcbfb6-29eb-539e-a16a-c8cf46a1f5da")
+	)
+	(label "UV_L"
+		(at 307.34 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e14d4fe3-69a0-5a5a-987d-fbf8b0a21e69")
+	)
+	(wire
+		(pts
+			(xy 331.47 182.88)
+			(xy 345.44 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9956c352-c730-518e-9b9f-6c954544159b")
+	)
+	(label "RTN"
+		(at 345.44 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "70ed4d08-2142-509e-95c1-72cbbe0ecbb7")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 326.39 194.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9e55a48a-f582-5923-a046-c3e0bc2afc54")
+		(property "Reference" "R9"
+			(at 326.39 190.24 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "402k"
+			(at 326.39 191.64 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 326.39 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 326.39 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07402KL"
+			(at 326.39 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f7b3d2be-bcdc-572e-95eb-2142ab4837f6"))
+		(pin "2" (uuid "dd8918b0-58fc-5f3d-a1e8-0793dceaa914"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 194.31)
+			(xy 307.34 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80474699-8d7f-5e3a-9710-685da43ceb05")
+	)
+	(label "MODE_L"
+		(at 307.34 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d58aeaef-d49c-56b3-a1cf-b5e9c3746c49")
+	)
+	(wire
+		(pts
+			(xy 331.47 194.31)
+			(xy 345.44 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b872361-d40c-506b-ae88-0f2c94b491ea")
+	)
+	(label "RTN"
+		(at 345.44 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e24a9514-7775-5e45-9f38-5316d5cf58ae")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 242.57 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0cbc999e-19f9-55cc-bbb2-ff999c17bb7f")
+		(property "Reference" "R10"
+			(at 242.57 201.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "120k"
+			(at 242.57 203.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 242.57 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 242.57 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07120KL"
+			(at 242.57 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1f176221-db67-5b2f-b9bd-5de7da140a07"))
+		(pin "2" (uuid "7cd2edb8-8cba-5c5d-b39d-25d07a3bd55d"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 237.49 205.74)
+			(xy 223.52 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d55826f-fabf-58f2-a2b1-cf8f83e6732a")
+	)
+	(label "ILIM_L"
+		(at 223.52 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4cd0f9d2-73fa-5fda-be95-3806c783caf2")
+	)
+	(wire
+		(pts
+			(xy 247.65 205.74)
+			(xy 261.62 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7483dae2-66e8-5101-93de-42a36c2efda5")
+	)
+	(label "RTN"
+		(at 261.62 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e65c8723-294d-5e81-b7bd-001fbddc2d15")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 326.39 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c9a3f1c5-0763-5b86-b2c5-0f3c06e6580b")
+		(property "Reference" "C7"
+			(at 326.39 201.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1uF/50V"
+			(at 326.39 203.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 326.39 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 326.39 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H105KA12L"
+			(at 326.39 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6c549cd6-a006-5367-a77e-369e85b36ea8"))
+		(pin "2" (uuid "f5114403-3b59-55c5-b5d8-ce3081392fc6"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 205.74)
+			(xy 307.34 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da61d40b-4683-5975-9cc0-f2d2082028a6")
+	)
+	(label "HK_ISO12"
+		(at 307.34 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5e4ea560-199c-5671-b721-b138a148cb21")
+	)
+	(wire
+		(pts
+			(xy 331.47 205.74)
+			(xy 345.44 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6bbdb43-0504-52f3-bb2a-843de5ee31cc")
+	)
+	(label "RTN"
+		(at 345.44 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "607abedd-60d8-5a09-9430-d22e6ee75959")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 242.57 217.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "88aec7b5-b348-5df7-b2f5-19b47a9cf0c1")
+		(property "Reference" "C9"
+			(at 242.57 213.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1uF/50V"
+			(at 242.57 214.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 242.57 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 242.57 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H105KA12L"
+			(at 242.57 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bebbbcc3-7ca5-5401-84eb-145813c4ca39"))
+		(pin "2" (uuid "3c1bc5f4-f725-5f76-85bf-4eb1381d4e6e"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 237.49 217.17)
+			(xy 223.52 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "063ec835-150f-5d9e-8f85-ce9cedcd4812")
+	)
+	(label "LOG12"
+		(at 223.52 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a314b7e7-ee66-5ea8-bba2-4468cb49b271")
+	)
+	(wire
+		(pts
+			(xy 247.65 217.17)
+			(xy 261.62 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e8bfae61-e5f8-526d-a7fb-8e1cdfcbf5a4")
+	)
+	(label "RTN"
+		(at 261.62 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fb988daf-7a51-5ca4-b7ab-50e1f393138c")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 326.39 217.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a7044d13-008e-50c5-bf08-7ace4a8301f3")
+		(property "Reference" "C12"
+			(at 326.39 213.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "47nF"
+			(at 326.39 214.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 326.39 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 326.39 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H473KA61D"
+			(at 326.39 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2eff462e-047e-56ef-9ae3-ea10f0eb4903"))
+		(pin "2" (uuid "1bc28fa1-cfac-565b-9b53-f6517e5fd118"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 321.31 217.17)
+			(xy 307.34 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a835c346-c0e5-5f3b-b54c-6b34d4fded49")
+	)
+	(label "SLEW_L"
+		(at 307.34 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7345651f-607c-5d81-b0c7-4826249b43f0")
+	)
+	(wire
+		(pts
+			(xy 331.47 217.17)
+			(xy 345.44 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba2744bc-658d-5911-b6dc-77bc792dd3e2")
+	)
+	(label "RTN"
+		(at 345.44 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "70584742-6a5a-58ad-8393-c03b687e3790")
+	)
+	(text "Protected motor supply"
+		(exclude_from_sim no)
+		(at 397 154 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "8e1d0203-3ea1-59b3-a73c-cecf398403c8")
+	)
+	(text "0.30 A nominal. A low HARD_PERMIT removes the eFuse gate."
+		(exclude_from_sim no)
+		(at 397 159 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "d2287527-9a68-5e7e-85c3-18fb7e1594be")
+	)
+	(symbol
+		(lib_id "Axis:U7")
+		(at 433.07 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b49f26e5-98ca-534b-a15e-f810b52bca48")
+		(property "Reference" "U7"
+			(at 433.07 167.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TPS26600PWP"
+			(at 433.07 168.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:TPS26600PWP"
+			(at 433.07 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps2660.pdf"
+			(at 433.07 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS26600PWPR"
+			(at 433.07 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ec319d5c-1e2f-594f-a099-0646abed28c2"))
+		(pin "2" (uuid "1af880d7-0c52-58cc-a734-cc1d1c2efa14"))
+		(pin "3" (uuid "efbbd2ad-5fd3-5410-a885-fa8a5d44a637"))
+		(pin "4" (uuid "1a50d9ce-d135-5dd4-9228-7f8c5852bbe9"))
+		(pin "5" (uuid "898514be-b514-5ee6-aaeb-07014871e6bf"))
+		(pin "6" (uuid "0c2e4f6b-2402-57ed-9ba6-2e4e87869d28"))
+		(pin "7" (uuid "6d7c1719-272e-59fa-8bd2-731641c11245"))
+		(pin "8" (uuid "e37a6413-c532-5b60-a1a0-08f498e79fdd"))
+		(pin "9" (uuid "247f56cc-f08c-586b-ab7d-aac2e729985e"))
+		(pin "10" (uuid "9fbe34e9-1de8-5c7b-aa31-1e61d182130e"))
+		(pin "11" (uuid "148b5166-a84c-5c4d-add5-41ceaec4dcee"))
+		(pin "12" (uuid "fecb638c-7de6-5ab0-acf8-dcd7f0025c6b"))
+		(pin "13" (uuid "7dade872-b493-53d1-ac01-724e868ccb65"))
+		(pin "14" (uuid "bc04ce6f-ce26-5762-be1c-44cc420544c6"))
+		(pin "15" (uuid "466316fa-8275-5f76-9006-a74bcbf81b13"))
+		(pin "16" (uuid "9c76be16-909a-5b6b-b602-c41ee1bf7660"))
+		(pin "17" (uuid "712a8044-78df-551d-9b15-04f0dee0e4c5"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "U7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 424.18 172.72)
+			(xy 410.21 172.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aee545bb-eb78-5c2c-8d26-7d4789302591")
+	)
+	(label "MOT_ISO12"
+		(at 410.21 172.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "807fb180-4633-580d-b9a8-358077092910")
+	)
+	(wire
+		(pts
+			(xy 424.18 175.26)
+			(xy 410.21 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f869d6f-30ce-59fd-81c9-7f859a4c04d5")
+	)
+	(label "MOT_ISO12"
+		(at 410.21 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e6806b61-b5fc-5068-a5a1-58dbb47a0139")
+	)
+	(wire
+		(pts
+			(xy 424.18 177.8)
+			(xy 410.21 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7ce8473b-9416-57f0-ba48-78b25601a783")
+	)
+	(label "UV_M"
+		(at 410.21 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b5bb07fa-47d3-50da-8509-d98b7b7651ff")
+	)
+	(no_connect
+		(at 424.18 180.34)
+		(uuid "f37b8448-92b3-50ad-9ea2-7f8b1799e911")
+	)
+	(wire
+		(pts
+			(xy 424.18 182.88)
+			(xy 410.21 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e572ccf9-3a05-5035-91c5-2142301f2f06")
+	)
+	(label "RTN"
+		(at 410.21 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d0944945-f51d-514c-b8a6-f30f98998235")
+	)
+	(wire
+		(pts
+			(xy 424.18 185.42)
+			(xy 410.21 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6bc29c05-eb3a-5a1b-92de-e983e3cb3bd3")
+	)
+	(label "MODE_M"
+		(at 410.21 185.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "982211c2-3f4f-5dec-bb85-9183337d29b6")
+	)
+	(wire
+		(pts
+			(xy 424.18 187.96)
+			(xy 410.21 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f73e7aa2-f86f-51d4-b339-3e9416a580d4")
+	)
+	(label "MOTION_SHDN"
+		(at 410.21 187.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9f84acb5-ccc9-5640-8ce8-1897e81aff49")
+	)
+	(wire
+		(pts
+			(xy 424.18 190.5)
+			(xy 410.21 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3eff121-214e-5214-aca0-3b24235e9ce5")
+	)
+	(label "RTN"
+		(at 410.21 190.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d95835e4-1a65-5fbf-bf54-9eeb3787ef7b")
+	)
+	(wire
+		(pts
+			(xy 424.18 193.04)
+			(xy 410.21 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6be4ad7c-81a0-53b1-a599-68a9c04a56ed")
+	)
+	(label "RTN"
+		(at 410.21 193.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1b03dfb5-ad74-5257-ae57-aa7e6593d03a")
+	)
+	(no_connect
+		(at 441.96 172.72)
+		(uuid "5d8f8dd8-82b0-5175-aa3c-67c4380e755b")
+	)
+	(wire
+		(pts
+			(xy 441.96 175.26)
+			(xy 455.93 175.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af26d2dc-16b6-5080-a003-750853387b81")
+	)
+	(label "ILIM_M"
+		(at 455.93 175.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e0459eb1-a9b4-57b0-b141-d5eef911fc25")
+	)
+	(wire
+		(pts
+			(xy 441.96 177.8)
+			(xy 455.93 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "529cfc4c-56f8-50b9-b5f9-ac702d94e6fa")
+	)
+	(label "SLEW_M"
+		(at 455.93 177.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a892c96b-97a0-550b-847d-a4f7ee9982cc")
+	)
+	(no_connect
+		(at 441.96 180.34)
+		(uuid "aac15125-f79e-5184-b9bb-b17ce70d563a")
+	)
+	(no_connect
+		(at 441.96 182.88)
+		(uuid "5efc7e4b-4281-5e44-8543-6682a105f514")
+	)
+	(wire
+		(pts
+			(xy 441.96 185.42)
+			(xy 455.93 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab162789-b1a4-5ecd-846e-7fe418369f9e")
+	)
+	(label "VM_FUSE"
+		(at 455.93 185.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cede9123-388e-5cfa-9f9f-18aee0a628de")
+	)
+	(wire
+		(pts
+			(xy 441.96 187.96)
+			(xy 455.93 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06934c35-07d5-5e26-82bb-4f83693b52f8")
+	)
+	(label "VM_FUSE"
+		(at 455.93 187.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "004e0590-bc54-58c4-b8b0-f26ffd61e45a")
+	)
+	(wire
+		(pts
+			(xy 441.96 190.5)
+			(xy 455.93 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15303f3b-4091-5155-89b5-ea74da985db7")
+	)
+	(label "RTN"
+		(at 455.93 190.5 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c6488334-0a3b-5a90-b6e2-99b32d496179")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 518.16 171.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bb27f423-d2f2-5385-83db-cf00a41b12af")
+		(property "Reference" "R11"
+			(at 518.16 167.38 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "61.9k"
+			(at 518.16 168.78 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 518.16 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 518.16 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0761K9L"
+			(at 518.16 171.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "34acdbc8-77d3-504a-afca-d546a22733fd"))
+		(pin "2" (uuid "9bc4eab0-0b86-510c-b7ba-73f5de572ced"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 171.45)
+			(xy 499.11 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "70bf1560-f14e-5826-ad82-1a0633dc377f")
+	)
+	(label "MOT_ISO12"
+		(at 499.11 171.45 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "94744f44-004b-5a98-9df6-1acf3521f088")
+	)
+	(wire
+		(pts
+			(xy 523.24 171.45)
+			(xy 537.21 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7cc45509-4ebc-51f3-9459-9268ba2b3b84")
+	)
+	(label "UV_M"
+		(at 537.21 171.45 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "03c02167-c291-534e-b995-b582e1f14549")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 518.16 182.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e876d65-f3c8-51bb-8d5f-1a014247d528")
+		(property "Reference" "R12"
+			(at 518.16 178.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 518.16 180.21 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 518.16 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 518.16 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 518.16 182.88 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "4b088ac4-abe8-5c7d-8a13-2ee6d0e871f0"))
+		(pin "2" (uuid "78353685-fec7-5c6c-a82a-9eb86e0012e9"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 182.88)
+			(xy 499.11 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d9ac296-8ec4-5729-ba9e-6be8829f08e2")
+	)
+	(label "UV_M"
+		(at 499.11 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "6468fa76-cabc-5bea-8698-d11d4f8afafa")
+	)
+	(wire
+		(pts
+			(xy 523.24 182.88)
+			(xy 537.21 182.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2665359b-e578-54c9-bd93-a09eb56758b3")
+	)
+	(label "RTN"
+		(at 537.21 182.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0787bc55-28d9-5726-8387-b054f509ca47")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 518.16 194.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c656b0bb-c3c9-52d7-8689-a8b11b0f6c5b")
+		(property "Reference" "R13"
+			(at 518.16 190.24 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "402k"
+			(at 518.16 191.64 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 518.16 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 518.16 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07402KL"
+			(at 518.16 194.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "dcb69640-f4a1-50d9-b4e7-fbd3f4b26fa5"))
+		(pin "2" (uuid "34a8c608-dd56-5142-9615-66f888865f75"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 194.31)
+			(xy 499.11 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18c00f52-cb08-5430-8211-e0f85b75225c")
+	)
+	(label "MODE_M"
+		(at 499.11 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d7f28fbb-c2e4-5fa1-9d5d-c283ecdfde27")
+	)
+	(wire
+		(pts
+			(xy 523.24 194.31)
+			(xy 537.21 194.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac53b4b3-d416-59f3-bfcf-6bf621c1526f")
+	)
+	(label "RTN"
+		(at 537.21 194.31 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5ef0d786-cf9d-5550-bd28-9c2c40b519c5")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 433.07 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5b5f9417-5d26-5908-9db2-15222733811a")
+		(property "Reference" "R14"
+			(at 433.07 201.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "40.2k"
+			(at 433.07 203.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 433.07 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 433.07 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0740K2L"
+			(at 433.07 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2447899d-957a-531b-a8f4-a201a5e6242d"))
+		(pin "2" (uuid "ee72bc7d-93e9-534d-8203-a448e0b0cf5c"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 427.99 205.74)
+			(xy 414.02 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64420291-cbf1-57ee-a182-471abd0e05ac")
+	)
+	(label "ILIM_M"
+		(at 414.02 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bc9f43de-b83b-5b0b-b320-c81305204f88")
+	)
+	(wire
+		(pts
+			(xy 438.15 205.74)
+			(xy 452.12 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dab3d0ea-0f2c-557b-911a-c71ae78f10eb")
+	)
+	(label "RTN"
+		(at 452.12 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "318f1c42-69da-5482-b7f6-92a47f281507")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 518.16 205.74 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bab04d29-b0dd-5aa9-9f6a-e232b9c1cfe0")
+		(property "Reference" "C8"
+			(at 518.16 201.67 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1uF/50V"
+			(at 518.16 203.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 518.16 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 518.16 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H105KA12L"
+			(at 518.16 205.74 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e8f58962-5e08-52a5-88d9-d6bdcdc9792c"))
+		(pin "2" (uuid "cbe0f6f8-13b8-52c8-afa0-f12da876f2ea"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 205.74)
+			(xy 499.11 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d8566d53-f18c-57ab-b4b4-693d1b8c8f36")
+	)
+	(label "MOT_ISO12"
+		(at 499.11 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b7d84cf2-13f2-531c-9806-0fb97556d193")
+	)
+	(wire
+		(pts
+			(xy 523.24 205.74)
+			(xy 537.21 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cec098b7-a699-5266-8f3f-2fbfeb0503cb")
+	)
+	(label "RTN"
+		(at 537.21 205.74 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "53bb0600-76ce-55a2-8939-7343fff9421e")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 433.07 217.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "438ac577-36c0-5a0f-af9a-5f304f7ddd92")
+		(property "Reference" "C10"
+			(at 433.07 213.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1uF/50V"
+			(at 433.07 214.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0805_2012Metric"
+			(at 433.07 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 433.07 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71H105KA12L"
+			(at 433.07 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "b114f59d-8e8f-5936-a7d4-f73599cbd6df"))
+		(pin "2" (uuid "912c7d22-650b-57d4-9f54-275f1c247a7e"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 427.99 217.17)
+			(xy 414.02 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "210a584a-57c6-5287-b07d-a97f392f5539")
+	)
+	(label "VM_FUSE"
+		(at 414.02 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f92a3cbf-b419-514b-b7be-eda3bcd5c0da")
+	)
+	(wire
+		(pts
+			(xy 438.15 217.17)
+			(xy 452.12 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53fac5cf-df72-5c66-a942-cd2cf85b1b86")
+	)
+	(label "RTN"
+		(at 452.12 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c961fb65-ca94-54f8-b5d2-2cedb44df9b3")
+	)
+	(symbol
+		(lib_id "Axis:C")
+		(at 518.16 217.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ee019ef8-b9bb-5c92-99c4-010290d8b0b9")
+		(property "Reference" "C13"
+			(at 518.16 213.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "47nF"
+			(at 518.16 214.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:C_0603_1608Metric"
+			(at 518.16 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-global/products/capacitor/ceramiccapacitor/overview/lineup/smd/grm"
+			(at 518.16 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM188R71H473KA61D"
+			(at 518.16 217.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "5e2f100d-f5bf-5966-99a4-74b82955506b"))
+		(pin "2" (uuid "8c530421-7f37-5974-8793-17826323ff82"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 513.08 217.17)
+			(xy 499.11 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69382138-773a-5c9c-a5f2-08426a19a297")
+	)
+	(label "SLEW_M"
+		(at 499.11 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ecc189b4-8608-596a-99a7-ec207943ae70")
+	)
+	(wire
+		(pts
+			(xy 523.24 217.17)
+			(xy 537.21 217.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0000b76-6e2a-5018-b3db-e9ee4d769c0a")
+	)
+	(label "RTN"
+		(at 537.21 217.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fd190104-24ad-5bc3-9c0a-64865e5142e5")
+	)
+	(text "Motor disconnect and discharge"
+		(exclude_from_sim no)
+		(at 15 292 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "8cf062e9-637c-59f9-bbcf-a3ff8ffebaff")
+	)
+	(text "K1 relaxed: COM to 22 ohms. Energized: COM to VM_FUSE."
+		(exclude_from_sim no)
+		(at 15 297 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "3f0e480c-30d9-5ba6-88ae-fb32123a4836")
+	)
+	(symbol
+		(lib_id "Axis:Q1")
+		(at 50.8 312.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ad31bfbb-b239-5882-a029-d05a51012e86")
+		(property "Reference" "Q1"
+			(at 50.8 305.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138"
+			(at 50.8 307.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:SOT-23"
+			(at 50.8 312.42 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/download/data-sheet/pdf/bss138lt1-d.pdf"
+			(at 50.8 312.42 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "BSS138LT1G"
+			(at 50.8 312.42 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a43fb778-773d-5fd9-a281-2326a00803cb"))
+		(pin "2" (uuid "5e2419c0-711f-5cdd-b06d-482514ab776f"))
+		(pin "3" (uuid "023bcca1-4e7c-59d5-b0cd-ff58f2cd02a5"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 311.15)
+			(xy 27.94 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09880e91-bf11-5235-aeb2-7714201550e9")
+	)
+	(label "GATE"
+		(at 27.94 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "22645c7a-bccd-5a57-8dfe-24e4258239cb")
+	)
+	(wire
+		(pts
+			(xy 41.91 313.69)
+			(xy 27.94 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "508db1ae-c2fe-538d-8a08-d2f042b5b60e")
+	)
+	(label "LOGIC_OK_RETURN"
+		(at 27.94 313.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "92dbb82e-3c0b-5610-af52-0f07131f66d5")
+	)
+	(wire
+		(pts
+			(xy 59.69 311.15)
+			(xy 73.66 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "90578b8a-28f5-595b-a5ac-62cebddd186c")
+	)
+	(label "COIL_LO"
+		(at 73.66 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ff5a13fb-9245-5382-a2d5-84a45b3caa69")
+	)
+	(symbol
+		(lib_id "Axis:K1")
+		(at 135.89 313.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f84491ec-6062-51a7-ba8b-e5d219b3ae63")
+		(property "Reference" "K1"
+			(at 135.89 305.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "G5V-1 DC12"
+			(at 135.89 307.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:Relay_SPDT_Omron_G5V-1"
+			(at 135.89 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g5v_1.pdf"
+			(at 135.89 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "G5V-1 DC12"
+			(at 135.89 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "652b8c8d-0265-57ae-8702-3b25a8b6c5ac"))
+		(pin "2" (uuid "1f6db9d8-8e62-5bb7-8481-5acaf5e898b2"))
+		(pin "5" (uuid "acd6f0c0-211a-5ddd-b00e-d60f3059521a"))
+		(pin "6" (uuid "ad2e8f26-25fc-56b2-9b4f-3e36cc199569"))
+		(pin "9" (uuid "3d60dc2e-4e65-5b25-a701-b80edd299cd9"))
+		(pin "10" (uuid "72d7fe4e-8adb-50fe-bcdc-146386b6fe6f"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "K1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 127 311.15)
+			(xy 113.03 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dfd58d1-c49e-5748-a39c-61dd243640de")
+	)
+	(label "DUMP"
+		(at 113.03 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e0df11ea-6305-56a9-bcff-1dd6ff9e4f38")
+	)
+	(wire
+		(pts
+			(xy 127 313.69)
+			(xy 113.03 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "be3ad7a9-5043-5861-8418-86a52ce2d7e1")
+	)
+	(label "MOT_ISO12"
+		(at 113.03 313.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3a2a417a-5f6e-5174-a327-f7cd9fe10c01")
+	)
+	(wire
+		(pts
+			(xy 127 316.23)
+			(xy 113.03 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db6a62df-5c2d-54d9-ade9-d16473659dc0")
+	)
+	(label "VM_SW"
+		(at 113.03 316.23 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0d4815aa-6da9-58ef-968d-e5b9cedd88da")
+	)
+	(wire
+		(pts
+			(xy 144.78 311.15)
+			(xy 158.75 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b80a788-10a7-5788-a0ad-2b8e2aa584f4")
+	)
+	(label "VM_SW"
+		(at 158.75 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ca6d784c-f3b6-5d97-be44-449d54ad6b9d")
+	)
+	(wire
+		(pts
+			(xy 144.78 313.69)
+			(xy 158.75 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72735220-c673-5afb-b64d-f1d4699ce4f9")
+	)
+	(label "COIL_LO"
+		(at 158.75 313.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "85cc4c34-8681-520f-a04e-2c25125b36bb")
+	)
+	(wire
+		(pts
+			(xy 144.78 316.23)
+			(xy 158.75 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd90cf6f-16a0-57f7-80cc-65e8f669dede")
+	)
+	(label "VM_FUSE"
+		(at 158.75 316.23 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bae18e9c-58ec-5070-b08a-e8f11fc1f301")
+	)
+	(symbol
+		(lib_id "Axis:D1")
+		(at 50.8 327.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1b5c0201-45a5-5912-9c8e-b7f473a4a524")
+		(property "Reference" "D1"
+			(at 50.8 322.42 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1N4148W"
+			(at 50.8 323.82 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:D_SOD-123"
+			(at 50.8 327.66 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/ds12019.pdf"
+			(at 50.8 327.66 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "1N4148W-7-F"
+			(at 50.8 327.66 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a30e6969-df42-5891-9dd2-9771d15b40dc"))
+		(pin "2" (uuid "6b632743-5818-53ff-a28b-4b358080b962"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 41.91 327.66)
+			(xy 27.94 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a84c3da-76ae-580a-bce3-c50d774c3654")
+	)
+	(label "MOT_ISO12"
+		(at 27.94 327.66 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a701cbf0-ea9e-558c-abde-9c4c3a6390a0")
+	)
+	(wire
+		(pts
+			(xy 59.69 327.66)
+			(xy 73.66 327.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e728968-7762-5e98-83ca-a0faf5595e98")
+	)
+	(label "COIL_LO"
+		(at 73.66 327.66 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9ace1e51-7a13-52fd-ad47-1bfbf229133b")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 328.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "86358b0a-53d0-5c5d-bcb4-5513542f2f54")
+		(property "Reference" "R5"
+			(at 135.89 324.86 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100R"
+			(at 135.89 326.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 328.93 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 328.93 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-07100RL"
+			(at 135.89 328.93 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f8141e87-2427-53de-9008-dece080a7f0c"))
+		(pin "2" (uuid "5d266c09-83c2-54a0-85af-5e732ff27af2"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 328.93)
+			(xy 116.84 328.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3031f330-065e-5b63-a110-7b0046d2453c")
+	)
+	(label "RELAY_EN"
+		(at 116.84 328.93 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2008cea8-32ae-5ff9-9cc3-b4136a9f6631")
+	)
+	(wire
+		(pts
+			(xy 140.97 328.93)
+			(xy 154.94 328.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e27c46cb-676e-5332-88f0-722bf5bfb431")
+	)
+	(label "GATE"
+		(at 154.94 328.93 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1a3a640c-bc6d-565e-ba73-9f01a1b08f8e")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 50.8 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5f79fcbb-0646-500a-803b-c3d13b09bb82")
+		(property "Reference" "R6"
+			(at 50.8 336.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 50.8 337.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 50.8 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 50.8 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0710KL"
+			(at 50.8 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "42b2776d-91d7-5f0c-8f6d-b9220374acb6"))
+		(pin "2" (uuid "b961e543-f83d-5e24-a739-78c896ea7309"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 340.36)
+			(xy 31.75 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7f73c37-3323-559e-a1eb-02eb6cc992a0")
+	)
+	(label "GATE"
+		(at 31.75 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5c70e4f7-7441-596c-9667-2dc535b578cb")
+	)
+	(wire
+		(pts
+			(xy 55.88 340.36)
+			(xy 69.85 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c9ce6c5-1649-51eb-91b7-d3c555fff6b1")
+	)
+	(label "RTN"
+		(at 69.85 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1b04d335-f121-5983-adf0-9e6015db312b")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "ccd1b715-a421-56ed-a5a8-9f5efe6ddb20")
+		(property "Reference" "R16"
+			(at 135.89 336.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "22R pulse"
+			(at 135.89 337.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_2512_6332Metric"
+			(at 135.89 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/20043/crcwhpe3.pdf"
+			(at 135.89 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "CRCW251222R0FKEGHP"
+			(at 135.89 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "4324ec36-0bce-53c8-8157-81ce41f15891"))
+		(pin "2" (uuid "5d22779f-a977-5c68-a4d0-100104dbfaf3"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 340.36)
+			(xy 116.84 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18796d37-99e2-584c-b387-fbb8007bcafb")
+	)
+	(label "DUMP"
+		(at 116.84 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9ef5ac41-8686-5ef6-9eed-da45957e1572")
+	)
+	(wire
+		(pts
+			(xy 140.97 340.36)
+			(xy 154.94 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c786a6cd-e6a3-5418-b982-b3224aa70692")
+	)
+	(label "RTN"
+		(at 154.94 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b7467e7e-cd53-5a99-b811-9c91f4ffc8e8")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 50.8 351.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "162f11d3-5282-5264-b22d-f11f3e341180")
+		(property "Reference" "R20"
+			(at 50.8 347.72 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "68k"
+			(at 50.8 349.12 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 50.8 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 50.8 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0768KL"
+			(at 50.8 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "26cc9c72-2652-5d12-ab13-e76c6360eebd"))
+		(pin "2" (uuid "bf0456c3-86aa-5f37-9f3d-2030cf2278a9"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 351.79)
+			(xy 31.75 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aad17e18-66c3-542d-8644-34d082ca4473")
+	)
+	(label "LOG12"
+		(at 31.75 351.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "62735f92-22ae-5fa2-b824-2c6700afcb93")
+	)
+	(wire
+		(pts
+			(xy 55.88 351.79)
+			(xy 69.85 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4e5ee206-e3e0-5f80-ada6-fef4f7e0cabd")
+	)
+	(label "LOG_OK"
+		(at 69.85 351.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "02b1c3fa-c2f0-5666-9927-87bedf2a3278")
+	)
+	(symbol
+		(lib_id "Axis:R")
+		(at 135.89 351.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b8f51dab-8dda-5ce5-9ff0-e217c765bc32")
+		(property "Reference" "R21"
+			(at 135.89 347.72 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "27k"
+			(at 135.89 349.12 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:R_0603_1608Metric"
+			(at 135.89 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 135.89 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0603FR-0727KL"
+			(at 135.89 351.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "80337570-3f4f-5b43-8f19-7f3644a5d1fb"))
+		(pin "2" (uuid "d5c93a19-18f6-5fa8-b160-effde678cd16"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 130.81 351.79)
+			(xy 116.84 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09f63835-d0dd-508a-930e-c55b6c7db997")
+	)
+	(label "LOG_OK"
+		(at 116.84 351.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b2a16985-ef63-53b5-a382-84e40ed37afd")
+	)
+	(wire
+		(pts
+			(xy 140.97 351.79)
+			(xy 154.94 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58cf9de2-3e13-5693-869e-8a41c1897134")
+	)
+	(label "RTN"
+		(at 154.94 351.79 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1e0d9a8e-7a6e-57c8-ae45-92ab45036d43")
+	)
+	(text "Five-wire pod cable"
+		(exclude_from_sim no)
+		(at 206 292 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "ad13d839-1620-5cd8-a1df-ece7548f1fee")
+	)
+	(text "Connect J2 to one assigned branch on the secondary harness."
+		(exclude_from_sim no)
+		(at 206 297 0)
+		(effects
+			(font (size 0.97 0.97))
+			(justify left)
+		)
+		(uuid "b8015792-aef1-5a01-91f2-b7c558f388e8")
+	)
+	(symbol
+		(lib_id "Axis:J2")
+		(at 242.57 313.69 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "606cc318-50e9-5242-ba1f-f3940d0b8602")
+		(property "Reference" "J2"
+			(at 242.57 305.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "S5B-PH-K-S"
+			(at 242.57 307.31 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "Axis:JST_PH_S5B-PH-K_1x05_P2.00mm_Horizontal"
+			(at 242.57 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
+			(at 242.57 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "S5B-PH-K-S(LF)(SN)"
+			(at 242.57 313.69 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7f08e1a2-19ca-5171-af94-953f1d5e4ae0"))
+		(pin "2" (uuid "3c65ff28-3a5d-5e66-9643-26e2de99a49e"))
+		(pin "3" (uuid "38f6f6ee-d60a-5bc9-b7ad-c0fba2011191"))
+		(pin "4" (uuid "2115e6da-7435-54b3-9a89-86304798df80"))
+		(pin "5" (uuid "3194bdc8-f18e-5df3-9973-fe9d419b0d57"))
+		(instances
+			(project "axis-power-loader"
+				(path "/42ee2fae-86d9-5be2-be3c-6b05c788aed3"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 233.68 311.15)
+			(xy 219.71 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ea7c6f4f-a231-5dc6-9635-fd01900be4f4")
+	)
+	(label "LOG12"
+		(at 219.71 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3fbd73db-e737-5863-b267-f0e5ec58083b")
+	)
+	(wire
+		(pts
+			(xy 233.68 313.69)
+			(xy 219.71 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0bc6fa79-281d-5ba6-8d3b-dda2adaf81c9")
+	)
+	(label "RTN"
+		(at 219.71 313.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4a6ca7ac-d8e3-5335-b6ea-1e5574746c91")
+	)
+	(wire
+		(pts
+			(xy 233.68 316.23)
+			(xy 219.71 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c425363-bf86-5504-8da2-8c20f5d32349")
+	)
+	(label "RS485_P"
+		(at 219.71 316.23 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "09e3b05f-be6a-5b7a-90cb-d2d0635f0b73")
+	)
+	(wire
+		(pts
+			(xy 251.46 311.15)
+			(xy 265.43 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c1576e8-186d-5c0d-92e3-9c61490fdd1a")
+	)
+	(label "RS485_N"
+		(at 265.43 311.15 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "199f34bc-0840-5be4-89b2-fe04a02ff538")
+	)
+	(wire
+		(pts
+			(xy 251.46 313.69)
+			(xy 265.43 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb469658-b7d8-57f3-91fd-64b1baa39e9e")
+	)
+	(label "VM_SW"
+		(at 265.43 313.69 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1291592e-e249-5164-ab40-ebe68fab5a18")
+	)
+	(text "Assembly notes"
+		(exclude_from_sim no)
+		(at 397 292 0)
+		(effects
+			(font (size 2.4 2.4))
+			(justify left)
+		)
+		(uuid "6dd93fa6-6d15-5f6e-aad2-8bdb63a21614")
+	)
+	(text "Power down both inputs before servicing any JST connector."
+		(exclude_from_sim no)
+		(at 397 302 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "e4f62981-401b-5cad-ab00-6984b4a7d289")
+	)
+	(text "Each card has an isolated RTN. Keep it separate from adjacent cards."
+		(exclude_from_sim no)
+		(at 397 307 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "9c9c5f70-a7f8-5d12-a52c-24372c1db008")
+	)
+	(text "LOG12 remains on during a motion inhibit."
+		(exclude_from_sim no)
+		(at 397 312 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "bd25a3a2-1e0b-5689-98dd-440f56ef4b8c")
+	)
+	(text "K1 terminal drawing uses the bottom view. NC=1, NO=10, COM=5/6."
+		(exclude_from_sim no)
+		(at 397 317 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "4a38bb10-89c7-54d0-86fc-2c68930e4774")
+	)
+	(text "Re-arm the upstream latch and re-reference after a hard trip."
+		(exclude_from_sim no)
+		(at 397 322 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "2f92ab89-d80b-533c-a82e-1ca776ea2953")
+	)
+	(text "External prototype carrier. Bench qualification required."
+		(exclude_from_sim no)
+		(at 397 327 0)
+		(effects
+			(font (size 1.2 1.2))
+			(justify left)
+		)
+		(uuid "e658db34-8990-5705-897c-80c4426fe291")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

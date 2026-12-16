@@ -1,0 +1,5621 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "90b55bc5-5943-5a06-b7c5-fc23f2deaf33")
+	(paper "A2")
+	(title_block
+		(title "TriAct   /   Independent optical reference and park reader")
+		(rev "B")
+		(company "TriAct")
+		(comment 1 "USB-powered Pico H · independent optical acquisition · challenged SPDT")
+	)
+	(lib_symbols
+		(symbol "FocusReader:U1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 30.67 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "Raspberry Pi Pico H"
+				(at 0 28.67 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U1_0_1"
+				(rectangle
+					(start -7.62 26.67)
+					(end 7.62 -26.67)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U1_1_1"
+				(pin passive line
+					(at -10.16 24.13 0)
+					(length 2.54)
+					(name "GP0" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 21.59 0)
+					(length 2.54)
+					(name "GP1" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 19.05 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 16.51 0)
+					(length 2.54)
+					(name "GP2" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 13.97 0)
+					(length 2.54)
+					(name "GP3" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 11.43 0)
+					(length 2.54)
+					(name "GP4" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 8.89 0)
+					(length 2.54)
+					(name "GP5" (effects (font (size 0.82 0.82))))
+					(number "7" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 6.35 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "8" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 3.81 0)
+					(length 2.54)
+					(name "GP6" (effects (font (size 0.82 0.82))))
+					(number "9" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 1.27 0)
+					(length 2.54)
+					(name "GP7" (effects (font (size 0.82 0.82))))
+					(number "10" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -1.27 0)
+					(length 2.54)
+					(name "GP8" (effects (font (size 0.82 0.82))))
+					(number "11" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -3.81 0)
+					(length 2.54)
+					(name "GP9" (effects (font (size 0.82 0.82))))
+					(number "12" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -6.35 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "13" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -8.89 0)
+					(length 2.54)
+					(name "GP10" (effects (font (size 0.82 0.82))))
+					(number "14" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -11.43 0)
+					(length 2.54)
+					(name "GP11" (effects (font (size 0.82 0.82))))
+					(number "15" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -13.97 0)
+					(length 2.54)
+					(name "GP12" (effects (font (size 0.82 0.82))))
+					(number "16" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -16.51 0)
+					(length 2.54)
+					(name "GP13" (effects (font (size 0.82 0.82))))
+					(number "17" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -19.05 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "18" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -21.59 0)
+					(length 2.54)
+					(name "GP14" (effects (font (size 0.82 0.82))))
+					(number "19" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -10.16 -24.13 0)
+					(length 2.54)
+					(name "GP15" (effects (font (size 0.82 0.82))))
+					(number "20" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 24.13 180)
+					(length 2.54)
+					(name "GP16" (effects (font (size 0.82 0.82))))
+					(number "21" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 21.59 180)
+					(length 2.54)
+					(name "GP17" (effects (font (size 0.82 0.82))))
+					(number "22" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 19.05 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "23" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 16.51 180)
+					(length 2.54)
+					(name "GP18" (effects (font (size 0.82 0.82))))
+					(number "24" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 13.97 180)
+					(length 2.54)
+					(name "GP19" (effects (font (size 0.82 0.82))))
+					(number "25" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 11.43 180)
+					(length 2.54)
+					(name "GP20" (effects (font (size 0.82 0.82))))
+					(number "26" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 8.89 180)
+					(length 2.54)
+					(name "GP21" (effects (font (size 0.82 0.82))))
+					(number "27" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 6.35 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "28" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 3.81 180)
+					(length 2.54)
+					(name "GP22" (effects (font (size 0.82 0.82))))
+					(number "29" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 1.27 180)
+					(length 2.54)
+					(name "RUN" (effects (font (size 0.82 0.82))))
+					(number "30" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -1.27 180)
+					(length 2.54)
+					(name "GP26" (effects (font (size 0.82 0.82))))
+					(number "31" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -3.81 180)
+					(length 2.54)
+					(name "GP27" (effects (font (size 0.82 0.82))))
+					(number "32" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -6.35 180)
+					(length 2.54)
+					(name "AGND" (effects (font (size 0.82 0.82))))
+					(number "33" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -8.89 180)
+					(length 2.54)
+					(name "GP28" (effects (font (size 0.82 0.82))))
+					(number "34" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -11.43 180)
+					(length 2.54)
+					(name "ADCREF" (effects (font (size 0.82 0.82))))
+					(number "35" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -13.97 180)
+					(length 2.54)
+					(name "3V3" (effects (font (size 0.82 0.82))))
+					(number "36" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -16.51 180)
+					(length 2.54)
+					(name "3V3EN" (effects (font (size 0.82 0.82))))
+					(number "37" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -19.05 180)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "38" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -21.59 180)
+					(length 2.54)
+					(name "VSYS" (effects (font (size 0.82 0.82))))
+					(number "39" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 10.16 -24.13 180)
+					(length 2.54)
+					(name "VBUS" (effects (font (size 0.82 0.82))))
+					(number "40" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:J1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "J1 OPTICAL HEAD"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J1_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J1_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "C" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -1.27 180)
+					(length 2.54)
+					(name "E" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:J2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "J2 PARK SPDT"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "J2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "J2_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "COM" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "NC" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "NO" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:R"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "R"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "R_0_1"
+				(rectangle
+					(start -2.54 1.27)
+					(end 2.54 -1.27)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "R_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:C"
+			(pin_names
+				(offset 0.45)
+				(hide yes)
+			)
+			(pin_numbers (hide yes))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "C"
+				(at 0 5.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "C"
+				(at 0 3.27 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "C_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0)
+						(xy -0.55 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 0)
+						(xy 2.54 0)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy -0.55 -1.25)
+						(xy -0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+				(polyline
+					(pts
+						(xy 0.55 -1.25)
+						(xy 0.55 1.25)
+					)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type none))
+				)
+			)
+			(symbol "C_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:Q1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "AO3400A"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q1_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q1_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:U2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "TPS61040DBVR"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U2_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U2_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "SW" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "FB" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "EN" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "VIN" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:L1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "L"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "XAL4040-103MEC"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "L1_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "L1_1_1"
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "1" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "2" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:D1"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SS14-E3/61T"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "D1_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "D1_1_1"
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:D2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "D"
+				(at 0 6.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SS14-E3/61T"
+				(at 0 4.54 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "D2_0_1"
+				(rectangle
+					(start -6.35 2.54)
+					(end 6.35 -2.54)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "D2_1_1"
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "K" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "A" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:Q2"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "AO3401A"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q2_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q2_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:Q3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "AO3400A"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q3_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q3_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:Q4"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "DMN3023L-7"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q4_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q4_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:Q5"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "Q"
+				(at 0 7.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "DMN3023L-7"
+				(at 0 5.81 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "Q5_0_1"
+				(rectangle
+					(start -6.35 3.81)
+					(end 6.35 -3.81)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Q5_1_1"
+				(pin passive line
+					(at -8.89 1.27 0)
+					(length 2.54)
+					(name "G" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -1.27 0)
+					(length 2.54)
+					(name "S" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 1.27 180)
+					(length 2.54)
+					(name "D" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+		(symbol "FocusReader:U3"
+			(pin_names (offset 0.45))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 9.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Value" "SN74LVC2G14DBVR"
+				(at 0 7.08 0)
+				(effects (font (size 0.95 0.95)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 0.95 0.95))
+					(hide yes)
+				)
+			)
+			(symbol "U3_0_1"
+				(rectangle
+					(start -6.35 5.08)
+					(end 6.35 -5.08)
+					(stroke
+						(width 0.2)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "U3_1_1"
+				(pin passive line
+					(at -8.89 2.54 0)
+					(length 2.54)
+					(name "1A" (effects (font (size 0.82 0.82))))
+					(number "1" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 0 0)
+					(length 2.54)
+					(name "GND" (effects (font (size 0.82 0.82))))
+					(number "2" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at -8.89 -2.54 0)
+					(length 2.54)
+					(name "2A" (effects (font (size 0.82 0.82))))
+					(number "3" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 2.54 180)
+					(length 2.54)
+					(name "2Y" (effects (font (size 0.82 0.82))))
+					(number "4" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 0 180)
+					(length 2.54)
+					(name "VCC" (effects (font (size 0.82 0.82))))
+					(number "5" (effects (font (size 0.8 0.8))))
+				)
+				(pin passive line
+					(at 8.89 -2.54 180)
+					(length 2.54)
+					(name "1Y" (effects (font (size 0.82 0.82))))
+					(number "6" (effects (font (size 0.8 0.8))))
+				)
+			)
+		)
+	)
+	(text "USB acquisition"
+		(exclude_from_sim no)
+		(at 16 22 0)
+		(effects
+			(font (size 3 3))
+			(justify left)
+		)
+		(uuid "419dfd50-1a26-5228-908d-282bdd085866")
+	)
+	(text "Pico H uses its own USB supply and VSYS divider."
+		(exclude_from_sim no)
+		(at 16 29 0)
+		(effects
+			(font (size 1.3 1.3))
+			(justify left)
+		)
+		(uuid "f7d41dbf-4855-5d26-8da3-9347cda47342")
+	)
+	(symbol
+		(lib_id "FocusReader:U1")
+		(at 49.53 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e1e7bf68-3b4e-5a4b-9b76-b5a389cbcd61")
+		(property "Reference" "U1"
+			(at 49.53 37.94 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "Raspberry Pi Pico H"
+			(at 49.53 39.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:Pico_H_Sockets"
+			(at 49.53 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://datasheets.raspberrypi.com/pico/pico-datasheet.pdf"
+			(at 49.53 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SC0917"
+			(at 49.53 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "44fe278a-4def-5f2f-b7b9-b773d2ec2f46"))
+		(pin "2" (uuid "1edd9506-980d-51cf-bc3c-814ce787ffa4"))
+		(pin "3" (uuid "c06c3a46-13cb-5384-b5b9-e42de95f7b5a"))
+		(pin "4" (uuid "e295e262-b313-505b-8bbb-3ca8a80b4766"))
+		(pin "5" (uuid "2a664d71-7b49-5542-bebb-9278a1938e7d"))
+		(pin "6" (uuid "fce4e214-6af2-5bf2-8870-030ca7620e0e"))
+		(pin "7" (uuid "87e23d92-88b8-58a8-9b5d-830154320c4e"))
+		(pin "8" (uuid "7e9648ef-556f-5488-9529-eb4156f7b3c4"))
+		(pin "9" (uuid "9e0417fe-641b-5095-8b00-d79bedb38670"))
+		(pin "10" (uuid "42448488-3819-5ba9-9e76-51192797e6eb"))
+		(pin "11" (uuid "5de080df-92d8-56c5-848f-93ad754c70e4"))
+		(pin "12" (uuid "07117ab8-6417-58ac-92bb-c6411fd377eb"))
+		(pin "13" (uuid "5b02ecf5-1c37-5fe7-8e3c-c9ffb83ce3f4"))
+		(pin "14" (uuid "2b00f83d-dfd1-527e-9046-8518ed2afdc0"))
+		(pin "15" (uuid "50ece924-aa7c-5f0d-aa24-96dfc26ef1d9"))
+		(pin "16" (uuid "d1025ca9-4cb0-5037-b4c2-a549dd4abca2"))
+		(pin "17" (uuid "c9232c75-ed50-5447-8a14-d919c4e1244d"))
+		(pin "18" (uuid "31e1149e-875d-5154-a289-a65a267104ab"))
+		(pin "19" (uuid "13c7b760-7dbe-50de-986a-9db8a676a1c4"))
+		(pin "20" (uuid "b33cc646-4995-5c78-91af-d886c41fc0e7"))
+		(pin "21" (uuid "29d6fbb3-e243-518d-95ab-181080c21ca4"))
+		(pin "22" (uuid "221ecbdf-acc8-57a1-a04b-33cab4003b43"))
+		(pin "23" (uuid "c233ecb2-4325-5d1a-8d7f-15cd83333922"))
+		(pin "24" (uuid "b7afbfe8-abc7-5fd9-bb9a-31f9dd1b255d"))
+		(pin "25" (uuid "34df3e9b-0421-5c76-87c9-689c266bb264"))
+		(pin "26" (uuid "83c33f24-6202-5e9c-9063-55fb7ab13a9d"))
+		(pin "27" (uuid "59a8ac94-2403-571d-9b0d-3a8578a72e15"))
+		(pin "28" (uuid "8e7e07d7-4b65-5f87-8841-f7b5950044f7"))
+		(pin "29" (uuid "0fc6a035-dac7-5c0c-af35-f40802576096"))
+		(pin "30" (uuid "1623980c-38f2-51f7-bd8a-f1141306ee04"))
+		(pin "31" (uuid "6e3dd2ec-2039-56ae-83d8-aeb193beb891"))
+		(pin "32" (uuid "8ba2b2a7-38d2-5c5c-b599-6ba5d829ab80"))
+		(pin "33" (uuid "857c5678-f2d1-5bc1-a5da-6d084c8ec886"))
+		(pin "34" (uuid "ae510928-f95f-5494-b364-192d0de86cc7"))
+		(pin "35" (uuid "f3c49bd3-cde1-516a-95c9-8348847bdbdc"))
+		(pin "36" (uuid "4efc4eb8-b163-5103-a8ba-95068045f18a"))
+		(pin "37" (uuid "8c2fb9e8-f3f7-5165-b098-f907fa9577c2"))
+		(pin "38" (uuid "9a36d6d2-8109-5241-93e3-546481a882cd"))
+		(pin "39" (uuid "8295c18c-e9c4-5a59-9afc-7c0f1d0ae03c"))
+		(pin "40" (uuid "dbf7b3c8-1934-53b1-9c7a-5aaf86708db6"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 39.37 43.18)
+		(uuid "e39821f6-8e36-5f51-9d79-0bc37ef7ed6b")
+	)
+	(no_connect
+		(at 39.37 45.72)
+		(uuid "8fad10d2-1bee-59d2-80e4-05b063b1d55b")
+	)
+	(wire
+		(pts
+			(xy 39.37 48.26)
+			(xy 25.4 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8316be58-8141-5cfb-8c2a-f1352406d570")
+	)
+	(label "GND"
+		(at 25.4 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "66b50617-c206-54f9-b648-ffdc298ca47f")
+	)
+	(wire
+		(pts
+			(xy 39.37 50.8)
+			(xy 25.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd27c7ab-10ec-5481-b9d7-00b203bac080")
+	)
+	(label "GP2_GATE"
+		(at 25.4 50.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "dd3d6f54-dea2-53e8-96d2-7812ef2d16c6")
+	)
+	(wire
+		(pts
+			(xy 39.37 53.34)
+			(xy 25.4 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aac5565a-9b1b-52c1-a934-65fe9ad39fe3")
+	)
+	(label "GP3_DRIVE"
+		(at 25.4 53.34 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "feab676b-3c5b-5e22-bb21-5d07ecafe971")
+	)
+	(wire
+		(pts
+			(xy 39.37 55.88)
+			(xy 25.4 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "25b41666-a52e-535e-acf8-7d4a5849ae13")
+	)
+	(label "GP4_NC"
+		(at 25.4 55.88 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "54ae78f5-9e4c-538c-a23c-d53f93b6a417")
+	)
+	(wire
+		(pts
+			(xy 39.37 58.42)
+			(xy 25.4 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89724c8a-9dc1-51b8-89f9-af42d00524c7")
+	)
+	(label "GP5_NO"
+		(at 25.4 58.42 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0e2f7a03-c4cf-53d3-8599-142a75eb5417")
+	)
+	(wire
+		(pts
+			(xy 39.37 60.96)
+			(xy 25.4 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57bdc4eb-3a91-52ba-9b14-881d489de739")
+	)
+	(label "GND"
+		(at 25.4 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "18646757-6630-58ab-b98c-38941f610330")
+	)
+	(no_connect
+		(at 39.37 63.5)
+		(uuid "e5d164a0-7f9a-52d5-bbef-afc6220032ee")
+	)
+	(no_connect
+		(at 39.37 66.04)
+		(uuid "eca33dbb-c3a6-5919-94ab-7d54b41cec4f")
+	)
+	(no_connect
+		(at 39.37 68.58)
+		(uuid "87acf2c0-e009-52b4-9c09-0d583a97127a")
+	)
+	(no_connect
+		(at 39.37 71.12)
+		(uuid "dd8eeb74-9150-565f-a93a-6e944ea0a836")
+	)
+	(wire
+		(pts
+			(xy 39.37 73.66)
+			(xy 25.4 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "42517dc8-af08-591b-b85c-51dce0cd42f3")
+	)
+	(label "GND"
+		(at 25.4 73.66 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fbc4c531-0c1f-50d7-a6eb-46d8866b5c96")
+	)
+	(no_connect
+		(at 39.37 76.2)
+		(uuid "8e6a6c31-7562-5b45-9a9e-13be20e17ac6")
+	)
+	(no_connect
+		(at 39.37 78.74)
+		(uuid "2c96606f-d6bb-57cb-a02f-81ac0340b72c")
+	)
+	(no_connect
+		(at 39.37 81.28)
+		(uuid "38a5e8fa-e0e8-5283-8439-682ac836911d")
+	)
+	(no_connect
+		(at 39.37 83.82)
+		(uuid "9173b68d-1949-54f9-ae4a-ca6295a582a3")
+	)
+	(wire
+		(pts
+			(xy 39.37 86.36)
+			(xy 25.4 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4baebf2-ace8-513b-9f7b-c7e1ffb611d1")
+	)
+	(label "GND"
+		(at 25.4 86.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0b03657c-8521-5ec4-ac7e-a18ccde3b91b")
+	)
+	(no_connect
+		(at 39.37 88.9)
+		(uuid "5ae0f592-292b-5ca4-ab9f-28d194bb4e06")
+	)
+	(no_connect
+		(at 39.37 91.44)
+		(uuid "d02de9f9-0809-51ce-bfc9-e74d2fe532d5")
+	)
+	(no_connect
+		(at 59.69 43.18)
+		(uuid "128249f6-e360-5881-81b8-2f001602d521")
+	)
+	(no_connect
+		(at 59.69 45.72)
+		(uuid "e972f67d-a38b-5045-88de-8fa33f91493d")
+	)
+	(wire
+		(pts
+			(xy 59.69 48.26)
+			(xy 73.66 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "60670e0b-18ef-5b36-9822-9e30744a25a9")
+	)
+	(label "GND"
+		(at 73.66 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3d950094-f3ea-59ad-93ec-8b97d05489a0")
+	)
+	(no_connect
+		(at 59.69 50.8)
+		(uuid "56eaa8fb-68ff-5f03-8c94-4c48d6996928")
+	)
+	(no_connect
+		(at 59.69 53.34)
+		(uuid "5c2dec32-55c4-5cc1-a35e-ba0cee366b53")
+	)
+	(no_connect
+		(at 59.69 55.88)
+		(uuid "9ac22f23-fb15-52f4-9b9e-a74c17060d8c")
+	)
+	(no_connect
+		(at 59.69 58.42)
+		(uuid "565f39cc-a7ee-5bd5-b5b4-5522305049a9")
+	)
+	(wire
+		(pts
+			(xy 59.69 60.96)
+			(xy 73.66 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cf7c6c87-d789-5702-9d5e-201bbcc1c2e0")
+	)
+	(label "GND"
+		(at 73.66 60.96 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "eb1bebd0-bcc7-58d0-bd74-6a02c1edb679")
+	)
+	(no_connect
+		(at 59.69 63.5)
+		(uuid "b2ced01a-3cd9-57cd-8e86-780642c79beb")
+	)
+	(no_connect
+		(at 59.69 66.04)
+		(uuid "567a258a-9993-5e8b-b183-65790827211c")
+	)
+	(wire
+		(pts
+			(xy 59.69 68.58)
+			(xy 73.66 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7add369c-2006-55c1-a037-7723dd645006")
+	)
+	(label "ADC0_C"
+		(at 73.66 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2e18794f-a0ca-5f35-abf0-b2e9c966462f")
+	)
+	(wire
+		(pts
+			(xy 59.69 71.12)
+			(xy 73.66 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2110556f-eceb-55a9-b1d0-57dc89f69219")
+	)
+	(label "ADC1_SHUNT"
+		(at 73.66 71.12 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d0cda8af-348a-5c02-8400-e505414029d0")
+	)
+	(wire
+		(pts
+			(xy 59.69 73.66)
+			(xy 73.66 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1504dcb-8321-5641-b386-778f5fa5dc07")
+	)
+	(label "GND"
+		(at 73.66 73.66 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "abe5766a-ae48-52a5-bb37-26ace0f36ad9")
+	)
+	(wire
+		(pts
+			(xy 59.69 76.2)
+			(xy 73.66 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62bc12ba-708d-5c18-bbe0-b4325212caa6")
+	)
+	(label "ADC2_A"
+		(at 73.66 76.2 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f1546e85-8a9d-5f4a-9240-bfd342ad41ec")
+	)
+	(no_connect
+		(at 59.69 78.74)
+		(uuid "92aaff17-b5ab-55b9-b571-94752c9787a4")
+	)
+	(wire
+		(pts
+			(xy 59.69 81.28)
+			(xy 73.66 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "511430fa-1fb5-5b54-8b66-96f24f7fd47f")
+	)
+	(label "3V3"
+		(at 73.66 81.28 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "64f5dc3c-7c70-5415-a122-de4c77a51f78")
+	)
+	(no_connect
+		(at 59.69 83.82)
+		(uuid "4a07a4ef-fb05-59e0-b7fa-441b304d6af8")
+	)
+	(wire
+		(pts
+			(xy 59.69 86.36)
+			(xy 73.66 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e866c10-be09-5d64-bbd6-93c683aa9787")
+	)
+	(label "GND"
+		(at 73.66 86.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "39989aa8-9318-5686-a579-abc2af546923")
+	)
+	(no_connect
+		(at 59.69 88.9)
+		(uuid "b3cd4a5c-abf0-5c16-b05c-d5e2a026d684")
+	)
+	(wire
+		(pts
+			(xy 59.69 91.44)
+			(xy 73.66 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc50cb06-e7ef-54ac-bcef-9e418ea4c70e")
+	)
+	(label "VBUS"
+		(at 73.66 91.44 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "570a591c-0a80-548a-8442-49833190d0f0")
+	)
+	(text "Challenged optical fork"
+		(exclude_from_sim no)
+		(at 190 22 0)
+		(effects
+			(font (size 3 3))
+			(justify left)
+		)
+		(uuid "749e3e2b-52d7-5009-b25a-2eb6cac9e508")
+	)
+	(text "10k EOL across C/E is physically at the fork."
+		(exclude_from_sim no)
+		(at 190 29 0)
+		(effects
+			(font (size 1.3 1.3))
+			(justify left)
+		)
+		(uuid "8de7a108-0627-5405-b99f-376c4393acbb")
+	)
+	(symbol
+		(lib_id "FocusReader:J1")
+		(at 223.52 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "69da60e7-1cf6-57ed-9dd6-998d6d26235a")
+		(property "Reference" "J1"
+			(at 223.52 37.94 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "J1 OPTICAL HEAD"
+			(at 223.52 39.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical"
+			(at 223.52 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
+			(at 223.52 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B4B-PH-K-S(LF)(SN)"
+			(at 223.52 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ff486a5a-1094-58cc-af55-d47b1cf6113e"))
+		(pin "2" (uuid "6279ab86-e189-5b83-ac81-0a19c933bae0"))
+		(pin "3" (uuid "159e6f22-aa1d-5a2b-ab19-670f70b36b9d"))
+		(pin "4" (uuid "200eea25-f8ba-5193-91da-6d759ec4728d"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 214.63 43.18)
+			(xy 200.66 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a162d785-29db-5332-a67f-5bed318d2299")
+	)
+	(label "HEAD_A"
+		(at 200.66 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "acd3f0ab-032b-54cf-9f2d-25dc47360a3f")
+	)
+	(wire
+		(pts
+			(xy 214.63 45.72)
+			(xy 200.66 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbc50f1a-2649-5294-9fc9-e458203685c5")
+	)
+	(label "HEAD_K"
+		(at 200.66 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "dd564e1a-2ed7-58eb-a0c8-612e638fbd53")
+	)
+	(wire
+		(pts
+			(xy 232.41 43.18)
+			(xy 246.38 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c763de8-a2c6-523e-b291-8f37440c6ef3")
+	)
+	(label "HEAD_C"
+		(at 246.38 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "eb86a90c-8dd7-50d3-8f97-7f5479cc301b")
+	)
+	(wire
+		(pts
+			(xy 232.41 45.72)
+			(xy 246.38 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df5f26b3-9442-5a7c-9a66-74ee877fde4d")
+	)
+	(label "GND"
+		(at 246.38 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bc5fb8f2-17f2-5146-8209-a2824c079042")
+	)
+	(symbol
+		(lib_id "FocusReader:Q1")
+		(at 302.26 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "def795e7-97a8-56fd-990c-be28de64521a")
+		(property "Reference" "Q1"
+			(at 302.26 37.94 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "AO3400A"
+			(at 302.26 39.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23"
+			(at 302.26 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf"
+			(at 302.26 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 302.26 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "4a6314d7-5cf0-5db9-8c09-d6070c64fb3f"))
+		(pin "2" (uuid "e529a144-7437-5679-bd49-0c2313f57a11"))
+		(pin "3" (uuid "ddb02dd5-bc18-508e-8ba2-b027cabe840a"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 293.37 43.18)
+			(xy 279.4 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74c255c6-847b-5378-92e6-0f085de6907c")
+	)
+	(label "GATE"
+		(at 279.4 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "75ffefab-fb45-5c85-8bd8-5c899d7fbd78")
+	)
+	(wire
+		(pts
+			(xy 293.37 45.72)
+			(xy 279.4 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "50537173-4624-59fe-a140-5a6d43367042")
+	)
+	(label "SHUNT"
+		(at 279.4 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "11dc970e-d0f2-58c0-815d-043f5cfa4648")
+	)
+	(wire
+		(pts
+			(xy 311.15 43.18)
+			(xy 325.12 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3406928-3e26-5023-9361-e84e6313c2e2")
+	)
+	(label "HEAD_K"
+		(at 325.12 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "94ff0da7-b384-5eac-a89b-769ee4f80e74")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 223.52 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4167d1f9-1dec-53ee-b2be-29c59f739023")
+		(property "Reference" "C1"
+			(at 223.52 60.7 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1nF C0G"
+			(at 223.52 62.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_0805_2012Metric"
+			(at 223.52 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21A5C1H102JA01%23"
+			(at 223.52 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21A5C1H102JA01D"
+			(at 223.52 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a44d5f73-2f39-5efa-a885-7f9fa7f74997"))
+		(pin "2" (uuid "37bf07e2-7095-57eb-9479-31a112362f11"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 64.77)
+			(xy 204.47 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd0b1c23-1d1c-5678-b8c6-a6cbd1e58f71")
+	)
+	(label "ADC0_C"
+		(at 204.47 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f0c3a880-6584-58e5-ad40-41f554578700")
+	)
+	(wire
+		(pts
+			(xy 228.6 64.77)
+			(xy 242.57 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e202b9ae-84c1-5f4a-b8f5-7525c4238314")
+	)
+	(label "GND"
+		(at 242.57 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a184c977-31ba-5c3e-9573-d4028de37eac")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 302.26 64.77 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8696dd6c-caf8-5f35-8d04-8725c3f98df8")
+		(property "Reference" "C2"
+			(at 302.26 60.7 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1nF C0G"
+			(at 302.26 62.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_0805_2012Metric"
+			(at 302.26 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21A5C1H102JA01%23"
+			(at 302.26 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21A5C1H102JA01D"
+			(at 302.26 64.77 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ec249225-041a-5815-be3b-53754f33918b"))
+		(pin "2" (uuid "a90dc6e0-deee-5e26-ae3c-6bf4abe36bd2"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 64.77)
+			(xy 283.21 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8c4760e-f4f5-5fbd-9108-8cff956bea9c")
+	)
+	(label "ADC1_SHUNT"
+		(at 283.21 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d2a55400-cc94-5606-9f5d-434404d5772e")
+	)
+	(wire
+		(pts
+			(xy 307.34 64.77)
+			(xy 321.31 64.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96c29881-1a2c-547d-a8e5-1b2b05c26ec2")
+	)
+	(label "GND"
+		(at 321.31 64.77 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "a7935119-139b-5752-9227-a476124950dd")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 223.52 82.55 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d8a14db7-e5fd-5723-b661-39d2d60f7267")
+		(property "Reference" "C3"
+			(at 223.52 78.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1nF C0G"
+			(at 223.52 79.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_0805_2012Metric"
+			(at 223.52 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21A5C1H102JA01%23"
+			(at 223.52 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21A5C1H102JA01D"
+			(at 223.52 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "235e2873-08c5-592f-ba82-c3cab84bd7d1"))
+		(pin "2" (uuid "553edee6-e672-5172-8230-f47b78f9e5f5"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 82.55)
+			(xy 204.47 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81a783ec-2ea3-5cd1-9fc5-ed808465f899")
+	)
+	(label "ADC2_A"
+		(at 204.47 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c1ac7039-3026-5c93-9b22-c479eb385384")
+	)
+	(wire
+		(pts
+			(xy 228.6 82.55)
+			(xy 242.57 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "577bca85-aa7b-56c3-8119-6eb947e93593")
+	)
+	(label "GND"
+		(at 242.57 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "94912382-569a-5979-8c40-6756d5445f34")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 302.26 82.55 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "09dfd223-10fe-51f6-a576-de6e434e5b6d")
+		(property "Reference" "R1"
+			(at 302.26 78.48 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100R"
+			(at 302.26 79.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 302.26 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 302.26 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 302.26 82.55 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "4948f72f-976f-559e-b9e8-cc9642a339fc"))
+		(pin "2" (uuid "00bd76a3-d988-5f6e-81a9-5a8d23fd1100"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 82.55)
+			(xy 283.21 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "41f65163-67a1-511d-896f-d75ec2aae2e5")
+	)
+	(label "3V3"
+		(at 283.21 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ce133bec-13e8-5938-a3e3-d5e9eaccc703")
+	)
+	(wire
+		(pts
+			(xy 307.34 82.55)
+			(xy 321.31 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23f68791-bb66-57a2-a085-c6dab64c16fd")
+	)
+	(label "HEAD_A"
+		(at 321.31 82.55 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d7c0660d-a669-5abe-b654-06bc0cb7ab35")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 223.52 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "596f2e30-cee1-5691-9168-0aa711b996cd")
+		(property "Reference" "R2"
+			(at 223.52 96.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "27R"
+			(at 223.52 97.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 223.52 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 223.52 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0727RL"
+			(at 223.52 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "84791550-a193-594b-ab2e-21ab03d57f95"))
+		(pin "2" (uuid "374e1b59-5075-5068-8631-76fbd4736a67"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 100.33)
+			(xy 204.47 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e81cbd44-eb3c-52f5-a4bf-aa667d1c6f22")
+	)
+	(label "SHUNT"
+		(at 204.47 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "306c4cd3-8a8c-5e88-8d46-4ff010393ef9")
+	)
+	(wire
+		(pts
+			(xy 228.6 100.33)
+			(xy 242.57 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ee034202-0e1b-504c-8d52-812238efcb0f")
+	)
+	(label "GND"
+		(at 242.57 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "51f2bf0c-381f-53d6-91f1-709714d1810a")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 302.26 100.33 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "80628742-a1a7-5fad-b03f-f25532a9cbeb")
+		(property "Reference" "R3"
+			(at 302.26 96.26 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100R"
+			(at 302.26 97.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 302.26 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 302.26 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 302.26 100.33 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "3f37db7e-2246-570b-987f-b67d4b65ea2f"))
+		(pin "2" (uuid "ec84bbb4-ff1f-5ebc-a82c-845ab23ac0ac"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 100.33)
+			(xy 283.21 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "33919c33-35bd-56ab-8aec-e283b3d2f2bd")
+	)
+	(label "GP2_GATE"
+		(at 283.21 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c82757e5-3737-578c-9821-3d841aa3c386")
+	)
+	(wire
+		(pts
+			(xy 307.34 100.33)
+			(xy 321.31 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e5cb0546-780b-5d7d-8ea6-681fafd5a4c7")
+	)
+	(label "GATE"
+		(at 321.31 100.33 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "01582801-8b00-5874-9d8b-1d9484126a14")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 223.52 118.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0c9e9e7c-0925-552f-b32b-9aa36feb53ae")
+		(property "Reference" "R4"
+			(at 223.52 114.04 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100k"
+			(at 223.52 115.44 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 223.52 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 223.52 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 223.52 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "af1a33a6-53fb-5cc0-b1e7-5dd73255169e"))
+		(pin "2" (uuid "78e72c23-e641-536d-be63-37bc7ac6e48a"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 118.11)
+			(xy 204.47 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f3607bb-2c5a-5037-9c45-79a636856c69")
+	)
+	(label "GATE"
+		(at 204.47 118.11 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b893ef27-1f0b-59b5-bcd4-a8af23988076")
+	)
+	(wire
+		(pts
+			(xy 228.6 118.11)
+			(xy 242.57 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3528e33b-47d2-5b7d-b51c-48da24c12921")
+	)
+	(label "GND"
+		(at 242.57 118.11 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cfee847c-cd87-5cd3-80ab-edb426bcda85")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 302.26 118.11 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0748775b-ea1f-5e8c-a27c-2509ccbd11cb")
+		(property "Reference" "R5"
+			(at 302.26 114.04 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.70k"
+			(at 302.26 115.44 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 302.26 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 302.26 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-074K7L"
+			(at 302.26 118.11 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "76522c4c-ff84-55a5-8142-d3541bd315ea"))
+		(pin "2" (uuid "895e5a34-9ef5-5a5d-b211-4a747a9f3561"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 118.11)
+			(xy 283.21 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "57050ff8-145c-5ed7-8acb-f9b32dbc5ee8")
+	)
+	(label "3V3"
+		(at 283.21 118.11 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c1013667-4988-56d0-b1f4-692c80e98a84")
+	)
+	(wire
+		(pts
+			(xy 307.34 118.11)
+			(xy 321.31 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6ba190fd-3f67-517f-8403-1946566fd19a")
+	)
+	(label "HEAD_C"
+		(at 321.31 118.11 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "621457b0-9a10-50ba-b0ac-93ca01c2cd4d")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 223.52 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "de51d0ab-2404-5495-b1f3-6bd8e860a0dd")
+		(property "Reference" "R6"
+			(at 223.52 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.00k"
+			(at 223.52 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 223.52 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 223.52 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 223.52 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c5f4a320-9a2b-57bf-94f4-3f714c460b2b"))
+		(pin "2" (uuid "93ecd13c-fdf2-51a6-a613-8670f1e3b858"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 134.62)
+			(xy 204.47 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc970e71-fd20-5a46-9ba1-efb735687884")
+	)
+	(label "HEAD_C"
+		(at 204.47 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "be108254-6ad8-5b60-9569-9f7c1f755f0d")
+	)
+	(wire
+		(pts
+			(xy 228.6 134.62)
+			(xy 242.57 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f58c69d9-9088-5868-8888-86d7f5f01832")
+	)
+	(label "ADC0_C"
+		(at 242.57 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "17627234-6932-5cb4-b9ff-7fe73a38781a")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 302.26 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "f98d01cf-2286-51c7-98c2-236afa95cb24")
+		(property "Reference" "R7"
+			(at 302.26 130.55 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.00k"
+			(at 302.26 131.95 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 302.26 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 302.26 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 302.26 134.62 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c227a86f-1243-5fbd-9da9-0fa151b9080a"))
+		(pin "2" (uuid "d5982e71-a35a-5e8c-947b-154920ba82b0"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 297.18 134.62)
+			(xy 283.21 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35f31fc5-8323-504d-9265-19284eaa7c1d")
+	)
+	(label "SHUNT"
+		(at 283.21 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4a9e3c97-1051-57f8-afbb-872b5bfc8cfc")
+	)
+	(wire
+		(pts
+			(xy 307.34 134.62)
+			(xy 321.31 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "56cc99bc-88b6-542f-9479-7c20d9bbe08c")
+	)
+	(label "ADC1_SHUNT"
+		(at 321.31 134.62 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c1ae1181-bb1c-5c41-b392-06e7b25470e9")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 223.52 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "528f5fce-67a4-5c00-a5d8-dfcaf1bfcaa3")
+		(property "Reference" "R8"
+			(at 223.52 148.33 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "1.00k"
+			(at 223.52 149.73 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 223.52 152.4 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 223.52 152.4 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-071KL"
+			(at 223.52 152.4 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "df2aafd7-76ac-55ea-b780-b1e0171ff0ee"))
+		(pin "2" (uuid "9e9ac386-7f59-5223-92b5-e406abe2c74b"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 152.4)
+			(xy 204.47 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cab64a95-c403-58ed-a0dd-abe5dfa5f6ef")
+	)
+	(label "HEAD_A"
+		(at 204.47 152.4 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "efaa85e6-e5ef-50e9-b9c3-d08e7949c514")
+	)
+	(wire
+		(pts
+			(xy 228.6 152.4)
+			(xy 242.57 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e720036-1020-5490-bc10-f913d76f4be9")
+	)
+	(label "ADC2_A"
+		(at 242.57 152.4 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "44782e3b-a806-5e98-8fde-2722dc7c49c6")
+	)
+	(text "USB-powered wetting rail"
+		(exclude_from_sim no)
+		(at 195 202 0)
+		(effects
+			(font (size 3 3))
+			(justify left)
+		)
+		(uuid "1f649df2-ea10-5f12-93d9-64850c53e2a4")
+	)
+	(text "Regulated boost, default-off high side and current-limited reverse-blocked COM."
+		(exclude_from_sim no)
+		(at 195 209 0)
+		(effects
+			(font (size 1.3 1.3))
+			(justify left)
+		)
+		(uuid "1899e54d-1c78-531b-bb65-161c966d12d7")
+	)
+	(symbol
+		(lib_id "FocusReader:U2")
+		(at 228.6 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1a2cc799-19dc-541f-bf8a-1bce1b20e4a8")
+		(property "Reference" "U2"
+			(at 228.6 218.28 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TPS61040DBVR"
+			(at 228.6 219.68 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23-5"
+			(at 228.6 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61040.pdf"
+			(at 228.6 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "TPS61040DBVR"
+			(at 228.6 226.06 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "7d277b38-d3ad-5ecc-a219-5bda6106bf58"))
+		(pin "2" (uuid "f9ced4de-f943-5da4-a4b9-e759656fc681"))
+		(pin "3" (uuid "3dce7a86-ad30-56e2-8b9a-035058a6900a"))
+		(pin "4" (uuid "33465d31-e460-5952-b7c3-c7e000e74d01"))
+		(pin "5" (uuid "5364228b-ffaa-5431-816a-05d474937492"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "U2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 219.71 223.52)
+			(xy 205.74 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01c573e5-b7b2-5655-b113-b6edf0100f11")
+	)
+	(label "BOOST_SW"
+		(at 205.74 223.52 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5ef29b3b-6ded-5f63-bba3-826330c785d0")
+	)
+	(wire
+		(pts
+			(xy 219.71 226.06)
+			(xy 205.74 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "399ba2ce-7ef2-55e4-9d67-6be63bc7f188")
+	)
+	(label "GND"
+		(at 205.74 226.06 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "db0c39cf-f899-5ff9-a6b2-4db4ffedee4f")
+	)
+	(wire
+		(pts
+			(xy 219.71 228.6)
+			(xy 205.74 228.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "de964240-2851-517d-a412-4ad6d12ba973")
+	)
+	(label "WET_FB"
+		(at 205.74 228.6 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f72e9ada-20f9-5f1f-8be9-f35f73c3ed6e")
+	)
+	(wire
+		(pts
+			(xy 237.49 223.52)
+			(xy 251.46 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74d7d9c7-4212-59df-a04a-5def0ece6b9b")
+	)
+	(label "VBUS"
+		(at 251.46 223.52 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8b3dd8bc-aa82-5d88-adca-5c82922d881b")
+	)
+	(wire
+		(pts
+			(xy 237.49 226.06)
+			(xy 251.46 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c07eccc1-7af9-5a5f-912b-3af9ce0a2827")
+	)
+	(label "VBUS"
+		(at 251.46 226.06 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fd0fe291-c81b-55a5-aad5-99ae049e933d")
+	)
+	(symbol
+		(lib_id "FocusReader:Q2")
+		(at 307.34 224.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "908f8ff2-9f83-519e-9bc0-3af92e674524")
+		(property "Reference" "Q2"
+			(at 307.34 218.28 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "AO3401A"
+			(at 307.34 219.68 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23"
+			(at 307.34 224.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3401A.pdf"
+			(at 307.34 224.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3401A"
+			(at 307.34 224.79 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "62214b4d-382c-5585-9ff8-fa382652b7fa"))
+		(pin "2" (uuid "f294dfc7-d573-59f9-8914-b0000ff76d7a"))
+		(pin "3" (uuid "01eb2f04-4e4a-5ca9-a6e3-7e4b752a28bc"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 298.45 223.52)
+			(xy 284.48 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da065e12-cb68-558b-826f-cd6b690239ca")
+	)
+	(label "WET_PG"
+		(at 284.48 223.52 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1a48ec90-ca1d-587d-9baa-84132ba8c42c")
+	)
+	(wire
+		(pts
+			(xy 298.45 226.06)
+			(xy 284.48 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "23a3b0e8-9085-55e5-a507-a7027d1c0aff")
+	)
+	(label "WET_RAIL"
+		(at 284.48 226.06 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "214313f4-63d0-5e58-8405-ab513e2d55f2")
+	)
+	(wire
+		(pts
+			(xy 316.23 223.52)
+			(xy 330.2 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "381fb4c8-b944-5a96-9b47-a6a6bde08f48")
+	)
+	(label "WET_FWD"
+		(at 330.2 223.52 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2279fbb0-3ae8-5429-ad95-b4dec3a9d4e6")
+	)
+	(symbol
+		(lib_id "FocusReader:Q3")
+		(at 307.34 247.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e26763fa-2a48-5c6f-87a3-b1030be615a8")
+		(property "Reference" "Q3"
+			(at 307.34 241.14 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "AO3400A"
+			(at 307.34 242.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23"
+			(at 307.34 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.aosmd.com/sites/default/files/res/datasheets/AO3400A.pdf"
+			(at 307.34 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "AO3400A"
+			(at 307.34 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "8e688c76-b14a-55d5-b8d5-eff4747a8fa8"))
+		(pin "2" (uuid "8f68282d-fe87-5aab-9a08-fa3005b840d4"))
+		(pin "3" (uuid "531511f9-3831-507b-b3be-5d97710fc259"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 298.45 246.38)
+			(xy 284.48 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c44fd81c-c83f-5d40-9115-bcc513b68a2f")
+	)
+	(label "WET_EN"
+		(at 284.48 246.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cbdabf25-2636-5e90-a7dd-dd3d0072627a")
+	)
+	(wire
+		(pts
+			(xy 298.45 248.92)
+			(xy 284.48 248.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72e7e78d-0a40-5446-9529-2b46786e3c68")
+	)
+	(label "GND"
+		(at 284.48 248.92 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "523d5d79-de8f-5e3f-9996-b5bd04f9a36e")
+	)
+	(wire
+		(pts
+			(xy 316.23 246.38)
+			(xy 330.2 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c2920091-9bf0-5379-9b10-dfe4a523aeed")
+	)
+	(label "WET_PG"
+		(at 330.2 246.38 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "24877e35-368b-5aa8-8b4e-2604bfa51080")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 228.6 247.65 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "066a8900-6a63-522a-9635-a5548d1b20f2")
+		(property "Reference" "C4"
+			(at 228.6 243.58 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.7uF/16V X7R"
+			(at 228.6 244.98 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_1206_3216Metric"
+			(at 228.6 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CR71C475KA88%23"
+			(at 228.6 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71C475KA88L"
+			(at 228.6 247.65 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "dd358310-f3d2-5adb-91f0-c290473a8c65"))
+		(pin "2" (uuid "9cb0dff3-46c4-5867-bf97-28c6124fb6d7"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 247.65)
+			(xy 209.55 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62760ec8-67a1-5f7f-97fa-2625229a389b")
+	)
+	(label "VBUS"
+		(at 209.55 247.65 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "db2272b1-40f9-5958-b3ba-287bac7a9b48")
+	)
+	(wire
+		(pts
+			(xy 233.68 247.65)
+			(xy 247.65 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "554ebdd0-d2c3-5078-a630-a50098af8d07")
+	)
+	(label "GND"
+		(at 247.65 247.65 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c64efeff-4d1e-553d-853c-eacf05541417")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 228.6 265.43 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "12e49945-b90b-50c7-abf7-e7f84ce2fe7e")
+		(property "Reference" "C5"
+			(at 228.6 261.36 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "4.7uF/16V X7R"
+			(at 228.6 262.76 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_1206_3216Metric"
+			(at 228.6 265.43 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM31CR71C475KA88%23"
+			(at 228.6 265.43 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM31CR71C475KA88L"
+			(at 228.6 265.43 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "ef3af30a-15e8-5133-ae37-1628f57e00a6"))
+		(pin "2" (uuid "aad0ba7a-ad5d-50e6-8a03-2646e434049a"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 265.43)
+			(xy 209.55 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3a6e131-26d2-5627-a9d8-5429323bba3a")
+	)
+	(label "WET_RAIL"
+		(at 209.55 265.43 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "56b83fdb-4024-56c5-ab9b-e2f1885520f8")
+	)
+	(wire
+		(pts
+			(xy 233.68 265.43)
+			(xy 247.65 265.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2107b27b-5eb7-5420-8abc-66061214aba5")
+	)
+	(label "GND"
+		(at 247.65 265.43 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "44335d89-c01a-5370-8d56-6ea35a1f7d56")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 307.34 267.97 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "eb87e665-63a5-57f8-b040-1735cafeefdc")
+		(property "Reference" "C6"
+			(at 307.34 263.9 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10pF C0G"
+			(at 307.34 265.3 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_0805_2012Metric"
+			(at 307.34 267.97 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21A5C1H100JA01%23"
+			(at 307.34 267.97 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21A5C1H100JA01D"
+			(at 307.34 267.97 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "60794dc9-ddfc-5b88-9052-e2fd32b6f4b1"))
+		(pin "2" (uuid "3edaa363-9f53-5bcc-9820-4eb3bdafca8a"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 267.97)
+			(xy 288.29 267.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bab4db7d-4b8f-5ae9-b85c-10d97c613efb")
+	)
+	(label "WET_RAIL"
+		(at 288.29 267.97 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "17fb3102-bc32-5728-b593-6233a1fc0aff")
+	)
+	(wire
+		(pts
+			(xy 312.42 267.97)
+			(xy 326.39 267.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64f8c53b-0aec-53b3-9b34-807ad5b8999d")
+	)
+	(label "WET_FB"
+		(at 326.39 267.97 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "05c1275e-5053-5795-b07a-97854b57a8d7")
+	)
+	(symbol
+		(lib_id "FocusReader:D1")
+		(at 228.6 283.21 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "753f46ce-4aa6-5950-a676-a9c136705a24")
+		(property "Reference" "D1"
+			(at 228.6 277.97 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SS14-E3/61T"
+			(at 228.6 279.37 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:D_SMA"
+			(at 228.6 283.21 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
+			(at 228.6 283.21 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SS14-E3/61T"
+			(at 228.6 283.21 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "cec06a5a-f89f-5cc5-9a61-75aa7a512935"))
+		(pin "2" (uuid "fbfb3816-492a-5cec-a29b-6968c2428eff"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 219.71 283.21)
+			(xy 205.74 283.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e267938a-43d0-5723-9c01-ed620f65d866")
+	)
+	(label "WET_RAIL"
+		(at 205.74 283.21 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "58f65618-d9f1-5940-925f-6e60b6c5247d")
+	)
+	(wire
+		(pts
+			(xy 237.49 283.21)
+			(xy 251.46 283.21)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc3f2edc-15c4-59c6-a40b-c0b4a69ed610")
+	)
+	(label "BOOST_SW"
+		(at 251.46 283.21 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5bb332dd-39a8-50bd-b6dc-895ac186a77f")
+	)
+	(symbol
+		(lib_id "FocusReader:D2")
+		(at 307.34 285.75 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a6d0b130-926c-5c16-9f8e-f8f7b96d3b38")
+		(property "Reference" "D2"
+			(at 307.34 280.51 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SS14-E3/61T"
+			(at 307.34 281.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:D_SMA"
+			(at 307.34 285.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.vishay.com/docs/88746/ss12.pdf"
+			(at 307.34 285.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SS14-E3/61T"
+			(at 307.34 285.75 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1ab8f6fe-0940-5365-8f9d-f14b05cdd595"))
+		(pin "2" (uuid "570685c4-e29c-506e-9e5f-f93d68806460"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 298.45 285.75)
+			(xy 284.48 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5293e25a-9b93-5e09-b6e3-4b4d221fe95b")
+	)
+	(label "WET_LIMIT"
+		(at 284.48 285.75 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8b1c4c9d-e6f7-5a4f-958d-a7f749d70d99")
+	)
+	(wire
+		(pts
+			(xy 316.23 285.75)
+			(xy 330.2 285.75)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28b637ee-3155-5232-85a5-0db26a79671d")
+	)
+	(label "WET_FWD"
+		(at 330.2 285.75 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "555da349-c419-50b4-9ded-9a7c7698f129")
+	)
+	(symbol
+		(lib_id "FocusReader:L1")
+		(at 228.6 303.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "89e22dae-4ca1-5135-8941-fbcd2d249688")
+		(property "Reference" "L1"
+			(at 228.6 298.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "XAL4040-103MEC"
+			(at 228.6 299.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:L_Coilcraft_XAL4040-XXX"
+			(at 228.6 303.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.coilcraft.com/en-us/products/power/high-voltage-inductors/xal/xal40xx/"
+			(at 228.6 303.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "XAL4040-103MEC"
+			(at 228.6 303.53 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d1d6970f-01b5-51da-a5ee-1e7cbd843496"))
+		(pin "2" (uuid "b5652485-3ede-51b0-b272-c68a9f7547aa"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "L1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 219.71 303.53)
+			(xy 205.74 303.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c1ee291-92d6-5b83-91c7-51d2b4a6ba9d")
+	)
+	(label "VBUS"
+		(at 205.74 303.53 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "942a977d-a84f-56a5-ba33-00bae6d333e5")
+	)
+	(wire
+		(pts
+			(xy 237.49 303.53)
+			(xy 251.46 303.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e617d043-23e9-50d0-ad5c-6cc4096f51d2")
+	)
+	(label "BOOST_SW"
+		(at 251.46 303.53 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "aa0ad4af-7d6d-500b-bf86-b03253f3f094")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 307.34 304.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d1e4daff-8dd3-516d-9d4d-b3fa225a5fd1")
+		(property "Reference" "R14"
+			(at 307.34 300.73 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "43.2k"
+			(at 307.34 302.13 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 307.34 304.8 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 307.34 304.8 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0743K2L"
+			(at 307.34 304.8 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "a5c3f140-3712-50ff-8564-8b217dd34b99"))
+		(pin "2" (uuid "f40c935d-7ddb-5331-b343-0afbdb162e23"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 304.8)
+			(xy 288.29 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4631a597-8f14-55e2-a7aa-df3a39576d0e")
+	)
+	(label "WET_RAIL"
+		(at 288.29 304.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "412b7272-70ec-5ee3-8bbf-86adf710df8f")
+	)
+	(wire
+		(pts
+			(xy 312.42 304.8)
+			(xy 326.39 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52fdd69d-4b11-5b34-910d-6a9edb05e732")
+	)
+	(label "WET_FB"
+		(at 326.39 304.8 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "46f9a272-6a9c-50e2-b2b5-167bf45fe893")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 228.6 322.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "4aa55464-754d-546e-b6a5-0aa8d9a52101")
+		(property "Reference" "R15"
+			(at 228.6 318.51 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10.0k"
+			(at 228.6 319.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 228.6 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 228.6 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 228.6 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d242d861-772b-5a4d-8bdb-0b55670c1101"))
+		(pin "2" (uuid "5886f95c-b608-5b6d-aae4-fb9895b80338"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 322.58)
+			(xy 209.55 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58ac5b0e-4d7b-5390-a4e9-8cc9d0c8e1f0")
+	)
+	(label "WET_FB"
+		(at 209.55 322.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c117fb39-4192-5eec-95f9-5ae5aa18377d")
+	)
+	(wire
+		(pts
+			(xy 233.68 322.58)
+			(xy 247.65 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a1d23ce-2a1d-514d-a75f-09ee87589325")
+	)
+	(label "GND"
+		(at 247.65 322.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9462cafa-593f-5376-99f4-a9ad5d0d77d6")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 307.34 322.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "759806ab-f174-5640-8de3-dc5c54e5ef49")
+		(property "Reference" "R16"
+			(at 307.34 318.51 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 307.34 319.91 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 307.34 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 307.34 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 307.34 322.58 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c6004598-db18-59fa-92c1-8f6febcf9730"))
+		(pin "2" (uuid "e5bb5bf7-b35d-5a30-9365-add8f6ff2681"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 322.58)
+			(xy 288.29 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52b56666-38c3-54ca-9d33-ff7cf7500d14")
+	)
+	(label "WET_PG"
+		(at 288.29 322.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "d4d4c4cf-f796-5e91-98d5-3eda66efe33c")
+	)
+	(wire
+		(pts
+			(xy 312.42 322.58)
+			(xy 326.39 322.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7ff28e0-9125-5aae-86dd-47e4dcb6e2b6")
+	)
+	(label "WET_RAIL"
+		(at 326.39 322.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "260454d8-8a7f-50b5-a405-1f7b88c8fd7f")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 228.6 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "658ea819-55d8-52fb-854a-f8240fef4abe")
+		(property "Reference" "R17"
+			(at 228.6 336.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100R"
+			(at 228.6 337.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 228.6 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 228.6 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100RL"
+			(at 228.6 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c078a4b7-b352-54d1-87af-17d004b6f05a"))
+		(pin "2" (uuid "fbcc2c42-f492-576e-ad4b-1bd102da8ef8"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 340.36)
+			(xy 209.55 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aebbeb12-56ce-57fd-8b1d-db6492730a46")
+	)
+	(label "GP3_DRIVE"
+		(at 209.55 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ca20aecb-621d-5781-bd0f-65994987f12f")
+	)
+	(wire
+		(pts
+			(xy 233.68 340.36)
+			(xy 247.65 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0bfe0c3-8f27-554e-96fc-1e84642dde38")
+	)
+	(label "WET_EN"
+		(at 247.65 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3617dfa3-3dd7-5f4d-910a-63dd720eb494")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 307.34 340.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b0306b64-e6ce-504a-8d2e-8b918c2c17cf")
+		(property "Reference" "R18"
+			(at 307.34 336.29 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100k"
+			(at 307.34 337.69 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 307.34 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 307.34 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 307.34 340.36 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "40012196-b919-5985-9742-11ac100d4d4b"))
+		(pin "2" (uuid "036c6b92-33a4-58bd-be57-3154f78bf800"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 340.36)
+			(xy 288.29 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbf5060b-143a-5823-befd-7aefd1ba31bd")
+	)
+	(label "WET_EN"
+		(at 288.29 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "9c29271e-3a8f-5ed3-a14e-76c1901413bb")
+	)
+	(wire
+		(pts
+			(xy 312.42 340.36)
+			(xy 326.39 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "213fe28d-d7d7-5631-9d31-ac945c4d23a0")
+	)
+	(label "GND"
+		(at 326.39 340.36 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "2f0d7b8a-b713-52df-ae0d-c8213b4ee3fb")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 228.6 358.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5bca7eef-2619-5339-9855-f7a32927dc9c")
+		(property "Reference" "R19"
+			(at 228.6 354.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "680R / 1 W"
+			(at 228.6 355.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_2512_6332Metric"
+			(at 228.6 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 228.6 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC2512FR-07680RL"
+			(at 228.6 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "c4a4056a-db81-5e49-8163-60302906f619"))
+		(pin "2" (uuid "a4012934-615e-5cb5-a995-bf5bca671e32"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 358.14)
+			(xy 209.55 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c1ea621d-c2aa-590d-916f-a17c7e4278d9")
+	)
+	(label "WET_LIMIT"
+		(at 209.55 358.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5a32c8b6-204c-539b-a806-a3a2ef94e3ba")
+	)
+	(wire
+		(pts
+			(xy 233.68 358.14)
+			(xy 247.65 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4bec97a0-5c10-5725-a1a7-3da642436e6a")
+	)
+	(label "PARK_DRIVE"
+		(at 247.65 358.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "3736cea5-0cce-55a4-8f58-22d905bab81f")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 307.34 358.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7c07bb2a-aa80-5e7f-9b48-170d0bfff67e")
+		(property "Reference" "R20"
+			(at 307.34 354.07 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100k"
+			(at 307.34 355.47 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 307.34 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 307.34 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-07100KL"
+			(at 307.34 358.14 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "2d3f71ee-6630-5dbb-89a7-7139eb7f981b"))
+		(pin "2" (uuid "d20025bf-0903-5a6e-a6e5-c0a682cfdb48"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 358.14)
+			(xy 288.29 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f8534b5-af2b-5e5d-a21c-367cc4f0ebb2")
+	)
+	(label "PARK_DRIVE"
+		(at 288.29 358.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "01f043d2-bcf4-5962-b0c2-fb9aaa5a9408")
+	)
+	(wire
+		(pts
+			(xy 312.42 358.14)
+			(xy 326.39 358.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c7af986-7997-50b5-a65d-d23d9b06dd53")
+	)
+	(label "GND"
+		(at 326.39 358.14 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "46a479b8-ae9b-5b97-ba56-29b81931120f")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 228.6 375.92 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8c42d3f5-2052-54ef-a348-c8bbf24c4b1b")
+		(property "Reference" "R9"
+			(at 228.6 371.85 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "680R / 1 W"
+			(at 228.6 373.25 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_2512_6332Metric"
+			(at 228.6 375.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 228.6 375.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC2512FR-07680RL"
+			(at 228.6 375.92 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "868f96b7-9025-51a3-96b5-9d00de972c56"))
+		(pin "2" (uuid "b98c5e89-c39a-522d-9134-e6ba02d58157"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 223.52 375.92)
+			(xy 209.55 375.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "865b0027-a91b-51a0-9499-f4e5a838b5be")
+	)
+	(label "WET_LIMIT"
+		(at 209.55 375.92 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "68f90c4d-c611-5db2-8839-0727448bb274")
+	)
+	(wire
+		(pts
+			(xy 233.68 375.92)
+			(xy 247.65 375.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "61d09f35-1d81-5b0b-b7a9-bee6e2fe75d2")
+	)
+	(label "PARK_DRIVE"
+		(at 247.65 375.92 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7c0f1415-6308-5573-891a-1f5d67351859")
+	)
+	(text "Park SPDT"
+		(exclude_from_sim no)
+		(at 385 22 0)
+		(effects
+			(font (size 3 3))
+			(justify left)
+		)
+		(uuid "bcee2075-518a-50a1-82c4-03c7851f73c7")
+	)
+	(text "GP3 drives COM. Each input has its own pulldown."
+		(exclude_from_sim no)
+		(at 385 29 0)
+		(effects
+			(font (size 1.3 1.3))
+			(justify left)
+		)
+		(uuid "84e718b8-923c-5b26-b57f-1aafe0178a33")
+	)
+	(symbol
+		(lib_id "FocusReader:U3")
+		(at 417.83 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0d973cb4-2a94-54ff-ba88-633d08be9f50")
+		(property "Reference" "U3"
+			(at 417.83 37.94 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SN74LVC2G14DBVR"
+			(at 417.83 39.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23-6"
+			(at 417.83 45.72 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g14.pdf"
+			(at 417.83 45.72 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "SN74LVC2G14DBVR"
+			(at 417.83 45.72 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "971e7545-761d-5749-abec-1c89cde9c6f1"))
+		(pin "2" (uuid "4be12cb1-19d0-5b55-914d-96df44935894"))
+		(pin "3" (uuid "ac73733b-cec2-5807-bad9-235fe75d8465"))
+		(pin "4" (uuid "6f60c14c-5ce3-5783-8bb5-1f9960855a16"))
+		(pin "5" (uuid "91a99762-c0ec-5b6d-99c1-61194ee35677"))
+		(pin "6" (uuid "66ef7138-8e33-5836-8abd-9cd49a25fde0"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "U3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 408.94 43.18)
+			(xy 394.97 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2618a533-93b3-5fab-b90d-4e3522ad15de")
+	)
+	(label "NC_INV"
+		(at 394.97 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c6e3fc8d-a98f-5b6a-bcd0-e9261dbfeaf0")
+	)
+	(wire
+		(pts
+			(xy 408.94 45.72)
+			(xy 394.97 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0718476f-13ae-5131-94dc-78ee2762a546")
+	)
+	(label "GND"
+		(at 394.97 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "4c6bb887-d3e9-5d53-a38f-9eeac014aeff")
+	)
+	(wire
+		(pts
+			(xy 408.94 48.26)
+			(xy 394.97 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "872d0395-4dbd-58cc-9c2d-1937c0136f2e")
+	)
+	(label "NO_INV"
+		(at 394.97 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "126e5443-2f2e-51b4-bd55-cccb6dac9eef")
+	)
+	(wire
+		(pts
+			(xy 426.72 43.18)
+			(xy 440.69 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d826c731-d8f4-53c8-bab1-8c5d264eea6d")
+	)
+	(label "GP5_NO"
+		(at 440.69 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bdc1f8ce-2f06-5dca-8081-9acbafaf7549")
+	)
+	(wire
+		(pts
+			(xy 426.72 45.72)
+			(xy 440.69 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "96aba12b-4045-565b-aec3-e7a059f3f5db")
+	)
+	(label "3V3"
+		(at 440.69 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f2bde3a9-0573-517a-b9ff-fc9e525505a7")
+	)
+	(wire
+		(pts
+			(xy 426.72 48.26)
+			(xy 440.69 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f3e2e29c-250b-5fed-a253-8a6adf996117")
+	)
+	(label "GP4_NC"
+		(at 440.69 48.26 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "60b193ad-4c29-5fa8-9880-82d5d2e1f608")
+	)
+	(symbol
+		(lib_id "FocusReader:J2")
+		(at 496.57 44.45 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "87cc9854-3a25-5f2c-9fb3-1659c58c387c")
+		(property "Reference" "J2"
+			(at 496.57 37.94 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "J2 PARK SPDT"
+			(at 496.57 39.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical"
+			(at 496.57 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf"
+			(at 496.57 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "B3B-PH-K-S(LF)(SN)"
+			(at 496.57 44.45 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "5f460b4b-21f5-5462-874b-5653fe9302c7"))
+		(pin "2" (uuid "5ae32fc1-d3ea-5062-9dbc-6a461fbe671b"))
+		(pin "3" (uuid "3ba7743f-309a-5df4-bb92-c9c6bbb0368c"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "J2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 487.68 43.18)
+			(xy 473.71 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0dc0f212-4091-56cb-9b12-24d99a0b007a")
+	)
+	(label "PARK_DRIVE"
+		(at 473.71 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "b66623ee-5d9a-502a-9c65-2a719559306b")
+	)
+	(wire
+		(pts
+			(xy 487.68 45.72)
+			(xy 473.71 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d4024012-9ff0-54be-9714-b1d55952acea")
+	)
+	(label "PARK_NC"
+		(at 473.71 45.72 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "0720e155-f2ec-5fc5-ac90-89ee37c2903c")
+	)
+	(wire
+		(pts
+			(xy 505.46 43.18)
+			(xy 519.43 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cc126572-d908-5384-8bb1-649d36dc11c6")
+	)
+	(label "PARK_NO"
+		(at 519.43 43.18 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "c152956a-b721-565e-8a8f-8c7e92ce3ec5")
+	)
+	(symbol
+		(lib_id "FocusReader:Q4")
+		(at 496.57 67.31 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "53628942-c82c-5d51-8fe6-cbf9e61cb564")
+		(property "Reference" "Q4"
+			(at 496.57 60.8 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "DMN3023L-7"
+			(at 496.57 62.2 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23"
+			(at 496.57 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/DMN3023L.pdf"
+			(at 496.57 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "DMN3023L-7"
+			(at 496.57 67.31 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6ee1c0c4-e507-5659-8a9f-5b33ef1f6f38"))
+		(pin "2" (uuid "75e311e2-23b1-5edc-b134-f4d24c6aae0d"))
+		(pin "3" (uuid "7bf46a60-c71d-5396-a334-163fe430be2c"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "Q4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 487.68 66.04)
+			(xy 473.71 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9710e1d-7a4d-5b43-938c-87369604937e")
+	)
+	(label "NC_GATE"
+		(at 473.71 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "fceca4e0-83ac-5e98-9210-7ec48da80684")
+	)
+	(wire
+		(pts
+			(xy 487.68 68.58)
+			(xy 473.71 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d5cbc3d-3301-57b9-9d9a-b9f868c8865d")
+	)
+	(label "GND"
+		(at 473.71 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "adef5c5a-2d16-5d42-9363-570f67b6261b")
+	)
+	(wire
+		(pts
+			(xy 505.46 66.04)
+			(xy 519.43 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0e6d281-be90-5daf-8d8b-99034600d83d")
+	)
+	(label "NC_INV"
+		(at 519.43 66.04 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7428bdca-1b0b-5f6b-9509-b3e6c612749c")
+	)
+	(symbol
+		(lib_id "FocusReader:Q5")
+		(at 417.83 69.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d5fbecf8-5a83-5423-8f74-d2ea778f214d")
+		(property "Reference" "Q5"
+			(at 417.83 63.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "DMN3023L-7"
+			(at 417.83 64.74 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:SOT-23"
+			(at 417.83 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/DMN3023L.pdf"
+			(at 417.83 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "DMN3023L-7"
+			(at 417.83 69.85 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "0482149c-597a-56b6-b20b-10ab2a3d6f69"))
+		(pin "2" (uuid "72960282-c82d-5f18-b9bd-b24ab1c7d586"))
+		(pin "3" (uuid "2e32bc6f-e973-50c6-afe9-e2fe56ce532c"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "Q5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 408.94 68.58)
+			(xy 394.97 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d6c9272-9e4b-5bc9-9dc6-28dc90e65b64")
+	)
+	(label "NO_GATE"
+		(at 394.97 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "7f348ccf-aa54-5d45-b8cc-2456758502fa")
+	)
+	(wire
+		(pts
+			(xy 408.94 71.12)
+			(xy 394.97 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e54099f3-912e-51cb-b9ea-3129614aa42d")
+	)
+	(label "GND"
+		(at 394.97 71.12 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "bb6cbb56-3a0b-5552-af82-86ecaa67becf")
+	)
+	(wire
+		(pts
+			(xy 426.72 68.58)
+			(xy 440.69 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e5083bf-df9f-5516-a54f-9d1a947458d7")
+	)
+	(label "NO_INV"
+		(at 440.69 68.58 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "49de9dce-1e93-5bf2-afa4-c4fbb7ea673d")
+	)
+	(symbol
+		(lib_id "FocusReader:C")
+		(at 496.57 87.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dd0e1e12-f67f-52b6-857b-8b7acac3bd70")
+		(property "Reference" "C7"
+			(at 496.57 83.56 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "100nF"
+			(at 496.57 84.96 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:C_0805_2012Metric"
+			(at 496.57 87.63 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM21BR71C104KA01%23"
+			(at 496.57 87.63 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR71C104KA01L"
+			(at 496.57 87.63 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "f0bc2809-fe1d-5a90-ae48-20baa68632bd"))
+		(pin "2" (uuid "8dbb7569-130d-5533-be05-1eba67948ccc"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 491.49 87.63)
+			(xy 477.52 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7ead6e1-c42f-523f-9fa7-a2c8eb405b89")
+	)
+	(label "3V3"
+		(at 477.52 87.63 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cae27a32-194d-5238-9ff9-2f7022a384d1")
+	)
+	(wire
+		(pts
+			(xy 501.65 87.63)
+			(xy 515.62 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92c5fce5-47ee-5794-84de-00df1cf63627")
+	)
+	(label "GND"
+		(at 515.62 87.63 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ea918152-f25a-5f37-a174-df30fe57f1e0")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 417.83 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d4debe3a-e7df-54d0-9dcb-58794ee120c8")
+		(property "Reference" "R10"
+			(at 417.83 86.1 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "3.30k"
+			(at 417.83 87.5 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 417.83 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 417.83 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 417.83 90.17 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "85d192ee-45fe-564f-b596-702163888af7"))
+		(pin "2" (uuid "48fdfbc9-1de9-5a74-a93a-cac3badfef6e"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 412.75 90.17)
+			(xy 398.78 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bba9d2d-a166-523c-9c5f-d57dd72f756e")
+	)
+	(label "PARK_NC"
+		(at 398.78 90.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "cc5a0bbf-04c2-5e2c-80c3-d14bc405662c")
+	)
+	(wire
+		(pts
+			(xy 422.91 90.17)
+			(xy 436.88 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bb355381-dcf6-5ba9-90f1-024010fa1ff1")
+	)
+	(label "GND"
+		(at 436.88 90.17 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "1b0ff494-5da3-5395-89bd-234015f28583")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 496.57 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e3ca1be3-9375-5b5b-810b-c4da4ae6af8c")
+		(property "Reference" "R11"
+			(at 496.57 101.34 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "3.30k"
+			(at 496.57 102.74 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 496.57 105.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 496.57 105.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-073K3L"
+			(at 496.57 105.41 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "1c905a19-a500-5c76-a45d-477681b53d8c"))
+		(pin "2" (uuid "a90e94e1-df40-5383-b243-6241b1100f8c"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 491.49 105.41)
+			(xy 477.52 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fce9e76-5864-5ccd-a9f9-91117ff280c4")
+	)
+	(label "PARK_NO"
+		(at 477.52 105.41 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "513d0563-67e6-5046-821a-e68ac5f573dc")
+	)
+	(wire
+		(pts
+			(xy 501.65 105.41)
+			(xy 515.62 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f37474ff-0c23-5012-91ed-ade94b1967a8")
+	)
+	(label "GND"
+		(at 515.62 105.41 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "aa00432a-bd4b-5d71-8ddf-1240f8fb3d75")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 417.83 107.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8969819a-5f96-56fc-97e9-6fb7cba916d7")
+		(property "Reference" "R12"
+			(at 417.83 103.88 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 417.83 105.28 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 417.83 107.95 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 417.83 107.95 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 417.83 107.95 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "6afbc0e9-6670-5f95-8f16-90b276aa10f9"))
+		(pin "2" (uuid "f64743ee-34ac-5565-8cfb-17b0f6abc8b7"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 412.75 107.95)
+			(xy 398.78 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3777265-f086-5b0d-917b-566469e04122")
+	)
+	(label "PARK_NC"
+		(at 398.78 107.95 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "5cab0613-b203-5838-83ae-3af97f80aec7")
+	)
+	(wire
+		(pts
+			(xy 422.91 107.95)
+			(xy 436.88 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b06a03de-9ebc-52de-b9da-942c6279e721")
+	)
+	(label "NC_GATE"
+		(at 436.88 107.95 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "f751d3ab-3359-55ae-9904-29f594527362")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 496.57 123.19 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "46ef325b-6f5e-5dea-b81d-b5f66283f2ef")
+		(property "Reference" "R13"
+			(at 496.57 119.12 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 496.57 120.52 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 496.57 123.19 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 496.57 123.19 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 496.57 123.19 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "e357e48f-05b7-5dc4-a698-20043e4fc541"))
+		(pin "2" (uuid "a4d4772f-4889-5d60-b50a-71a038d13bfa"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 491.49 123.19)
+			(xy 477.52 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b191935f-65db-5556-a734-d0e51f677c55")
+	)
+	(label "PARK_NO"
+		(at 477.52 123.19 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "75fc57e0-ef9c-57f0-88c5-cf848f96af8b")
+	)
+	(wire
+		(pts
+			(xy 501.65 123.19)
+			(xy 515.62 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "99cc387a-3b75-5486-ade6-a3bab873afb7")
+	)
+	(label "NO_GATE"
+		(at 515.62 123.19 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "e0562298-c825-5288-871f-dfa54f426c4a")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 417.83 125.73 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3713fa30-2725-59fb-a5d6-90f928c75d2c")
+		(property "Reference" "R21"
+			(at 417.83 121.66 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 417.83 123.06 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 417.83 125.73 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 417.83 125.73 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 417.83 125.73 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "bace9ee1-aaa6-5cf9-b07d-2bf9b27b40cc"))
+		(pin "2" (uuid "d0083a62-3b12-5c58-961f-7181e2cc8c51"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R21")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 412.75 125.73)
+			(xy 398.78 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "079b5603-2727-58c4-97b0-c8a9496aea6d")
+	)
+	(label "NC_INV"
+		(at 398.78 125.73 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "589e8658-a5cd-5f42-979e-658e38860599")
+	)
+	(wire
+		(pts
+			(xy 422.91 125.73)
+			(xy 436.88 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20f84cd8-5193-5df8-bf74-11a467d15040")
+	)
+	(label "3V3"
+		(at 436.88 125.73 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "ab1babb1-de18-5552-9e30-b721b380c27e")
+	)
+	(symbol
+		(lib_id "FocusReader:R")
+		(at 496.57 139.7 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5cf000dc-a0cf-5f37-bacc-2f1f3624fe21")
+		(property "Reference" "R22"
+			(at 496.57 135.63 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10k"
+			(at 496.57 137.03 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" "FocusReader:R_0805_2012Metric"
+			(at 496.57 139.7 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 496.57 139.7 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0805FR-0710KL"
+			(at 496.57 139.7 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d8618aae-c52c-5cfb-a3ae-9d88b47270cd"))
+		(pin "2" (uuid "12c0f513-1289-5b67-b529-c0abb9bcc06d"))
+		(instances
+			(project "focus-reader"
+				(path "/90b55bc5-5943-5a06-b7c5-fc23f2deaf33"
+					(reference "R22")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 491.49 139.7)
+			(xy 477.52 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a71f7d8-25eb-5303-b5c1-82a1b9ffb943")
+	)
+	(label "NO_INV"
+		(at 477.52 139.7 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "740e01eb-b15b-5697-a6b1-97b5f754e7fd")
+	)
+	(wire
+		(pts
+			(xy 501.65 139.7)
+			(xy 515.62 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5901b2e0-a804-5c64-b56a-85bd15292aa3")
+	)
+	(label "3V3"
+		(at 515.62 139.7 0)
+		(effects
+			(font (size 0.9 0.9))
+			(justify left bottom)
+		)
+		(uuid "8ea45da5-3dec-503f-ae18-1fbda1fdf911")
+	)
+	(text "Keep both supervised power-limit loops independent of this USB reader."
+		(exclude_from_sim no)
+		(at 18 288 0)
+		(effects
+			(font (size 2 2))
+			(justify left)
+		)
+		(uuid "2dc3ab78-ed3e-5475-b972-5d956913118e")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

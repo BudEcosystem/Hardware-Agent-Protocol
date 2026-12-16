@@ -1,0 +1,16 @@
+{
+  "$comment": "Only resultType complete or input_required exist in v0.4 (BHMS-LIF-012).",
+  "against": "#/$defs/DevicesListResponse",
+  "expect": {
+    "path": "/result/resultType",
+    "keyword": "enum"
+  },
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "result": {
+      "resultType": "streaming",
+      "devices": []
+    }
+  }
+}

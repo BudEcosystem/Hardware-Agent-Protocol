@@ -56,17 +56,19 @@ int sts_decode(const uint8_t *buf, size_t n, sts_status *out) {
     return STS_OK;
 }
 
-uint16_t sts_get16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
+uint16_t sts_get16(const uint8_t *p) { return (uint16_t)((uint16_t)p[0] | ((uint16_t)p[1] << 8)); }
 void sts_put16(uint8_t *p, uint16_t v) {
     p[0] = (uint8_t)(v & 0xFFu);
     p[1] = (uint8_t)(v >> 8);
 }
 int32_t sts_sm_decode(uint16_t raw, unsigned sign_bit) {
-    int32_t mag = (int32_t)(raw & ((1u << sign_bit) - 1u));
-    return (raw & (1u << sign_bit)) != 0 ? -mag : mag;
+    uint32_t mask = (1u << sign_bit) - 1u;
+    int32_t mag = (int32_t)(raw & mask);
+    return (raw & (1u << sign_bit)) != 0u ? -mag : mag;
 }
 uint16_t sts_sm_encode(int32_t v, unsigned sign_bit) {
-    uint32_t mag = (uint32_t)(v < 0 ? -v : v) & ((1u << sign_bit) - 1u);
+    uint32_t uv = v < 0 ? (uint32_t)(-(v + 1)) + 1u : (uint32_t)v;
+    uint32_t mag = uv & ((1u << sign_bit) - 1u);
     return (uint16_t)(mag | (v < 0 ? (1u << sign_bit) : 0u));
 }
 
@@ -94,10 +96,31 @@ int sts_bus_xfer(sts_bus *bus, uint8_t id, uint8_t instr, const uint8_t *params,
         return STSB_COLLISION;
     }
     if (reply == 0 || id == STS_BROADCAST_ID) return STSB_OK;
-    got = bus->hw->bus_read(bus->hw->ctx, rx, 4, STS_REPLY_TIMEOUT_US);
-    if (got < 4u) {
-        ++bus->timeouts;
-        return STSB_TIMEOUT;
+    /* Hunt past up to 8 turnaround glitch bytes for the 0xFF 0xFF sync header. */
+    {
+        uint8_t sync[2] = {0, 0};
+        unsigned skipped = 0;
+        for (;;) {
+            uint8_t b = 0;
+            if (bus->hw->bus_read(bus->hw->ctx, &b, 1u, STS_REPLY_TIMEOUT_US) != 1u) {
+                ++bus->timeouts;
+                return STSB_TIMEOUT;
+            }
+            sync[0] = sync[1];
+            sync[1] = b;
+            if (sync[0] == 0xFFu && sync[1] == 0xFFu) break;
+            if (++skipped >= 8u) {
+                ++bus->bad_replies;
+                return STSB_BAD_REPLY;
+            }
+        }
+        rx[0] = 0xFFu;
+        rx[1] = 0xFFu;
+        got = bus->hw->bus_read(bus->hw->ctx, &rx[2], 2u, STS_REPLY_TIMEOUT_US);
+        if (got < 2u) {
+            ++bus->timeouts;
+            return STSB_TIMEOUT;
+        }
     }
     if (rx[0] != 0xFF || rx[1] != 0xFF || rx[3] < 2u || rx[3] - 2u > STS_MAX_PARAMS) {
         ++bus->bad_replies;

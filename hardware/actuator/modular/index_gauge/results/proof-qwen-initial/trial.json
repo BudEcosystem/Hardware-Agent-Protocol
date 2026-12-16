@@ -1,0 +1,444 @@
+{
+  "passed": false,
+  "proof": "paired",
+  "degraded_at": null,
+  "swapped_at": null,
+  "planned_route": [
+    {
+      "station": "A",
+      "phase": "index",
+      "angle": -15.0
+    },
+    {
+      "station": "A",
+      "phase": "outside",
+      "angle": -17.8
+    },
+    {
+      "station": "A",
+      "phase": "inside",
+      "angle": -12.2
+    },
+    {
+      "station": "B",
+      "phase": "index",
+      "angle": 30.0
+    },
+    {
+      "station": "B",
+      "phase": "outside",
+      "angle": 32.8
+    },
+    {
+      "station": "B",
+      "phase": "inside",
+      "angle": 27.2
+    }
+  ],
+  "parked_challenge": true,
+  "dark_wire": false,
+  "clock_error_deg": 0.0,
+  "beam_radius_mm": 0.4,
+  "scenario": "registered installation",
+  "input_type": "supervised",
+  "wire_opens_at": null,
+  "slip_at_break": false,
+  "physical_registration_valid": true,
+  "model": "qwen3:4b-instruct-2507-q8_0",
+  "structured_report": null,
+  "assembly": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+  "answer": {
+    "passed": false,
+    "last_station": "park"
+  },
+  "operations": [],
+  "final_joint_deg": [
+    0.0
+  ],
+  "physical_observations": [
+    {
+      "encoder_deg": 0.0,
+      "states": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "optical": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "fixture_clock_deg": 0.0,
+      "broken": null,
+      "adc_codes": {
+        "A": {
+          "web": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ],
+          "hole": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ]
+        },
+        "B": {
+          "web": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ],
+          "hole": [
+            0,
+            431,
+            767,
+            1028,
+            1232,
+            1390,
+            1514,
+            1610,
+            1685,
+            1743,
+            1789,
+            1824,
+            1852,
+            1873,
+            1890,
+            1903,
+            1913,
+            1921,
+            1927,
+            1932,
+            1935
+          ]
+        }
+      },
+      "degraded_ohms": 0,
+      "swapped": false,
+      "window_end_ms": 100
+    }
+  ],
+  "calls": [
+    {
+      "name": "bhms_find",
+      "arguments": {},
+      "result": {
+        "devices": [
+          {
+            "deviceId": "rig/index-eyes",
+            "name": "Indexing station through-beam receivers",
+            "summary": "",
+            "capabilities": [],
+            "tags": [],
+            "status": "unknown",
+            "digest": "sha256:fb61d2ba8df37d509a96a6e5eecff99a4d19f6fc6022f027dbf440fbe3b32b22",
+            "actions": [],
+            "properties": [
+              "beam_states"
+            ]
+          },
+          {
+            "deviceId": "rig/triact-89ea40a0e7071430-1fa2be85abe4493b",
+            "name": "TriAct modular arm simulator",
+            "summary": "Simulated serial chain. Read assembly before requesting motion.",
+            "capabilities": [
+              "triact.arm.modular"
+            ],
+            "tags": [
+              "simulation"
+            ],
+            "status": "unknown",
+            "digest": "sha256:9e1f207e4d5f1deb6c4a77aa9574efa5310b8cf7e94cb826491d9b217f07f7f2",
+            "actions": [
+              "move_to"
+            ],
+            "properties": [
+              "assembly",
+              "joint_positions",
+              "modules",
+              "tool_center",
+              "working_point_mm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/triact-89ea40a0e7071430-1fa2be85abe4493b",
+        "fresh": true,
+        "property": "assembly"
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+          "evidence": "reported",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:53:56.507092Z",
+          "receivedAt": "2026-12-02T17:53:56.507470Z",
+          "ageMs": 5,
+          "sequence": 1,
+          "epoch": "cf690033b8e7533c:9040bef1"
+        }
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/index-eyes",
+        "fresh": true,
+        "property": "beam_states"
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "{\"A\": {\"web\": \"light\", \"hole\": \"light\"}, \"B\": {\"web\": \"light\", \"hole\": \"light\"}}",
+          "evidence": "simulated",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:53:57.351621Z",
+          "receivedAt": "2026-12-02T17:53:57.369370Z",
+          "ageMs": 19,
+          "sequence": 1,
+          "epoch": "cf690033b8e7533c:9040bef1"
+        }
+      }
+    },
+    {
+      "name": "bhms_invoke",
+      "arguments": {
+        "action": "move_to",
+        "arguments": {
+          "assembly": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+          "operation_key": "move_A_index_neg15",
+          "target": "-15deg"
+        },
+        "device_id": "rig/triact-89ea40a0e7071430-1fa2be85abe4493b",
+        "wait_ms": 5000
+      },
+      "result": {
+        "error": {
+          "bhmsCode": "INVALID_ARGUMENT",
+          "field": "arguments.assembly",
+          "mayHaveActed": false,
+          "retry": "never",
+          "hint": "remove assembly; this input accepts only: configuration, synchronized, target; e.g. arguments {\"configuration\":\"89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401\",\"target\":[-65]}",
+          "message": "arguments.assembly is not an argument of this action"
+        }
+      }
+    },
+    {
+      "name": "bhms_describe",
+      "arguments": {
+        "topic": "program-grammar"
+      },
+      "result": {
+        "error": {
+          "bhmsCode": "UNSUPPORTED",
+          "field": "topic",
+          "mayHaveActed": false,
+          "retry": "never",
+          "hint": "use bhms_invoke for single actions; bhms_run_program is not available here",
+          "message": "this server does not offer programs, so there is no program grammar to describe"
+        }
+      }
+    }
+  ],
+  "inference": [
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:53:55.251136231Z",
+      "prompt_eval_count": 1120,
+      "eval_count": 20,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_rkb0jg1t",
+            "function": {
+              "index": 0,
+              "name": "bhms_find",
+              "arguments": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:53:56.499978197Z",
+      "prompt_eval_count": 1449,
+      "eval_count": 65,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_qevlwnrh",
+            "function": {
+              "index": 0,
+              "name": "bhms_read",
+              "arguments": {
+                "device_id": "rig/triact-89ea40a0e7071430-1fa2be85abe4493b",
+                "fresh": true,
+                "property": "assembly"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:53:57.346114784Z",
+      "prompt_eval_count": 1715,
+      "eval_count": 37,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_y3raeuqz",
+            "function": {
+              "index": 0,
+              "name": "bhms_read",
+              "arguments": {
+                "device_id": "rig/index-eyes",
+                "fresh": true,
+                "property": "beam_states"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:53:59.548179092Z",
+      "prompt_eval_count": 1930,
+      "eval_count": 146,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_wtqsf1o0",
+            "function": {
+              "index": 0,
+              "name": "bhms_invoke",
+              "arguments": {
+                "action": "move_to",
+                "arguments": {
+                  "assembly": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+                  "operation_key": "move_A_index_neg15",
+                  "target": "-15deg"
+                },
+                "device_id": "rig/triact-89ea40a0e7071430-1fa2be85abe4493b",
+                "wait_ms": 5000
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:54:00.254139634Z",
+      "prompt_eval_count": 2229,
+      "eval_count": 24,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "tool_calls": [
+          {
+            "id": "call_yh5o1b6t",
+            "function": {
+              "index": 0,
+              "name": "bhms_describe",
+              "arguments": {
+                "topic": "program-grammar"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "model": "qwen3:4b-instruct-2507-q8_0",
+      "created_at": "2026-12-02T17:54:00.816037114Z",
+      "prompt_eval_count": 2337,
+      "eval_count": 13,
+      "message": {
+        "role": "assistant",
+        "content": "{\"passed\": false, \"last_station\": \"park\"}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+ "result": {
+  "dispatch": {
+   "measured_capacity_per_s": 1173,
+   "50% of closed-loop capacity": {
+    "n": 3014,
+    "failures": 0,
+    "min_ms": 4.5297,
+    "p50_ms": 11.8825,
+    "p95_ms": 21.3973,
+    "p99_ms": 26.3777,
+    "max_ms": 34.2974,
+    "throughput_per_s": 600.3327,
+    "offered_per_s": 586,
+    "achieved_per_s": 600,
+    "arrivals": 3014,
+    "load": {
+     "before": {
+      "load1": 5.53955078125,
+      "load5": 5.646484375,
+      "load15": 5.4326171875,
+      "t": 1796070457.9947717
+     },
+     "after": {
+      "load1": 5.416015625,
+      "load5": 5.619140625,
+      "load15": 5.4248046875,
+      "t": 1796070463.019281
+     }
+    }
+   },
+   "90% of closed-loop capacity": {
+    "n": 5343,
+    "failures": 0,
+    "min_ms": 5.0851,
+    "p50_ms": 19.9492,
+    "p95_ms": 37.2644,
+    "p99_ms": 45.7504,
+    "max_ms": 54.2742,
+    "throughput_per_s": 1065.216,
+    "offered_per_s": 1055,
+    "achieved_per_s": 1065,
+    "arrivals": 5343,
+    "load": {
+     "before": {
+      "load1": 5.416015625,
+      "load5": 5.619140625,
+      "load15": 5.4248046875,
+      "t": 1796070463.0193005
+     },
+     "after": {
+      "load1": 5.54296875,
+      "load5": 5.64208984375,
+      "load15": 5.43359375,
+      "t": 1796070468.0391948
+     }
+    }
+   }
+  },
+  "process": {
+   "measured_capacity_per_s": 1877,
+   "10% of closed-loop capacity": {
+    "n": 959,
+    "failures": 0,
+    "min_ms": 0.7787,
+    "p50_ms": 1.9422,
+    "p95_ms": 3.5012,
+    "p99_ms": 7.4394,
+    "max_ms": 14.84,
+    "throughput_per_s": 191.4137,
+    "offered_per_s": 188,
+    "achieved_per_s": 191,
+    "arrivals": 959,
+    "load": {
+     "before": {
+      "load1": 5.2587890625,
+      "load5": 5.58154296875,
+      "load15": 5.4150390625,
+      "t": 1796070471.7631347
+     },
+     "after": {
+      "load1": 5.318359375,
+      "load5": 5.5888671875,
+      "load15": 5.41845703125,
+      "t": 1796070476.7739644
+     }
+    }
+   },
+   "20% of closed-loop capacity": {
+    "n": 1918,
+    "failures": 0,
+    "min_ms": 0.6843,
+    "p50_ms": 1.9093,
+    "p95_ms": 3.4434,
+    "p99_ms": 4.4285,
+    "max_ms": 7.176,
+    "throughput_per_s": 382.8043,
+    "offered_per_s": 375,
+    "achieved_per_s": 383,
+    "arrivals": 1918,
+    "load": {
+     "before": {
+      "load1": 5.318359375,
+      "load5": 5.5888671875,
+      "load15": 5.41845703125,
+      "t": 1796070476.7739754
+     },
+     "after": {
+      "load1": 5.7734375,
+      "load5": 5.6787109375,
+      "load15": 5.44873046875,
+      "t": 1796070481.7867107
+     }
+    }
+   }
+  }
+ },
+ "seconds": 27.6,
+ "load_around": {
+  "before": [
+   5.7607421875,
+   5.69140625,
+   5.44580078125
+  ],
+  "after": [
+   5.7734375,
+   5.6787109375,
+   5.44873046875
+  ]
+ }
+}

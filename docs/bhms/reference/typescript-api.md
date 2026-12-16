@@ -18,24 +18,40 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | Module | Names |
 |---|---|
 | `client` | everything |
+| `client-manager` | everything |
 | `canonical` | everything |
 | `errors` | `BhmsError`, `JsonRpcError`, `fromJsonRpc`, `CODES`, `RETRY_VALUES`, `OPERATION_ONLY_CODES`, `BhmsCode`, `ErrorOptions`, `JsonRpcErrorObject` |
 | `generated/types` | everything |
 | `jsonrpc/session` | `Session`, `ClientStream`, `Complete`, `TransportClosed`, `SUBSCRIPTION_KEY`, `Handler`, `Notification`, `Peer`, `RequestContext`, `Transport`, `TransportSink` |
 | `schema` | `SchemaValidator`, `defValidator`, `loadSchema`, `schemaBoundsProblem`, `iterSubschemas`, `SchemaBoundsError`, `MAX_SCHEMA_DEPTH`, `MAX_SUBSCHEMAS`, `schemaPath`, `validateDef`, `fieldPath`, `bestIssue`, `isMultipleOf`, `Issue` |
 | `server/server` | `DeviceServer`, `summaryMatches`, `textScore`, `unknownDevice`, `wordScore`, `DeviceServerOptions`, `ExtensionHandler` |
-| `server/device` | `Device`, `DescriptionError`, `ActionOptions`, `DeviceOptions`, `PropertyOptions` |
+| `server/device` | `Device`, `DescriptionError`, `DEVICE_KINDS`, `ActionOptions`, `DeviceKind`, `DeviceOptions`, `PropertyOptions` |
 | `server/context` | `Canceled`, `DeviceFault`, `Reading`, `ActionContext`, `Reconciled` |
 | `server/schemas` | `arrayOf`, `bool`, `int`, `num`, `objectOf`, `range`, `str`, `Schema` |
-| `server/authority` | `Principal`, `PolicyTable`, `defaultPolicy`, `tokenDigest`, `Policy`, `PolicyBound`, `PolicyDocument`, `PolicyPrincipalDocument` |
-| `server/store` | `JournalStore`, `MemoryStore`, `StoreError`, `Store` |
+| `server/authority` | `Principal`, `PolicyTable`, `defaultPolicy`, `gatewayPolicy`, `tokenDigest`, `Policy`, `PolicyBound`, `PolicyDocument`, `PolicyPrincipalDocument` |
+| `server/store` | `JournalStore`, `MemoryStore`, `StoreError`, `StoreSyncError`, `Store` |
+| `server/topology` | `ResourceTopology`, `effectiveDigest`, `schemaDigest`, `TopologySpec` |
+| `server/streams` | `BlobStore`, `StreamManager`, `decodeWsBinaryFrame`, `decodeWsBinaryFrameExact`, `encodeWsBinaryFrame`, `httpOctetGetBlob`, `httpOctetPullFrame`, `httpOctetPutBlob`, `serveHttpOctet`, `DeliveryMode`, `DropPolicy`, `OctetListener`, `SinkConsumer`, `SinkStopHook`, `StreamDirection` |
+| `server/manuals` | `ManualStore`, `STANDARD_CHAPTERS`, `DEVICE_MD_FORMAT`, `PROVENANCES`, `filterSectionForScope`, `loadManualFile`, `parseManualMarkdown`, `renderDeviceMd`, `synthesizeDeviceConstraints`, `validateDeviceMd`, `wireManualSection`, `ManualDocument`, `ManualFormat`, `ManualProvenance`, `ManualSection`, `ManualSynthContext` |
+| `server/elicitation` | `ElicitationManager`, `ELICITATION_META_KEY`, `PendingElicitation` |
+| `server/programs` | `evalExpr`, `evaluate`, `reference`, `resolve`, `DEFAULT_PROGRAM_LIMITS`, `ProgramLimits` |
 | `server/validation` | `admitArguments`, `checkUnits` |
+| `units` | `UNITS`, `compatible`, `convert`, `lookupUnit`, `parseCompound`, `Unit` |
 | `transport/stream` | `LineTransport` |
 | `transport/memory` | `memoryPair` |
 | `transport/stdio` | `spawnServer`, `stdioServerTransport` |
 | `transport/socket` | `connectSocket`, `listenTcp`, `listenUnix` |
-| `transport/websocket` | `connectWebSocket`, `listenWebSocket` |
-| `version` | `SDK_PROTOCOL_VERSION` |
+| `transport/tls` | `connectTls`, `extractPeerCert`, `listenTls`, `PeerCertInfo`, `TlsClientOptions`, `TlsServerOptions` |
+| `transport/websocket` | `connectWebSocket`, `listenWebSocket`, `WsTransport` |
+| `transport/http` | `listenHttp`, `HttpListener`, `HttpServerOptions`, `VerifyTokenResult` |
+| `extensions/realtime` | `CLOCK_DOMAINS`, `FAILSAFE_ACTIONS`, `REALTIME_EXT_ID`, `REALTIME_EXT_KEY`, `RealtimeChannelSpec`, `RealtimeExtension`, `SafetyBarrier`, `decodeRtFrame`, `encodeRtFrame`, `ClockDomain`, `DecodedRtFrame`, `FailsafeAction`, `RealtimeChannelSpecOptions`, `RealtimeChannelState`, `SafetyBarrierOptions` |
+| `extensions/rt-transports` | `RT_FLAG_ACK`, `RT_FLAG_ACK_REQ`, `RT_FLAG_CLAMPED`, `RT_FLAG_FAILSAFE`, `RT_VER_V2`, `SHM_HEADER_SIZE`, `SHM_MAGIC`, `SHM_MAX_AXES`, `SHM_SLOT_SIZE`, `SHM_VERSION`, `ShmRealtimeRing`, `UdpRealtimeClient`, `UdpRealtimeEndpoint`, `crc32c`, `decodeRtFrameV2`, `encodeRtFrameV2` |
+| `clock` | `clockSnapshot`, `rtRuntimeProfile`, `ClockSnapshot` |
+| `browser/client` | `BrowserClient`, `BrowserHttpTransport`, `BrowserWebSocketTransport`, `BrowserClientOptions` |
+| `gateway/index` | everything |
+| `agent/index` | `AgentBridge`, `OperationJournal`, `AgentBridgeOptions`, `AgentToolContent`, `AgentToolResult`, `AgentToolSpec`, `RpcCaller` |
+| `cli/index` | `runCli`, `CliIo` |
+| `version` | `SDK_PROTOCOL_VERSION`, `SUPPORTED_VERSIONS` |
 
 ## `class Client` (client)
 
@@ -46,13 +62,16 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `static async fromTransport(transport: Transport, options: ClientOptions = {}): Promise<Client>` | Build a client on an existing transport and run `server/discover`. |
 | `get protocolVersion(): string` |  |
 | `async close(): Promise<void>` |  |
-| `async request<T = Record<string, unknown>>(method: string, wire: Record<string, unknown> = {}, options: CallOptions & { waitMs?: number } = {}): Promise<T>` | Send any request (including extension methods such as `x-conformance/inject`) and return its result object.  On `UNSUPPORTED_VERSION` retries once with a mutually supported version (BHMS-LIF-019). |
+| `async request<T = Record<string, unknown>>(method: string, wire: Record<string, unknown> = {}, options: RequestOptions & { waitMs?: number } = {}): Promise<T>` | Send any request (including extension methods such as `x-conformance/inject`) and return its result object.  On `UNSUPPORTED_VERSION` retries once with a mutually supported version (BHMS-LIF-019). |
 | `async discover(options: CallOptions = {}): Promise<DiscoverResult>` | `server/discover`: versions, identity, capabilities, limits and epoch. Selects the protocol version (BHMS-LIF-019). |
 | `devicesList(args: { filter?: DevicesListFilter; cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<DevicesListResult>` |  |
+| `async devicesSearch(text: string, args: Omit<DevicesListFilter, "text"> & {cursor?: string; limit?: number} = {}, o: CallOptions = {}): Promise<DevicesListResult>` | Rank all matching visible devices before paging (io.bhms/catalog.v1). |
 | `async *iterDevices(args: { filter?: DevicesListFilter; limit?: number } = {}): AsyncGenerator<DevicesListResult["devices"][number]>` | Iterate every device summary across pages. |
-| `devicesDescribe(deviceId: string, args: { digest?: string } = {}, o: CallOptions = {}): Promise<DevicesDescribeResult>` |  |
-| `propertiesRead(deviceId: string, property: string, args: { maxAgeMs?: number; fresh?: boolean } = {}, o: CallOptions = {}): Promise<PropertiesReadResult>` |  |
+| `devicesDescribe(deviceId: string, args: { digest?: string; sections?: string[]; names?: string[] } = {}, o: CallOptions = {}): Promise<DevicesDescribeResult>` |  |
+| `readConsistent(revision: SampleRef, samples: readonly SampleRef[], options: CallOptions & { maxAgeMs: number }): Promise<ConsistentRead>` | Read once between fresh observations of a non-reused station-wide revision.  Use a read-only connection. Timeouts apply per RPC. Sampling is sequential. |
+| `propertiesRead(deviceId: string, property: string, args: { maxAgeMs?: number; fresh?: boolean; leaseId?: string; challenge?: string } = {}, o: CallOptions = {}): Promise<PropertiesReadResult & { observation: Observation }>` |  |
 | `actionsInvoke(deviceId: string, action: string, args: Record<string, unknown>, o: InvokeOptions = {}): Promise<ActionsInvokeResult>` | `actions/invoke`. Pass `operationKey` whenever the call may be retried (BHMS-OPS-035). |
+| `async operationsLookup(operationKey: string, options: CallOptions & { original?: DiscoverResult; requestDigest?: string } = {}): Promise<Operation \| undefined>` | Read by owner key without dispatching work. Absence leaves the outcome unknown. |
 | `operationsGet(operationId: string, o: CallOptions = {}): Promise<OperationsGetResult>` |  |
 | `operationsWait(operationId: string, timeoutMs: number, o: CallOptions = {}): Promise<OperationsWaitResult>` |  |
 | `operationsList(args: { deviceId?: string; state?: string; parentOperationId?: string; cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<OperationsListResult>` |  |
@@ -60,7 +79,7 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `operationsCancel(operationId: string, args: { reason?: string } = {}, o: CallOptions = {}): Promise<OperationsCancelResult>` |  |
 | `operationsResolve(operationId: string, resolution?: OperatorResolution, o: CallOptions = {}): Promise<OperationsResolveResult>` | `operations/resolve` (§6.10; needs `operations:resolve` or `admin`): ask the device again about an `unknown` operation and,  when it still cannot say and `resolution` is given, record the operator's statement. Device evidence always wins; an  operator's resolution is recorded as a report (effect at most `unverified`, evidence `reported`, BHMS-OPS-102).   ```ts no-run await client.operationsResolve(id, { state: "failed", basis: "axis inspected at rest by J. Doe" });  ``` |
 | `stop(reason: string, args: { deviceIds?: string[]; scope?: "all"; waitMs?: number } = {}, o: CallOptions = {}): Promise<StopResult>` | `stop`: name `deviceIds` or pass `scope: "all"`. Stop is not cancel (BHMS-AUTH-020). |
-| `leasesAcquire(resources: string[], ttlMs: number, args: { waitMs?: number } = {}, o: CallOptions = {}): Promise<LeasesAcquireResult>` |  |
+| `leasesAcquire(resources: string[], ttlMs: number, args: { waitMs?: number; priority?: number } = {}, o: CallOptions = {}): Promise<LeasesAcquireResult>` |  |
 | `leasesRenew(leaseId: string, ttlMs: number, o: CallOptions = {}): Promise<LeasesRenewResult>` |  |
 | `leasesRelease(leaseId: string, o: CallOptions = {}): Promise<LeasesReleaseResult>` |  |
 | `eventsRead(args: { after?: string; limit?: number; deviceId?: string; types?: string[] } = {}, o: CallOptions = {}): Promise<EventsReadResult>` |  |
@@ -68,6 +87,25 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `programsRegister(program: Program, o: CallOptions = {}): Promise<ProgramsRegisterResult>` |  |
 | `programsGet(digest: string, o: CallOptions = {}): Promise<ProgramsGetResult>` |  |
 | `programsList(args: { cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<ProgramsListResult>` |  |
+| `async *iterPrograms(args: { limit?: number } = {}): AsyncGenerator<ProgramsListResult["programs"][number]>` | Iterate every registered program across pages. |
+| `async programsSearch(text: string, args: { cursor?: string; limit?: number } = {}, o: CallOptions = {}): Promise<ProgramsListResult>` | Search registered program names and descriptions, ranked before paging (io.bhms/registry.v1). |
+| `blobsWrite(dataBase64: string, mediaType: string, args: { ttlMs?: number; targetDeviceId?: string } = {}, o: CallOptions = {}): Promise<BlobsWriteResult>` |  |
+| `blobsRead(blobId: string, args: { offset?: number; length?: number } = {}, o: CallOptions = {}): Promise<BlobsReadResult>` |  |
+| `blobsDelete(blobId: string, o: CallOptions = {}): Promise<BlobsDeleteResult>` |  |
+| `get supportsStreamCleanup(): boolean` |  |
+| `async streamsOpen( deviceId: string, source: string, args: { closeOnDisconnect?: boolean; delivery?: "inline-base64" \| "blob-ref" \| "ws-binary" \| "http-octet" \| "unix-shm"; maxBuffered?: number; dropPolicy?: "drop-oldest" \| "drop-newest" \| "block-producer"; mimeType?: string; direction?: "source" \| "sink" \| "duplex"; leaseId?: string; onLeaseLoss?: string } = {}, o: CallOptions = {}, ): Promise<StreamsOpenResult>` |  |
+| `streamsPull(streamId: string, args: { maxFrames?: number; timeoutMs?: number } = {}, o: CallOptions = {}): Promise<StreamsPullResult>` |  |
+| `streamsStats(streamId: string, o: CallOptions = {}): Promise<StreamsStatsResult>` |  |
+| `streamsClose(streamId: string \| { pipeId: string }, o: CallOptions = {}): Promise<StreamsCloseResult>` |  |
+| `manualsToc(deviceId?: string, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
+| `manualsRead(sections: string[], deviceId?: string, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
+| `propertiesReadBatch(deviceId: string, properties: string[], args: { maxAgeMs?: number; fresh?: boolean; leaseId?: string; challenge?: string } = {}, o: CallOptions = {}): Promise<PropertiesReadResult>` |  |
+| `actionsDryRun(deviceId: string, action: string, args: Record<string, unknown>, o: InvokeOptions = {}): Promise<ActionsDryRunResult>` |  |
+| `leasesDelegate(leaseId: string, toPrincipal: string, args: { resources?: string[]; ttlMs?: number; allowedActions?: string[] } = {}, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
+| `leasesList(args: { resource?: string } = {}, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
+| `programsValidate(program: Record<string, unknown>, o: CallOptions & { arguments?: Record<string, unknown> } = {}): Promise<Record<string, unknown>>` |  |
+| `streamsPush(streamId: string, args: { dataBase64?: string; blobId?: string; eos?: boolean; mediaType?: string; ptsNs?: number; metadata?: Record<string, unknown> }, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
+| `streamsPipe(source: { deviceId: string; stream: string }, sink: { deviceId: string; stream: string }, args: { maxBuffered?: number; leaseId?: string; onSourceLost?: string } = {}, o: CallOptions = {}): Promise<Record<string, unknown>>` |  |
 | `async subscribe(filter: SubscriptionFilter): Promise<Subscription>` | `subscriptions/listen`: resolves after `notifications/subscriptions/acknowledged` (BHMS-LIF-040). Iterate the result  for notifications; when iteration ends, `endReason` says why the server ended it (BHMS-LIF-044). |
 
 ## `class Subscription` (client)
@@ -91,6 +129,8 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `token?: string` | Bearer token for WebSocket targets. |
 | `bearer?: string` | Bearer token presented in every request `_meta` over raw TCP targets (set by `connect` for `tcp://`). |
 | `protocolVersion?: string` | Pin the protocol version instead of negotiating. |
+| `tls?: TlsClientOptions` | TLS options for `tcps://` and `wss://` targets. |
+| `onBinary?: (data: Buffer) => void` | Optional callback for incoming `ws-binary` frames. |
 
 ## `interface CallOptions` (client)
 
@@ -110,6 +150,48 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `require?: { effect: "verified" }` |  |
 | `descriptionDigest?: string` |  |
 
+## `interface AgentBridgeOptions` (agent/index)
+
+| Member | Notes |
+|---|---|
+| `operationJournal?: OperationJournal` | Reserve caller-supplied keys before dispatch. Repeated keys use read-only lookup. |
+| `sessionLeaseTool?: boolean` | Enable `bhms_lease` for acquire, renew, release, status, delegate and list. Disabled by default. |
+| `discoveryTool?: boolean` | Opt in to candidate discovery on gateways advertising io.bhms/discovery.v1. |
+| `streamTools?: boolean` | Enable one-frame capture on a connected client with inline stream delivery. |
+| `manualTool?: boolean` | Opt-in: expose `bhms_manual` Agent Manual TOC/chapter reader tool (false by default). |
+| `imageProjectionMaxBytes?: number` | Maximum total image bytes projected per result (default 5 MiB). Set zero to disable blob lookups. |
+| `programSearchPages?: number` | Maximum registry pages per text search (1 to 16, default 4). |
+| `catalogPageSize?: number` | Ask for 1 to 50 entries per catalog per bhms_find. Unset keeps peer defaults for devices and 50 for programs. |
+
+## `class AgentBridge` (agent/index)
+
+| Member | Notes |
+|---|---|
+| `readonly sessionLeaseTool: boolean` |  |
+| `readonly discoveryTool: boolean` |  |
+| `readonly streamTools: boolean` |  |
+| `readonly manualTool: boolean` |  |
+| `readonly imageProjectionMaxBytes: number` |  |
+| `readonly programSearchPages: number` |  |
+| `readonly catalogPageSize?: number` |  |
+| `constructor(private readonly rpc: Client \| RpcCaller, options: AgentBridgeOptions = {})` |  |
+| `close(): Promise<void>` | Drop the session lease. Running operations keep protection until their lease expires. |
+| `tools(): AgentToolSpec[]` |  |
+| `openAiTools(): Array<{ type: "function"; function: { name: string; description: string; parameters: Record<string, unknown> } }>` |  |
+| `anthropicTools(): Array<{ name: string; description: string; input_schema: Record<string, unknown> }>` |  |
+| `async callTool(name: string, args: Record<string, unknown> = {}): Promise<AgentToolResult>` |  |
+
+## `class OperationJournal` (agent/journal)
+
+Local SQLite journal for caller-supplied operation keys, shared with the Python bridge.
+Requires built-in node:sqlite. Use a private local directory and keep the file across restarts.
+
+| Member | Notes |
+|---|---|
+| `static async create(path: string, client: Client): Promise<OperationJournal>` | Initialize once with a connected client. Never overwrites an existing file. |
+| `static async open(path: string): Promise<OperationJournal>` | Open an existing journal. A missing file is an error. |
+| `async keys(): Promise<string[]>` | List keys in reservation order, including uncertain, refused and completed attempts. |
+
 ## `class DeviceServer` (server/server)
 
 | Member | Notes |
@@ -128,12 +210,22 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `leases!: LeaseManager` |  |
 | `executor!: Executor` |  |
 | `programs?: ProgramRunner` |  |
+| `budgets!: BudgetLedger` |  |
+| `readonly blobs: BlobStore` |  |
+| `readonly streams: StreamManager` |  |
+| `readonly manuals: ManualStore` |  |
+| `readonly elicitation: ElicitationManager` |  |
 | `readonly programLimits: ProgramLimits` |  |
 | `constructor(readonly name: string, options: DeviceServerOptions = {})` |  |
 | `setPolicy(doc: PolicyDocument): void` | Replace the policy with a new document: bounds that widen a device bound or name unknown actions are refused (the old  policy stays, BHMS-SEC-011); otherwise the new policy governs every later request at once (BHMS-SEC-012), leases of a  principal that lost the `lease` scope are revoked (BHMS-AUTH-013), `policy.changed` is recorded and subscriptions  re-check their principal. Operations already admitted continue. |
 | `device(deviceId: string, options: DeviceOptions = {}): Device` | Declare a device (see `Device`). |
+| `setManual(manual: ManualDocument \| string): this` | Attach a server-level Agent Manual (Markdown string or ManualDocument, v0.4). |
+| `registerStopHook(hook: (deviceIds: string[], reason: string) => Promise<void> \| void): void` | Register a hook notified whenever `stop` runs (used by media/stream/realtime extensions). |
+| `registerLeaseEndHook(hook: (lease: Lease, reason: "expired" \| "revoked" \| "released") => void): void` | Register a hook notified whenever a lease expires, is revoked, or is released. |
 | `extension(key: string, info: Record<string, unknown>, methods: Record<string, ExtensionHandler>): void` | Advertise extension `key` (`"<prefix>/<name>"`, BHMS-LIF-070) under `capabilities.extensions` and register its methods  (`x-<name>/<method>` or `<prefix>/<name>/<method>`; handlers get the raw params). Declare before `start()`. Extensions  cannot weaken core guarantees (BHMS-LIF-071). |
 | `resources(): ReadonlySet<string>` |  |
+| `topology(): ResourceTopology` | Merged ResourceTopology across all declared devices on this server. |
+| `async withBusLock<T>(bus: string \| undefined, fn: () => Promise<T>): Promise<T>` | Serialize concurrent acquisitions/actions sharing a physical bus (e.g. `i2c-1`, `ttyUSB0`). |
 | `log(message: string): void` |  |
 | `get closing(): boolean` |  |
 | `get closingSignal(): AbortSignal` |  |
@@ -141,7 +233,7 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `async start(): Promise<void>` | Open the store, recover, validate descriptions (idempotent). |
 | `startLiveness(dev: Device): void` | Begin the periodic liveness probe of `dev` when it declares one with an interval (its own `intervalS` or the server's  `livenessIntervalS`; off when neither is set). Called for every device by `start` and by `Device.liveness`  after it; idempotent. |
 | `serve(transport: Transport): Session` | Connect a transport to this server; returns its session. |
-| `async run(url?: string): Promise<string \| undefined>` | Run the server: `undefined` or `"stdio"` serves this process's stdin/stdout until the parent closes it  (BHMS-TRN-011); `unix:<path>` and `ws://127.0.0.1:<port>` listen (TCP has no credential and is refused). Resolves when stdio ends;  for listeners resolves with the address once listening (call `close()` to stop). |
+| `async run(url?: string, options: { tls?: TlsServerOptions } = {}): Promise<string \| undefined>` | Run the server: `undefined` or `"stdio"` serves this process's stdin/stdout until the parent closes it  (BHMS-TRN-011); `unix:<path>` and `ws://127.0.0.1:<port>` listen (TCP has no credential and is refused). Resolves when stdio ends;  for listeners resolves with the address once listening (call `close()` to stop). |
 | `async close(drainMs = 2000): Promise<void>` | Stop listening and close every connection. Physical work in flight is never cancelled (BHMS-TRN-005); it is awaited  for up to `drainMs` and recorded in the journal. |
 | `authenticate(ctx: RequestContext): Principal` |  |
 | `visibleDevice(principal: Principal, deviceId: string, field = "deviceId"): Device` | The device if the principal may read it; otherwise `UNKNOWN_DEVICE` with the near misses it may read (BHMS-DEV-010/014). |
@@ -185,6 +277,11 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `strict?: boolean` | Validate every result against the schema before sending (conformance mode). |
 | `livenessIntervalS?: number` | Seconds between periodic liveness probes of every device that declares a probe without its own `intervalS` (default: off;  the probe then runs once at start). A failed probe makes the device `offline` (BHMS-DEV-012). |
 | `reconcileTimeoutS?: number` | Bound in seconds of one call of a device's reconcile hook (default 10); no answer leaves the operation `unknown`. |
+| `maxBlobBytes?: number` |  |
+| `blobDefaultTtlMs?: number` |  |
+| `maxConcurrentStreams?: number` |  |
+| `tls?: TlsServerOptions` |  |
+| `oauthResourceMetadata?: Record<string, unknown>` |  |
 | `log?: (message: string) => void` |  |
 
 ## `class Device` (server/device)
@@ -197,6 +294,9 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `readonly capabilities: string[]` |  |
 | `readonly tags: string[]` |  |
 | `readonly resources: string[]` |  |
+| `readonly topology: ResourceTopology` |  |
+| `readonly stopLockout: boolean` |  |
+| `readonly streams` |  |
 | `name: string` | The display name; reassigning it takes effect with the next `invalidate`. |
 | `describeHook?: (description: DeviceDescription) => DeviceDescription` | A last transformation of the description that is served, applied after validation and the digest (so it may produce  what validation would refuse). For test devices that serve hostile or inconsistent descriptions on purpose; the hook is  responsible for the digest it returns. Call `invalidate` when its inputs change. |
 | `stopSpec?: StopSpec` |  |
@@ -206,7 +306,15 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `livenessIntervalS?: number` | Seconds between periodic liveness probes (`undefined`: the server's `livenessIntervalS`, off unless set). |
 | `livenessTimeoutS` | How long one liveness probe may take before it counts as failed. |
 | `constructor(readonly server: DeviceServer \| undefined, readonly deviceId: string, private readonly o: DeviceOptions = {})` |  |
+| `get isStopLatched(): boolean` |  |
+| `latchStop(): void` |  |
+| `rearm(): void` | Clear a post-stop safety lockout after physical conditions are verified safe. |
 | `property(name: string, options: PropertyOptions, getter?: Getter): this` | Declare a property. With a getter it can be acquired on demand; without one, the device pushes values with `publish`. |
+| `stream(source: string, options: StreamOptions = {}): this` | Declare a named high-throughput binary stream source on this device (v0.3). |
+| `sink(name: string, consumer: SinkConsumer, options: StreamOptions & { onStop?: SinkStopHook } = {}): this` | Declare a named binary stream sink (display, projector, speaker, etc.) on this device (v0.4). |
+| `setManual(manual: ManualDocument \| string, opts: { provenance?: ManualProvenance; pinnedSchemaDigest?: string } = {}): this` | Attach an authored Agent Manual (Markdown string or ManualDocument) to this device (v0.4). |
+| `pushFrame(source: string, data: Buffer, options: { mediaType?: string; width?: number; height?: number; metadata?: Record<string, unknown>; ptsNs?: number } = {}): number` | Push one binary frame onto a declared stream source (synchronous buffer enqueue). |
+| `pushFrameWait(source: string, data: Buffer, options: { mediaType?: string; width?: number; height?: number; metadata?: Record<string, unknown>; ptsNs?: number } = {}): Promise<number>` | Push one binary frame asynchronously, honouring `block-producer` backpressure. |
 | `action(name: string, options: ActionOptions, handler: ActionHandler): this` | Declare an action (see the module docs). |
 | `removeAction(name: string): void` |  |
 | `event(type: string, options: { description?: string; data?: Schema \| Record<string, Schema \| string> } = {}): this` | Declare a device-specific event type (BHMS-EVT-003); it must not reuse a core type. |
@@ -217,6 +325,8 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `invalidate(): void` |  |
 | `description(): DeviceDescription` | The current `DeviceDescription`; throws `DescriptionError` when the declarations are invalid. |
 | `get digest(): string` |  |
+| `get schemaDigest(): string` |  |
+| `effectiveDigest(opts?: { allowedActions?: Iterable<string>; bounds?: Record<string, Record<string, unknown>> }): string` |  |
 | `summary(status: DeviceStatus, desc: DeviceDescription = this.description()): DeviceSummary` | The `DeviceSummary` for `devices/list` (BHMS-DEV-011). |
 | `outputValidator(action: string): SchemaValidator \| undefined` | The validator of `action`'s declared `output` schema, or `undefined` when the action declares none or is unknown. |
 | `validator(key: string, schema: Schema \| undefined): SchemaValidator` | Cached validator for an action output or event data schema. |
@@ -224,7 +334,7 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `reportUnreachable(): void` | Record evidence that the device does not answer (a failed liveness probe): `offline` until `reportAlive`. |
 | `setStatus(status: "offline" \| "degraded" \| undefined): void` | Force `offline` or `degraded`; `undefined` returns to evidence-based `online`/`offline`/`unknown`. |
 | `get status(): DeviceStatus` | `offline`/`degraded` when forced; `offline` after a failed liveness probe; `online` with evidence within `livenessS`; else `unknown`. |
-| `publish(property: string, value: unknown, options: { quality?: "valid" \| "stale" \| "invalid" \| "unknown"; uncertainty?: number; source?: string; latencyMs?: number } = {}): Promise<Observation>` | Record a value the device pushed (for subscriptions and later reads); returns its `Observation`. |
+| `publish(property: string, value: unknown, options: { quality?: "valid" \| "stale" \| "invalid" \| "unknown"; uncertainty?: number; source?: string; latencyMs?: number \| null } = {}): Promise<Observation>` | Record a value the device pushed (for subscriptions and later reads); returns its `Observation`. |
 | `emit(type: string, data?: Record<string, unknown>, options: { severity?: Event["severity"]; message?: string; operationId?: string } = {}): Event` | Append a declared device event (BHMS-EVT-003); `device.fault` is allowed too. |
 
 ## `interface DeviceOptions` (server/device)
@@ -242,6 +352,11 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `safetySummary?: string` |  |
 | `livenessS?: number` | Seconds after which reachability evidence is stale (default 60, BHMS-DEV-012). |
 | `extensions?: Record<string, unknown>` |  |
+| `topology?: TopologySpec` | Resource topology declarations (aliases, partOf, exclusiveWith, operates, observes, stopCoupledWith). |
+| `includeDigests?: boolean` | Emit v0.3 `schemaDigest` and `effectiveDigest` in `description()` (auto-true when `topology` is declared). |
+| `deviceKind?: DeviceKind` | BHMS v0.4 device classification (`native` \| `passive-mediated` \| `coupled-bhms` \| `coupled-mediated` \| `composite` \| `virtual`). |
+| `mediation?: Record<string, unknown>` | BHMS v0.4 mediation metadata (operatedBy / observedBy). |
+| `stopLockout?: boolean` | When true, calling `stop` latches a post-stop safety lockout until explicit `rearm()`. |
 
 ## `interface ActionOptions` (server/device)
 
@@ -261,8 +376,9 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `requiresLease?: boolean` |  |
 | `resources?: string[]` | Default: all the device's resources for effectful actions. |
 | `onLeaseLoss?: "finish" \| "cancel" \| "hold"` |  |
-| `requiresFresh?: Record<string, number>` | `{ pressure: 1000 }`: property name to `maxAgeMs` (BHMS-OBS-030). |
+| `requiresFresh?: Record<string, number> \| FreshnessRequirement[]` | Use `{ pressure: 1000 }` locally or `[{ deviceId: "meter", property: "level", maxAgeMs: 200 }]` for a peer (BHMS-OBS-030). |
 | `preconditions?: string` |  |
+| `bus?: string` | Optional shared physical bus identifier (e.g. "i2c-1", "ttyUSB0") for mutex serialization. |
 
 ## `interface PropertyOptions` (server/device)
 
@@ -279,6 +395,7 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `validityMs?: number` | Age in ms after which a retained value is `stale`. |
 | `timeoutMs?: number` | Acquisition bound in ms (default 1000). |
 | `description?: string` |  |
+| `bus?: string` | Optional shared physical bus identifier (e.g. "i2c-1", "ttyUSB0") for mutex serialization. |
 
 ## `interface ActionContext` (server/context)
 
@@ -292,9 +409,9 @@ The public surface of `@bhms/sdk` (sdk/typescript), read from `src/index.ts` and
 | `readonly remainingMs: number` | Milliseconds until the operation's deadline or `maxDurationMs`, whichever is first. |
 | `running(detail?: string): Promise<void>` |  |
 | `waitCancelled(ms: number): Promise<boolean>` | Sleep `ms`; resolves `true` if a cancellation arrived first. |
-| `verify(property: string, check: (value: unknown) => boolean): Promise<unknown>` |  |
+| `verify(property: string, check: (value: unknown) => boolean \| Promise<boolean>): Promise<unknown>` |  |
 | `read(property: string): Promise<Observation>` |  |
-| `publish(property: string, value: unknown, options?: { quality?: "valid" \| "stale" \| "invalid" \| "unknown"; latencyMs?: number }): Promise<Observation>` |  |
+| `publish(property: string, value: unknown, options?: { quality?: "valid" \| "stale" \| "invalid" \| "unknown"; latencyMs?: number \| null }): Promise<Observation>` |  |
 | `emit(type: string, data?: Record<string, unknown>, options?: { severity?: "info" \| "warning" \| "error" \| "critical"; message?: string }): void` |  |
 
 ## `class DeviceFault` (server/context)
@@ -319,11 +436,11 @@ Thrown by a handler that terminated because of a cancellation request.
 
 ## `class Reading` (server/context)
 
-One acquisition of a property with its own bounded latency and quality.
+One acquisition. Set latencyMs to null when the time of acquisition is unbounded.
 
 | Member | Notes |
 |---|---|
-| `constructor( readonly value: unknown, readonly options: { latencyMs?: number; quality?: "valid" \| "stale" \| "invalid" \| "unknown"; uncertainty?: number; source?: string } = {}, )` |  |
+| `constructor( readonly value: unknown, readonly options: { latencyMs?: number \| null; quality?: "valid" \| "stale" \| "invalid" \| "unknown"; uncertainty?: number; source?: string } = {}, )` |  |
 
 ## Schema builders (server/schemas)
 

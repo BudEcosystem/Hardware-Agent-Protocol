@@ -1,0 +1,63 @@
+id,article,one_unit,nine_installed,operation,material_or_order_reference,drawing_or_file_key
+G1,17T integral split pinion,1,9,machine,17-4PH H1150; m0.5; actual motor shaft must gauge 1.490–1.500 mm,17T-pinion.step / FINISHED_TOOTH
+G2,45T integral idler and 3 dogs,1,9,machine,C54400; finish bore 6.018–6.030 and thrust lands together; no radial liner,45T-idler.step / FINISHED_TOOTH
+G3,Pinion clamp screw,1,9,buy,"Accu SFE-M1.2-4-A2 DIN 84; M1.2×0.25, 4 mm underhead",DIN84-M1.2x4.step
+S01,Integral output spindle,1,9,machine and grind,17-4PH H900; fit measured lower bearing; opposed flats and 15.440 ±0.006 mm hex,01 Integral output spindle.step / F01 F03 S01
+S02,Sliding dog collar,1,9,machine,C54400; revised opposed flats and three 58.8° dogs,02 Sliding D dog collar.step / F01
+S03,Selector fork,1,9,machine and tap,17-4PH; M1.2×0.25 radial tapped tongue,03 Tapped selector fork.step / S03
+S04,Keyed encoder sleeve with upper bearing journal,1,9,machine and finish,Steel; paired upper bearing journal; apply 24-period optical pattern separately below,04 Keyed encoder and upper journal.step / F01 F02
+S05,Handwheel,1,9,machine,"6061-T6; keep integral flutes, bearing shoulder and revised upper pocket",05 D-bore handwheel.step / F01 F02
+S06,Lower locating-bearing bridge,1,9,machine as pair,6061-T6; finish in shared deck/upper bridge setup,06 Lower bearing bridge.step / S02
+S07,Raised floating-bearing bridge,1,9,machine as pair,6061-T6; increased underside clearance over actual MCU,07 Floating upper bearing bridge.step / F02
+S08,Lower keeper plate,1,9,machine and select,0.7 mm nominal metal plate; verify lower outer-ring endplay,08 Lower keeper plate.step / S02 S04
+S09,Upper keeper plate,1,9,machine,0.7 mm nominal metal plate; fitted 0.50 mm higher than predecessor,09 Upper keeper plate.step / F02
+S10,Ground lower inner spacer,1,9,turn and grind,Steel; Ø7.10/6.07; separate from two idler thrust washers,10 Ground inner spacer.step / S02
+S11,Piloted tower (station 1 and 2),2,18,machine and grind,Steel; matched pilots and PCB clamping shoulders,Ground tower 1.step / S02
+S12,Third tower (station 3),1,9,machine and grind,Steel; nonpiloted geometry differs from stations 1/2,Ground tower 3.step / S02
+S13,Piloted tower clamp spacer (station 1 and 2),2,18,machine,Metal; use released piloted geometry,PCB clamp spacer 1.step / S02
+S14,Third tower clamp spacer (station 3),1,9,machine,Metal; distinct short geometry,PCB clamp spacer 3.step / S02
+B1,Shielded radial bearing,2,18,buy and gauge,EZO MR126ZZ; 6×12×4; gauge each actual ring and sort width 3.88–4.00,S02 F02
+B2,Idler thrust washers,2,18,buy blanks and select/grind,Ø8.50/6.08 steel; combined thickness selected to 0.020–0.080 mm measured float,S01 S04
+B3,Upper and lower dowels,2,18,buy/finish,Ø1×8 ground steel; 0.002–0.008 interference by measured holes,S01 S04
+B4,Tower-to-deck screws,3,27,buy,M2×8 countersunk; match pocket profile,S02
+B5,Upper bridge nuts,3,27,buy,M1.4; match accessible AF and measured clamping stack,S02
+B6,Lower keeper screws,3,27,buy,M1.4×3 slotted; gauge head height,S02
+B7,Upper keeper screws,3,27,buy,M1.4×3 countersunk; upper plate moves +0.50 mm,F02 S02
+B8,Wheel screw,1,9,buy,M2×6 socket head; gauge tap depth on assembled spindle,F02 S03
+B9,Wheel load washer,1,9,buy or finish,"Steel Ø6.40/2.20×0.50; verify bears on wheel, clears spindle tip",F02 S03
+B10,Thumb-cap retaining screw,1,9,buy to envelope or finish,M1.2×0.25 ×3.00 underhead; Ø2.00×0.54 head; different screw from G3,S03 / current native
+M1,Bipolar PM motor,1,9,buy and inspect,MinebeaMitsumi PM15S-020 reference 5 V / 30 Ω; confirm shaft option and winding pairs,S04 / supplier drawing
+M2,Motor flange screws,2,18,buy,M2×10 socket; pair with M2 hex nuts,current motor deck
+M3,Motor flange nuts,2,18,buy,M2 hex; installed in captured pockets,current motor deck
+M4,Floor screws,2,18,buy and check,M1.6×6; only two backed positions at R21.7; inspect selected head,E02 E03
+M5,Floor nuts,2,18,buy,M1.6 hex,E03
+M6,Floor spacers,2,18,buy or finish,Ø2.8/1.8 ×1.05 mm stainless,E02 E03
+E01,Stationary Ø52 jacket,select one,8 common + 1 AX09,fit-print,Dimensionally stable rigid polymer trial; release physical structural seam after fit,E01 or E01C
+E02,Rear service bezel,1,9,fit-print,Rigid polymer; two bored floor fastener stations,E02
+E03,Revised motor deck with four lead guides and three tower pilots,1,9,fit-print then finish,Rigid dimensionally stable stock; drill/countersink using machined reference; verify retention and stiffness,E03 / Motor-deck-machining.dxf
+E04,Manual thumb cap,1,9,fit-print then finish,Rigid polymer; radial B10 screw anchors into metal selector fork,E04
+E05,Selector escutcheon,1,9,fit-print,Rigid polymer; physically qualify bezel capture and edge clearance,E05
+E06,Rear parting seal,1,9,cut to fit,0.33 mm installed nominal elastomer ring; no enclosure ingress claim,E06
+E07,Dial reveal,1,9,fit-print,Thin rigid trim; gauge wheel freedom,E07
+K01,Small keyed rigid receiver with matching free ribbed cuff,select one pair,7 pairs,fit-print two parts,"Rigid body and TPU cuff; Ø16.0 knob, 15.5 free tips",C-small-body / C-small-free-cuff
+K02,Fine keyed rigid receiver with matching free ribbed cuff,select one pair,1 pair,fit-print two parts,"Rigid body and TPU cuff; Ø37.1 knob, 36.6 free tips",C-fine-body / C-fine-free-cuff
+K03,Coarse keyed rigid receiver with matching free ribbed cuff,select one pair,1 pair,fit-print two parts,"Rigid body and TPU cuff; Ø55.1 knob, 54.6 free tips; 17 mm deeper",C-coarse-body / C-coarse-free-cuff
+K04,Cup keeper fork,1,9,cut/machine and finish,"Steel 1.04 mm; keyhole, stop slot, spring pocket and finished edges",C-selected-keeper
+K05,Keeper tongue,1,7 short + 2 long,cut/form and attach,0.98 mm nominal metal; pull eye and tongue-to-fork joint require a physical process,C-selected-tongue
+K06,Keeper pull grip,1,9,fit-print and secure,Fit at end of chosen tongue. Molded face ribs are optional finish,C-selected-grip
+K07,Cup travel-stop pin,1,9,buy/finish and press,Ø1.00 ×1.79 nominal metal at x8.55 y6.63; validate bore and both support decks,coupling native
+K08,Spring-ball detent cartridge,1 assembly,9 assemblies,source or develop,"Envelope Ø2.04×1.58 with Ø1.56 ball. Confirm real spring space, retention and release force",coupling native
+R01,Standard stay body key,1 standard,8,pattern and qualify attachment,Model shows rigid PA12-type body key; confirm positive joint into jacket before powered use,R01
+R02,Standard stay rails,2 standard,16,profile and finish,Metal 3.20 thick; mirrored positions; paired rails and cross tie form one reaction stay,R02
+R03,Standard stay cross tie,1 standard,8,machine or equivalent,Metal profile; confirm fastening of each loaded joint,R03
+R04,Compliant reaction shoe,1,9,fit-print,Elastomer trial; validate creepage and grip under clamp load,R04
+R05,Captive rail guide,1,9,fit-print,"Rigid polymer guide; check slide, clocking and retention",R05
+R06,Clamp washer,1,9,gauge geometry and finish,Drawn Ø11.80 ×0.80; select service material and validate clamp load,R06
+R07,Clamping stud and cap (one fastener),1,9,buy or finish to stack,M4×0.7; 11.6 underhead; Ø7.6×2.9 head with 3 mm AF. Gauge stand receiver before torque,current stay
+R08,AX09 short fork and nutplate,AX09 only,1 set,machine in AX09 fixture order,"6061-T6 fork and steel threaded plate; 2 × M2×8 fasten shell. AX09 external bridge, keeper and 2 × M3×16 belong to that fixture order",AX09 reference / condenser README
+P1,Populated internal control PCB,1,9,order in electrical pack,"4-layer 0.80 mm; includes MCU, driver, bus and TWO VCNT2020. Exclude any separate bench PCB or sensor board",electrical-reference.md
+P2,Field and motor internal hookup,1 set,9 sets,electrical assembly,"5 field + 4 winding leads, coil pairing, insulation and strain relief included only once under internal electronics",electrical-reference.md
+P3,Body-side keyed six-position jack,1,9,select and qualify,Prototype bore Ø7.52; contact arrangement and key must match selected field end. Only 5 contacts populated electrically,electrical-reference.md
+P4,Encoder track finish on S04,1 operation,9 operations,apply and inspect,24 high/low periods at R7.00; verify quadrature from both detectors. Integral sleeve/track substrate already S04,F02 / electrical-reference.md
+T1,GO and NO-GO gauges,1 shared pair,1 shared pair,machine and calibrate tooling,"Two separate gauges, inspect all 3 AF pairs/corners; shared once per shop batch",GO receiver plug.step / NO-GO receiver plug.step
+T2,Keeper service tool,1 shared,1 shared,buy or cut,Ø1.0×26 mm straight release pin; deburr both ends,installed service directions

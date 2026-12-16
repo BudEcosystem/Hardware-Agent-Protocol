@@ -1,0 +1,40 @@
+{
+  "compiler": "avr-gcc (GCC) 7.3.0",
+  "sketch": "LedAnalog",
+  "atmega328p": {
+    "pre": {
+      "text": 15122,
+      "data": 58,
+      "bss": 707,
+      "flashBytes": 15180,
+      "staticBytes": 765,
+      "flashSHA256": "b5fae35e2f2bd1ff2582e0d080e0ca42ac6ab77e5fcb1dfbcc13f6ace3e5165e"
+    },
+    "post": {
+      "text": 15128,
+      "data": 58,
+      "bss": 711,
+      "flashBytes": 15186,
+      "staticBytes": 769,
+      "flashSHA256": "0ee93f9a78b2dba1c17b742f40afcd668cfa93850fb15c920895e6d3d137c26a"
+    }
+  },
+  "atmega2560": {
+    "pre": {
+      "text": 16768,
+      "data": 70,
+      "bss": 707,
+      "flashBytes": 16838,
+      "staticBytes": 777,
+      "flashSHA256": "9a8fe08522435a5aa24dadd55544e5380bba95edd8d91d7584098f10b42a3a72"
+    },
+    "post": {
+      "text": 16716,
+      "data": 70,
+      "bss": 711,
+      "flashBytes": 16786,
+      "staticBytes": 781,
+      "flashSHA256": "3405eb3525ce2ba25a93b1543ddc1c005efe4a05f79851756ec12b868aee2c6f"
+    }
+  }
+}

@@ -18,8 +18,7 @@ response.
 present and MUST contain `bhms/protocolVersion`. A server MUST reject a request
 without it with `INVALID_ARGUMENT` (`-32602`), `field: "_meta.bhms/protocolVersion"`.
 
-**BHMS-LIF-012** Every result MUST carry `resultType`. In this version the only
-value is `"complete"`. A client MUST treat any other value as an invalid result.
+**BHMS-LIF-012** Every result MUST carry `resultType`. In `2027-01-15` (v0.4), valid values are `"complete"` and `"input_required"` (stateless MRTR elicitation, carrying a signed `requestState` and `elicitation` descriptor; earlier versions use `"complete"` only). A client MUST treat any other value as an invalid result.
 
 **BHMS-LIF-013** A server MUST answer an unknown method with `-32601` (Method not
 found). It MUST answer a BHMS method whose capability it does not advertise with
@@ -60,6 +59,11 @@ reverse-DNS prefix (`com.example/…`).
 other than those in this table, and MUST ignore unknown `_meta` keys that use
 another prefix.
 
+The Python and TypeScript reference implementations reject unqualified
+`principal` and `scopes` request metadata with `INVALID_ARGUMENT`
+before dispatch. Clients obtain the assigned caller from `server/discover`.
+Use the application's own prefix for unrelated metadata (BHMS-AUTH-001).
+
 **BHMS-LIF-017** Clients SHOULD send `bhms/clientInfo` on every request. Servers
 MUST NOT use `clientInfo` or `serverInfo` for any authorization decision.
 
@@ -68,15 +72,18 @@ MUST NOT use `clientInfo` or `serverInfo` for any authorization decision.
 
 ## 3.3 Versioning
 
-The version string is a date. This revision is `2026-11-15` (v0.2); the previous one is
-`2026-11-13` (v0.1).
+The version string is a date. This revision is `2027-01-15` (v0.4); earlier revisions are
+`2026-12-15` (v0.3), `2026-11-15` (v0.2) and `2026-11-13` (v0.1).
 
 A server MAY serve several versions and lists them in `supportedVersions` (newest first by
 convention). A client sends the newest version it shares with the server: it may send its
 newest and, on `UNSUPPORTED_VERSION`, retry with the newest version listed in `bound` that it
 also speaks (BHMS-LIF-019), or read `supportedVersions` first. Every request is answered with
 the behaviour of the version it names, because requests are stateless (BHMS-LIF-030): nothing
-is negotiated per connection.
+is negotiated per connection. In `2027-01-15`, `server/discover` MAY additionally advertise
+`capabilities.manuals` and `capabilities.elicitation`; in `2026-12-15`+, `capabilities.blobs`,
+`capabilities.streams`, `capabilities.topology`, and `capabilities.programs.v3`;
+these MUST be omitted when answering `2026-11-15` or `2026-11-13` requests (BHMS-LIF-026).
 
 **BHMS-LIF-026** A server that serves an earlier version as well MUST answer a request of that
 version with that version's messages: it MUST NOT send it a member, value, capability or scope
@@ -266,9 +273,14 @@ client-to-server notification only. (Unlike MCP, a server ends a subscription
 solely with the listen result, BHMS-LIF-044.)
 
 **BHMS-LIF-053** Clients SHOULD apply a timeout to every request and cancel it
-when the timeout passes. A timeout on `actions/invoke` means "outcome not yet
-known"; the client MUST then use `operations/get`, or retry with the same
-`operationKey`, never re-issue with a new key (BHMS-OPS-031).
+when the timeout passes. A timeout on `actions/invoke` or `programs/run` leaves
+the outcome unknown. The client MUST reconcile before issuing more work that
+depends on the outcome. Use `operations/get` for a known id or the read-only
+key lookup (§6.7.1) if available. A client MUST NOT retry with a new key.
+A same-key retry requires the original authenticated server, epoch, principal
+and identical intent within the key retention window (§6.4). It can initiate
+work for the first time if the original request never arrived. Do not use it
+to test whether a command ran.
 
 ## 3.9 Pagination
 
@@ -298,3 +310,7 @@ MUST NOT require a client to use an extension.
 **BHMS-LIF-071** An extension MUST NOT weaken a core guarantee: it cannot make a
 lost reply into success, make `stop` wait on a lease, or grant authority from an
 argument.
+
+## 3.11 Earlier versions
+
+**BHMS-LIF-072** From `2027-01-15`, a server supporting both versions MUST omit manuals and elicitation from a discovery response requested at 2026-12-15.

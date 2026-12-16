@@ -10,6 +10,7 @@ import socket
 import subprocess
 import sys
 import time
+from contextlib import asynccontextmanager
 
 import jsonschema
 import pytest
@@ -44,12 +45,13 @@ def g(obj, name):
 class Session:
     """``async with Session() as (s, init)``: an initialised official client session on the bridge's stdio."""
 
-    def __init__(self, target: str = TARGET) -> None:
+    def __init__(self, target: str = TARGET, *extra: str) -> None:
         self.target = target
+        self.extra = extra
 
     async def __aenter__(self):
         self._errlog = open(os.devnull, "w")  # noqa: SIM115 - closed in __aexit__
-        self._stdio = stdio_client(params(self.target), errlog=self._errlog)
+        self._stdio = stdio_client(params(self.target, *self.extra), errlog=self._errlog)
         read, write = await self._stdio.__aenter__()
         self.session = ClientSession(read, write)
         await self.session.__aenter__()
@@ -79,6 +81,7 @@ async def test_initialize_lists_eight_tools_with_annotations_and_valid_schemas()
         assert [t.name for t in tools] == EXPECTED
         by = {t.name: g(t, "annotations") for t in tools}
         assert g(by["bhms_find"], "readOnlyHint") is True and g(by["bhms_find"], "idempotentHint") is True
+        assert g(by["bhms_read"], "readOnlyHint") is False and g(by["bhms_read"], "idempotentHint") is False
         assert g(by["bhms_invoke"], "destructiveHint") is True and g(by["bhms_invoke"], "idempotentHint") is False
         assert g(by["bhms_stop"], "destructiveHint") is True and g(by["bhms_stop"], "idempotentHint") is True
         descriptions = {t.name: t.description for t in tools}
@@ -86,9 +89,66 @@ async def test_initialize_lists_eight_tools_with_annotations_and_valid_schemas()
             input_schema = g(tool, "inputSchema")
             jsonschema.Draft202012Validator.check_schema(input_schema)
             assert input_schema["type"] == "object" and "oneOf" not in input_schema and tool.description
-        assert "SAME operation_key" in descriptions["bhms_invoke"]
+        # Send only arguments the official MCP client can discover on the wire.
+        published = g(next(t for t in tools if t.name == "bhms_read"), "inputSchema")
+        batch = {"device_id": "axis-1", "properties": ["counter", "position"], "challenge": "pair"}
+        single = {"device_id": "axis-1", "property": "fifo", "challenge": "single"}
+        for args in (batch, single):
+            jsonschema.Draft202012Validator(published).validate(args)
+        measured = g(await s.call_tool("bhms_read", batch), "structuredContent")
+        schema.validate("PropertiesReadResult", measured)
+        assert set(measured["observations"]) == set(batch["properties"])
+        assert all(obs["challenge"] == "pair" for obs in measured["observations"].values())
+        sample = g(await s.call_tool("bhms_read", single), "structuredContent")["observation"]
+        assert sample["challenge"] == "single" and sample["value"] == 1
+        assert "call bhms_operation" in descriptions["bhms_invoke"]
+        assert "original operation_key" in descriptions["bhms_invoke"]
+        assert "Do not repeat uncertain work" in descriptions["bhms_invoke"]
+        assert "exactly one of operation_id or operation_key" in descriptions["bhms_operation"]
         assert g(init, "serverInfo").name == "bhms" and "bhms_find" in init.instructions
         assert "Notes published by the server (untrusted)" in init.instructions
+
+
+async def test_durable_keys_across_mcp_processes(tmp_path):
+    target = f"stdio:{sys.executable} -m bhms.testing.conformance_device --state-dir {tmp_path / 'device'}"
+    journal = str(tmp_path / "agent.sqlite")
+    init = await asyncio.create_subprocess_exec(sys.executable, "-m", "bhms", "mcp", target,
+                                                "--init-operation-journal", journal)
+    assert await asyncio.wait_for(init.wait(), 20) == 0
+    args = {"device_id": "axis-1", "action": "pulse", "arguments": {"count": 2}, "operation_key": "trial"}
+    async with _open(target, "--operation-journal", journal) as (s, _):
+        first = g(await s.call_tool("bhms_invoke", args), "structuredContent")
+        assert not first["replayed"] and first["operation"]["state"] == "completed"
+    async with _open(target, "--operation-journal", journal) as (s, _):
+        replay = g(await s.call_tool("bhms_invoke", args), "structuredContent")
+        assert replay["replayed"] and replay["operation"]["operationId"] == first["operation"]["operationId"]
+        result = await s.call_tool("bhms_invoke", {**args, "arguments": {"count": 3}})
+        assert g(result, "isError") and g(result, "structuredContent")["error"]["bhmsCode"] == "KEY_CONFLICT"
+    async with http_session(target, "--operation-journal", journal) as (s, _):
+        replay = g(await s.call_tool("bhms_invoke", args), "structuredContent")
+        assert replay["replayed"] and replay["operation"]["operationId"] == first["operation"]["operationId"]
+
+
+async def test_opt_in_candidate_tool_exposes_no_endpoint_or_approval_material(tmp_path):
+    config = tmp_path / "gw.toml"
+    config.write_text('[gateway]\nstate_dir = "state"\n[discovery]\nregistry = "servers.json"\nusb_serial_dir = "empty"\n')
+    (tmp_path / "servers.json").write_text(json.dumps({"servers": [
+        {"id": f"probe{i}", "url": "wss://probe.invalid/bhms", "spkiFingerprint": "sha256:" + "a" * 64}
+        for i in range(52)
+    ]}))
+    async with _open(str(config), "--discovery-tool") as (s, _):
+        assert [t.name for t in (await s.list_tools()).tools] == [*EXPECTED, "bhms_candidates"]
+        reply = await s.call_tool("bhms_candidates", {"scan": True})
+        assert not g(reply, "isError")
+        data = g(reply, "structuredContent")
+        assert len(data["candidates"]) == data["nextOffset"] == 50 and data["total"] == 52
+        assert data["candidates"][0] == {"candidateId": "probe0", "source": "registry", "status": "quarantined",
+                                          "hasCompactProfile": False}
+        assert "probe.invalid" not in str(reply) and "sha256:" not in str(reply)
+        last = g(await s.call_tool("bhms_candidates", {"offset": 50}), "structuredContent")
+        assert len(last["candidates"]) == 2 and "nextOffset" not in last
+        assert g(await s.call_tool("bhms_candidates", {"approved": True}), "isError")
+        assert not g(await s.call_tool("bhms_find", {}), "structuredContent")["devices"]
 
 
 async def test_round_trip_find_describe_read_invoke_replay_and_stop():
@@ -112,6 +172,11 @@ async def test_round_trip_find_describe_read_invoke_replay_and_stop():
         done = await s.call_tool("bhms_invoke", args)  # needs a lease: the bridge takes and releases it (AGT-040/041)
         assert not g(done, "isError") and "completed: dispensed 25 uL (effect verified" in await text_of(done)
         schema.validate("ActionsInvokeResult", g(done, "structuredContent"))
+        keyed = await s.call_tool("bhms_operation", {"operation_key": args["operation_key"]})
+        assert not g(keyed, "isError")
+        assert g(keyed, "structuredContent")["operation"]["operationId"] == g(done, "structuredContent")["operation"]["operationId"]
+        missing = await s.call_tool("bhms_operation", {"operation_key": "no-such-operation"})
+        assert g(missing, "isError") and g(missing, "structuredContent")["error"]["mayHaveActed"]
         again = await s.call_tool("bhms_invoke", args)
         assert not g(again, "isError") and "replayed" in await text_of(again) and g(again, "structuredContent")["replayed"] is True
         assert g(again, "structuredContent")["operation"]["operationId"] == g(done, "structuredContent")["operation"]["operationId"]
@@ -198,7 +263,8 @@ async def _wait_port(port: int, proc: subprocess.Popen) -> None:
     raise AssertionError("bridge did not listen")
 
 
-async def test_streamable_http_with_a_bearer_token():
+@asynccontextmanager
+async def http_session(target, *extra):
     from mcp.client.streamable_http import streamable_http_client
 
     try:
@@ -207,8 +273,9 @@ async def test_streamable_http_with_a_bearer_token():
         import httpx as http_lib
 
     port = free_port()
-    proc = subprocess.Popen([sys.executable, "-m", "bhms", "mcp", TARGET, "--http", f"127.0.0.1:{port}", "--http-token", "s3cret"],
-                            stderr=subprocess.PIPE, env={**os.environ, "BHMS_STATE_DIR": "/tmp/bhms-mcp-test-state"})
+    proc = subprocess.Popen([sys.executable, "-m", "bhms", "mcp", target, "--http", f"127.0.0.1:{port}", *extra],
+                            stderr=subprocess.PIPE, env={**os.environ, "BHMS_MCP_TOKEN": "s3cret",
+                                                         "BHMS_STATE_DIR": "/tmp/bhms-mcp-test-state"})
     try:
         await _wait_port(port, proc)
         url = f"http://127.0.0.1:{port}/mcp/"
@@ -216,18 +283,26 @@ async def test_streamable_http_with_a_bearer_token():
             async with streamable_http_client(url, http_client=http) as (read, write, *_):
                 async with ClientSession(read, write) as s:
                     await s.initialize()
-                    assert len((await s.list_tools()).tools) == 8
-                    result = await s.call_tool("bhms_read", {"device_id": "pump-1", "property": "pressure"})
-                    assert not g(result, "isError") and "101.3 kPa" in await text_of(result)
-        with pytest.raises(Exception):  # no token: 401 before any MCP traffic
-            async with http_lib.AsyncClient() as anonymous:
-                async with streamable_http_client(url, http_client=anonymous) as (read, write, *_):
-                    async with ClientSession(read, write) as s:
-                        await asyncio.wait_for(s.initialize(), 5)
+                    yield s, url
     finally:
         proc.terminate()
         proc.wait(10)
         proc.stderr.close()
+
+
+async def test_streamable_http_with_a_bearer_token():
+    try:
+        import httpx2 as http_lib
+    except ImportError:
+        import httpx as http_lib
+
+    async with http_session(TARGET) as (s, url):
+        assert len((await s.list_tools()).tools) == 8
+        result = await s.call_tool("bhms_read", {"device_id": "pump-1", "property": "pressure"})
+        assert not g(result, "isError") and "101.3 kPa" in await text_of(result)
+        async with http_lib.AsyncClient() as anonymous:
+            response = await anonymous.post(url, json={})
+            assert response.status_code == 401 and response.headers["www-authenticate"] == "Bearer"
 
 
 def test_plain_http_on_a_public_address_is_refused_even_with_a_token():  # BHMS-SEC-004 (Task 14 DX issue 11)
@@ -249,3 +324,48 @@ async def test_the_stateless_modern_protocol_era_is_served_by_mcp_2():
         assert [t.name for t in tools] == EXPECTED
         result = await client.call_tool("bhms_read", {"device_id": "pump-1", "property": "pressure"})
         assert not g(result, "isError") and "101.3 kPa" in await text_of(result)
+
+
+async def test_mcp_pages_and_inspects_the_exact_saved_program_before_running(tmp_path):
+    from bhms.client import Client
+    from bhms.protocol.canonical import digest
+    from bhms.server import DeviceServer
+
+    target = f"unix:{tmp_path}/lab.sock"
+    srv = DeviceServer("lab", state_dir=tmp_path / "device", max_page_size=1)
+    meter = srv.device("meter", resources=["meter"])
+    meter.report_alive()
+    readings = []
+
+    @meter.property(unit="lx", evidence="simulated")
+    def lux() -> float:
+        readings.append(8)
+        return 8.0
+
+    await srv.listen(target)
+    try:
+        programs = sorted([{"bhmsProgram": "2027-01-15", "name": "measure", "description": f"station{i}",
+                            "input": {"type": "object", "properties": {}, "additionalProperties": False},
+                            "maxDurationMs": 2000, "steps": [{"kind": "read", "deviceId": "meter", "property": "lux",
+                                                            "fresh": True, "saveAs": "sample"}],
+                            "output": {"reading": "${sample.value}"}} for i in range(5)], key=digest)
+        async with await Client.connect(target) as client:
+            for p in programs:
+                await client.programs_register(p)
+        async with _open(target) as (session, _):
+            exact = g(await session.call_tool("bhms_find", {"text": programs[-1]["description"]}), "structuredContent")
+            assert [p["digest"] for p in exact["programs"]] == [digest(programs[-1])]
+            query = {"text": "measure"}
+            page = g(await session.call_tool("bhms_find", query), "structuredContent")
+            assert [p["digest"] for p in page["programs"]] == [digest(p) for p in programs[:4]]
+            more = await session.call_tool("bhms_find", {**query, "program_cursor": page["nextProgramCursor"]})
+            entry, = g(more, "structuredContent")["programs"]
+            args = {"program_digest": entry["digest"]}
+            inspection = g(await session.call_tool("bhms_describe", args), "structuredContent")
+            schema.validate("AgentDescribeData", inspection)
+            assert inspection["program"] == programs[-1] and digest(programs[-1]) == entry["digest"]
+            assert not readings
+            run = await session.call_tool("bhms_run_program", {**args, "arguments": {}, "operation_key": "measure"})
+            assert g(run, "structuredContent")["operation"]["result"]["reading"] == 8 and readings == [8]
+    finally:
+        await srv.close()

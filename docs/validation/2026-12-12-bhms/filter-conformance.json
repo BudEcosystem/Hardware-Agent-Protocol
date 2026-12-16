@@ -1,0 +1,71 @@
+{
+  "protocolVersion": "2027-01-15",
+  "schemaDigest": "sha256:f02f2020c7d86018a14b12c256dea969c2992c9d0a5e4599f8f1a66ee9a30d4f",
+  "target": "compact-gateway",
+  "devices": "simulated",
+  "seed": 7,
+  "strict": true,
+  "checks": {
+    "compact.endpoint-frame-rules": "passed",
+    "compact.endpoint-sessions": "passed",
+    "compact.endpoint-replay-ring": "passed",
+    "compact.endpoint-fences": "passed",
+    "compact.endpoint-stop": "passed",
+    "compact.endpoint-value-quality": "passed",
+    "compact.gateway-refuses-lossy-values": "passed",
+    "compact.gateway-measured-effect": "passed",
+    "compact.gateway-layout-indices": "passed",
+    "compact.gateway-handles-and-fences": "passed",
+    "compact.gateway-new-session-before-exhaustion": "passed",
+    "compact.gateway-observation-epoch": "passed",
+    "compact.gateway-lost-reply": "passed",
+    "compact.gateway-reboot-and-epochs": "passed",
+    "compact.gateway-restart-reconciles": "passed",
+    "compact.gateway-stop-token": "passed",
+    "compact.layout-rules": "passed"
+  },
+  "row": {
+    "id": "BHMS-CMP-036",
+    "level": "MUST",
+    "profile": "compact",
+    "method": "inspection",
+    "status": "skipped",
+    "reason": "inspection: Review the independent sensor and comparison for each measured action. Replay contradictory, stale and missing readings with `compact.gateway-measured-effect`.",
+    "checks": [
+      "compact.gateway-measured-effect"
+    ],
+    "unproven": false
+  },
+  "summary": {
+    "passed": 22,
+    "failed": 0,
+    "skipped": 5,
+    "not-applicable": 0,
+    "mustFailed": 0,
+    "mustUnproven": 0
+  },
+  "claim": {
+    "claimable": false,
+    "automatedMustPassed": true,
+    "missingEvidence": [
+      "implementation.commit"
+    ],
+    "completeIndex": true,
+    "failed": [],
+    "unproven": [],
+    "needsReview": [
+      "BHMS-CMP-036",
+      "BHMS-CMP-052",
+      "BHMS-CMP-053",
+      "BHMS-SEC-050"
+    ],
+    "outstanding": [
+      "BHMS-CMP-036",
+      "BHMS-CMP-052",
+      "BHMS-CMP-053",
+      "BHMS-CMP-061",
+      "BHMS-SEC-050"
+    ],
+    "blockedBy": []
+  }
+}

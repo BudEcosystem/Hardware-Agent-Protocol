@@ -1,0 +1,1248 @@
+{
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "mujoco_version": "4.1.0",
+  "gl_backend": "egl",
+  "image_resolution": [
+    320,
+    240
+  ],
+  "camera_fovy_deg": 52.0,
+  "zero_oracle_ast_audit": {
+    "passed": true,
+    "violations": []
+  },
+  "principal_ray_hover_info": {
+    "hover_distance_m": 0.28559446459809595,
+    "cam_depth_m": 0.20200884247925413,
+    "ray_axis_gap_m": 3.0727628532573784e-16
+  },
+  "total_trials": 20,
+  "passed_trials": 20,
+  "aligned_under_1mm_trials": 20,
+  "physical_actuation_passed_trials": 20,
+  "success_rate_pct": 100.0,
+  "xy_error_mm": {
+    "mean": 0.406,
+    "median": 0.366,
+    "max": 0.863,
+    "min": 0.116
+  },
+  "yaw_error_deg_oriented": {
+    "mean": 0.19,
+    "max": 0.41
+  },
+  "by_target_kind": {
+    "microscope_knob": {
+      "passed": 10,
+      "total": 10,
+      "pass_rate_pct": 100.0,
+      "mean_xy_err_mm": 0.29,
+      "max_xy_err_mm": 0.497,
+      "mean_yaw_err_deg": 0.21
+    },
+    "pushbutton": {
+      "passed": 5,
+      "total": 5,
+      "pass_rate_pct": 100.0,
+      "mean_xy_err_mm": 0.397,
+      "max_xy_err_mm": 0.505,
+      "mean_yaw_err_deg": 0.0
+    },
+    "usbc_socket": {
+      "passed": 5,
+      "total": 5,
+      "pass_rate_pct": 100.0,
+      "mean_xy_err_mm": 0.647,
+      "max_xy_err_mm": 0.863,
+      "mean_yaw_err_deg": 0.14
+    }
+  },
+  "total_runtime_s": 98.23,
+  "trials": [
+    {
+      "trial_idx": 0,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": false,
+      "servo_iters": 7,
+      "initial_shift_mm": [
+        -12.27,
+        -2.93
+      ],
+      "initial_offset_norm_mm": 12.61,
+      "initial_yaw_deg": 19.48,
+      "final_xy_error_mm": 0.398,
+      "final_yaw_error_deg": 0.29,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 49.944,
+        "optical_z_err_um": 0.0561,
+        "engagement_xy_mm": 0.364,
+        "engagement_yaw_deg": 0.08
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 12.612,
+          "true_yaw_err_deg": 19.48,
+          "est_xy_err_mm": 12.519,
+          "pixel_err_px": 20.39,
+          "u_px": 154.7,
+          "v_px": 77.1
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.429,
+          "true_yaw_err_deg": 0.36,
+          "est_xy_err_mm": 1.257,
+          "pixel_err_px": 2.43,
+          "u_px": 157.7,
+          "v_px": 95.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.555,
+          "true_yaw_err_deg": 0.16,
+          "est_xy_err_mm": 0.697,
+          "pixel_err_px": 0.92,
+          "u_px": 159.0,
+          "v_px": 96.5
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.626,
+          "true_yaw_err_deg": 0.12,
+          "est_xy_err_mm": 0.828,
+          "pixel_err_px": 1.08,
+          "u_px": 160.5,
+          "v_px": 97.5
+        },
+        {
+          "iter": 4,
+          "true_xy_err_mm": 1.0,
+          "true_yaw_err_deg": 0.12,
+          "est_xy_err_mm": 0.997,
+          "pixel_err_px": 1.83,
+          "u_px": 160.0,
+          "v_px": 99.0
+        },
+        {
+          "iter": 5,
+          "true_xy_err_mm": 0.632,
+          "true_yaw_err_deg": 0.02,
+          "est_xy_err_mm": 0.603,
+          "pixel_err_px": 1.0,
+          "u_px": 160.5,
+          "v_px": 97.5
+        },
+        {
+          "iter": 6,
+          "true_xy_err_mm": 0.936,
+          "true_yaw_err_deg": 0.17,
+          "est_xy_err_mm": 0.989,
+          "pixel_err_px": 1.61,
+          "u_px": 160.9,
+          "v_px": 96.5
+        }
+      ],
+      "runtime_s": 6.03
+    },
+    {
+      "trial_idx": 1,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 4,
+      "initial_shift_mm": [
+        -13.4,
+        -6.05
+      ],
+      "initial_offset_norm_mm": 14.7,
+      "initial_yaw_deg": 12.7,
+      "final_xy_error_mm": 0.288,
+      "final_yaw_error_deg": 0.12,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 49.985,
+        "optical_z_err_um": 0.0155,
+        "engagement_xy_mm": 0.131,
+        "engagement_yaw_deg": 0.18
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 14.7,
+          "true_yaw_err_deg": 12.7,
+          "est_xy_err_mm": 14.569,
+          "pixel_err_px": 24.01,
+          "u_px": 149.2,
+          "v_px": 75.4
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.438,
+          "true_yaw_err_deg": 0.47,
+          "est_xy_err_mm": 1.539,
+          "pixel_err_px": 2.89,
+          "u_px": 157.5,
+          "v_px": 95.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.667,
+          "true_yaw_err_deg": 0.11,
+          "est_xy_err_mm": 0.596,
+          "pixel_err_px": 1.43,
+          "u_px": 158.5,
+          "v_px": 96.5
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.606,
+          "true_yaw_err_deg": 0.31,
+          "est_xy_err_mm": 0.384,
+          "pixel_err_px": 0.91,
+          "u_px": 158.6,
+          "v_px": 97.0
+        }
+      ],
+      "runtime_s": 5.88
+    },
+    {
+      "trial_idx": 2,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        -22.36,
+        10.77
+      ],
+      "initial_offset_norm_mm": 24.82,
+      "initial_yaw_deg": -15.18,
+      "final_xy_error_mm": 0.266,
+      "final_yaw_error_deg": 0.41,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.114,
+        "optical_z_err_um": 0.1142,
+        "engagement_xy_mm": 0.932,
+        "engagement_yaw_deg": 0.08
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 24.823,
+          "true_yaw_err_deg": 15.18,
+          "est_xy_err_mm": 17.448,
+          "pixel_err_px": 28.99,
+          "u_px": 174.5,
+          "v_px": 72.5
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 8.635,
+          "true_yaw_err_deg": 1.24,
+          "est_xy_err_mm": 8.72,
+          "pixel_err_px": 14.34,
+          "u_px": 159.5,
+          "v_px": 82.9
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.228,
+          "true_yaw_err_deg": 0.27,
+          "est_xy_err_mm": 0.35,
+          "pixel_err_px": 0.24,
+          "u_px": 159.7,
+          "v_px": 97.0
+        }
+      ],
+      "runtime_s": 6.06
+    },
+    {
+      "trial_idx": 3,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 6,
+      "initial_shift_mm": [
+        -6.1,
+        22.96
+      ],
+      "initial_offset_norm_mm": 23.76,
+      "initial_yaw_deg": -18.8,
+      "final_xy_error_mm": 0.266,
+      "final_yaw_error_deg": 0.03,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 49.997,
+        "optical_z_err_um": 0.003,
+        "engagement_xy_mm": 0.58,
+        "engagement_yaw_deg": 0.1
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 23.755,
+          "true_yaw_err_deg": 18.8,
+          "est_xy_err_mm": 20.691,
+          "pixel_err_px": 35.93,
+          "u_px": 195.4,
+          "v_px": 98.1
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 6.671,
+          "true_yaw_err_deg": 1.46,
+          "est_xy_err_mm": 6.589,
+          "pixel_err_px": 11.51,
+          "u_px": 158.0,
+          "v_px": 86.1
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 1.363,
+          "true_yaw_err_deg": 0.21,
+          "est_xy_err_mm": 1.435,
+          "pixel_err_px": 2.42,
+          "u_px": 161.0,
+          "v_px": 95.5
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 1.166,
+          "true_yaw_err_deg": 0.05,
+          "est_xy_err_mm": 0.971,
+          "pixel_err_px": 1.99,
+          "u_px": 161.3,
+          "v_px": 96.5
+        },
+        {
+          "iter": 4,
+          "true_xy_err_mm": 0.894,
+          "true_yaw_err_deg": 0.25,
+          "est_xy_err_mm": 0.796,
+          "pixel_err_px": 1.68,
+          "u_px": 161.0,
+          "v_px": 96.5
+        },
+        {
+          "iter": 5,
+          "true_xy_err_mm": 0.288,
+          "true_yaw_err_deg": 0.4,
+          "est_xy_err_mm": 0.316,
+          "pixel_err_px": 0.29,
+          "u_px": 159.7,
+          "v_px": 97.0
+        }
+      ],
+      "runtime_s": 6.53
+    },
+    {
+      "trial_idx": 4,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        13.91,
+        3.45
+      ],
+      "initial_offset_norm_mm": 14.33,
+      "initial_yaw_deg": -18.29,
+      "final_xy_error_mm": 0.242,
+      "final_yaw_error_deg": 0.3,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.007,
+        "optical_z_err_um": 0.0069,
+        "engagement_xy_mm": 0.273,
+        "engagement_yaw_deg": 0.05
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 14.332,
+          "true_yaw_err_deg": 18.29,
+          "est_xy_err_mm": 20.87,
+          "pixel_err_px": 36.24,
+          "u_px": 161.4,
+          "v_px": 133.3
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 6.813,
+          "true_yaw_err_deg": 0.89,
+          "est_xy_err_mm": 6.906,
+          "pixel_err_px": 11.14,
+          "u_px": 162.2,
+          "v_px": 86.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.344,
+          "true_yaw_err_deg": 0.11,
+          "est_xy_err_mm": 0.215,
+          "pixel_err_px": 0.71,
+          "u_px": 159.6,
+          "v_px": 96.5
+        }
+      ],
+      "runtime_s": 5.71
+    },
+    {
+      "trial_idx": 5,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 4,
+      "initial_shift_mm": [
+        8.68,
+        -17.42
+      ],
+      "initial_offset_norm_mm": 19.46,
+      "initial_yaw_deg": 18.78,
+      "final_xy_error_mm": 0.497,
+      "final_yaw_error_deg": 0.19,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.005,
+        "optical_z_err_um": 0.0051,
+        "engagement_xy_mm": 0.283,
+        "engagement_yaw_deg": 0.14
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 19.46,
+          "true_yaw_err_deg": 18.78,
+          "est_xy_err_mm": 21.543,
+          "pixel_err_px": 37.65,
+          "u_px": 132.5,
+          "v_px": 123.2
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 6.334,
+          "true_yaw_err_deg": 0.41,
+          "est_xy_err_mm": 6.529,
+          "pixel_err_px": 10.34,
+          "u_px": 158.7,
+          "v_px": 87.0
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 1.235,
+          "true_yaw_err_deg": 0.04,
+          "est_xy_err_mm": 1.137,
+          "pixel_err_px": 1.99,
+          "u_px": 157.6,
+          "v_px": 96.5
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.737,
+          "true_yaw_err_deg": 0.05,
+          "est_xy_err_mm": 0.519,
+          "pixel_err_px": 1.14,
+          "u_px": 158.4,
+          "v_px": 97.5
+        }
+      ],
+      "runtime_s": 5.85
+    },
+    {
+      "trial_idx": 6,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        1.03,
+        19.31
+      ],
+      "initial_offset_norm_mm": 19.33,
+      "initial_yaw_deg": 19.48,
+      "final_xy_error_mm": 0.375,
+      "final_yaw_error_deg": 0.2,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 49.985,
+        "optical_z_err_um": 0.0151,
+        "engagement_xy_mm": 0.246,
+        "engagement_yaw_deg": 0.51
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 19.334,
+          "true_yaw_err_deg": 19.48,
+          "est_xy_err_mm": 19.316,
+          "pixel_err_px": 33.89,
+          "u_px": 193.3,
+          "v_px": 99.0
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.933,
+          "true_yaw_err_deg": 0.81,
+          "est_xy_err_mm": 1.168,
+          "pixel_err_px": 2.0,
+          "u_px": 157.7,
+          "v_px": 96.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.343,
+          "true_yaw_err_deg": 0.44,
+          "est_xy_err_mm": 0.247,
+          "pixel_err_px": 0.85,
+          "u_px": 158.7,
+          "v_px": 97.5
+        }
+      ],
+      "runtime_s": 5.3
+    },
+    {
+      "trial_idx": 7,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 2,
+      "initial_shift_mm": [
+        10.65,
+        8.07
+      ],
+      "initial_offset_norm_mm": 13.36,
+      "initial_yaw_deg": 13.62,
+      "final_xy_error_mm": 0.116,
+      "final_yaw_error_deg": 0.24,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.032,
+        "optical_z_err_um": 0.0323,
+        "engagement_xy_mm": 0.163,
+        "engagement_yaw_deg": 0.33
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 13.36,
+          "true_yaw_err_deg": 13.62,
+          "est_xy_err_mm": 13.531,
+          "pixel_err_px": 22.87,
+          "u_px": 174.0,
+          "v_px": 115.3
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.325,
+          "true_yaw_err_deg": 0.36,
+          "est_xy_err_mm": 0.209,
+          "pixel_err_px": 0.76,
+          "u_px": 160.0,
+          "v_px": 97.0
+        }
+      ],
+      "runtime_s": 4.98
+    },
+    {
+      "trial_idx": 8,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 4,
+      "initial_shift_mm": [
+        -16.61,
+        3.87
+      ],
+      "initial_offset_norm_mm": 17.06,
+      "initial_yaw_deg": 19.53,
+      "final_xy_error_mm": 0.329,
+      "final_yaw_error_deg": 0.27,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.054,
+        "optical_z_err_um": 0.0542,
+        "engagement_xy_mm": 0.916,
+        "engagement_yaw_deg": 0.41
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 17.059,
+          "true_yaw_err_deg": 19.53,
+          "est_xy_err_mm": 17.003,
+          "pixel_err_px": 27.68,
+          "u_px": 166.2,
+          "v_px": 70.3
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.795,
+          "true_yaw_err_deg": 0.46,
+          "est_xy_err_mm": 1.063,
+          "pixel_err_px": 1.77,
+          "u_px": 159.7,
+          "v_px": 95.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.582,
+          "true_yaw_err_deg": 0.02,
+          "est_xy_err_mm": 0.68,
+          "pixel_err_px": 0.85,
+          "u_px": 159.0,
+          "v_px": 98.0
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.192,
+          "true_yaw_err_deg": 0.14,
+          "est_xy_err_mm": 0.373,
+          "pixel_err_px": 0.64,
+          "u_px": 159.0,
+          "v_px": 97.0
+        }
+      ],
+      "runtime_s": 6.07
+    },
+    {
+      "trial_idx": 9,
+      "target_kind": "microscope_knob",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        4.02,
+        20.25
+      ],
+      "initial_offset_norm_mm": 20.64,
+      "initial_yaw_deg": -18.73,
+      "final_xy_error_mm": 0.121,
+      "final_yaw_error_deg": 0.03,
+      "actuation_metrics": {
+        "achieved_optical_z_um": 50.016,
+        "optical_z_err_um": 0.016,
+        "engagement_xy_mm": 0.104,
+        "engagement_yaw_deg": 0.02
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 20.644,
+          "true_yaw_err_deg": 18.73,
+          "est_xy_err_mm": 21.011,
+          "pixel_err_px": 36.63,
+          "u_px": 190.9,
+          "v_px": 116.4
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 7.477,
+          "true_yaw_err_deg": 0.47,
+          "est_xy_err_mm": 7.468,
+          "pixel_err_px": 12.54,
+          "u_px": 159.6,
+          "v_px": 85.0
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.474,
+          "true_yaw_err_deg": 0.31,
+          "est_xy_err_mm": 0.482,
+          "pixel_err_px": 0.41,
+          "u_px": 159.4,
+          "v_px": 96.5
+        }
+      ],
+      "runtime_s": 5.47
+    },
+    {
+      "trial_idx": 10,
+      "target_kind": "pushbutton",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        -17.46,
+        -0.25
+      ],
+      "initial_offset_norm_mm": 17.46,
+      "initial_yaw_deg": 0.0,
+      "final_xy_error_mm": 0.505,
+      "final_yaw_error_deg": 0.0,
+      "actuation_metrics": {
+        "button_travel_mm": 1.985,
+        "peak_contact_force_N": 1.67
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 17.463,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 17.295,
+          "pixel_err_px": 26.11,
+          "u_px": 159.3,
+          "v_px": 76.9
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.882,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.855,
+          "pixel_err_px": 1.33,
+          "u_px": 159.3,
+          "v_px": 101.5
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.259,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.292,
+          "pixel_err_px": 0.46,
+          "u_px": 159.1,
+          "v_px": 102.9
+        }
+      ],
+      "runtime_s": 4.15
+    },
+    {
+      "trial_idx": 11,
+      "target_kind": "pushbutton",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        -11.06,
+        -17.49
+      ],
+      "initial_offset_norm_mm": 20.69,
+      "initial_yaw_deg": 0.0,
+      "final_xy_error_mm": 0.426,
+      "final_yaw_error_deg": 0.0,
+      "actuation_metrics": {
+        "button_travel_mm": 2.013,
+        "peak_contact_force_N": 1.7
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 20.691,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 20.455,
+          "pixel_err_px": 32.04,
+          "u_px": 132.1,
+          "v_px": 86.3
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.359,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 1.171,
+          "pixel_err_px": 1.88,
+          "u_px": 161.4,
+          "v_px": 102.7
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.317,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.319,
+          "pixel_err_px": 0.78,
+          "u_px": 159.3,
+          "v_px": 102.5
+        }
+      ],
+      "runtime_s": 4.09
+    },
+    {
+      "trial_idx": 12,
+      "target_kind": "pushbutton",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 2,
+      "initial_shift_mm": [
+        12.3,
+        -14.52
+      ],
+      "initial_offset_norm_mm": 19.03,
+      "initial_yaw_deg": 0.0,
+      "final_xy_error_mm": 0.348,
+      "final_yaw_error_deg": 0.0,
+      "actuation_metrics": {
+        "button_travel_mm": 1.971,
+        "peak_contact_force_N": 1.67
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 19.034,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 19.214,
+          "pixel_err_px": 31.06,
+          "u_px": 135.7,
+          "v_px": 122.9
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.284,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.428,
+          "pixel_err_px": 0.67,
+          "u_px": 159.8,
+          "v_px": 103.6
+        }
+      ],
+      "runtime_s": 3.43
+    },
+    {
+      "trial_idx": 13,
+      "target_kind": "pushbutton",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        9.15,
+        -20.17
+      ],
+      "initial_offset_norm_mm": 22.15,
+      "initial_yaw_deg": 0.0,
+      "final_xy_error_mm": 0.418,
+      "final_yaw_error_deg": 0.0,
+      "actuation_metrics": {
+        "button_travel_mm": 2.074,
+        "peak_contact_force_N": 1.74
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 22.148,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 22.54,
+          "pixel_err_px": 36.06,
+          "u_px": 126.7,
+          "v_px": 117.9
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.544,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 1.628,
+          "pixel_err_px": 2.6,
+          "u_px": 162.1,
+          "v_px": 103.3
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.059,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.371,
+          "pixel_err_px": 0.58,
+          "u_px": 159.8,
+          "v_px": 103.6
+        }
+      ],
+      "runtime_s": 3.63
+    },
+    {
+      "trial_idx": 14,
+      "target_kind": "pushbutton",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        -19.35,
+        -2.7
+      ],
+      "initial_offset_norm_mm": 19.53,
+      "initial_yaw_deg": 0.0,
+      "final_xy_error_mm": 0.287,
+      "final_yaw_error_deg": 0.0,
+      "actuation_metrics": {
+        "button_travel_mm": 1.962,
+        "peak_contact_force_N": 1.66
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 19.534,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 19.235,
+          "pixel_err_px": 29.34,
+          "u_px": 155.3,
+          "v_px": 73.9
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.823,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 1.713,
+          "pixel_err_px": 2.92,
+          "u_px": 157.8,
+          "v_px": 100.6
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.389,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.253,
+          "pixel_err_px": 0.45,
+          "u_px": 159.1,
+          "v_px": 102.9
+        }
+      ],
+      "runtime_s": 4.35
+    },
+    {
+      "trial_idx": 15,
+      "target_kind": "usbc_socket",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 3,
+      "initial_shift_mm": [
+        10.85,
+        7.4
+      ],
+      "initial_offset_norm_mm": 13.13,
+      "initial_yaw_deg": -9.41,
+      "final_xy_error_mm": 0.759,
+      "final_yaw_error_deg": 0.14,
+      "actuation_metrics": {
+        "insertion_mm": 6.738,
+        "engagement_xy_mm": 0.325,
+        "engagement_yaw_deg": 0.02,
+        "peak_contact_force_N": 6.21
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 13.134,
+          "true_yaw_err_deg": 9.41,
+          "est_xy_err_mm": 13.019,
+          "pixel_err_px": 20.84,
+          "u_px": 171.6,
+          "v_px": 119.9
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.644,
+          "true_yaw_err_deg": 0.43,
+          "est_xy_err_mm": 1.015,
+          "pixel_err_px": 1.16,
+          "u_px": 160.5,
+          "v_px": 103.8
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.356,
+          "true_yaw_err_deg": 0.19,
+          "est_xy_err_mm": 0.505,
+          "pixel_err_px": 0.15,
+          "u_px": 159.5,
+          "v_px": 102.8
+        }
+      ],
+      "runtime_s": 4.02
+    },
+    {
+      "trial_idx": 16,
+      "target_kind": "usbc_socket",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": false,
+      "servo_iters": 7,
+      "initial_shift_mm": [
+        0.88,
+        20.18
+      ],
+      "initial_offset_norm_mm": 20.2,
+      "initial_yaw_deg": -10.0,
+      "final_xy_error_mm": 0.358,
+      "final_yaw_error_deg": 0.34,
+      "actuation_metrics": {
+        "insertion_mm": 6.621,
+        "engagement_xy_mm": 0.305,
+        "engagement_yaw_deg": 0.03,
+        "peak_contact_force_N": 6.32
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 20.202,
+          "true_yaw_err_deg": 10.0,
+          "est_xy_err_mm": 20.408,
+          "pixel_err_px": 32.48,
+          "u_px": 191.9,
+          "v_px": 104.4
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 1.883,
+          "true_yaw_err_deg": 0.05,
+          "est_xy_err_mm": 1.68,
+          "pixel_err_px": 3.01,
+          "u_px": 156.5,
+          "v_px": 103.3
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 1.424,
+          "true_yaw_err_deg": 0.34,
+          "est_xy_err_mm": 1.499,
+          "pixel_err_px": 2.36,
+          "u_px": 157.2,
+          "v_px": 103.8
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.573,
+          "true_yaw_err_deg": 0.28,
+          "est_xy_err_mm": 0.724,
+          "pixel_err_px": 1.13,
+          "u_px": 160.5,
+          "v_px": 103.3
+        },
+        {
+          "iter": 4,
+          "true_xy_err_mm": 0.647,
+          "true_yaw_err_deg": 0.46,
+          "est_xy_err_mm": 0.877,
+          "pixel_err_px": 1.62,
+          "u_px": 160.8,
+          "v_px": 103.8
+        },
+        {
+          "iter": 5,
+          "true_xy_err_mm": 0.561,
+          "true_yaw_err_deg": 0.28,
+          "est_xy_err_mm": 0.853,
+          "pixel_err_px": 1.04,
+          "u_px": 160.5,
+          "v_px": 102.8
+        },
+        {
+          "iter": 6,
+          "true_xy_err_mm": 0.169,
+          "true_yaw_err_deg": 0.08,
+          "est_xy_err_mm": 0.389,
+          "pixel_err_px": 0.31,
+          "u_px": 159.8,
+          "v_px": 102.8
+        }
+      ],
+      "runtime_s": 5.39
+    },
+    {
+      "trial_idx": 17,
+      "target_kind": "usbc_socket",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 2,
+      "initial_shift_mm": [
+        -14.42,
+        15.71
+      ],
+      "initial_offset_norm_mm": 21.32,
+      "initial_yaw_deg": -10.18,
+      "final_xy_error_mm": 0.863,
+      "final_yaw_error_deg": 0.1,
+      "actuation_metrics": {
+        "insertion_mm": 6.722,
+        "engagement_xy_mm": 0.862,
+        "engagement_yaw_deg": 0.05,
+        "peak_contact_force_N": 6.46
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 21.322,
+          "true_yaw_err_deg": 10.18,
+          "est_xy_err_mm": 21.204,
+          "pixel_err_px": 32.91,
+          "u_px": 184.2,
+          "v_px": 81.1
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.64,
+          "true_yaw_err_deg": 0.0,
+          "est_xy_err_mm": 0.445,
+          "pixel_err_px": 0.99,
+          "u_px": 159.5,
+          "v_px": 101.8
+        }
+      ],
+      "runtime_s": 3.25
+    },
+    {
+      "trial_idx": 18,
+      "target_kind": "usbc_socket",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 4,
+      "initial_shift_mm": [
+        -8.05,
+        10.82
+      ],
+      "initial_offset_norm_mm": 13.49,
+      "initial_yaw_deg": -8.2,
+      "final_xy_error_mm": 0.634,
+      "final_yaw_error_deg": 0.12,
+      "actuation_metrics": {
+        "insertion_mm": 6.604,
+        "engagement_xy_mm": 0.358,
+        "engagement_yaw_deg": 0.11,
+        "peak_contact_force_N": 6.39
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 13.486,
+          "true_yaw_err_deg": 8.2,
+          "est_xy_err_mm": 13.245,
+          "pixel_err_px": 21.16,
+          "u_px": 176.6,
+          "v_px": 90.7
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.647,
+          "true_yaw_err_deg": 0.07,
+          "est_xy_err_mm": 0.678,
+          "pixel_err_px": 1.3,
+          "u_px": 158.5,
+          "v_px": 102.3
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.343,
+          "true_yaw_err_deg": 0.14,
+          "est_xy_err_mm": 0.633,
+          "pixel_err_px": 0.59,
+          "u_px": 158.9,
+          "v_px": 102.8
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.642,
+          "true_yaw_err_deg": 0.07,
+          "est_xy_err_mm": 0.426,
+          "pixel_err_px": 0.97,
+          "u_px": 159.5,
+          "v_px": 103.8
+        }
+      ],
+      "runtime_s": 3.61
+    },
+    {
+      "trial_idx": 19,
+      "target_kind": "usbc_socket",
+      "passed": true,
+      "aligned_ok": true,
+      "actuation_ok": true,
+      "converged_flag": true,
+      "servo_iters": 6,
+      "initial_shift_mm": [
+        7.5,
+        -13.62
+      ],
+      "initial_offset_norm_mm": 15.54,
+      "initial_yaw_deg": 7.71,
+      "final_xy_error_mm": 0.623,
+      "final_yaw_error_deg": 0.02,
+      "actuation_metrics": {
+        "insertion_mm": 6.703,
+        "engagement_xy_mm": 0.516,
+        "engagement_yaw_deg": 0.02,
+        "peak_contact_force_N": 6.28
+      },
+      "servo_history": [
+        {
+          "iter": 0,
+          "true_xy_err_mm": 15.544,
+          "true_yaw_err_deg": 7.71,
+          "est_xy_err_mm": 15.721,
+          "pixel_err_px": 24.86,
+          "u_px": 137.4,
+          "v_px": 114.7
+        },
+        {
+          "iter": 1,
+          "true_xy_err_mm": 0.959,
+          "true_yaw_err_deg": 0.06,
+          "est_xy_err_mm": 0.703,
+          "pixel_err_px": 1.53,
+          "u_px": 161.0,
+          "v_px": 102.8
+        },
+        {
+          "iter": 2,
+          "true_xy_err_mm": 0.957,
+          "true_yaw_err_deg": 0.25,
+          "est_xy_err_mm": 0.778,
+          "pixel_err_px": 1.55,
+          "u_px": 161.0,
+          "v_px": 102.8
+        },
+        {
+          "iter": 3,
+          "true_xy_err_mm": 0.911,
+          "true_yaw_err_deg": 0.25,
+          "est_xy_err_mm": 0.917,
+          "pixel_err_px": 1.52,
+          "u_px": 161.0,
+          "v_px": 102.8
+        },
+        {
+          "iter": 4,
+          "true_xy_err_mm": 0.433,
+          "true_yaw_err_deg": 0.2,
+          "est_xy_err_mm": 0.682,
+          "pixel_err_px": 0.92,
+          "u_px": 160.0,
+          "v_px": 103.8
+        },
+        {
+          "iter": 5,
+          "true_xy_err_mm": 0.416,
+          "true_yaw_err_deg": 0.38,
+          "est_xy_err_mm": 0.24,
+          "pixel_err_px": 0.71,
+          "u_px": 160.0,
+          "v_px": 102.8
+        }
+      ],
+      "runtime_s": 4.27
+    }
+  ]
+}

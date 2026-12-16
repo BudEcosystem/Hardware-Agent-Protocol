@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Qubo Camera Studio</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="streamDot"></div>
+      <div>
+        <h1>Qubo Camera Studio</h1>
+        <span class="subtitle" id="streamMeta">Idle • Ready</span>
+      </div>
+    </div>
+
+    <div class="topbar-controls">
+      <select id="cameraSelect" class="select" title="Select Qubo Camera">
+        <option value="">No camera loaded</option>
+      </select>
+      <select id="qualitySelect" class="select" title="Stream Quality">
+        <option value="high">High (HD)</option>
+        <option value="low">Low (SD)</option>
+      </select>
+      <span class="pill" id="mqttBadge">MQTT: Offline</span>
+      <button class="btn btn-primary" id="authBtn">Sign In to Qubo</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Video Theater + Audio Bar + Bottom Captures/Events -->
+    <section class="stage-column">
+      <div class="video-card">
+        <div class="video-wrap" id="videoWrap">
+          <video id="liveVideo" playsinline autoplay muted></video>
+          <img id="mjpegImg" alt="MJPEG live stream" class="hidden" />
+          <div class="video-placeholder" id="videoPlaceholder">
+            <div class="placeholder-inner">
+              <div class="cam-icon">◎</div>
+              <h2 id="placeholderTitle">Camera Stream Standby</h2>
+              <p id="placeholderSub">Sign in to your Qubo account to stream your camera, or run a local test stream to verify video, audio &amp; capture.</p>
+              <div class="placeholder-actions">
+                <button class="btn btn-primary" id="heroStartLiveBtn">Start Live Camera</button>
+                <button class="btn btn-secondary" id="heroStartDemoBtn">Run Test Stream</button>
+                <button class="btn btn-ghost" id="heroSignInBtn">Sign In to Qubo</button>
+              </div>
+            </div>
+          </div>
+          <div class="video-hud-top">
+            <span class="hud-badge hidden" id="recBadge"><span class="rec-dot"></span> REC <span id="recTimer">00:00</span></span>
+            <span class="hud-badge" id="codecBadge">MSE Ready</span>
+          </div>
+        </div>
+
+        <div class="transport-bar">
+          <div class="transport-group">
+            <button class="btn btn-primary" id="startLiveBtn">▶ Live</button>
+            <button class="btn btn-secondary" id="startDemoBtn" title="Synthetic H.264 + AAC test stream">Test Stream</button>
+            <button class="btn btn-danger" id="stopStreamBtn" disabled>■ Stop</button>
+            <select id="playerModeSelect" class="select select-sm" title="Playback Transport">
+              <option value="mse">MSE (Video+Audio)</option>
+              <option value="mjpeg">MJPEG Fallback</option>
+            </select>
+          </div>
+          <div class="transport-group">
+            <button class="btn btn-secondary" id="snapshotBtn" disabled>📷 Snapshot</button>
+            <button class="btn btn-secondary" id="recordBtn" disabled>⏺ Record MP4</button>
+            <button class="btn btn-ghost" id="fullscreenBtn" title="Fullscreen">⛶</button>
+          </div>
+        </div>
+
+        <div class="audio-bar">
+          <button class="btn btn-secondary btn-sm" id="muteBtn">🔇 Unmute Audio</button>
+          <input type="range" id="volumeSlider" min="0" max="100" value="80" class="slider" title="Volume" />
+          <span class="mono small" id="volumeLabel">80%</span>
+          <canvas id="audioMeter" width="160" height="22" title="Live Audio Level"></canvas>
+          <div class="spacer"></div>
+          <button class="btn btn-danger-outline btn-sm" id="sirenBtn" disabled>🚨 Siren: OFF</button>
+        </div>
+      </div>
+
+      <!-- Bottom Dock: Captures & Live MQTT Events -->
+      <div class="dock-card">
+        <div class="dock-tabs">
+          <button class="tab-btn active" data-tab="captures">Captures &amp; Recordings <span class="count" id="captureCount">0</span></button>
+          <button class="tab-btn" data-tab="events">Live MQTT &amp; Event Log <span class="count" id="eventCount">0</span></button>
+          <button class="tab-btn" data-tab="services">Camera Shadow &amp; Audio Attributes</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-captures">
+          <div class="captures-grid" id="capturesGrid">
+            <div class="empty-state">No snapshots or recordings captured yet.</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-events">
+          <div class="event-log" id="eventLog">
+            <div class="empty-state">Waiting for camera telemetry and control events…</div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-services">
+          <div class="services-header">
+            <span class="small muted">Inspect or set any hardware attribute reported by your Qubo camera (audio, mic, speaker, LED, detection, etc.).</span>
+            <button class="btn btn-secondary btn-sm" id="refreshDiagBtn" disabled>↻ Refresh Shadow &amp; Diagnostics</button>
+          </div>
+          <div id="servicesContainer" class="services-list">
+            <div class="empty-state">Sign in to inspect your Qubo camera's live shadow services.</div>
+          </div>
+          <form id="customAttrForm" class="custom-attr-form">
+            <input type="text" id="attrService" placeholder="service (e.g. nightModeControl)" required />
+            <input type="text" id="attrKey" placeholder="attribute (e.g. nightMode)" required />
+            <input type="text" id="attrValue" placeholder="value (e.g. auto / enable / true)" required />
+            <button type="submit" class="btn btn-secondary btn-sm">Send Attribute</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: PTZ Position, Vision Controls & Telemetry -->
+    <aside class="control-column">
+      <!-- Position / PTZ Card -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Position (Pan / Tilt)</h2>
+          <span class="mono small" id="ptzReadout">X: 0, Y: 0</span>
+        </div>
+
+        <div class="dpad-layout">
+          <div class="dpad">
+            <button class="dpad-btn up" data-dx="0" data-dy="1" title="Tilt Up (↑)">▲</button>
+            <button class="dpad-btn left" data-dx="-1" data-dy="0" title="Pan Left (←)">◀</button>
+            <button class="dpad-btn center" id="ptzCenterBtn" title="Center (0, 0)">●</button>
+            <button class="dpad-btn right" data-dx="1" data-dy="0" title="Pan Right (→)">▶</button>
+            <button class="dpad-btn down" data-dx="0" data-dy="-1" title="Tilt Down (↓)">▼</button>
+          </div>
+
+          <div class="ptz-step-box">
+            <label class="small muted">Step Size</label>
+            <select id="ptzStepSelect" class="select select-sm">
+              <option value="15">Fine (15)</option>
+              <option value="35" selected>Normal (35)</option>
+              <option value="70">Wide (70)</option>
+              <option value="120">Sweep (120)</option>
+            </select>
+            <label class="small muted mt-8">Direct Coords</label>
+            <div class="coord-row">
+              <input type="number" id="ptzXInput" min="-360" max="360" value="0" placeholder="X" />
+              <input type="number" id="ptzYInput" min="-200" max="200" value="0" placeholder="Y" />
+              <button class="btn btn-secondary btn-sm" id="ptzGoBtn">Go</button>
+            </div>
+            <label class="checkbox-row mt-8">
+              <input type="checkbox" id="ptzKeyboardToggle" />
+              <span class="small">Arrow keys control PTZ</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="presets-section">
+          <div class="preset-save-row">
+            <input type="text" id="presetNameInput" placeholder="Preset name (e.g. Door)" maxlength="32" />
+            <button class="btn btn-secondary btn-sm" id="savePresetBtn">Save Pos</button>
+          </div>
+          <div class="presets-list" id="presetsList"></div>
+        </div>
+      </div>
+
+      <!-- Vision & Camera Controls -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Camera &amp; Vision</h2>
+          <button class="btn btn-ghost btn-xs" id="refreshCamBtn" disabled>↻ Sync</button>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">Privacy Mode</div>
+            <div class="small muted">Close lens shutter / disable sensor</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="privacyToggle" disabled />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">Motion Tracking</div>
+            <div class="small muted">Auto pan/tilt follow movement</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="trackingToggle" disabled />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">Status LED</div>
+            <div class="small muted">Front indicator light</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="ledToggle" disabled />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">Flip Image 180°</div>
+            <div class="small muted">Invert ceiling-mounted view</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="flipToggle" disabled />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">WDR &amp; OSD Overlay</div>
+            <div class="small muted">Wide dynamic range / timestamp</div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <label class="small muted" title="Wide Dynamic Range"><input type="checkbox" id="wdrToggle" disabled /> WDR</label>
+            <label class="small muted" title="On-Screen Timestamp"><input type="checkbox" id="osdToggle" disabled /> OSD</label>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div>
+            <div class="control-title">Audio / Cry Alert</div>
+            <div class="small muted">Sound &amp; baby-cry detection</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="babyAudioToggle" disabled />
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+
+        <div class="control-block">
+          <div class="control-title">Night Vision</div>
+          <div class="segmented" id="nightModeGroup">
+            <button class="seg-btn active" data-mode="auto" disabled>Auto</button>
+            <button class="seg-btn" data-mode="true" disabled>On</button>
+            <button class="seg-btn" data-mode="false" disabled>Off</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Device Telemetry -->
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Camera Telemetry</h2>
+          <span class="small muted" id="modelBadge">—</span>
+        </div>
+        <dl class="telemetry-grid">
+          <dt>LAN IP</dt><dd class="mono" id="telIp">—</dd>
+          <dt>Wi-Fi SSID</dt><dd class="mono" id="telSsid">—</dd>
+          <dt>Signal</dt><dd class="mono" id="telRssi">—</dd>
+          <dt>SD Card</dt><dd class="mono" id="telSd">—</dd>
+          <dt>Local RTSP</dt><dd class="mono" id="telRtsp">—</dd>
+          <dt>Stream Stats</dt><dd class="mono" id="telStream">—</dd>
+        </dl>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Qubo Sign-In Modal -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Qubo Cloud Account</h2>
+        <button class="btn btn-ghost btn-sm" id="closeAuthModalBtn">✕</button>
+      </div>
+
+      <div id="authSignedInBox" class="auth-signed-in hidden">
+        <div class="status-banner ok">
+          <strong>Signed in</strong>
+          <div class="small" id="signedInDetails"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="reloadSessionBtn">Reload ~/.qubopy_session.json</button>
+          <button class="btn btn-danger" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+
+      <div id="authFormsBox">
+        <p class="small muted">
+          Credentials stay on this machine (<code>127.0.0.1</code>), authenticate directly with Qubo Cloud, and save tokens with <code>0600</code> permissions in <code>~/.qubopy_session.json</code>.
+        </p>
+
+        <div class="auth-tabs">
+          <button class="tab-btn active" data-auth-tab="email">Email &amp; Password (Recommended)</button>
+          <button class="tab-btn" data-auth-tab="phone">Phone + SMS OTP</button>
+        </div>
+
+        <form id="emailLoginForm" class="auth-form">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required placeholder="you@example.com" autocomplete="username" />
+          <label>Password</label>
+          <input type="password" id="loginPassword" required placeholder="Qubo password" autocomplete="current-password" />
+          <button type="submit" class="btn btn-primary w-full">Sign In with Email</button>
+        </form>
+
+        <form id="phoneRequestForm" class="auth-form hidden">
+          <div class="phone-row">
+            <div>
+              <label>ISD</label>
+              <input type="text" id="loginIsd" value="+91" required />
+            </div>
+            <div>
+              <label>Phone Number</label>
+              <input type="tel" id="loginPhone" required placeholder="9876543210" />
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Send SMS OTP</button>
+        </form>
+
+        <form id="phoneVerifyForm" class="auth-form hidden">
+          <label>SMS OTP Code</label>
+          <input type="text" id="loginOtp" required placeholder="6-digit OTP" inputmode="numeric" />
+          <div id="profilePicker" class="hidden">
+            <label>Select Account Profile</label>
+            <select id="profileSelect" class="select w-full"></select>
+          </div>
+          <button type="submit" class="btn btn-primary w-full">Verify OTP &amp; Sign In</button>
+        </form>
+
+        <div class="auth-footer">
+          <button class="btn btn-ghost btn-sm" id="reloadCliBtn">Already ran <code>qubopy login</code>? Reload session</button>
+        </div>
+      </div>
+
+      <div id="authError" class="status-banner err hidden"></div>
+    </div>
+  </div>
+
+  <!-- Capture Preview Lightbox -->
+  <div class="modal-backdrop hidden" id="previewModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2 id="previewTitle">Capture Preview</h2>
+        <div class="modal-head-actions">
+          <a id="previewDownloadLink" class="btn btn-secondary btn-sm" download>⬇ Download</a>
+          <button class="btn btn-ghost btn-sm" id="closePreviewBtn">✕</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

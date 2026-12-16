@@ -1,0 +1,116 @@
+{
+ "result": {
+  "native": {
+   "invoke": {
+    "n": 500,
+    "min_ms": 0.1817,
+    "p50_ms": 0.2229,
+    "p95_ms": 0.2676,
+    "p99_ms": 0.2866,
+    "max_ms": 0.4415,
+    "mean_ms": 0.2263
+   },
+   "read": {
+    "n": 250,
+    "min_ms": 0.1822,
+    "p50_ms": 0.2234,
+    "p95_ms": 0.2731,
+    "p99_ms": 0.3103,
+    "max_ms": 0.3336,
+    "mean_ms": 0.2281
+   },
+   "invoke_request_bytes": [
+    35,
+    36,
+    37
+   ],
+   "invoke_reply_bytes": [
+    31,
+    32,
+    34
+   ],
+   "read_frame_bytes": [
+    29,
+    30,
+    40,
+    41,
+    42,
+    43
+   ],
+   "hello_bytes": 48,
+   "typical_invoke_frame_bytes": 37,
+   "frame_budget_bytes": 64
+  },
+  "simavr": {
+   "invoke": {
+    "n": 1000,
+    "min_ms": 6.9889,
+    "p50_ms": 7.166,
+    "p95_ms": 7.2131,
+    "p99_ms": 7.5914,
+    "max_ms": 8.4,
+    "mean_ms": 7.174
+   },
+   "read": {
+    "n": 500,
+    "min_ms": 6.9595,
+    "p50_ms": 7.2282,
+    "p95_ms": 7.9831,
+    "p99_ms": 8.1323,
+    "max_ms": 10.4295,
+    "mean_ms": 7.3918
+   },
+   "invoke_request_bytes": [
+    35,
+    36,
+    37
+   ],
+   "invoke_reply_bytes": [
+    31,
+    32,
+    34
+   ],
+   "read_frame_bytes": [
+    29,
+    30,
+    40,
+    41,
+    42
+   ],
+   "hello_bytes": 48,
+   "typical_invoke_frame_bytes": 37,
+   "frame_budget_bytes": 64,
+   "baud": 115200,
+   "wire_floor_ms": 6.163,
+   "invoke_over_floor_ms": 1.003,
+   "label": "simavr",
+   "cmd": "/avr/runner --mcu atmega328p --freq 16000000 --adc0-mv 1667 --led-pin 5 /avr/atmega328p/atmega328p.elf --eeprom {tmp}/e.bin",
+   "load": {
+    "before": [
+     "6.28",
+     "5.74",
+     "5.45"
+    ],
+    "after": [
+     "5.93",
+     "5.68",
+     "5.43"
+    ]
+   },
+   "python": "3.12.3"
+  }
+ },
+ "seconds": 0.9,
+ "load_around": {
+  "before": [
+   5.94482421875,
+   5.69677734375,
+   5.462890625
+  ],
+  "after": [
+   5.94482421875,
+   5.69677734375,
+   5.462890625
+  ]
+ }
+}

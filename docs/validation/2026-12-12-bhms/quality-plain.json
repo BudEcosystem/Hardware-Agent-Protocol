@@ -1,0 +1,261 @@
+{
+  "simulated": true,
+  "guarded": false,
+  "records": [
+    {
+      "flags": {
+        "quality": "valid"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 30",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": false,
+      "children": 2
+    },
+    {
+      "flags": {
+        "valid": true
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 31",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": false,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "valid",
+        "valid": true
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 32",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": false,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "stale"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 33",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "invalid"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 34",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "unknown"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 35",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "valid": false
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 36",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "invalid",
+        "valid": true
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 37",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "valid",
+        "valid": false
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 38",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "ok"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 39",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "valid": 1
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 40",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {
+        "valid": "true"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 41",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": true,
+      "children": 2
+    },
+    {
+      "flags": {},
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "expose",
+        "set 42",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": false,
+      "children": 2
+    },
+    {
+      "flags": {
+        "quality": "valid"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 43",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": null,
+      "children": 1
+    },
+    {
+      "flags": {
+        "quality": "stale"
+      },
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 44",
+        "measure"
+      ],
+      "replayed": true,
+      "warning": null,
+      "children": 1
+    },
+    {
+      "flags": {
+        "quality": "invalid"
+      },
+      "state": "failed",
+      "error": "INVALID_ARGUMENT",
+      "acted": false,
+      "trace": [
+        "read"
+      ],
+      "replayed": true,
+      "warning": null,
+      "children": 0
+    }
+  ]
+}

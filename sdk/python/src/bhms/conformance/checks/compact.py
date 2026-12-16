@@ -161,6 +161,22 @@ async def endpoint_sessions(c: Context) -> None:
     ignored = await raw.hello(new_session=True)
     c.expect(ignored.epoch == again.epoch, "NEW_SESSION was honoured while an operation was active", ("BHMS-CMP-023",))
 
+    # Optional v3 tagging keeps old frames out even when the boot epoch repeats.
+    volatile = await fixture(c).raw(epoch=False)
+    nonce = 0xFEDCBA98
+    reply = await volatile.exchange(cp.HelloReq(nonce, cp.HELLO_SESSION_TAG, version=cp.COMPACT_VERSION_V3))
+    if reply and isinstance(reply.message, cp.Hello) and reply.message.tagged:
+        session = (nonce << 32) | reply.message.epoch
+        c.expect(reply.message.nonce == nonce and reply.session == session,
+                 "tagged HELLO must carry the negotiated full session", ("BHMS-CMP-021",))
+        good = await volatile.exchange(cp.Read(1, 0), session=session)
+        c.expect(good and good.session == session and isinstance(good.message, cp.Value),
+                 "a tagged READ did not return a VALUE in the same session", ("BHMS-CMP-021",))
+        await volatile.reboot()
+        error = error_of(await volatile.exchange(cp.Invoke(1, 0, LEVEL), session=session))
+        c.expect(error and error.code == cp.E_SESSION_MISMATCH and volatile.effects("SET") == 0,
+                 "a tagged INVOKE survived a volatile board reboot", ("BHMS-CMP-021",))
+
 
 @check("compact.endpoint-replay-ring", ["BHMS-CMP-031", "BHMS-CMP-032", "BHMS-CMP-035"], profile="compact", generic=True,
        needs=("compact",))
@@ -226,6 +242,25 @@ async def endpoint_fences(c: Context) -> None:
     await move(4, 20)  # raises the floor
     old = error_of(await move(5, 10))
     c.expect(old is not None and old.code == cp.E_FENCED, f"the floor did not rise to 20: {old}", ("BHMS-CMP-040",))
+
+    # Check operation-specific HOLD only when the fixture advertises the extension.
+    reply = await raw.exchange(cp.HelloReq(17, version=cp.COMPACT_VERSION_V3))
+    if reply and isinstance(reply.message, cp.Hello) and reply.message.hold_handle:
+        raw.session = reply.message.frame_session
+        started = await raw.exchange(cp.Invoke(6, 1, (4000).to_bytes(2, "little") + MOVE[2:], 21))
+        c.expect(started and isinstance(started.message, cp.Status), "no active move for HOLD", ("BHMS-CMP-040",))
+        wrong = error_of(await raw.exchange(cp.Hold(0, 22, 6)))
+        c.expect(wrong and wrong.request_type == cp.HOLD and wrong.ident == 6 and wrong.code == cp.E_FENCED,
+                 "HOLD must match the original INVOKE fence even above the floor", ("BHMS-CMP-040",))
+        raw.send(cp.Hold(0, 21, 6))
+        messages = [i.message for i in await raw.drain(0.5)]
+        c.expect([m for m in messages if isinstance(m, cp.HoldAck)] == [cp.HoldAck(1, cp.HOLD_REPORTED, 6)],
+                 f"missing or mismatched HOLD_ACK for the active bench axis: {messages}", ("BHMS-CMP-040",))
+        c.expect(any(isinstance(m, cp.Result) and m.handle == 6 and m.state == cp.ST_CANCELED for m in messages),
+                 "the bench axis did not end the held operation", ("BHMS-CMP-040",))
+        late = error_of(await raw.exchange(cp.Hold(0, 21, 6)))
+        c.expect(late and late.ident == 6 and late.code == cp.E_HANDLE_UNKNOWN,
+                 "a late HOLD must not act on a completed handle", ("BHMS-CMP-040",))
 
 
 @check("compact.endpoint-stop", ["BHMS-CMP-050", "BHMS-CMP-051"], profile="compact", generic=True, needs=("compact",))
@@ -344,6 +379,68 @@ async def gateway_refuses_lossy(c: Context) -> None:
              "50.1 must travel as the integer 501, exactly", ("BHMS-CMP-010",))
 
 
+@check("compact.gateway-measured-effect", ["BHMS-CMP-036"], profile="compact", generic=True, needs=("compact",))
+async def gateway_measured_effect(c: Context) -> None:
+    """Check the gateway's evidence against the actual RESULT, READ and VALUE frames, including contradictions."""
+    device, ids = "spectrum/filter", ("BHMS-CMP-036",)
+    wire = fixture(c).wires["spectrum"]
+
+    async def listed() -> bool:
+        return any(d["deviceId"] == device for d in (await c.ok("devices/list", {}))["devices"])
+
+    c.expect(await until(listed, 15.0), "the gateway never served the measured filter", ids)
+    desc = await c.describe(device)
+    checks = desc["actions"]["tune"]["compact"].get("checks")
+    c.expect(checks == [{"property": "observed", "argument": "target", "tolerance": 0.5},
+                        {"property": "locked", "equals": True}], "gateway lost the comparison contract", ids)
+    lease_id = (await c.ok("leases/acquire", {"resources": [device + "/band"], "ttlMs": 30000}))["lease"]["leaseId"]
+    try:
+        # sim_filter --matrix selects one scenario per target. Three good cases include both inclusive boundaries.
+        for i, case in enumerate(("exact", "upper", "lower", "high", "low", "unlocked", "both",
+                                  "old", "unknown-age", "invalid", "reported-value", "reported-result")):
+            mark = len(wire.log)
+            target = 550 + i
+            op = await c.run(device, "tune", {"target": target}, require={"effect": "verified"},
+                             leaseId=lease_id, waitMs=3000)
+            frames = [entry.message for entry in wire.log[mark:] if entry.delivered and
+                      isinstance(entry.message, (cp.Invoke, cp.Result, cp.Read, cp.Value))]
+            expected = [cp.Invoke, cp.Result] + ([cp.Read, cp.Value] * 2 if i != 11 else [])
+            c.expect([type(m) for m in frames] == expected,
+                     f"{case}: expected one tune then RESULT before any verification reads, got {frames}", ids)
+            result = frames[1]
+            claim = cp.EVIDENCE_REPORTED if i == 11 else cp.EVIDENCE_MEASURED
+            c.expect(result.handle == frames[0].handle and result.state == cp.ST_COMPLETED and result.evidence == claim,
+                     f"{case}: bad fixture RESULT {result}", ids)
+            evidence = op.get("evidence") or {}
+            readings = evidence.get("observations") or {}
+            if i != 11:
+                c.expect(set(readings) == {"observed", "locked"}, f"{case}: missing readback {readings}", ids)
+                seen = set()
+                for read, value in zip(frames[2::2], frames[3::2], strict=True):
+                    c.expect(read.fresh and (value.request, value.prop) == (read.request, read.prop),
+                             f"{case}: expected a fresh matching VALUE for {read}", ids)
+                    seen.add(read.prop)
+                    name = "observed" if read.prop == 0 else "locked"
+                    obs = readings[name]
+                    quality = "invalid" if value.quality == cp.Q_INVALID else "stale" if value.age_ms else "valid"
+                    source = cp.VALUE_EVIDENCE_NAMES[value.evidence & ~cp.VEV_CHALLENGE_BIT]
+                    measured = None if quality == "invalid" else cp.decode_value(
+                        "u16" if read.prop == 0 else "bool", .1 if read.prop == 0 else None, value.raw)
+                    c.expect((obs["quality"], obs["evidence"], obs["value"]) == (quality, source, measured),
+                             f"{case}: the recorded observation {obs} differs from {value}", ids)
+                c.expect(seen == {0, 1}, f"{case}: did not check both properties", ids)
+            if i < 3:
+                c.expect((op["state"], op["effect"], evidence.get("kind")) == ("completed", "verified", "measured"),
+                         f"{case}: matching measured evidence did not verify the tune", ids)
+            else:
+                error = op.get("error") or {}
+                c.expect((op["state"], op["effect"]) == ("failed", "unverified")
+                         and error.get("bhmsCode") == "UNVERIFIED" and error.get("mayHaveActed") is True,
+                         f"{case}: expected UNVERIFIED with possible effect, got {op}", ids)
+    finally:
+        await c.ok("leases/release", {"leaseId": lease_id})
+
+
 @check("compact.gateway-layout-indices", ["BHMS-CMP-011"], profile="compact", generic=True, needs=("compact",))
 async def gateway_layout_indices(c: Context) -> None:
     """Action indices on the wire are the layout's, whatever the order of the names."""
@@ -440,6 +537,11 @@ async def gateway_new_session(c: Context) -> None:
              f"the handles must restart at 1 in the new epoch: {[(s.session, s.message.handle) for s in sent]}", ("BHMS-CMP-030",))
 
 
+def _matches_epoch(epoch: str, boot: int) -> bool:
+    base = f"compact:{boot}"
+    return epoch == base or (epoch.startswith(base + ":") and epoch[len(base) + 1:].isdecimal())
+
+
 @check("compact.gateway-observation-epoch", ["BHMS-CMP-060"], profile="compact", generic=True, needs=("compact",))
 async def gateway_observation(c: Context) -> None:
     """The observation carries the boot epoch and the VALUE sequence; an unmeasurable value stays invalid, never substituted."""
@@ -449,7 +551,7 @@ async def gateway_observation(c: Context) -> None:
     frames = [s for s in wire.log[mark:] if isinstance(s.message, cp.Value)]
     c.expect(frames, "the read produced no VALUE on the wire", ("BHMS-CMP-060",))
     value = frames[-1]
-    c.expect(good["epoch"] == f"compact:{value.session}" and good["sequence"] == value.message.sequence,
+    c.expect(_matches_epoch(good["epoch"], value.session) and good["sequence"] == value.message.sequence,
              f"Observation epoch/sequence must be the endpoint's boot epoch and VALUE sequence: {good['epoch']}/{good['sequence']} "
              f"vs {value.session}/{value.message.sequence}", ("BHMS-CMP-060",))
     await c.run(RIG, "sensor", {"connected": False}, waitMs=3000)
@@ -459,6 +561,33 @@ async def gateway_observation(c: Context) -> None:
                  f"a disconnected sensor must read invalid with no value: {bad}", ("BHMS-CMP-060",))
     finally:
         await c.run(RIG, "sensor", {"connected": True}, waitMs=3000)
+
+    # A previous sample can be well within maxAgeMs and still belong to the wrong boot.
+    for name, device in (("rig", RIG), ("vol", VOL)):
+        wire = fixture(c).wires[name]
+        await c.run(device, "set_level", {"value": 37.5}, waitMs=3000)
+        params = {"deviceId": device, "property": "level"}
+        before = (await c.ok("properties/read", {**params, "fresh": True}))["observation"]
+        c.expect(before.get("value") == 375, f"{device}: level was not initialized", ("BHMS-CMP-060",))
+        events = {"deviceId": device, "types": ["device.epoch"]}
+        cursor = (await c.ok("events/read", events))["cursor"]
+        if name == "vol":
+            await wire.sever()  # reconnect forces HELLO even if the epoch number repeats
+        await wire.reboot()
+
+        async def observed_reset() -> bool:
+            page = await c.ok("events/read", {**events, "after": cursor})
+            return any(isinstance(e.get("data", {}).get("epoch"), int) for e in page["events"])
+
+        c.expect(await until(observed_reset, 10), f"{device}: no device.epoch after reboot", ("BHMS-CMP-060",))
+        mark = len(wire.log)
+        after = (await c.ok("properties/read", {**params, "maxAgeMs": 30000}))["observation"]
+        replies = [s for s in wire.log[mark:] if isinstance(s.message, cp.Value) and s.message.prop == 0]
+        c.expect(replies and after["epoch"] != before["epoch"] and after.get("value") == 0
+                 and after["quality"] == "valid" and _matches_epoch(after["epoch"], replies[-1].session)
+                 and after["sequence"] == replies[-1].message.sequence,
+                 f"{device}: reused an earlier boot's observation or sequence identity: {before} -> {after}",
+                 ("BHMS-CMP-060",))
 
 
 @check("compact.gateway-lost-reply", ["BHMS-CMP-033"], profile="compact", generic=True, needs=("compact",), timeout=90)
@@ -517,11 +646,20 @@ async def gateway_reboots(c: Context) -> None:
         begun = fx.endpoints[name].count("LOCK-start")
         op = await c.invoke_op(device, "lock", {"duration_ms": 5000}, waitMs=0)
         c.expect(await until(lambda: fx.endpoints[name].count("LOCK-start") > begun), f"{name}: the lock never started")
+        # The C endpoint writes its log before sending STATUS. Cutting power at the
+        # log write can also lose that reply, where CMP-033 allows an identical
+        # old-session retransmission until the bridge learns about the reboot.
+        async def acknowledged() -> bool:
+            return (await c.get_op(op["operationId"]))["state"] == "running"
+
+        c.expect(await until(acknowledged, 4), f"{name}: no running operation before the power cut")
         await wire.reboot()  # the operation is gone with the power
         settled = await c.settle(op["operationId"], 20)
         c.expect(settled["state"] == "unknown" and settled["error"]["mayHaveActed"] is True,
                  f"{name}: an operation in flight at a reset must be unknown, was {settled['state']}", ("BHMS-CMP-022",))
         c.expect(len(invokes(wire, mark)) == 1, f"{name}: the INVOKE was sent {len(invokes(wire, mark))} times; a reset operation is never re-sent",
+                 ("BHMS-CMP-022",))
+        c.expect(fx.endpoints[name].count("LOCK-start") == begun + 1, f"{name}: executed the operation twice",
                  ("BHMS-CMP-022",))
         if persistent:
             emitted = await until(lambda: events_of(c, device, "device.epoch"))

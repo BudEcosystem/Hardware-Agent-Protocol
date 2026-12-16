@@ -1,0 +1,34 @@
+[
+  {
+    "trial": "initial deployment",
+    "stations": 32,
+    "identityUnavailableOrChanged": 0,
+    "distinctUpstreams": 0,
+    "review": "unconfirmed operation or grant"
+  },
+  {
+    "trial": "zero-wait reproduction",
+    "stations": 1,
+    "identityUnavailableOrChanged": 0,
+    "distinctUpstreams": 0,
+    "plannedInterruption": "load-1",
+    "lastEvent": {
+      "call": "result",
+      "key": "zero-0",
+      "state": "accepted",
+      "mayHaveActed": null
+    },
+    "review": "unconfirmed operation or grant"
+  },
+  {
+    "trial": "concurrent test workloads",
+    "stations": 32,
+    "identityUnavailableOrChanged": 49,
+    "distinctUpstreams": 49,
+    "plannedInterruption": "load-1",
+    "lastEvent": {
+      "call": "state"
+    },
+    "review": "bhms_read STALE"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "$comment": "leases/delegate request (v0.4).",
+  "against": "#/$defs/LeasesDelegateRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 28,
+    "method": "leases/delegate",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      },
+      "parentLeaseId": "lease-12",
+      "delegateTo": "worker",
+      "allowedActions": []
+    }
+  }
+}

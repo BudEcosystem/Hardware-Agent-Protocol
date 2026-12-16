@@ -1,0 +1,562 @@
+(kicad_sch
+	(version 20231120)
+	(generator "eeschema")
+	(uuid "b8a38323-ed89-55d6-8867-2e4a767db9f4")
+	(paper "A4")
+	(title_block
+		(title "OR1 | Remote optical fork")
+		(rev "1 - release supplement")
+		(company "TriAct")
+	)
+	(lib_symbols
+		(symbol "Fork:WireLands"
+			(pin_names (offset 0.8))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "J"
+				(at 0 12 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Value" "4 individual soldered leads"
+				(at 0 9 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(symbol "WireLands_0_1"
+				(rectangle
+					(start -14 7.62)
+					(end 14 -12.7)
+					(stroke
+						(width 0.18)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "WireLands_1_1"
+				(pin passive line
+					(at -17.78 5.08 0)
+					(length 3.78)
+					(name "Anode" (effects (font (size 0.9 0.9))))
+					(number "1" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 0 0)
+					(length 3.78)
+					(name "Cathode" (effects (font (size 0.9 0.9))))
+					(number "2" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 -5.08 0)
+					(length 3.78)
+					(name "Emitter" (effects (font (size 0.9 0.9))))
+					(number "3" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 -10.16 0)
+					(length 3.78)
+					(name "Collector" (effects (font (size 0.9 0.9))))
+					(number "4" (effects (font (size 0.95 0.95))))
+				)
+			)
+		)
+		(symbol "Fork:Fork"
+			(pin_names (offset 0.8))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 0 12 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Value" "EE-SX1320"
+				(at 0 9 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(symbol "Fork_0_1"
+				(rectangle
+					(start -14 7.62)
+					(end 14 -12.7)
+					(stroke
+						(width 0.18)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Fork_1_1"
+				(pin passive line
+					(at -17.78 5.08 0)
+					(length 3.78)
+					(name "LED anode" (effects (font (size 0.9 0.9))))
+					(number "1" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 0 0)
+					(length 3.78)
+					(name "LED cathode" (effects (font (size 0.9 0.9))))
+					(number "2" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 -5.08 0)
+					(length 3.78)
+					(name "Detector emitter" (effects (font (size 0.9 0.9))))
+					(number "3" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 -10.16 0)
+					(length 3.78)
+					(name "Detector collector" (effects (font (size 0.9 0.9))))
+					(number "4" (effects (font (size 0.95 0.95))))
+				)
+			)
+		)
+		(symbol "Fork:Terminator"
+			(pin_names (offset 0.8))
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "R"
+				(at 0 12 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Value" "215k 1% 0402"
+				(at 0 9 0)
+				(effects (font (size 1.15 1.15)))
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+				(at 0 0 0)
+				(effects
+					(font (size 1.15 1.15))
+					(hide yes)
+				)
+			)
+			(symbol "Terminator_0_1"
+				(rectangle
+					(start -14 7.62)
+					(end 14 -12.7)
+					(stroke
+						(width 0.18)
+						(type default)
+					)
+					(fill (type background))
+				)
+			)
+			(symbol "Terminator_1_1"
+				(pin passive line
+					(at -17.78 5.08 0)
+					(length 3.78)
+					(name "Collector end" (effects (font (size 0.9 0.9))))
+					(number "1" (effects (font (size 0.95 0.95))))
+				)
+				(pin passive line
+					(at -17.78 0 0)
+					(length 3.78)
+					(name "Emitter end" (effects (font (size 0.9 0.9))))
+					(number "2" (effects (font (size 0.95 0.95))))
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 36.83 68.58)
+			(xy 26.67 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f29ec173-dba1-5358-8b5a-14ae7fe0b1c5")
+	)
+	(label "A"
+		(at 26.67 68.58 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "5040d54b-91bc-50bf-9c2e-3ce2b57e7d64")
+	)
+	(wire
+		(pts
+			(xy 36.83 73.66)
+			(xy 26.67 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c71e2888-d7a7-51e5-8c2c-d3ccc06a434f")
+	)
+	(label "K"
+		(at 26.67 73.66 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "1e99c113-fc54-5039-bc63-eb4765774fbf")
+	)
+	(wire
+		(pts
+			(xy 36.83 78.74)
+			(xy 26.67 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c0102750-842a-5893-bd68-45f3be76f6f8")
+	)
+	(label "E"
+		(at 26.67 78.74 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "8b7c47fb-3bbd-5157-99f5-cf9d5f1debcb")
+	)
+	(wire
+		(pts
+			(xy 36.83 83.82)
+			(xy 26.67 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f39b5217-75ba-53d0-b6f0-49d55e68674e")
+	)
+	(label "C"
+		(at 26.67 83.82 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "8581e0a1-5567-54ee-9208-4a33bf8d7b99")
+	)
+	(symbol
+		(lib_id "Fork:WireLands")
+		(at 54.61 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5d7074a7-3b9d-5b69-8ce6-8b2d295c57ad")
+		(property "Reference" "J1"
+			(at 54.61 59.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "4 individual soldered leads"
+			(at 54.61 63.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 54.61 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 54.61 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "PCB copper"
+			(at 54.61 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "d3862de2-f7b5-53f6-8634-72d3278c4f30"))
+		(pin "2" (uuid "dafd8884-811e-55a5-8b54-de704192a62f"))
+		(pin "3" (uuid "a46a7cf4-f89f-51c5-b0c0-79fc4b8c9646"))
+		(pin "4" (uuid "0f667272-428d-575d-a2cc-f00789cc759b"))
+		(instances
+			(project "EE-SX1320"
+				(path "/b8a38323-ed89-55d6-8867-2e4a767db9f4"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 114.3 68.58)
+			(xy 104.14 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bfc3164-9ff3-5134-a6ba-efa0c9882c66")
+	)
+	(label "A"
+		(at 104.14 68.58 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "1bee7241-c980-5c55-9a49-3f9d968eae3d")
+	)
+	(wire
+		(pts
+			(xy 114.3 73.66)
+			(xy 104.14 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e7059f4-5de7-5c57-b66a-e2238c90d7b4")
+	)
+	(label "K"
+		(at 104.14 73.66 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "1d116374-8f59-507e-8c82-3d31a3d219a6")
+	)
+	(wire
+		(pts
+			(xy 114.3 78.74)
+			(xy 104.14 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df2c096b-af9e-58ed-963f-4b5ce0849423")
+	)
+	(label "E"
+		(at 104.14 78.74 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "fe3c18dd-6ec4-5843-8d4a-038e88b2af4b")
+	)
+	(wire
+		(pts
+			(xy 114.3 83.82)
+			(xy 104.14 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8a45ebb-4b52-553a-b610-38769be67260")
+	)
+	(label "C"
+		(at 104.14 83.82 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "8190fac7-3b64-5f47-b5c4-9f78f69e16a1")
+	)
+	(symbol
+		(lib_id "Fork:Fork")
+		(at 132.08 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "75304bd8-70fc-5597-9f4c-95853f952144")
+		(property "Reference" "U1"
+			(at 132.08 59.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "EE-SX1320"
+			(at 132.08 63.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 132.08 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf"
+			(at 132.08 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Omron"
+			(at 132.08 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "76edc2fe-6a3a-5e48-a3db-0b8e76a1a8f9"))
+		(pin "2" (uuid "950a030f-403c-5772-8e53-a984f955230b"))
+		(pin "3" (uuid "051c8ec1-3a2c-5af7-a935-69b6ae8731dc"))
+		(pin "4" (uuid "fe4c1851-5015-5987-bf34-52c4bb4151d9"))
+		(instances
+			(project "EE-SX1320"
+				(path "/b8a38323-ed89-55d6-8867-2e4a767db9f4"
+					(reference "U1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 193.04 68.58)
+			(xy 182.88 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6d28c5b-ae37-51a7-be60-150c29d49935")
+	)
+	(label "C"
+		(at 182.88 68.58 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "03788fdb-a80f-537a-ac31-2e6e174632fc")
+	)
+	(wire
+		(pts
+			(xy 193.04 73.66)
+			(xy 182.88 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "21dde9bd-5691-53c3-b308-f20ae0e402ae")
+	)
+	(label "E"
+		(at 182.88 73.66 0)
+		(effects
+			(font (size 1.27 1.27))
+			(justify left bottom)
+		)
+		(uuid "ab391501-3f46-538c-a2a4-46d515062811")
+	)
+	(symbol
+		(lib_id "Fork:Terminator")
+		(at 210.82 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5a80eb3f-cdd3-550c-a827-1ac851a98c58")
+		(property "Reference" "R1"
+			(at 210.82 59.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "215k 1% 0402"
+			(at 210.82 63.66 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 210.82 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 210.82 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 210.82 73.66 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(pin "1" (uuid "82e5f737-63ca-554b-ae13-cc9c59e8f1a3"))
+		(pin "2" (uuid "26405d07-9a72-501c-a096-d7d3a6f31a66"))
+		(instances
+			(project "EE-SX1320"
+				(path "/b8a38323-ed89-55d6-8867-2e4a767db9f4"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "OR1  /  REMOTE FOUR-WIRE READER"
+		(exclude_from_sim no)
+		(at 125 28 0)
+		(effects (font (size 2.7 2.7)))
+		(uuid "1354c12f-9768-5083-8778-415f706d7bb6")
+	)
+	(text "Five identical heads. Each receives a dedicated carrier channel on J1 through J5."
+		(exclude_from_sim no)
+		(at 125 40 0)
+		(effects (font (size 1.5 1.5)))
+		(uuid "e81adde6-88af-5ee7-9408-18007c8a0c24")
+	)
+	(text "Four wire ends solder to the plated lands. Fit 215 kilohms across detector collector and emitter at the head."
+		(exclude_from_sim no)
+		(at 125 105 0)
+		(effects (font (size 1.45 1.45)))
+		(uuid "623a0560-782b-5730-9199-66cfc1674fc2")
+	)
+	(text "Copper, aperture and optical axis are fixed by the released 9.20 x 4.40 x 1.00 mm PCB."
+		(exclude_from_sim no)
+		(at 125 115 0)
+		(effects (font (size 1.45 1.45)))
+		(uuid "70c09653-5236-53fe-8392-43649b2f597d")
+	)
+	(sheet_instances (path "/" (page "1")))
+)

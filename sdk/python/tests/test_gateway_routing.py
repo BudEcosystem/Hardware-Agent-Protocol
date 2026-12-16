@@ -199,13 +199,17 @@ async def test_trace_context_reaches_the_upstream(tmp_path):  # BHMS-LIF-018
         assert seen[0]["traceparent"] == trace["traceparent"] and seen[0]["tracestate"] == "a=b"
 
 
-async def test_a_lost_forward_reply_is_reconciled_by_resending_the_same_key(tmp_path, monkeypatch):  # BHMS-OPS-004, 030
+async def test_a_lost_forward_reply_is_reconciled_by_reading_the_original_key(tmp_path, monkeypatch):  # BHMS-OPS-004, 030
     from bhms.gateway.upstreams import Upstream
 
+    from bhms.protocol.lookup import LOOKUP_METHOD
+
+    calls = []
     original = Upstream.call
     lose = {"on": True}
 
     async def lossy(self, method, params, **kw):
+        calls.append(method)
         result = await original(self, method, params, **kw)
         if method == "actions/invoke" and lose["on"]:
             raise asyncio.TimeoutError()  # the upstream acted; the answer never reached the gateway
@@ -227,17 +231,22 @@ async def test_a_lost_forward_reply_is_reconciled_by_resending_the_same_key(tmp_
             await asyncio.sleep(0.05)
         assert settled.state == "completed" and settled.result["position"] == 7
         assert [h.kind for h in settled.history if h.state == "completed"] == ["reconciliation"]
-        assert r.axes["a"].commands["move_to"] == 1  # the same upstream key: deduplicated, not executed twice
+        assert LOOKUP_METHOD in calls and calls.count("actions/invoke") == 1
+        assert r.axes["a"].commands["move_to"] == 1
 
 
-async def test_gateway_restart_resends_the_same_upstream_key(tmp_path, monkeypatch):  # the Task 5 brief, journal row
+async def test_gateway_restart_looks_up_the_same_upstream_key(tmp_path, monkeypatch):  # the Task 5 brief, journal row
     from bhms.client.client import Client
     from bhms.gateway import Gateway
     from bhms.gateway.upstreams import Upstream
 
+    from bhms.protocol.lookup import LOOKUP_METHOD
+
+    calls = []
     original = Upstream.call
 
     async def lossy(self, method, params, **kw):
+        calls.append(method)
         result = await original(self, method, params, **kw)
         if method == "actions/invoke":
             raise asyncio.TimeoutError()
@@ -250,7 +259,6 @@ async def test_gateway_restart_resends_the_same_upstream_key(tmp_path, monkeypat
         assert op.state == "unknown"
         await client.close()
         await r.gateway.close()
-        monkeypatch.setattr(Upstream, "call", original)
         again = Gateway(r.gateway.config)
         await again.start()
         try:
@@ -267,15 +275,20 @@ async def test_gateway_restart_resends_the_same_upstream_key(tmp_path, monkeypat
             await listener.close()
         finally:
             await again.close()
+        assert LOOKUP_METHOD in calls and calls.count("actions/invoke") == 1
         assert r.axes["a"].commands["move_to"] == 1 and UID >= 0
 
 
 async def test_cancelling_an_in_doubt_operation_is_recorded_and_not_resent(tmp_path, monkeypatch):  # OPS-053
     from bhms.gateway.upstreams import Upstream
 
+    from bhms.protocol.lookup import LOOKUP_METHOD
+
+    calls = []
     original = Upstream.call
 
     async def lossy(self, method, params, **kw):
+        calls.append(method)
         result = await original(self, method, params, **kw)
         if method == "actions/invoke":
             raise asyncio.TimeoutError()  # the upstream acted; the answer was lost
@@ -288,9 +301,14 @@ async def test_cancelling_an_in_doubt_operation_is_recorded_and_not_resent(tmp_p
         assert op.state == "unknown"
         asked = (await client.operations_cancel(op.operation_id, reason="changed my mind")).operation
         assert asked.cancel.state == "requested"  # recorded although it cannot be forwarded yet
-        await asyncio.sleep(1.2)
-        got = (await client.operations_get(op.operation_id)).operation
-        assert got.state == "unknown" and got.cancel.state == "requested"  # never re-sent after a cancel (fix round 1)
+        for _ in range(60):
+            got = (await client.operations_get(op.operation_id)).operation
+            if got.state == "canceled":
+                break
+            await asyncio.sleep(0.05)
+        assert got.state == "canceled" and got.cancel.state == "confirmed", calls
+        assert calls.count("operations/cancel") == 1 and r.axes["a"].position == 0
+        assert LOOKUP_METHOD in calls and calls.count("actions/invoke") == 1
         assert r.axes["a"].commands["slow"] == 1
 
 
@@ -355,3 +373,29 @@ async def test_a_pending_row_that_cannot_be_made_durable_sends_nothing(tmp_path,
         assert info.value.bhms_code == "BUSY" and "nothing was sent" in info.value.message
         assert r.axes["a"].commands["move_to"] == 0
         assert r.gateway.journal.pending_get("agent", "eio") is None
+
+
+async def test_unsupported_effect_requirement_refused_without_forwarding(tmp_path, monkeypatch):
+    from bhms.gateway.upstreams import Upstream
+
+    sent = []
+    original = Upstream.call
+
+    async def record(self, method, params, **kw):
+        if method == "actions/invoke":
+            sent.append((params["action"], params.get("require")))
+        return await original(self, method, params, **kw)
+
+    monkeypatch.setattr(Upstream, "call", record)
+    async with rig(tmp_path, names=("a",), conformance=True) as r:
+        c = await r.client()
+        required = {"effect": "verified"}
+        for invoke in (c.actions_dry_run, c.actions_invoke):
+            with pytest.raises(BhmsError) as exc:
+                await invoke("a/axis-1", "pulse", {"count": 1}, require=required)
+            assert exc.value.bhms_code == "UNSUPPORTED" and exc.value.field == "require"
+            assert not exc.value.may_have_acted
+            assert sent == []
+        assert not (await c.operations_list()).operations
+        moved = await c.actions_invoke("a/axis-1", "move_to", {"position": 5}, require=required, wait_ms=3000)
+        assert moved.operation.effect == "verified" and sent == [("move_to", required)]

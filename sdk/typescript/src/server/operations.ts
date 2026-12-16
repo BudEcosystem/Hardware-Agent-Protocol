@@ -59,7 +59,7 @@ export function unknownError(message: string): OperationErrorWire {
 }
 
 /** Operation evidence that proves an effect: kind `measured` with at least one observation, every one measured and valid (BHMS-OPS-006). */
-function provesEffect(evidence: Operation["evidence"] | undefined): boolean {
+export function provesEffect(evidence: Operation["evidence"] | undefined): boolean {
   const observations = Object.values(evidence?.observations ?? {});
   return evidence?.kind === "measured" && observations.length > 0 && observations.every((o) => o.evidence === "measured" && o.quality === "valid");
 }
@@ -68,6 +68,8 @@ export class OperationRecord {
   /** Runtime only: wake `wait()` callers. */
   readonly waiters = new Set<() => void>();
   dirty = false;
+  /** Internal stop and cancellation see the live intent. Readers see only the last durable state. */
+  pending?: { before: StoredOperation; ready: Promise<void>; changes: [ChangeKind[], Operation][] };
   constructor(public data: StoredOperation) {}
 
   get id(): string { return this.data.id; }
@@ -80,8 +82,9 @@ export class OperationRecord {
 
   /** The wire `Operation` (a deep copy so later changes never alter a message already built). */
   wire(withHistory = false): Operation {
-    const op = structuredClone(this.data.op);
-    if (withHistory) op.history = structuredClone(this.data.history);
+    const data = this.pending?.before ?? this.data;
+    const op = structuredClone(data.op);
+    if (withHistory) op.history = structuredClone(data.history);
     return op;
   }
 }
@@ -97,6 +100,8 @@ export interface TransitionOptions {
   kind?: "state" | "reconciliation";
   /** Commit before applying (used for `dispatching`); throws StoreError when the write fails. */
   strict?: boolean;
+  /** The action executor registers cancellation immediately and waits for the intent before calling the handler. */
+  deferIntent?: boolean;
   /** Device evidence that no effect occurred (allows `mayHaveActed: false` on a dispatched failure). */
   proof?: string;
   cancel?: CancelState;
@@ -147,12 +152,17 @@ export class Journal {
     }
   }
 
+  visibleByKey(principal: string, key: string): OperationRecord | undefined {
+    const rec = this.byKey(principal, key);
+    return rec && !this.unannounced.has(rec.id) ? rec : undefined;
+  }
+
   byKey(principal: string, key: string): OperationRecord | undefined {
     const id = this.keys.get(Journal.keyOf(principal, key));
     return id === undefined ? undefined : this.records.get(id);
   }
 
-  get(id: string): OperationRecord | undefined { return this.records.get(id); }
+  get(id: string): OperationRecord | undefined { return this.unannounced.has(id) ? undefined : this.records.get(id); }
 
   /**
    * Record a new `accepted` operation; throws StoreError when it cannot be written. It is not yet durable, and nobody hears
@@ -183,8 +193,25 @@ export class Journal {
     this.notify(rec, ["state"], wire);
   }
 
-  private commit(rec: OperationRecord, next: StoredOperation, strict: boolean): void {
+  private commit(rec: OperationRecord, next: StoredOperation, strict: boolean, deferIntent = false): void {
     const sync = next.op.state === "dispatching" && rec.state !== "dispatching"; // the intent, before dispatch (BHMS-OPS-003)
+    if (strict && sync && deferIntent && this.store.syncAsync) {
+      this.store.writeOp(next, false);
+      const before = rec.data;
+      rec.data = next;
+      rec.dirty = false;
+      const changes: [ChangeKind[], Operation][] = [];
+      const ready = this.store.syncAsync().then(() => {
+        delete rec.pending;
+        this.announce(rec);
+        for (const [fields, wire] of changes) this.notify(rec, fields, wire);
+      }, error => {
+        delete rec.pending;
+        throw error;
+      });
+      rec.pending = { before, ready, changes };
+      return;
+    }
     if (strict) {
       try {
         this.store.writeOp(next, sync);
@@ -287,7 +314,7 @@ export class Journal {
     const changed: ChangeKind[] = ["state"];
     if (entry.cancel) changed.push("cancel");
     if (entry.effect) changed.push("effect");
-    this.commit(rec, next, o.strict ?? state === "dispatching");
+    this.commit(rec, next, o.strict ?? state === "dispatching", o.deferIntent);
     this.notify(rec, changed);
     if (state === "unknown") for (const h of this.onUnknown) h(rec);
     if (SETTLED.has(state)) for (const h of this.onSettled) h(rec);
@@ -327,10 +354,11 @@ export class Journal {
   }
 
   /** Append a non-state entry (`stop`, `lease`, `correction`, `evidence`) without changing state, result or effect. */
-  annotate(rec: OperationRecord, kind: "stop" | "lease" | "correction" | "evidence" | "step", detail?: string, extra: { stepIndex?: number; childOperationId?: string } = {}): void {
+  annotate(rec: OperationRecord, kind: "stop" | "lease" | "correction" | "evidence" | "step", detail?: string, extra: { stepIndex?: number; childOperationId?: string; transactionRead?: boolean } = {}): void {
     const next = structuredClone(rec.data);
     const entry: Omit<HistoryEntry, "seq" | "at"> = { kind };
     if (detail) entry.detail = detail.slice(0, 1000);
+    if (extra.transactionRead) next.transactionRead = true;
     if (extra.stepIndex !== undefined) entry.stepIndex = extra.stepIndex;
     if (extra.childOperationId !== undefined) entry.childOperationId = extra.childOperationId;
     this.entry(rec, next, entry);
@@ -338,8 +366,9 @@ export class Journal {
   }
 
   /** Record the progress of a program (BHMS-PRG-015); not a history change, so no notification. */
-  setProgress(rec: OperationRecord, progress: { stepsCompleted: number; stepsTotal: number }): void {
+  setProgress(rec: OperationRecord, progress: { stepsCompleted: number; stepsTotal: number }, stepIndex: number): void {
     const next = structuredClone(rec.data);
+    next.lastCompletedStep = stepIndex;
     next.op.progress = progress;
     next.op.updatedAt = iso(Date.now());
     this.commit(rec, next, false);
@@ -360,6 +389,10 @@ export class Journal {
   }
 
   private notify(rec: OperationRecord, changed: ChangeKind[], wire?: Operation): void {
+    if (rec.pending) {
+      rec.pending.changes.push([changed, wire ?? structuredClone(rec.op)]);
+      return;
+    }
     if (this.unannounced.has(rec.id)) this.announce(rec); // a change after a failed sync: say accepted first
     for (const l of [...this.listeners]) {
       try { l(rec, changed, wire); } catch { /* a subscriber must not break the journal */ }
@@ -385,9 +418,9 @@ export class Journal {
   /** `operations/list` ordering (BHMS-LIF-062): `createdAt` descending, then `operationId` ascending; keyset cursor. */
   list(o: { principal?: string; limit: number; after?: string; deviceId?: string; state?: string; parentId?: string }): { page: Operation[]; cursor?: string } {
     const matches = [...this.records.values()]
-      .filter((r) => (o.principal === undefined || r.principal === o.principal)
+      .filter((r) => !this.unannounced.has(r.id) && (o.principal === undefined || r.principal === o.principal)
         && (o.deviceId === undefined || r.op.deviceId === o.deviceId)
-        && (o.state === undefined || r.state === o.state)
+        && (o.state === undefined || (r.pending?.before.op.state ?? r.state) === o.state)
         && (o.parentId === undefined || r.op.parentOperationId === o.parentId))
       .sort((a, b) => (a.op.createdAt < b.op.createdAt ? 1 : a.op.createdAt > b.op.createdAt ? -1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
     let start = 0;

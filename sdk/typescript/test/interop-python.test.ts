@@ -1,8 +1,11 @@
 // Interop: the TypeScript client drives the Python reference conformance device over stdio.
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { after, before, test } from "node:test";
 import { BhmsError } from "../src/errors.js";
 import { Client } from "../src/client.js";
+import { AgentBridge } from "../src/agent/index.js";
+import { decodeWsBinaryFrame, decodeWsBinaryFrameExact, encodeWsBinaryFrame } from "../src/server/streams.js";
 import { descriptionDigest, digest } from "../src/canonical.js";
 import { pythonDeviceTarget, pythonEnv, pythonSkip, sleep } from "./helpers.js";
 import { key } from "./harness.js";
@@ -18,10 +21,37 @@ before(async () => {
 });
 after(async () => { if (client) await client.close(); });
 
+test("Python and Node exchange identical v1 and v2 binary frames, including full uint64 timestamps", { skip }, () => {
+  const data = Buffer.from([0, 255, 9]);
+  const encode = (pts?: bigint, flags = 0) => encodeWsBinaryFrame("lab-1", 9, "image/png", data, pts, flags);
+  const frames = [encode(), encode(0n), encode(123456789n), encode(2n ** 64n - 1n, 3)];
+  const script = `
+import json, sys
+from bhms.transport.websocket import decode_ws_binary_frame_ex, encode_ws_binary_frame
+out = []
+for packet, pts, flags in zip(json.load(sys.stdin), [None, 0, 123456789, 2**64-1], [0,0,0,3], strict=True):
+    data = bytes([0,255,9])
+    assert decode_ws_binary_frame_ex(bytes.fromhex(packet)) == ("lab-1", 9, "image/png", data, pts, flags)
+    out.append(encode_ws_binary_frame("lab-1", 9, "image/png", data, pts_ns=pts, flags=flags).hex())
+print(json.dumps(out))
+`;
+  const wire = frames.map(f => f.toString("hex"));
+  const other: string[] = JSON.parse(execFileSync("python3", ["-c", script], {
+    env: pythonEnv(), encoding: "utf8", input: JSON.stringify(wire),
+  }));
+  assert.deepEqual(other, wire);
+  const decoded = other.map(s => decodeWsBinaryFrameExact(Buffer.from(s, "hex")));
+  assert.deepEqual(decoded.map(v => v.ptsNs), [undefined, 0n, 123456789n, 2n ** 64n - 1n]);
+  assert.equal(decoded[3].flags, 3);
+  assert.deepEqual(decoded[3].payload, data);
+  assert.throws(() => decodeWsBinaryFrame(frames[3]), /Exact/);
+  assert.throws(() => decodeWsBinaryFrame(frames[2].subarray(0, 21)), /too short/);
+});
+
 test("discover: identity, capabilities, epoch and principal", { skip }, () => {
   const d = client.discovered!;
   assert.equal(d.serverInfo.name, "conformance-device");
-  assert.deepEqual(d.supportedVersions, ["2026-11-15", "2026-11-13"]);  // the Python server serves v0.2 and v0.1
+  assert.deepEqual(d.supportedVersions, ["2027-01-15", "2026-12-15", "2026-11-15", "2026-11-13"]);  // v0.4, v0.3, v0.2, v0.1
   assert.ok(d.capabilities.leases && d.capabilities.events && d.capabilities.programs);
   assert.ok(d.epoch.length > 0);
 });
@@ -70,6 +100,36 @@ test("leases: acquire, use for clamp, renew, release", { skip }, async () => {
   assert.equal((await client.leasesRenew(lease.leaseId, 6000)).lease.fence, lease.fence);
   assert.equal((await client.leasesRelease(lease.leaseId)).lease.state, "released");
   await assert.rejects(client.leasesRenew(lease.leaseId, 6000), (e: BhmsError) => e.bhmsCode === "LEASE_EXPIRED");
+});
+
+test("TypeScript agent cascades a Python FIFO reading into a verified action with a leased follow-up", { skip }, async () => {
+  const bridge = new AgentBridge(client);
+  try {
+    const found = await bridge.callTool("bhms_find", { text: "axis" });
+    const [axis] = found.structuredContent?.devices as { deviceId: string }[];
+    const device_id = axis.deviceId;
+    const described = await bridge.callTool("bhms_describe", { device_id });
+    assert.match(JSON.stringify(described.content), /\bmove_to\b/);
+    assert.ok(Object.hasOwn((described.structuredContent?.description as {actions: object}).actions, "move_to"));
+    const start = await client.request<{fifo_reads: number}>("x-conformance/counters");
+    const read = await bridge.callTool("bhms_read", { device_id, property: "fifo", fresh: true });
+    assert.ok(!read.isError, JSON.stringify(read.content));
+    const target = (read.structuredContent?.observation as { value: number }).value;
+    const args = { device_id, action: "move_to", arguments: { position: target }, operation_key: key(), require_verified: true };
+    const moved = await bridge.callTool("bhms_invoke", args);
+    assert.match(JSON.stringify(moved.content), /completed.*effect verified/);
+    const replay = await bridge.callTool("bhms_invoke", args);
+    assert.equal(replay.structuredContent?.replayed, true);
+    const check = await bridge.callTool("bhms_read", { device_id, property: "position", fresh: true });
+    assert.equal((check.structuredContent?.observation as { value: number }).value, target);
+    const clamp = await bridge.callTool("bhms_invoke", {
+      device_id, action: "clamp", arguments: { force: 10 }, operation_key: key(),
+    });
+    assert.match(JSON.stringify(clamp.content), /completed/);
+    const end = await client.request<{fifo_reads: number}>("x-conformance/counters");
+    assert.equal(end.fifo_reads, start.fifo_reads + 1);
+    assert.deepEqual((await client.leasesList()).leases, []);
+  } finally { await bridge.close(); }
 });
 
 test("properties, cancel of a slow move, stop", { skip }, async () => {
@@ -130,7 +190,21 @@ test("byte-for-byte parity: the TS and Python conformance devices describe thems
       const ts = (await r.client.devicesDescribe(id)).description;
       assert.equal(ts.digest, py.digest, `${id}: JCS(description) is identical, so every schema, unit, bound and default matches`);
     }
-    assert.deepEqual(r.client.discovered!.capabilities, client.discovered!.capabilities, "capabilities are identical, programs limits included");
+    const capabilities = (peer: Client) => {
+      const { epoch, capabilities } = peer.discovered!;
+      const copy = structuredClone(capabilities);
+      for (const [id, flag] of [
+        ["io.bhms/catalog.v1", "search"], ["io.bhms/registry.v1", "search"], ["io.bhms/streams.v1", "closeOnDisconnect"],
+        ["io.bhms/stop-scope.v1", "exactTargets"],
+      ]) {
+        const info = copy.extensions![id];
+        assert.equal(info[flag], true);
+        assert.equal(info.ownerEpoch, epoch, id + " belongs to this server");
+        delete info.ownerEpoch;
+      }
+      return copy;
+    };
+    assert.deepEqual(capabilities(r.client), capabilities(client), "capabilities are identical, programs limits included");
   } finally { await r.close(); }
 });
 
@@ -229,4 +303,32 @@ test("schemaBoundsProblem answers exactly like bhms.protocol.schema.schema_bound
   assert.equal(py.status, 0, py.stderr);
   const expected = JSON.parse(py.stdout) as Array<string | null>;
   assert.deepEqual(cases.map((c) => schemaBoundsProblem(c) ?? null), expected);
+});
+
+test("v0.4 Python <-> TypeScript interop: 2027-01-15 manuals, blobs, streams, and challenge reads", { skip }, async () => {
+  const pyClient = await Client.connect(pythonDeviceTarget());
+  try {
+    assert.equal(pyClient.protocolVersion, "2027-01-15");
+    assert.equal(pyClient.discovered?.capabilities.topology, true);
+    assert.ok(pyClient.discovered?.capabilities.blobs);
+    assert.ok(pyClient.discovered?.capabilities.streams);
+    assert.ok(pyClient.discovered?.capabilities.manuals);
+    assert.ok(pyClient.discovered?.capabilities.elicitation);
+
+    const toc = await pyClient.manualsToc("axis-1");
+    assert.ok(Array.isArray(toc.sections));
+    const readM = await pyClient.manualsRead(["enforced_constraints"], "axis-1");
+    assert.equal((readM.sections as Array<{ id: string }>)[0].id, "enforced_constraints");
+
+    const obs = await pyClient.propertiesRead("axis-1", "position", { fresh: true, challenge: "py-ts-v04" });
+    assert.equal(obs.observation.challenge, "py-ts-v04");
+
+    const data = Buffer.from("cross-sdk-v03-blob");
+    const bw = await pyClient.blobsWrite(data.toString("base64"), "application/octet-stream");
+    const br = await pyClient.blobsRead(bw.blob.blobId);
+    assert.equal(Buffer.from(br.dataBase64, "base64").toString(), "cross-sdk-v03-blob");
+    assert.equal((await pyClient.blobsDelete(bw.blob.blobId)).deleted, true);
+  } finally {
+    await pyClient.close();
+  }
 });

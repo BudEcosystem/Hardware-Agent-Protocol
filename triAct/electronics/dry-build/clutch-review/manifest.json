@@ -1,0 +1,922 @@
+{
+  "schema": "triact.electrical-build/1",
+  "native_erc_drc_all": true,
+  "electrical_terminal_parity_all": true,
+  "kicad": "9.0.9",
+  "board_types": 11,
+  "installed_pcbs": 38,
+  "boards": [
+    {
+      "board": "hub-controller",
+      "source": "electronics/hub-controller",
+      "quantity": 1,
+      "installed": "Right desktop hub carrier",
+      "dimensions_mm": [
+        178.0,
+        128.0
+      ],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "notes": "Socket U1 Pico H. Confirm eFuse/thermal via fill and U9 DRB paddle before first article.",
+      "pcb": "electronics/hub-controller/hub-controller.kicad_pcb",
+      "pcb_sha256": "a0b508d0ebaedf8746bcc336539aecf040a9532c3a5e1f3eb7036658075bbe2c",
+      "schematic": "electronics/hub-controller/hub-controller.kicad_sch",
+      "schematic_sha256": "ee09387fb020c0a105d326e07c5a75605495469e44a66f7165f6f9d1a77594cb",
+      "bom": "electronics/hub-controller/bom.csv",
+      "bom_sha256": "c017846031a5314d7ffd9be4fe04b77189dbb2c86e08b05857832d116c180888",
+      "fabrication_source": "electronics/hub-controller/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "5b0cf1819ede5ef028eda9bc95dd0059e6f2e5d2ba08be1575896b57d515c14f",
+      "fabrication_sha256": "5b0cf1819ede5ef028eda9bc95dd0059e6f2e5d2ba08be1575896b57d515c14f",
+      "native_pins_checked": 616,
+      "copper": {
+        "F.Cu": {
+          "gerber": "hub-controller-F_Cu.gtl",
+          "native_straight_segments": 1214,
+          "matched_segments": 1214,
+          "plotted_flashes": 793
+        },
+        "In1.Cu": {
+          "gerber": "hub-controller-In1_Cu.g1",
+          "native_straight_segments": 6,
+          "matched_segments": 6,
+          "plotted_flashes": 392
+        },
+        "In2.Cu": {
+          "gerber": "hub-controller-In2_Cu.g2",
+          "native_straight_segments": 701,
+          "matched_segments": 701,
+          "plotted_flashes": 392
+        },
+        "B.Cu": {
+          "gerber": "hub-controller-B_Cu.gbl",
+          "native_straight_segments": 167,
+          "matched_segments": 167,
+          "plotted_flashes": 394
+        }
+      },
+      "placements": 142,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 420,
+          "layer_in_fab": true,
+          "plotted_apertures": 420
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": true,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 626,
+        ".gbs": 225
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 392,
+        "NPTH": 6
+      },
+      "placement_sha256": "e3daaa8c3c1749d17b421daf818ef03cb5339012c127bd16968a503271ee5274",
+      "fabrication_files": [
+        "hub-controller-B_Cu.gbl",
+        "hub-controller-B_Mask.gbs",
+        "hub-controller-B_Paste.gbp",
+        "hub-controller-B_Silkscreen.gbo",
+        "hub-controller-Edge_Cuts.gm1",
+        "hub-controller-F_Cu.gtl",
+        "hub-controller-F_Mask.gts",
+        "hub-controller-F_Paste.gtp",
+        "hub-controller-F_Silkscreen.gto",
+        "hub-controller-In1_Cu.g1",
+        "hub-controller-In2_Cu.g2",
+        "hub-controller-NPTH.drl",
+        "hub-controller-PTH.drl",
+        "hub-controller-job.gbrjob",
+        "hub-controller-positions.csv",
+        "hub-controller.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "hub-interface",
+      "source": "electronics/hub-interface",
+      "quantity": 1,
+      "installed": "Right hub panel and carrier",
+      "dimensions_mm": [
+        64.0,
+        25.0
+      ],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "notes": "Hand solder J1 on front and J2 on reverse. No stencil apertures. Check panel/two-board stacking.",
+      "pcb": "electronics/hub-interface/hub-interface.kicad_pcb",
+      "pcb_sha256": "357cafa80f28cdb3db8a94b07aa5fd43d1cc65e1dc65bf34232bae60742b9c9d",
+      "schematic": "electronics/hub-interface/hub-interface.kicad_sch",
+      "schematic_sha256": "88f67143053b40b3995c5f27673ac401b8a3ecc8a8ba6ce82d0650c6a20a195f",
+      "bom": "electronics/hub-interface/bom.csv",
+      "bom_sha256": "7a00fce30ff00c741512cfba51aacef7c18404b44e4f1ef8a4181324209e8f0c",
+      "fabrication_source": "electronics/hub-interface/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "31b1ee53a18acd6da100e18542f0e117025a3f1257d6e38150bf3708e0333b54",
+      "fabrication_sha256": "31b1ee53a18acd6da100e18542f0e117025a3f1257d6e38150bf3708e0333b54",
+      "native_pins_checked": 88,
+      "copper": {
+        "F.Cu": {
+          "gerber": "hub-interface-F_Cu.gtl",
+          "native_straight_segments": 20,
+          "matched_segments": 20,
+          "plotted_flashes": 105
+        },
+        "In1.Cu": {
+          "gerber": "hub-interface-In1_Cu.g1",
+          "native_straight_segments": 155,
+          "matched_segments": 155,
+          "plotted_flashes": 105
+        },
+        "In2.Cu": {
+          "gerber": "hub-interface-In2_Cu.g2",
+          "native_straight_segments": 70,
+          "matched_segments": 70,
+          "plotted_flashes": 105
+        },
+        "B.Cu": {
+          "gerber": "hub-interface-B_Cu.gbl",
+          "native_straight_segments": 51,
+          "matched_segments": 51,
+          "plotted_flashes": 105
+        }
+      },
+      "placements": 2,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": false,
+          "plotted_apertures": 0
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": false,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 92,
+        ".gbs": 92
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 105,
+        "NPTH": 4
+      },
+      "placement_sha256": "831c8247ebe169e55bdae12df8bffaf992efd2678aaa27f5b00a8741956891fe",
+      "fabrication_files": [
+        "hub-interface-B_Cu.gbl",
+        "hub-interface-B_Mask.gbs",
+        "hub-interface-B_Silkscreen.gbo",
+        "hub-interface-Edge_Cuts.gm1",
+        "hub-interface-F_Cu.gtl",
+        "hub-interface-F_Mask.gts",
+        "hub-interface-F_Silkscreen.gto",
+        "hub-interface-In1_Cu.g1",
+        "hub-interface-In2_Cu.g2",
+        "hub-interface-NPTH.drl",
+        "hub-interface-PTH.drl",
+        "hub-interface-job.gbrjob",
+        "hub-interface.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "axis-power",
+      "source": "electronics/axis-power",
+      "quantity": 8,
+      "installed": "Hub ports AX01 through AX08",
+      "dimensions_mm": [
+        76.0,
+        36.0
+      ],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "notes": "Keep each field return private. Check isolation clearances and relay/eFuse heat. Eight of this type.",
+      "pcb": "electronics/axis-power/axis-power.kicad_pcb",
+      "pcb_sha256": "de4376db4ab25d19cea093a6cf55906119a4386724a4b70958160f53a7c262bd",
+      "schematic": "electronics/axis-power/axis-power.kicad_sch",
+      "schematic_sha256": "9ed2d4fa3c7d03394afeb08753b6abaf0cd55984b9f9d28dd602796a40a145d9",
+      "bom": "electronics/axis-power/bom.csv",
+      "bom_sha256": "3240679c8bc379361e517e1fac0bf0cda6b50779804bfea3a60c9e4ec944236b",
+      "fabrication_source": "electronics/axis-power/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "d147333271100ad9c56c1539254a2fc62f87765d2173c704f15a81d432ea620d",
+      "fabrication_sha256": "d147333271100ad9c56c1539254a2fc62f87765d2173c704f15a81d432ea620d",
+      "native_pins_checked": 161,
+      "copper": {
+        "F.Cu": {
+          "gerber": "axis-power-F_Cu.gtl",
+          "native_straight_segments": 301,
+          "matched_segments": 301,
+          "plotted_flashes": 215
+        },
+        "In1.Cu": {
+          "gerber": "axis-power-In1_Cu.g1",
+          "native_straight_segments": 70,
+          "matched_segments": 70,
+          "plotted_flashes": 82
+        },
+        "In2.Cu": {
+          "gerber": "axis-power-In2_Cu.g2",
+          "native_straight_segments": 50,
+          "matched_segments": 50,
+          "plotted_flashes": 82
+        },
+        "B.Cu": {
+          "gerber": "axis-power-B_Cu.gbl",
+          "native_straight_segments": 7,
+          "matched_segments": 7,
+          "plotted_flashes": 84
+        }
+      },
+      "placements": 43,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 155,
+          "layer_in_fab": true,
+          "plotted_apertures": 155
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": true,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 165,
+        ".gbs": 32
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 82,
+        "NPTH": 4
+      },
+      "placement_sha256": "08983f82a77f94c918c1c13735723d5480a4e5d73695eb50fd626dbe6c9e1124",
+      "fabrication_files": [
+        "axis-power-B_Cu.gbl",
+        "axis-power-B_Mask.gbs",
+        "axis-power-B_Paste.gbp",
+        "axis-power-B_Silkscreen.gbo",
+        "axis-power-Edge_Cuts.gm1",
+        "axis-power-F_Cu.gtl",
+        "axis-power-F_Mask.gts",
+        "axis-power-F_Paste.gtp",
+        "axis-power-F_Silkscreen.gto",
+        "axis-power-In1_Cu.g1",
+        "axis-power-In2_Cu.g2",
+        "axis-power-NPTH.drl",
+        "axis-power-PTH.drl",
+        "axis-power-job.gbrjob",
+        "axis-power-positions.csv",
+        "axis-power.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "axis-power-loader",
+      "source": "electronics/axis-power-loader",
+      "quantity": 1,
+      "installed": "Left loader tray AX09",
+      "dimensions_mm": [
+        76.0,
+        36.0
+      ],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "notes": "J3 is the additional isolated housekeeping supply. Check two WAGO splices in installed tray.",
+      "pcb": "electronics/axis-power-loader/axis-power-loader.kicad_pcb",
+      "pcb_sha256": "333b7deaf8cf524c371c2b1ae6472da59df5c3e74ecbc82380db96fc30691418",
+      "schematic": "electronics/axis-power-loader/axis-power-loader.kicad_sch",
+      "schematic_sha256": "30e7271e76b4d7df36dc32cc5f290006c98618823736b6519853e8a44ba5a8e0",
+      "bom": "electronics/axis-power-loader/bom.csv",
+      "bom_sha256": "73b940148e9dec6c7129cc6194ef31d95937885ac629b67ba93915f683f4aff0",
+      "fabrication_source": "electronics/axis-power-loader/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "d3973585cb1a1bc9cc30dd161bf1d40deaad95a32168d299e1402e63cf8e54d3",
+      "fabrication_sha256": "d3973585cb1a1bc9cc30dd161bf1d40deaad95a32168d299e1402e63cf8e54d3",
+      "native_pins_checked": 195,
+      "copper": {
+        "F.Cu": {
+          "gerber": "axis-power-loader-F_Cu.gtl",
+          "native_straight_segments": 253,
+          "matched_segments": 253,
+          "plotted_flashes": 222
+        },
+        "In1.Cu": {
+          "gerber": "axis-power-loader-In1_Cu.g1",
+          "native_straight_segments": 92,
+          "matched_segments": 92,
+          "plotted_flashes": 99
+        },
+        "In2.Cu": {
+          "gerber": "axis-power-loader-In2_Cu.g2",
+          "native_straight_segments": 47,
+          "matched_segments": 47,
+          "plotted_flashes": 99
+        },
+        "B.Cu": {
+          "gerber": "axis-power-loader-B_Cu.gbl",
+          "native_straight_segments": 102,
+          "matched_segments": 102,
+          "plotted_flashes": 136
+        }
+      },
+      "placements": 56,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 145,
+          "layer_in_fab": true,
+          "plotted_apertures": 145
+        },
+        "bottom": {
+          "native_pad_apertures": 35,
+          "layer_in_fab": true,
+          "plotted_apertures": 35
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 164,
+        ".gbs": 76
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 99,
+        "NPTH": 4
+      },
+      "placement_sha256": "2a02613578245904f0cf65eb08d9ad74adc3f1aed15fc9bd8d8b20897fd6d489",
+      "fabrication_files": [
+        "axis-power-loader-B_Cu.gbl",
+        "axis-power-loader-B_Mask.gbs",
+        "axis-power-loader-B_Paste.gbp",
+        "axis-power-loader-B_Silkscreen.gbo",
+        "axis-power-loader-Edge_Cuts.gm1",
+        "axis-power-loader-F_Cu.gtl",
+        "axis-power-loader-F_Mask.gts",
+        "axis-power-loader-F_Paste.gtp",
+        "axis-power-loader-F_Silkscreen.gto",
+        "axis-power-loader-In1_Cu.g1",
+        "axis-power-loader-In2_Cu.g2",
+        "axis-power-loader-NPTH.drl",
+        "axis-power-loader-PTH.drl",
+        "axis-power-loader-job.gbrjob",
+        "axis-power-loader-positions.csv",
+        "axis-power-loader.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "loader-carrier",
+      "source": "loader/electronics",
+      "quantity": 1,
+      "installed": "Left service tray",
+      "dimensions_mm": [
+        185.0,
+        110.0
+      ],
+      "layers": 4,
+      "thickness_mm": 1.6,
+      "notes": "Socket Pico H and three Pololu 2133 modules. Check orientation current trim and accessible USB. Separate servo converter.",
+      "pcb": "loader/electronics/loader-carrier.kicad_pcb",
+      "pcb_sha256": "d7919f2c91231df1eb345e0924a7e018200fc1be6d87c264fae92abb9f279a81",
+      "schematic": "loader/electronics/loader-carrier.kicad_sch",
+      "schematic_sha256": "2c377bc42247487bcde05851c286d5c46e086d3b13246827dfe665235bc94b3e",
+      "bom": "loader/electronics/bom.csv",
+      "bom_sha256": "161c2b2b9539a9af6e8886533230f42bf673f9b6fc17bda015792d36b4d87892",
+      "fabrication_source": "loader/electronics/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "cfd41fd9857d9cfcb59ce16a84e434aded8886e3a6176354fe479035b3ef0352",
+      "fabrication_sha256": "cfd41fd9857d9cfcb59ce16a84e434aded8886e3a6176354fe479035b3ef0352",
+      "native_pins_checked": 497,
+      "copper": {
+        "F.Cu": {
+          "gerber": "loader-carrier-F_Cu.gtl",
+          "native_straight_segments": 839,
+          "matched_segments": 839,
+          "plotted_flashes": 628
+        },
+        "In1.Cu": {
+          "gerber": "loader-carrier-In1_Cu.g1",
+          "native_straight_segments": 393,
+          "matched_segments": 393,
+          "plotted_flashes": 320
+        },
+        "In2.Cu": {
+          "gerber": "loader-carrier-In2_Cu.g2",
+          "native_straight_segments": 212,
+          "matched_segments": 212,
+          "plotted_flashes": 320
+        },
+        "B.Cu": {
+          "gerber": "loader-carrier-B_Cu.gbl",
+          "native_straight_segments": 30,
+          "matched_segments": 30,
+          "plotted_flashes": 320
+        }
+      },
+      "placements": 97,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 308,
+          "layer_in_fab": true,
+          "plotted_apertures": 308
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": true,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 501,
+        ".gbs": 193
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 320,
+        "NPTH": 4
+      },
+      "placement_sha256": "f74d9f9fcb5efbd596c263dceeafa00bdf450cb7da3c58fbc7f55091cb9f518d",
+      "fabrication_files": [
+        "loader-carrier-B_Cu.gbl",
+        "loader-carrier-B_Mask.gbs",
+        "loader-carrier-B_Paste.gbp",
+        "loader-carrier-B_Silkscreen.gbo",
+        "loader-carrier-Edge_Cuts.gm1",
+        "loader-carrier-F_Cu.gtl",
+        "loader-carrier-F_Mask.gts",
+        "loader-carrier-F_Paste.gtp",
+        "loader-carrier-F_Silkscreen.gto",
+        "loader-carrier-In1_Cu.g1",
+        "loader-carrier-In2_Cu.g2",
+        "loader-carrier-NPTH.drl",
+        "loader-carrier-PTH.drl",
+        "loader-carrier-job.gbrjob",
+        "loader-carrier-positions.csv",
+        "loader-carrier.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "focus-reader",
+      "source": "electronics/focus-reader",
+      "quantity": 1,
+      "installed": "Independent focus station",
+      "dimensions_mm": [
+        50.0,
+        64.0
+      ],
+      "layers": 2,
+      "thickness_mm": 1.6,
+      "notes": "Socket Pico H. Wire optical fork and complementary SPDT park witness separately from independent two hard-limit circuits.",
+      "pcb": "electronics/focus-reader/focus-reader.kicad_pcb",
+      "pcb_sha256": "bab1413b2b3f552953d97f8e95159721fafe17eac721a6af133005c00a68c40d",
+      "schematic": "electronics/focus-reader/focus-reader.kicad_sch",
+      "schematic_sha256": "a1083c9800622257e5575bf26de439f2d561f58d25a36f86c7413ba189373c17",
+      "bom": "electronics/focus-reader/bom.csv",
+      "bom_sha256": "143c60eff45eaa39311a73423707e639b35d141dfed4445809d7c952aa706061",
+      "fabrication_source": "electronics/focus-reader/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "f3b3b6b4a756c84f75e9d93b4e4b57bda21f36bc4d05f526bef554c27f0e4601",
+      "fabrication_sha256": "f3b3b6b4a756c84f75e9d93b4e4b57bda21f36bc4d05f526bef554c27f0e4601",
+      "native_pins_checked": 137,
+      "copper": {
+        "F.Cu": {
+          "gerber": "focus-reader-F_Cu.gtl",
+          "native_straight_segments": 121,
+          "matched_segments": 121,
+          "plotted_flashes": 93
+        },
+        "B.Cu": {
+          "gerber": "focus-reader-B_Cu.gbl",
+          "native_straight_segments": 198,
+          "matched_segments": 198,
+          "plotted_flashes": 117
+        }
+      },
+      "placements": 42,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 33,
+          "layer_in_fab": true,
+          "plotted_apertures": 33
+        },
+        "bottom": {
+          "native_pad_apertures": 57,
+          "layer_in_fab": true,
+          "plotted_apertures": 57
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 84,
+        ".gbs": 108
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 60,
+        "NPTH": 4
+      },
+      "placement_sha256": "b5bdfbe4a2c92b8d6e1c89c597735f9478b185afa174695aeb6e8e68738db72f",
+      "fabrication_files": [
+        "focus-reader-B_Cu.gbl",
+        "focus-reader-B_Mask.gbs",
+        "focus-reader-B_Paste.gbp",
+        "focus-reader-B_Silkscreen.gbo",
+        "focus-reader-Edge_Cuts.gm1",
+        "focus-reader-F_Cu.gtl",
+        "focus-reader-F_Mask.gts",
+        "focus-reader-F_Paste.gtp",
+        "focus-reader-F_Silkscreen.gto",
+        "focus-reader-NPTH.drl",
+        "focus-reader-PTH.drl",
+        "focus-reader-job.gbrjob",
+        "focus-reader-positions.csv",
+        "focus-reader.d356"
+      ],
+      "revision": "B"
+    },
+    {
+      "board": "objective-reader",
+      "source": "electronics/objective-reader",
+      "quantity": 1,
+      "installed": "Hub-mounted OR1 enclosure",
+      "dimensions_mm": [
+        80.0,
+        64.0
+      ],
+      "layers": 2,
+      "thickness_mm": 1.6,
+      "notes": "Socket Pico H. Five independent four-wire tails and remote end-of-line resistors.",
+      "pcb": "electronics/objective-reader/objective-reader.kicad_pcb",
+      "pcb_sha256": "48a65f7a8a68c34617baee8651947b812429819ef1a9300c97c6406ea35392a8",
+      "schematic": "electronics/objective-reader/objective-reader.kicad_sch",
+      "schematic_sha256": "072791d25cc31faa3b9139db57545b7c075731ab81d544840365256d77693290",
+      "bom": "electronics/objective-reader/bom.csv",
+      "bom_sha256": "c2fe4937553b58f8f37e97cafbb26aefdbb8fddb73c03e5269ca492921e49725",
+      "fabrication_source": "electronics/objective-reader/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "e20fa65cbe2c3827e3c9277b7196117a51460bb75ac9ea3da64a23cc6e14e309",
+      "fabrication_sha256": "e20fa65cbe2c3827e3c9277b7196117a51460bb75ac9ea3da64a23cc6e14e309",
+      "native_pins_checked": 165,
+      "copper": {
+        "F.Cu": {
+          "gerber": "objective-reader-F_Cu.gtl",
+          "native_straight_segments": 320,
+          "matched_segments": 320,
+          "plotted_flashes": 178
+        },
+        "B.Cu": {
+          "gerber": "objective-reader-B_Cu.gbl",
+          "native_straight_segments": 100,
+          "matched_segments": 100,
+          "plotted_flashes": 97
+        }
+      },
+      "placements": 49,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 85,
+          "layer_in_fab": true,
+          "plotted_apertures": 85
+        },
+        "bottom": {
+          "native_pad_apertures": 4,
+          "layer_in_fab": true,
+          "plotted_apertures": 4
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 165,
+        ".gbs": 84
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 93,
+        "NPTH": 4
+      },
+      "placement_sha256": "07b728d7667792121ff42f9856f66088aaa2a1c0e20fd7e26e798d5914cc391e",
+      "fabrication_files": [
+        "objective-reader-B_Cu.gbl",
+        "objective-reader-B_Mask.gbs",
+        "objective-reader-B_Paste.gbp",
+        "objective-reader-B_Silkscreen.gbo",
+        "objective-reader-Edge_Cuts.gm1",
+        "objective-reader-F_Cu.gtl",
+        "objective-reader-F_Mask.gts",
+        "objective-reader-F_Paste.gtp",
+        "objective-reader-F_Silkscreen.gto",
+        "objective-reader-NPTH.drl",
+        "objective-reader-PTH.drl",
+        "objective-reader-job.gbrjob",
+        "objective-reader.d356",
+        "placement.csv"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "EE-SX1320",
+      "source": "design/objective-reader/endpoint/fork-board",
+      "quantity": 5,
+      "installed": "OR1 Q1 Q2 Q3 Q4 Q5",
+      "dimensions_mm": [
+        9.2,
+        4.4
+      ],
+      "layers": 2,
+      "thickness_mm": 1.0,
+      "notes": "One front-side Omron and one detector-end 215k 0402. Four plated wire lands. Panel support and optics first article.",
+      "pcb": "design/objective-reader/endpoint/fork-board/EE-SX1320.kicad_pcb",
+      "pcb_sha256": "2e1d2eabaefd90dc9a7909ea62b0a47bcb8ae703ad25e48964bef5e7de9b1c9f",
+      "schematic": "electronics/dry-build/fork/EE-SX1320.kicad_sch",
+      "schematic_sha256": "5211a9a08b5927f24168d69a3cc1bdf67803fa740a755525723c243d193caadb",
+      "bom": "electronics/dry-build/fork/bom.csv",
+      "bom_sha256": "f881a0bc46b56aa8c9704c89dd1becb352e72d2b3e6acca8d56148045c20fdd7",
+      "fabrication_source": "design/objective-reader/endpoint/fork-board/gerber-drill.zip",
+      "original_fabrication_sha256": "ae68e969de05c73b3f3211ae2f2228c6113c84578d7a43214cde86006948695e",
+      "fabrication_sha256": "ae68e969de05c73b3f3211ae2f2228c6113c84578d7a43214cde86006948695e",
+      "native_pins_checked": 10,
+      "copper": {
+        "F.Cu": {
+          "gerber": "EE-SX1320-F_Cu.gtl",
+          "native_straight_segments": 6,
+          "matched_segments": 6,
+          "plotted_flashes": 10
+        },
+        "B.Cu": {
+          "gerber": "EE-SX1320-B_Cu.gbl",
+          "native_straight_segments": 0,
+          "matched_segments": 0,
+          "plotted_flashes": 4
+        }
+      },
+      "placements": 2,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 6,
+          "layer_in_fab": true,
+          "plotted_apertures": 6
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": false,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 10,
+        ".gbs": 4
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 4,
+        "NPTH": 0
+      },
+      "placement_sha256": "bef62dc9450dd139f707fccd62c25e1d6fc41849033ff8e559fb527a30a9ba9e",
+      "fabrication_files": [
+        "EE-SX1320-B_Cu.gbl",
+        "EE-SX1320-B_Mask.gbs",
+        "EE-SX1320-Edge_Cuts.gm1",
+        "EE-SX1320-F_Cu.gtl",
+        "EE-SX1320-F_Mask.gts",
+        "EE-SX1320-F_Paste.gtp",
+        "EE-SX1320-F_Silkscreen.gto",
+        "EE-SX1320-job.gbrjob",
+        "EE-SX1320.drl"
+      ],
+      "revision": "1 - release supplement"
+    },
+    {
+      "board": "index-brake",
+      "source": "electronics/index-brake",
+      "quantity": 1,
+      "installed": "Fixed optical brake witness head on left loader",
+      "dimensions_mm": [
+        18.0,
+        28.6
+      ],
+      "layers": 2,
+      "thickness_mm": 1.0,
+      "notes": "Bottom forks at both actual datums and top Schmitt conditioning. Wire outputs separately to J6.8 and J7.7. Characterize partial aperture and stuck-active faults.",
+      "pcb": "electronics/index-brake/index-brake.kicad_pcb",
+      "pcb_sha256": "cd580f4152a386db324a3c5403463b39ce9f59576190907c413df22ff37e4e89",
+      "schematic": "electronics/index-brake/index-brake.kicad_sch",
+      "schematic_sha256": "9a355e0f30958b615c14633300d142f4d838d5137fce214aece9b45988c30c20",
+      "bom": "electronics/index-brake/bom.csv",
+      "bom_sha256": "0b9cf7065a42bd3c4fb6dd7a2c673e54d7eaea2c2958b94bde2f770a99c033c4",
+      "fabrication_source": "electronics/index-brake/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "c8d70bd35b1f2d66b724448fbc13177a2fff822e607a4fa0824b126cfb1366c4",
+      "fabrication_sha256": "c8d70bd35b1f2d66b724448fbc13177a2fff822e607a4fa0824b126cfb1366c4",
+      "native_pins_checked": 32,
+      "copper": {
+        "F.Cu": {
+          "gerber": "index-brake-F_Cu.gtl",
+          "native_straight_segments": 45,
+          "matched_segments": 45,
+          "plotted_flashes": 29
+        },
+        "B.Cu": {
+          "gerber": "index-brake-B_Cu.gbl",
+          "native_straight_segments": 29,
+          "matched_segments": 29,
+          "plotted_flashes": 17
+        }
+      },
+      "placements": 10,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 20,
+          "layer_in_fab": true,
+          "plotted_apertures": 20
+        },
+        "bottom": {
+          "native_pad_apertures": 8,
+          "layer_in_fab": true,
+          "plotted_apertures": 8
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 26,
+        ".gbs": 14
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 9,
+        "NPTH": 2
+      },
+      "placement_sha256": "2c999f258d7b41ae1aafa8d64b1080eb89f2f88f27d98fa232ffe0fce4d85335",
+      "fabrication_files": [
+        "index-brake-B_Cu.gbl",
+        "index-brake-B_Mask.gbs",
+        "index-brake-B_Paste.gbp",
+        "index-brake-B_Silkscreen.gbo",
+        "index-brake-Edge_Cuts.gm1",
+        "index-brake-F_Cu.gtl",
+        "index-brake-F_Mask.gts",
+        "index-brake-F_Paste.gtp",
+        "index-brake-F_Silkscreen.gto",
+        "index-brake-NPTH.drl",
+        "index-brake-PTH.drl",
+        "index-brake-job.gbrjob",
+        "index-brake-positions.csv",
+        "index-brake.d356"
+      ],
+      "revision": "A"
+    },
+    {
+      "board": "pod-clutch",
+      "source": "electronics/clutch-reader/main",
+      "quantity": 9,
+      "installed": "One Rev D inside each AX01 through AX09 cartridge",
+      "dimensions_mm": [
+        43.727427,
+        44.6
+      ],
+      "layers": 4,
+      "thickness_mm": 0.8,
+      "notes": "PB9 high and PB6 low board ID. Use the matched clutch firmware and one registered optical head.",
+      "pcb": "electronics/clutch-reader/main/pod-clutch.kicad_pcb",
+      "pcb_sha256": "60206cf44c7df65e3fff5678b01cf1616dcb9ae858245519e8e478ed39a8bf79",
+      "schematic": "electronics/clutch-reader/main/pod-clutch.kicad_sch",
+      "schematic_sha256": "d862bcc6923f2961c8204df9677c06a47985ead75cc8a3b437aa7bb977bd33e0",
+      "bom": "electronics/clutch-reader/main/bom.csv",
+      "bom_sha256": "ad56bc06cd304f416566c4d43a3863c4f52fbbd0cb48931f9e786a538b3c78f1",
+      "fabrication_source": "electronics/clutch-reader/main/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "9c5d86da6919f243e13c7139db936805dc029d81f457fbf8e99e9f8e77216e13",
+      "fabrication_sha256": "9c5d86da6919f243e13c7139db936805dc029d81f457fbf8e99e9f8e77216e13",
+      "native_pins_checked": 221,
+      "copper": {
+        "F.Cu": {
+          "gerber": "pod-clutch-F_Cu.gtl",
+          "native_straight_segments": 498,
+          "matched_segments": 498,
+          "plotted_flashes": 317
+        },
+        "In1.Cu": {
+          "gerber": "pod-clutch-In1_Cu.g1",
+          "native_straight_segments": 191,
+          "matched_segments": 191,
+          "plotted_flashes": 143
+        },
+        "In2.Cu": {
+          "gerber": "pod-clutch-In2_Cu.g2",
+          "native_straight_segments": 167,
+          "matched_segments": 167,
+          "plotted_flashes": 143
+        },
+        "B.Cu": {
+          "gerber": "pod-clutch-B_Cu.gbl",
+          "native_straight_segments": 333,
+          "matched_segments": 333,
+          "plotted_flashes": 181
+        }
+      },
+      "placements": 61,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 175,
+          "layer_in_fab": true,
+          "plotted_apertures": 175
+        },
+        "bottom": {
+          "native_pad_apertures": 32,
+          "layer_in_fab": true,
+          "plotted_apertures": 32
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 187,
+        ".gbs": 50
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 143,
+        "NPTH": 3
+      },
+      "placement_sha256": "6319f6c9490a4f4c37c4c45594611ddf339dc2f1aa20b14c660e53f99840d28b",
+      "fabrication_files": [
+        "pod-clutch-B_Cu.gbl",
+        "pod-clutch-B_Mask.gbs",
+        "pod-clutch-B_Paste.gbp",
+        "pod-clutch-B_Silkscreen.gbo",
+        "pod-clutch-Edge_Cuts.gm1",
+        "pod-clutch-F_Cu.gtl",
+        "pod-clutch-F_Mask.gts",
+        "pod-clutch-F_Paste.gtp",
+        "pod-clutch-F_Silkscreen.gto",
+        "pod-clutch-In1_Cu.g1",
+        "pod-clutch-In2_Cu.g2",
+        "pod-clutch-NPTH.drl",
+        "pod-clutch-PTH.drl",
+        "pod-clutch-job.gbrjob",
+        "pod-clutch.d356",
+        "positions.csv"
+      ],
+      "revision": "D clutch reader"
+    },
+    {
+      "board": "clutch-head",
+      "source": "electronics/clutch-reader/head",
+      "quantity": 9,
+      "installed": "One two-fork head per fitted shifter",
+      "dimensions_mm": [
+        9.0,
+        9.0
+      ],
+      "layers": 2,
+      "thickness_mm": 0.8,
+      "notes": "Verify both optical slots against the metal shifter blade. Register five internal wires per head.",
+      "pcb": "electronics/clutch-reader/head/clutch-head.kicad_pcb",
+      "pcb_sha256": "cb5dc6b420771b2932170fb86ce80795caae6ba29b448f6c7faba2807f41276b",
+      "schematic": "electronics/clutch-reader/head/clutch-head.kicad_sch",
+      "schematic_sha256": "0d305101e1872ad89f79917d6bd9f060b24969eb45f0cb1a978f94946ff22b87",
+      "bom": "electronics/clutch-reader/head/bom.csv",
+      "bom_sha256": "06b405d420983818740f8fbb3a9e7bf104011dd67800cc4a4addd402b9c51604",
+      "fabrication_source": "electronics/clutch-reader/head/fab/gerbers-drill.zip",
+      "original_fabrication_sha256": "d22633b9011be1ecf80abe144fc380362e6792a9107dfb9d8369488ab2c0e893",
+      "fabrication_sha256": "d22633b9011be1ecf80abe144fc380362e6792a9107dfb9d8369488ab2c0e893",
+      "native_pins_checked": 13,
+      "copper": {
+        "F.Cu": {
+          "gerber": "clutch-head-F_Cu.gtl",
+          "native_straight_segments": 101,
+          "matched_segments": 101,
+          "plotted_flashes": 13
+        },
+        "B.Cu": {
+          "gerber": "clutch-head-B_Cu.gbl",
+          "native_straight_segments": 86,
+          "matched_segments": 86,
+          "plotted_flashes": 10
+        }
+      },
+      "placements": 2,
+      "paste": {
+        "top": {
+          "native_pad_apertures": 8,
+          "layer_in_fab": true,
+          "plotted_apertures": 8
+        },
+        "bottom": {
+          "native_pad_apertures": 0,
+          "layer_in_fab": true,
+          "plotted_apertures": 0
+        }
+      },
+      "mask_opening_flashes": {
+        ".gts": 10,
+        ".gbs": 7
+      },
+      "native_and_plotted_drill_counts": {
+        "PTH": 5,
+        "NPTH": 2
+      },
+      "placement_sha256": "4dc52a697f47915bcc1bfd575a7db9e8a65983268ada6506daf1c761127e9e9d",
+      "fabrication_files": [
+        "clutch-head-B_Cu.gbl",
+        "clutch-head-B_Mask.gbs",
+        "clutch-head-B_Paste.gbp",
+        "clutch-head-B_Silkscreen.gbo",
+        "clutch-head-Edge_Cuts.gm1",
+        "clutch-head-F_Cu.gtl",
+        "clutch-head-F_Mask.gts",
+        "clutch-head-F_Paste.gtp",
+        "clutch-head-F_Silkscreen.gto",
+        "clutch-head-NPTH.drl",
+        "clutch-head-PTH.drl",
+        "clutch-head-job.gbrjob",
+        "clutch-head.d356",
+        "positions.csv"
+      ],
+      "revision": "D1"
+    }
+  ]
+}

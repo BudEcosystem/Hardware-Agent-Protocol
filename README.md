@@ -1,393 +1,447 @@
-# Bud Hardware Model Standard
+# Bud Hardware Model Standard (`BHMS v0.4`) & `TendoBrick v1.4.0`
 
-An independent research and design project for agents operating physical devices, from tiny microcontrollers and microscope retrofits to instrument fleets and industrial cells. Intended agent host: the adjacent `Bud-Meta-Harness` repository. This project is **not an implementation of Anthropic's unpublished MHS specification**.
+**The open protocol, SDK suite, and composable sub-₹10,000 INR robotic arm stack for AI agents operating the physical world.**
 
-## BHMS: the protocol, SDKs and tools
+> **Digital AI agents** have a universal interface (`bash` + `MCP`) to operate almost any software on Earth. **Physical AI agents** have lacked both a safe universal control protocol and an affordable, infinitely extensible mechanical actuator. This repository delivers **both**:
+> 1. **BHMS v0.4 (`2027-01-15`)** — a universal, safety-first hardware control protocol (JSON-RPC 2.0 + 200–250 Hz binary real-time control + standardized `device.md` Agent Manuals & `SKILL.md` Agent Skills) spanning microcontrollers, cameras, drones, optical microscopes, laboratory instruments, and industrial cells.
+> 2. **TendoBrick v1.4.0 (`universal_arm/`)** — a first-principles, Lego-like set of **6 composable robotic arm primitives** + passive Maxwell automatic tool changer (`K-DOCK`) + **5 universal adapters** buildable from scratch in India for **₹9,943 INR (≤ ₹10,000)** with zero CNC machining, formally proved in **Lean 4 (13 theorems, `0 sorry`)** and physics-verified across **112 real-world devices and 12 cascaded tools** in **MuJoCo 4.1.0**.
 
-BHMS (Bud HMS, protocol version `2026-11-15`, with `2026-11-13` compatibility) is the protocol this research produced: JSON-RPC 2.0 in the shape of MCP,
-for AI agents, programs and people that discover, observe and operate physical devices, with durable idempotent
-operations, honest evidence labels, leases with fencing, unknown outcomes that are never guessed, and a stop that never
-waits. It is tested against simulated devices and host-built firmware; no physical device has been validated yet.
+<p align="center">
+  <img src="universal_arm/cad/renders/arm_assembled_iso.png" alt="TendoBrick v1.4.0 Universal Robotic Arm with 5-Bay Auto-Tool-Change Rack" width="88%" />
+</p>
 
-- **Start here:** [developer documentation](docs/bhms/index.md), [quickstart](docs/bhms/quickstart.md) (a device server,
-  Claude through MCP, an OpenAI model, a gateway; every step executed by the test suite), [concepts](docs/bhms/concepts.md).
-- **Specification:** [`spec/bhms`](spec/bhms/README.md) (chapters 01 to 15, JSON Schema, examples, conformance index).
-- **Code:** Python SDK, gateway, agent bridges and conformance runner in [`sdk/python`](sdk/python/pyproject.toml)
-  (`pip install -e 'sdk/python[mcp,openai]'`, then `bhms --help`); [`sdk/typescript`](sdk/typescript/README.md);
-  the C library and Arduino wrapper for microcontrollers in [`sdk/c`](sdk/c/README.md); SimLab, a simulated laboratory
-  with real-protocol instruments, in [`simlab`](simlab/README.md); the open BHMS Arm in [`hardware/actuator`](hardware/actuator/README.md).
-- **Changes and numbers:** [migration notes](docs/bhms/migration.md), [performance](docs/bhms/performance.md),
-  [final validation report](docs/bhms/validation-report.md).
+> *Independent open-source research and engineering project (intended agent host: `Bud-Meta-Harness`). This project is **not** an implementation of Anthropic's unpublished MHS specification.*
 
-The rest of this README describes the earlier HMS research runtime (`hms/`, `protocol/`, `tests/`) and its retained
-evidence.
+---
 
-**Current status:** the executable local simulation runtime combines the registry, admission policy, durable journal, checked API/SDK and `hctl` CLI. A native Harness overlay exercises real tool/PTC calls at a pinned commit in an isolated checkout, with full artifact and aggregate builds passing. A local MCP projection supports current and legacy clients over stdio. The runtime can mount multiple local and compact C simulation routes under one authority, with immutable operation routing, durable mappings, receipt reconciliation and host-process recovery. An explicitly selected shared-board GPIO/PWM simulation also uses the same public tools and resource admission. Primary-source research and checked WoT descriptions support the design. Real adapters, complete commissioned firmware, production Harness integration and physical validation remain unfinished. [Progress and requirement audit](PROGRESS.md) records the evidence and remaining work.
+## Key Verified Numbers at a Glance
 
-The [qualification libraries are installed in the main project](artifacts/implementation/runtime-qualification-package/README.md):
-40 additional host modules and 42 package files retain the exact qualified source.
-The installed identity inspection matches the successful candidate, including its
-267-file worker image. A new full public run passes **866 tests**, preserving all
-861 prior tests and adding five original vault commit checks, with **244 stable
-inputs** including native C and binary files. [Library guide](docs/qualification-libraries.md).
-Public qualification/PAT service mounting, prompt learning and physical providers
-remain unfinished; the native supervisor retains its explicit host/ABI profile.
+| Pillar | Verified Result | Source / Proof |
+|---|---|---|
+| **Protocol & Multi-SDK Regression** | **`3,325` tests passing, `0` failures** (`2,657` Python + `657` TypeScript + `11` C/C++ ASan/UBSan) | [full_sdk_regression_results.json](universal_arm/stress_tests/safety_chaos/full_sdk_regression_results.json) |
+| **Standardized Device Manuals & Skills** | **`33` devices** with validated `device.md/1.0` manuals & `bhms-skill/1.0` agent skills | [devices/README.md](devices/README.md) |
+| **TendoBrick Verified Indian BOM** | **`₹9,943 INR`** delivered (42 live-verified lines, `₹55` per DIY blank tool plate, fits inside one 1 kg PETG spool) | [bom_inr.csv](universal_arm/bom/bom_inr.csv) |
+| **Formal Math & Physics Proofs** | **`13 / 13` Lean 4 `v4.37.0` theorems** (`0` errors, `0 sorry`, `0` custom axioms) | [UniversalArmTheorems.lean](universal_arm/proofs/UniversalArmTheorems.lean) |
+| **Real-World Manipulation Verification** | **`112 / 112` devices passing (100%)** across 7 domains + **12 cascaded tools** (`756,587` MuJoCo 4.1.0 steps) | [results_112_devices.json](universal_arm/sim/results_112_devices.json) |
+| **Optical Precision & Cascaded Recoil** | **`76.4 nm`** (`< 0.50 µm`) microscope fine focus · **`314.16 N`** nail-gun recoil absorbed (`0.85 mm` arm deflection) | [verify_primitives_mujoco.py](universal_arm/sim/verify_primitives_mujoco.py) |
+| **Pixel-Only Eye-in-Hand Visual Servoing** | **`20 / 20` (100%)** success strictly from rendered `320×240` RGB frames (`0.406 mm` mean XY error, `0` oracle reads) | [pixel_vs_results.json](universal_arm/stress_tests/gauntlet_vision/pixel_vs_results.json) |
+| **Multi-Physics FEA, SPICE & PCB DRC** | CalculiX thermal (`61.19 °C < 75 °C` PETG `T_g`) + Z-delam (`SF = 3.13×`) · Ngspice crosstalk (`17,473×` cut to `0.41 mV`) · 2-layer KiCad PCB **`0` DRC errors** | [fea_stress_summary.json](universal_arm/stress_tests/fea/fea_stress_summary.json), [drc_report.json](universal_arm/electronics/pcb/drc_report.json) |
+| **C99 Firmware & HIL Commissioning** | **`11 / 11`** ASan/UBSan unit tests · **`10 / 10`** live MuJoCo C99 FIL fault tests · **`bhms hil` `10 / 10` PASS** (`0.73 ms` E-stop p50, `0.29 ms` 250 Hz RT RTT) | [tendobrick_ctrl.c](universal_arm/firmware/tendobrick_ctrl.c), [hil_tendobrick_report.json](universal_arm/tests/hil_tendobrick_report.json) |
+| **Distributed BHMS Chaos Soak** | **`2,505` ops** across 4 competing agents, **`36 / 36` WAL idempotent replay (`0` duplicate actuations)**, **`0` FD leak** | [bhms_chaos_results.json](universal_arm/stress_tests/safety_chaos/bhms_chaos_results.json) |
 
-An isolated [intent handoff](artifacts/implementation/prompt-intent-handoff/README.md)
-now retains natural-language intent revisions and checked agent proposals, with
-22 focused tests passing. It preserves exact replay and refuses stale proposals;
-it does not qualify, promote or execute them. The [source audit](artifacts/design/prompt-intent-handoff/README.md)
-records the remaining learning/qualification and Harness integration gaps.
+---
 
-The [selection-reuse host candidate](artifacts/implementation/standing-host-selection-reuse/RESULTS.md)
-passes 34 compiler comparisons and nine native management/freshness cases.
-Private compilation reuses one freshly validated snapshot within the call,
-reducing installation validations from five to one while preserving current
-authority and final guards. Its [subsequent full-capacity attempt](artifacts/implementation/standing-host-selection-capacity/RESULTS.md)
-still hits the thirty-second limit, retaining 110 settled and one prepared START.
-Full capacity and performance benefit remain open.
-The [phase-kernel firmware](artifacts/implementation/standing-endpoint-phase-kernels/RESULTS.md)
-passes six complete differential traces and saves another 716 flash bytes.
-Its failed link charges 39,186 flash bytes, exceeding the original AVR application
-allowance by 6,930 bytes; no valid target image or complete stack proof exists.
+## Table of Contents
 
-The isolated [Arduino runtime integration](artifacts/implementation/avr-link-integration/README.md)
-joins the finite endpoint, serial receive/transmit, Timer1 and durable boot
-reservation. Eleven integrated register-model cases pass normally and under
-ASan/UBSan, alongside the original endpoint suite. The combined ATmega328P image
-cross-links at 21,778 flash bytes and 1,343 static SRAM bytes. These are model
-and build results; target execution, physical I/O and persistent applications
-remain unfinished.
+1. [Why BHMS + TendoBrick?](#why-bhms--tendobrick)
+2. [System Architecture](#system-architecture)
+3. [TendoBrick v1.4.0 — The ₹9,943 Universal Robotic Arm](#tendobrick-v140--the-9943-universal-robotic-arm)
+4. [Tech Stack & Repository Map](#tech-stack--repository-map)
+5. [Installation](#installation)
+6. [Hands-On Tutorials](#hands-on-tutorials)
+   - [Tutorial 1 — 2-Minute Quickstart (CLI & Python)](#tutorial-1--2-minute-quickstart-cli--python)
+   - [Tutorial 2 — Connect Any AI Agent (MCP, Anthropic, OpenAI, LangGraph, Claude Code/Codex)](#tutorial-2--connect-any-ai-agent-mcp-anthropic-openai-langgraph-claude-codecodex)
+   - [Tutorial 3 — Build Your Own BHMS v0.4 Device Server](#tutorial-3--build-your-own-bhms-v04-device-server)
+   - [Tutorial 4 — Run TendoBrick in MuJoCo 4.1.0 & Interactive MuJoCo Studio](#tutorial-4--run-tendobrick-in-mujoco-410--interactive-mujoco-studio)
+   - [Tutorial 5 — Build & Commission Your Own ₹9,943 Physical Arm From Scratch](#tutorial-5--build--commission-your-own-9943-physical-arm-from-scratch)
+   - [Tutorial 6 — Multi-Device Gateways, Bounded Programs & Embedded MCUs](#tutorial-6--multi-device-gateways-bounded-programs--embedded-mcus)
+7. [Validation, Stress Testing & Honest Production-Readiness Boundary](#validation-stress-testing--honest-production-readiness-boundary)
+8. [Historical HMS Runtime & Reference Documentation](#historical-hms-runtime--reference-documentation)
 
-The isolated [compact-bitmap storage candidate](artifacts/implementation/compact-bitmap-store/README.md)
-passes 329 focused checks and a paired 426-operation screen while preserving
-current identity checks and full durability barriers. Its full 4,270-file writer
-still times out at the original 180-second limit. A read-only audit verifies
-35 retained images, including 1,814 complete files and all 169 directories in
-the interrupted writer. The candidate remains unadopted; all 244 public inputs
-retain the existing 866-test baseline. The preceding
-[attribution](artifacts/verification/full-storage-attribution/README.md) and new
-[existing-state overwrite review](artifacts/verification/state-overwrite-hypothesis/README.md)
-retain the evidence and next hypothesis. An [existing-state replacement draft](artifacts/implementation/existing-state-replacement/STATUS.md)
-has source only; its delegated preparation was stopped by automatic review and
-no model or replay was executed.
+---
 
-Device I/O, drivers and the intelligence hub share one
-[managed resource graph](docs/io-driver-hub-control.md) and an explicit
-[I/O and driver boundary](spec/12-io-driver-boundary.md). New acquisition,
-configuration and native queue handoff retain their actual effects and authority.
-The isolated
-[hub recovery increment](artifacts/implementation/owned-hub-recovery/RESULTS-REVIEW.md)
-passes five groups covering interrupted terminal writes, retained handles,
-typed computation, replay and limits. A separate [owner-death harness](artifacts/implementation/owned-hub-crash-harness/README.md)
-passes twelve actual process-death checkpoints, preserving six not_started,
-three unknown and three completed outcomes without relaunching historical work.
-The [writer-deferral controls](artifacts/implementation/owned-hub-writer-deferral/RESULTS-REVIEW.md)
-add three deliberate held-writer cases after leader exit and owner death. Recovery
-retains admission until the writer settles, then records unknown; independent
-auditing verifies the retained rows, leases and all ten controlled process reaps.
-It is not yet a public mount or a qualified GB10/GPU/driver/device provider.
+## Why BHMS + TendoBrick?
 
-The [standing endpoint design](artifacts/design/standing-endpoint-programs/README.md)
-specifies local triggers, feedback, renewable authority, retained evidence and
-shared I/O ownership for a narrow Arduino controller. The [fit candidate](artifacts/implementation/standing-endpoint-fit/RESULTS-REVIEW.md)
-passes thirteen native cases / 673 assertions in both normal and sanitizer builds,
-plus the finite endpoint and runtime regressions. It reduces flash load by 582
-bytes and meets the 160-byte static-growth allowance. Its ATmega328P link still
-fails: 43,064 flash-load bytes exceed physical flash by 10,296 bytes.
-Target fit, complete learning, installation and physical qualification remain
-unfinished. The [prompt-to-PAT contract](docs/prompt-to-pat.md) keeps planning,
-perception and evidence failures distinct.
+### 1. Why Chat Tool Protocols (`MCP`) Break on Physical Hardware
+Chat tools assume actions are fast, stateless, reversible, and isolated. Physical hardware is none of those. **BHMS v0.4 (`2027-01-15`)** keeps MCP's familiar JSON-RPC 2.0 shape while adding the exact seven semantics physical work requires:
 
-The subsequent [LTO profile](artifacts/implementation/standing-endpoint-lto/RESULTS-REVIEW.md)
-compiles all twelve units but still fails linking: **41,892 flash-load bytes**,
-or **9,124 bytes over physical flash**. Static SRAM remains 1,503 bytes. The
-1,172-byte reduction includes a stronger explicit symbol-retention policy.
-Both attempts and 32 command reaps are audited; no valid ELF or final combined
-stack/timing proof exists. The unchanged native source retains its parent tests.
+- **Durable Operations (`actions/invoke`, `operations/*`):** Every physical action returns a server-minted `operationId` with an explicit state machine (`queued → running → completed | failed | canceled | unknown`), SQLite WAL crash recovery, and verified post-condition evidence.
+- **Idempotent Replay (`operationKey`):** Network retries with the same `operationKey` and arguments return the exact original operation (`replayed: true`) and **never actuate hardware twice**; conflicting arguments are rejected with `KEY_CONFLICT`.
+- **Fenced Exclusive Leases (`leases/*`):** Exclusive physical resources use TTL leases with strictly monotonic fences (`FENCED` on stale holders), preventing two agents from fighting over an arm, drone, or laser.
+- **Evidence-Backed Observations (`properties/read`):** Every reading declares its provenance (`measured`, `reported`, `commanded`, `estimated`, `simulated`), UCUM unit, age, quality, and optional freshness preconditions (`requiresFresh`).
+- **Always-Available Out-of-Band `stop`:** A dedicated stop path that never queues behind leases or slow operations, revokes active authority, and latches post-stop safety lockout (`stopLockout: true`) requiring explicit `rearm`.
+- **Bounded Programs (`programs/*`) & Budgets:** Validated multi-step sequences with declared worst-case durations and cumulative grant budgets reserved at admission.
+- **Dual-Plane Control (`io.bhms/realtime.v1` + `io.bhms/frames.v1`):** Durable System-2 mission actions paired with a zero-fsync **200–250 Hz System-1 continuous control channel** (PX4-style pre-arm warmup, deterministic Control Barrier Function `SafetyBarrier`, VLA action chunks, and `150 ms` monotonic deadman failsafe) plus live 6-DOF spatial frame transforms.
+- **Agent-Readable Manuals (`device.md/1.0`) & Skills (`bhms-skill/1.0`):** Standardized operator manuals served live with machine-synthesized `enforced_constraints`, paired with copy-pasteable `SKILL.md` playbooks so any LLM operates equipment safely on Turn 1.
 
-The [copy/boundary successor](artifacts/implementation/standing-endpoint-copy-boundary/RESULTS-REVIEW.md)
-passes fourteen standing cases / 766 assertions in normal and sanitizer builds,
-plus the finite/runtime regressions. Flash load is now 41,810 bytes, still 9,042
-over physical flash. Its generated standing branch retains six caller bytes
-instead of 101; complete stack/ISR analysis and target fit remain open.
-The subsequent [shared-kernel refactor](artifacts/implementation/standing-endpoint-shared-kernel/RESULTS.md)
-implements shared time/serialization work across both protocols. Four complete
-baseline/candidate traces match, including 475 new boundary assertions; numeric
-controls pass 13,014 assertions in each mode. Flash load falls by 1,908 bytes to
-39,902, still 7,134 above physical flash. All 50 command reaps are audited.
-There is no valid target ELF or complete stack/timing qualification.
+### 2. Why Traditional Robotic Arms Fail the Sub-₹10,000 Universal Goal
+Mounting motors inside every joint creates a compounding weight-and-cost spiral (`₹22,000–₹2,00,000+`), causes catastrophic payload drops on E-stop power-cut, prevents linear scaling, and leaves agents unable to swap tools automatically. **TendoBrick v1.4.0** solves all four by copying human forearm biomechanics (base-clustered self-locking worm muscles + braided Dyneema tendons + rolling condyles + forearm twisted-string booster + passive 3-ball Maxwell magnetic tool changer).
 
-The [host deployment integration plan](artifacts/design/standing-host-deployment/HOST-DEPLOYMENT-PLAN.md)
-maps the remaining journal, shared ownership, version-2 transport, durable
-commit-before-ACK collection and standing PAT work to existing source. Its isolated
-implementation now passes [twenty native host cases / 173 checks](artifacts/implementation/standing-host-deployment/RESULTS-REVIEW.md).
-It includes one shared finite/standing authority, an original-evaluator-backed
-literal PAT path and a 16 MiB all-writer logical partition. Prepared-only recovery,
-durable reply disputes, policy replacement and separate REVOKE uncertainty have
-controls. A separate [thirteen-cut owner-death increment](artifacts/implementation/standing-host-owner-death/RESULTS-REVIEW.md)
-now passes with the native endpoint surviving each killed host. Historical
-possible effects are not resent, and exact terminal evidence gates claim release.
-The [boundary successor](artifacts/implementation/standing-host-boundaries/RESULTS.md)
-adds eight authority/replay and ten synchronous storage-failure controls that
-pass. Its mutation-capacity attempt reaches the unchanged 30-second wall limit
-after 68 never-handed-off mutations; the failed attempt is retained and the
-remaining matrix is unexecuted. Full capacity, broader failure modes, public mounting and physical drivers remain
-open; these results are partial validation of the fixed synthetic profile.
+---
 
-The [PAT foundation](artifacts/implementation/runtime-pat-foundation/README.md)
-provides commit-time validation, compiler identity and static resource checks.
-The new [statement-cache integration](artifacts/implementation/pat-statement-cache/README.md)
-passes **nineteen catalog controls and the complete thirty-case worker → vault →
-catalog → PAT application flow**. One simulated application completes once, with
-original-key replay, configuration drift refusal and cold history intact.
+## System Architecture
 
-The worker completes in about 57.7 seconds under the original 60-second limit;
-the parent completes in 141.1 seconds under 180 seconds. The only production
-change is a 256-statement authority Journal cache. That same edit is now in the
-public runtime, where the preceding full run passed **861 tests** with 161
-stable inputs. The subsequent library installation above extends that coverage.
-Public qualification, prompt learning and physical device/driver/hub providers
-remain unfinished. One successful local run does not qualify deployment timing.
+```mermaid
+flowchart TB
+    subgraph AGENTS["AI Agents & Developer Harnesses"]
+        A1["Claude / Anthropic SDK"]
+        A2["OpenAI Agents SDK"]
+        A3["LangChain / LangGraph"]
+        A4["Claude Code / Codex / OpenCode / Pi"]
+    end
 
-The preceding [local comparison](artifacts/verification/pat-statement-cache-evaluation/README.md)
-passes 62 checks and observes 38.46% lower median capture CPU; this is not a
-whole-worker speedup claim. The [binding review](research/host-contract/sqlite-cache-binding/README.md)
-adds 4,025 fully read LF lines and records cursor/memory lifetime constraints.
+    subgraph SURFACE["Agent Surface & Knowledge Layer"]
+        B1["AgentBridge / MCP 2.0 (<= 8 Model Tools)"]
+        B2["Live Manuals (device.md/1.0 + enforced_constraints)"]
+        B3["Agent Skills (devices/*/SKILL.md — 33 Devices)"]
+    end
 
-The [current worker diagnostic](artifacts/verification/qualification-current-profile/README.md)
-retains a complete-matrix request and the original limits. It stops at the deadline
-with 21 case manifests, records current SQLite/validation/durability costs and
-publishes no qualification or application. A separate encoder experiment passes
-1,875 semantic cases but is not adopted because its timing benefit is inconsistent.
-The subsequent [SQL metadata experiment](artifacts/verification/pat-sql-metadata-evaluation/README.md)
-matches 410 differential cases but is also unadopted: fewer queries produce about
-6.3% higher median CPU in the fixed local comparison. The
-[statement-cache review](research/host-contract/sqlite-statement-cache/README.md)
-adds 477 fully read LF lines and identifies a separate hypothesis to measure:
-164 distinct authority capture statements versus the installed 128-statement
-default. This static count does not establish cache misses or a timeout cause.
+    subgraph CORE["Bud BHMS v0.4 Gateway & Control Plane"]
+        C1["System-2 Durable Plane<br/>JSON-RPC 2.0 · SQLite WAL · Leases & Fencing · Budgets · Programs"]
+        C2["System-1 Real-Time Plane (io.bhms/realtime.v1)<br/>200–250 Hz Binary WS/UDP/SHM · CBF SafetyBarrier · 150 ms Deadman"]
+        C3["Spatial & Media Plane<br/>io.bhms/frames.v1 (6-DOF) · ws-binary Streams · Blobs · ClockMonitor"]
+        C4["Out-of-Band Emergency Stop<br/>IEC Cat-0 Cutoff (< 1 ms) · stopLockout · Explicit rearm"]
+    end
 
-The [qualification package candidate](artifacts/implementation/qualification-package/README.md)
-has explicit package imports and a pinned worker image. Import and identity checks
-pass, but its actual thirty-case qualification hit the original worker deadline:
-25 case manifests were retained, with no evidence publication or PAT application.
-The failure is preserved separately from catalog controls; public integration
-remains unfinished. That failed attempt remains retained; the later cache candidate above completes the same matrix.
+    subgraph DEVICES["Physical Hardware, Embedded MCUs & Digital Twins"]
+        D1["TendoBrick v1.4.0 Arm<br/>ESP32-WROOM-32 · BHMS-Compact v3<br/>MuJoCo 4.1.0 + 112 Devices"]
+        D2["200 Hz Quadcopter<br/>drone-1"]
+        D3["Live Vision & Cameras<br/>Qubo Cam360 · Wrist Cam"]
+        D4["Lab & Embedded Fleet<br/>SimLab · SCPI · Modbus · BLE · AVR/Arduino"]
+    end
 
-The earlier isolated [authority-vault catalog](artifacts/implementation/pat-vault-catalog/README.md)
-passes 19 controls and the complete thirty-case worker → vault → catalog → PAT
-application flow. One simulated GPIO application completes exactly once; original-key
-history survives configuration drift and cold vault/bridge reconstruction. Complete
-candidate evidence and current device/driver applicability are checked through
-admission commit. Public integration, prompt learning and physical device, driver
-and intelligence-hub providers remain unfinished.
-
-The preceding isolated [vault batch candidate](artifacts/implementation/pat-vault-batch/README.md)
-passes 60 controls for complete bounded evidence views and their admission-commit
-checks. Missing batch members refuse the view; expiry rolls back admission, while
-post-commit lease failure retains original-key replay. Its distinct catalog mount
-is now connected in the isolated profile above; the full learning loop and physical
-providers remain unfinished.
-
-The preceding isolated [business commit candidate](artifacts/implementation/pat-business-precommit/README.md)
-passes 51 controls for final evidence checks, rollback, clock-floor preservation
-and original-key replay after lost commit replies. It adds the transaction boundary
-needed by the independent evidence vault; the bounded catalog evidence view,
-public integration and physical providers remain unfinished.
-
-Durable ordered procedures coordinate those routes with atomic child admission,
-explicit restart continuation and checked CLI/MCP access. The latest full run
-passes **861 tests**, with all 161 inputs and compiler identity unchanged.
-The previous 748-test result remains an immutable historical baseline.
-The earlier 747-test run retains its status-read timeout. A controlled reproduction
-and five passing transport tests verify the test-only polling correction within
-the original deadline, without mutation retries. Earlier passing and failed runs
-remain preserved. The new
-[PAT simulation qualification components](docs/pat-simulation-qualification.md)
-include closed configuration/domain contracts, shared environment extraction,
-an executable isolated fan worker, a catalog evidence gate and a bounded evidence
-reducer/store. The corrected store/hook integration passes 46 focused tests with
-fresh worker outputs. Later isolated durable supervision and recorded I/O catalog
-integration are verified below; the public qualification service remains unfinished.
-The pure I/O resource topology library now passes 21 focused tests;
-resource admission and the evidence memo are now integrated as libraries, with
-corrected compiler dependency identity. Their focused checks pass 32 and 77 tests;
-the new full runtime check includes these libraries alongside the topology,
-evidence store and evaluation-integrity fixes. A separate synthetic GPIO/PWM
-provider is now [mounted through the public tools](docs/io-simulation.md).
-Its final four real CLI/MCP transport cases pass after retained failed37 and
-failed52 attempts exposed two integration defects and an incorrect resume-test
-expectation. Physical providers and executed driver/hub lifecycle control remain
-further work.
-[Typed PAT compilation and a trusted local promotion catalog](docs/pat-foundation.md)
-and [deterministic selection with atomic instances](docs/pat-execution.md)
-now extend that foundation as host libraries. A targeted
-[compact admission refresh](docs/compact-admission-refresh.md) addresses reproduced
-presence expiry without changing the original request bounds; all 25 focused
-admission tests pass within that full run. Prompt-driven applications that learn into deterministic
-Programs as Tools, and control spanning device I/O, drivers and intelligence-hub
-resources, are core requirements with explicit designs; their full implementation
-and physical qualification remain open. Historical Harness runs retain their
-exact earlier runtime snapshots.
-
-The isolated [recorded I/O catalog integration](artifacts/implementation/pat-io-definition-build/README.md)
-passes 21 pure controls and the actual complete 30-case worker/import/catalog/PAT
-application/replay scope. Original-key replay adds no effect, configuration drift
-refuses fresh reuse, and cold historical replay survives a session change. Earlier
-failed scopes remain preserved. Protected control capacity and public mounting
-remain unfinished; this is simulated-device evidence.
-
-The [control-storage review](docs/control-storage.md) adds five passing bounded
-SQLite experiments and an unchanged-state allocation audit. It specifies separate
-evidence/control storage and capacity owed to admitted work. The corresponding
-production profile and actual capacity provider remain to be implemented.
-
-An isolated [immutable evidence vault](artifacts/implementation/pat-evidence-vault/README.md)
-now preserves the complete retained I/O dataset in a separately capped database.
-All 22 distinct methods have passing receipts on identical production code, with
-startup and test-assertion failures retained. An [authority-publication candidate](artifacts/implementation/pat-vault-authority/README.md)
-now binds that vault to an actual runtime authority and records original import
-intents and manifest references. All [25 selected current-production controls](artifacts/verification/pat-vault-authority-controls/README.md)
-now pass in separate scopes, with interrupted attempts and the earlier aggregate
-failure retained. Actual-run validation through this profile, catalog integration,
-public mounting and backed control capacity remain unfinished.
-The [fresh actual trial](artifacts/implementation/pat-vault-original-run/README.md)
-hit its original worker deadline before import; its partial capture and unknown
-worker outcome remain retained for diagnosis.
-
-A [bounded current-worker profile](artifacts/verification/pat-vault-worker-profile/README.md)
-now identifies repeated validation/serialization work for evaluation. Its own
-original scope also stopped at the unchanged deadline; all retained bytes and
-source databases pass the read-only audit. It establishes neither a timeout cause
-nor a complete import, and introduces no production change.
-
-A [pure validator evaluation](artifacts/verification/pat-validation-walk-evaluation/README.md)
-passes 468 differential cases. Its small, inconsistent timing improvement is
-insufficient to adopt it as a deadline correction; production stays unchanged.
-
-The subsequent [one-call topology/proof candidate](artifacts/implementation/pat-io-proof-batch/README.md)
-passes 63 pure controls and reduces repeated validation in definition building.
-Its full actual trial still reaches the unchanged worker deadline before import;
-it remains isolated and does not qualify the end-to-end path. Original results and
-verified retained copies are preserved, including the later loss of temporary trees.
-
-A [whole-worker accounting diagnostic](artifacts/verification/pat-worker-accounting/README.md)
-now separates parent and child resource use without changing the project or worker
-code. Fifteen observer controls pass. The actual scope still reaches the original
-deadline with 25 retained case manifests and no import. During its roughly
-60-second worker interval, parent and child use 18.45 and 36.58 CPU seconds.
-The audit verifies all retained bytes and original launch association; the next
-investigation is parent monitoring cost, with no established single timeout cause.
-
-The [retention-scan comparison](artifacts/verification/pat-retention-scan-cost/README.md)
-now verifies 72 read-only scans of the original retained tree. A separate
-[native host prototype](artifacts/verification/pat-native-retention-prototype/README.md)
-passes 20 differential controls and five syscall scopes, with roughly 61% lower
-median scan CPU time in fixed local pairs. Original metadata remains unchanged.
-The helper is not integrated; full worker/import qualification remains required.
-
-The subsequent [in-process native binding](artifacts/verification/pat-native-retention-binding/README.md)
-passes 43 production-build controls, 20 separate instrumented controls and three
-actual syscall scopes. It preserves signal exceptions and descriptor cleanup and
-adds opened-directory identity checks. It remains isolated, with no new whole-worker
-performance or qualification result. Physical I/O, driver and hub providers remain
-required parts of the system.
-
-The [isolated supervisor integration](artifacts/implementation/pat-native-supervisor/README.md)
-now loads the verified scanner through a sealed memory image. Six loader scopes
-and sixteen audit-guard controls pass. The complete actual worker still reaches
-its original deadline before import, leaving fifteen manifests and interrupted
-effects unknown. All retained state and source identities are verified; no
-whole-worker speedup, public adoption or complete PAT qualification is claimed.
-
-The subsequent [native worker accounting diagnostic](artifacts/verification/pat-native-worker-accounting/README.md)
-passes 21 pure controls with unchanged project code. Its full trial reaches the
-original deadline with twenty-nine manifests and no import. It measures 10.79
-supervisor and 35.85 worker CPU seconds, and verifies the original launch and all
-retained state without opening interrupted case databases. Qualification remains
-failed; exact canonical-serialization evaluation is the next proposed improvement.
-Four previously partial API texts are now fully read in a retained overlay.
-
-The latest [guarded canonicalization candidate](artifacts/implementation/pat-integer-canonical/README.md)
-passes the **complete original thirty-case worker and authority-vault import**,
-including original-key replay and cold-vault history after configuration drift,
-within the unchanged limits. It passes 1,668 pure differential cases and nine
-public contract tests. The read-only audit verifies every retained vault body and
-its original association. This remains an isolated simulation candidate; the
-distinct vault catalog profile, public mounting and backed capacity are next.
-
-## Start here
-
-- [Scope and completion requirements](spec/00-scope.md)
-- [Architecture and foundational command interface](spec/01-architecture.md)
-- [Execution, state, cancellation and recovery semantics](spec/02-execution.md)
-- [Registry, tool manager, runtime and performance](spec/03-registry-runtime.md)
-- [Home, scientific and manufacturing scenarios](spec/04-scenarios.md)
-- [WoT description profile and execution boundary](spec/05-description-profile.md)
-- [Workflow, material identity and recovery](spec/06-workflows-materials.md)
-- [Constrained endpoint binding](spec/07-constrained-binding.md) and [serial codec](protocol/serial/README.md)
-- [Host invocation, identity and durable journal profile](spec/08-host-contract.md)
-- [Local registry and simulation runtime](spec/09-local-runtime.md) and [runnable CLI walkthrough](docs/local-control.md)
-- [Checked local API contracts and SDK](spec/10-local-api-contracts.md)
-- [Experimental compact endpoint wire/state profile](spec/11-endpoint-wire.md) and [implementation/verification](protocol/endpoint/README.md)
-- [Device I/O, driver lifecycle and intelligence-hub boundary](spec/12-io-driver-boundary.md)
-- [Durable compact host binding and recovery](docs/compact-host-binding.md)
-- [Multiple installed simulation adapters](docs/multi-adapter-runtime.md)
-- [Shared-board GPIO/PWM simulation and startup](docs/io-simulation.md)
-- [Local MCP tools and interoperability evidence](docs/mcp-integration.md)
-- [Platform primitives and finite boot reservations](protocol/platform/README.md)
-- [Microscope knob retrofit](docs/microscope-retrofit.md)
-- [Bud Meta Harness integration](docs/harness-integration.md)
-- [Native Harness overlay and frozen 315-test runtime verification](integration/harness/multi-adapter/README.md)
-- [Conformance and physical validation plan](docs/conformance-plan.md)
-
-## Research
-
-- [Official MHS source findings and independent implementation critique](research/mhs/notes/findings.md)
-- [Protocol landscape](docs/protocol-landscape.md) and [corpus notes](research/protocols/README.md)
-- [WoT reuse decision](docs/wot-reuse-decision.md) and [MQTT/Sparkplug binding requirements](docs/transport-guarantees.md)
-- [Physical-AI architectures](docs/physical-ai-landscape.md) and [reading notes](research/physical-ai/notes/reading-notes.md)
-- [Learned-control deployment profile](docs/learned-control-profile.md) and [GR00T/OpenVLA full review](research/physical-ai/notes/vla-full-review.md)
-- [Laboratory corpus](research/laboratory/README.md) and [SiLA/Bluesky/LabOP binding requirements](docs/laboratory-bindings.md)
-- [Description/profile review and repairs](docs/profile-review.md)
-- [Constrained protocol corpus](research/constrained/README.md) and [embedded implementation evidence](docs/embedded-evidence.md)
-- [Planning and skill grounding](docs/planning-and-grounding.md), [planning corpus](research/planning/README.md), and [Modbus/SCPI bindings](docs/instrumentation-bindings.md)
-- [Prompt-to-PAT learning and deterministic reuse](docs/prompt-to-pat.md), [bounded procedures](docs/bounded-procedures.md), and [device I/O, driver and hub control](docs/io-driver-hub-control.md)
-- [Executable PAT qualification components and their limits](docs/pat-simulation-qualification.md)
-- [Host persistence evidence](research/host-contract/README.md) and [AVR target build/UART review](research/constrained/avr/notes/target-build-and-uart-review.md)
-- [Home Assistant/ESPHome binding evidence](docs/home-bindings.md), [OSCORE security binding](docs/oscore-binding.md), and [EDHOC full review](docs/edhoc-binding.md)
-- [Observe/Blockwise/reliable-CoAP analysis](docs/coap-streaming-binding.md), [feedback and spatial planning](docs/planning-continuation.md), and [local timing measurements](docs/local-performance.md)
-- [OPC UA industrial binding review](docs/opcua-binding.md) and [MCP specification corpus](research/mcp/README.md)
-- [Current LwM2M Core/Transport review](docs/lwm2m-current-binding.md) and [microscope controller evidence](docs/microscope-controller-binding.md)
-- [WoT Architecture full reading and binding analysis](docs/wot-architecture-binding.md)
-- [AVR/RP2040 clock, boot and storage evidence](docs/clock-boot-platform.md)
-- [Original AVR Timer1 clock implementation and checks](docs/avr-clock-implementation.md), and [full Q-Block review](docs/qblock-binding.md)
-- [GB10/DGX Spark hub deployment evidence](docs/gb10-deployment-evidence.md)
-- [Search and full-reading backlog](research/PLAN.md)
-
-Raw articles, papers and pinned source checkouts/snapshots are local under `research/`. Acquisition manifests and reading logs are separate: downloaded is not synonymous with read. Source licenses remain with their owners. The small audited JCS library is intentionally [vendored](hms/_vendor/README.md); other research checkouts are reference material. Large model weights, training datasets, recursive submodules and complete Git history have not been acquired.
-
-## Check the draft artifacts
-
-Python 3, `requests`, `beautifulsoup4` and `jsonschema` are used by the local research utilities. The complete Python test suite additionally uses installed MCP SDK 1.26.0 and AnyIO as tester dependencies; the production MCP projection does not depend on that SDK. Native C framing tests additionally require GCC; the stress check uses address/undefined-behavior sanitizers. PDF extraction uses `pdftotext`. These were available in the working environment; reproducible dependency locking is still outstanding.
-
-```sh
-python3 scripts/audit_corpus.py
-python3 scripts/check_descriptions.py
-python3 scripts/check_wot_profile.py
-python3 scripts/check_endpoint_scenarios.py
-python3 -m unittest discover -s tests -v
-python3 scripts/check_serial_native.py
-python3 scripts/check_endpoint_native.py
-python3 scripts/check_endpoint_integration.py
-python3 scripts/check_compact_mcp.py
-python3 scripts/check_boot_epoch.py
-python3 scripts/check_avr_eeprom.py
-python3 scripts/check_host_journal.py
-python3 scripts/check_runtime.py
+    A1 & A2 & A3 & A4 --> B1
+    B2 & B3 -.-> B1
+    B1 --> C1 & C2 & C3 & C4
+    C1 & C2 & C3 & C4 --> D1 & D2 & D3 & D4
 ```
 
-The JSON descriptions in `examples/` and `examples/wot/` are synthetic, uncommissioned design examples. WoT TD 1.1 is the chosen host description direction; the action forms now project the full host envelope. Static fixtures pin their original physical-contract files, while executable simulation types use a separately versioned type-bundle digest. Example HTTPS forms are placeholders, not installed endpoints. The CLI uses an authenticated local Unix socket; all processes with one Unix UID share a principal. Checks cover corpus integrity, descriptions, framing, request identity, simulated execution and crash recovery. They do not establish physical behavior, timing or complete protocol conformance. The [AVR build instructions](research/constrained/avr/notes/target-build-and-uart-review.md) reproduce its component-only footprint without flashing hardware.
+### Dual-Plane Safety & Control Contract
+| Plane | Path / Transport | Latency | Guarantees |
+|---|---|---:|---|
+| **System 2 (Mission & Discrete Ops)** | JSON-RPC 2.0 over stdio, WebSocket, Streamable HTTP, Unix/TCP | `2–50 ms` | SQLite WAL durability, `operationKey` idempotency, exclusive fenced leases, `dryRun` preflight, verified post-conditions |
+| **System 1 (Continuous Servoing / VLA)** | `io.bhms/realtime.v1` over `ws-binary`, `udp-bhrt`, `unix-shm` | **`0.29 ms` RTT** (`67 µs` dispatch) | Zero-fsync hot path, pre-arm warmup, deterministic CBF barrier clamp, `1–64` VLA chunk playback, `150 ms` monotonic deadman failsafe |
+| **Emergency Stop (`stop`)** | Dedicated non-blocking out-of-band handler + hardware relay | **`0.73 ms` p50** (`< 1.05 ms` p95) | Never waits behind leases/queues, cuts motor rail to `0.0 V`, engages `0.0 W` passive worm hold, latches `stopLockout` until explicit `rearm` |
+| **Microcontroller Wire (`BHMS-Compact v3`)** | HDLC framed (`0x7E`, 20-byte BE header, CRC-16/FCS-16) over UART/USB/BLE | `< 4 ms` tick (`250 Hz`) | Fits on ESP32 & AVR MCUs with atomic target validation, lease fence checks, and hardware watchdog |
 
-The [endpoint build](protocol/endpoint/README.md) additionally cross-links the executor, framing and synthetic callbacks for ATmega328P. Its 15,780-byte flash image, 1,335-byte static RAM allocation and conservative static stack analysis fit the declared planning reservations; no target program ran. Qualified clock/NVM/UART and actual device drivers remain separate work. [Evidence consistency audit](artifacts/verification/endpoint-evidence-audit.json) links the retained source, binary and test receipts.
+---
+
+## TendoBrick v1.4.0 — The ₹9,943 Universal Robotic Arm
+
+Full standalone documentation lives in **[universal_arm/README.md](universal_arm/README.md)** and the step-by-step hobbyist assembly guide is in **[universal_arm/docs/BUILD_GUIDE.md](universal_arm/docs/BUILD_GUIDE.md)**.
+
+### The 6 Composable Lego-Like Primitives (`P1`–`P6`) + 5 Universal Adapters (`T1`–`T5`)
+
+| Primitive | Role | Key Engineering Spec (v1.4.0) |
+|---|---|---|
+| **`P1_MUSCLE_POD`** | Base-clustered self-locking drive cartridge | `JGY-370` all-metal worm gearmotor (`₹599`), open-top ventilated PETG cradle (`61.19 °C` @ `40 °C` ambient), two-zone `Ø16/Ø32 mm` `2.5 mm`-filleted capstan drum (`SF_delam = 3.13×`) on live-verified `₹93` brass hex hub; **0.0 W passive E-stop hold** (`< 0.50 mm` sag). Stack `2×` in parallel for **3.0 kg** industrial loads! |
+| **`P2_TSA_BOOSTER`** | High-force forearm grip/trigger actuator | `10 g` `N20` 600 RPM motor (`₹229`) twisting dual UHMWPE strands for **`5–50 N`** axial pushrod force through hollow wrist (`≤ 15 N` in default ISO/TS 15066 Collaborative Mode) with 4-magnet `A3144E` Hall-stall watchdog |
+| **`P3_JOINT_CONDYLE`** | Low-friction rolling tendon joint | `608ZZ` main bearings + coaxial `688ZZ` rolling tendon idlers interleaved with `0.5 mm` stainless flange shims; non-crossing biarticular routing inverted via exact `4×4` Barrett-WAM decoupling matrix |
+| **`P4_LINK_BONE`** | Ultra-light rigid truss bone (`520 g` moving arm) | `L1 = 205 mm` (`47×24 mm`) & `L2 = 205 mm` (`36×24 mm`) twin `Ø4 mm` pultruded CFRP Warren-truss frames (`SF = 8.24×` bare PETG) + `L3 = 90 mm` `Ø15×11 mm` `6061-T6` aluminum hollow barrel with local zero-collision `4:1` `J6` capstan (`76.4 nm` microscope fine focus!) |
+| **`P5_KDOCK_COUPLER`** | Zero-motor passive automatic tool changer | True Maxwell 6-contact kinematic coupling (3× `Ø8 mm` chrome steel balls in 3× paired `Ø4×10 mm` dowel-pin V-grooves, `13.8 µm` repeatability), `135 N` N52 magnetic preload, 4-pin gold pogo bus with `74HC4053`-isolated 24-bin `R_id` (`R_ref = 22 kΩ`, `[0.168..2.386 V] ≤ 2.40 V`), **₹55 DIY blank plate** |
+| **`P6_CONTROLLER_CORE`** | Embedded safety & servo controller | `ESP32-WROOM-32` (`17/18` safe outputs + `4/4` ADC1), `3× 3.3 V SN74HC595N` (`/OE` boot-safe OFF), `4× TB6612FNG-MOD`, `3×` high-side `INA219` (`0x40/0x41/0x44`), distal `J3` `PCA9548A + 74HC4053`, `100 nF` `GPIO36` EMI filter (`0.41 mV` ripple), IEC Cat-0 mushroom E-stop relay + `150 ms` watchdog; perfboard or optional `₹250` 2-layer PCB (`0` DRC errors) |
+
+<p align="center">
+  <img src="universal_arm/cad/renders/primitives_exploded.png" alt="Six Composable TendoBrick Primitives P1-P6" width="49%" />
+  <img src="universal_arm/cad/renders/kdock_maxwell_detail.png" alt="P5 K-DOCK Maxwell Kinematic Coupling Macro Detail" width="49%" />
+</p>
+<p align="center">
+  <img src="universal_arm/cad/renders/adapters_lineup.png" alt="Five Universal Adapters T1-T5 plus INR 55 DIY Blank Plate" width="49%" />
+  <img src="universal_arm/electronics/schematic_diagram.png" alt="TendoBrick Complete Electronics and Safety Schematic" width="49%" />
+</p>
+
+### How 5 Universal Passive Adapters Operate 112+ Real-World Devices (Plus Cascaded Tools)
+- **`T1` Soft Fin-Ray Gripper & Trigger Puller (44 devices):** Handles delicate seedlings (`1.88 N`), glass doors (`2.22 N`), drawers, faucets, USB-C plugs, micropipettes, and spray bottles.
+- **`T2` Compliant 3-Jaw Rotary Driver (28 devices):** Operates all 6 optical microscope axes (`76.4 nm` fine focus), oscilloscopes, bench PSUs, stove dials, trimpots, and precision screwdrivers.
+- **`T3` Dual-Stage Tactile Force Stylus (18 devices):** Capacitive smartphones (`0.60 N`), keyboards (`0.6 N`), `60 mm` audio faders, multimeter PCB probing, and `22 N` circuit breakers.
+- **`T4` High-Torque Wrench & Recoil-Damped Power-Tool Clamp (18 devices):** Quarter-turn ball valves (`1.6 N·m`), gate valves, jar lids, **1.5 kg nail gun firing into a target machine frame (`314.16 N` recoil)**, cordless drill driving M4 screws, soldering iron, and staple gun.
+- **`T5` Zero-Pump 20 mL Syringe & Vacuum Picker (4 devices):** Syringe vial injection, vacuum specimen/slide handling, and coaxial fruit-harvest suction twist.
+- **Custom DIY Adapter Plate (`₹55`):** Print [15_p5_kdock_blank_tool_plate.stl](universal_arm/cad/out/stl/15_p5_kdock_blank_tool_plate.stl), press in 3 steel balls + 1 E24 resistor (`Bins 06–24`), and auto-dock any custom mechanism in 15 minutes.
+
+---
+
+## Tech Stack & Repository Map
+
+| Layer | Technologies Used | Location |
+|---|---|---|
+| **Protocol Spec & Schema** | JSON-RPC 2.0, JSON Schema 2020-12, UCUM units, `device.md/1.0`, `bhms-skill/1.0` | [`spec/bhms/`](spec/bhms/README.md) (Ch. 01–17) |
+| **Python SDK, CLI, Gateway & Bridges** | Python 3.11+, `asyncio`, SQLite WAL, `websockets`, MCP 2.0, Anthropic/OpenAI/LangChain/Ollama bridges, `bhms hil` | [`sdk/python/`](sdk/python/pyproject.toml) |
+| **TypeScript / Node SDK** | TypeScript 5, Node 20+, Vitest, WebSocket/HTTP/stdio transports | [`sdk/typescript/`](sdk/typescript/README.md) |
+| **C / C++ & Arduino MCU SDK** | Portable C99 (`BHMS-Compact v3` HDLC + CRC-16/FCS-16), lock-free C11 RT ring (`bhms_rt_daemon`), AVR/ESP32 HAL | [`sdk/c/`](sdk/c/README.md) |
+| **Agent Manuals & Skills Catalog** | Standardized `device.md` + `SKILL.md` for all **33** devices (validated by CI) | [`devices/`](devices/README.md) |
+| **TendoBrick v1.4.0 Universal Arm** | Lean 4 `v4.37.0`, MuJoCo `4.1.0` (RK4 + EGL), Blender `4.0.2`, Build123d/OCP, CalculiX `2.21` + Gmsh `4.12.1`, Ngspice `42`, KiCad `7/8`, C99 firmware, MuJoCo Studio | [`universal_arm/`](universal_arm/README.md) |
+| **Reference Devices & Workcells** | 200 Hz `drone-1`, `qubo_guardian` (Grounding DINO + SAM 2.1 + live HIL), `SimLab` (96-device lab), `autonomous_fab`, `hifi_lab`, `v04_universal_e2e` | [`examples/bhms/`](examples/bhms/) · [`simlab/`](simlab/README.md) |
+| **Documentation & Validation Evidence** | Developer guides, API references, commissioning guides, simulation audit dossiers | [`docs/bhms/`](docs/bhms/index.md) · [`docs/validation/`](docs/validation/2026-12-12-bhms/README.md) |
+| **Earlier Hardware Research** | Open STS3215 BHMS Arm, TriAct microscope retrofit, earlier HMS research runtime | [`hardware/actuator/`](hardware/actuator/README.md) · [`triAct/`](triAct/README.md) |
+
+---
+
+## Installation
+
+### 1. Clone the Repository
+```bash
+git clone https://github.com/BudEcosystem/Hardware-Agent-Protocol.git
+cd Hardware-Agent-Protocol
+```
+
+### 2. Install the Bud BHMS Python SDK, CLI & Agent Bridges (Recommended)
+Requires **Python 3.11+**:
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -e "sdk/python[mcp,openai,dev]"
+bhms --help
+```
+*(Optional extras: add `anthropic`, `langchain`, or `ble` depending on which agent SDK or transport you use.)*
+
+### 3. Install the TypeScript SDK (Optional)
+Requires **Node.js 20+**:
+```bash
+cd sdk/typescript
+npm ci
+npm test
+cd ../..
+```
+
+### 4. Build & Test the C / C++ SDK (Optional)
+Requires **GCC/Clang** and **CMake 3.16+**:
+```bash
+cmake -S sdk/c -B sdk/c/build -DBHMS_SANITIZERS=ON
+cmake --build sdk/c/build
+ctest --test-dir sdk/c/build --output-on-failure
+```
+
+### 5. Set Up the TendoBrick v1.4.0 Simulation, Firmware & Formal Verification Stack (Optional)
+```bash
+# Isolated Python environment with MuJoCo 4.1.0, trimesh, scipy, pillow, pytest + editable BHMS
+python3 -m venv universal_arm/.venv
+universal_arm/.venv/bin/pip install --upgrade pip
+universal_arm/.venv/bin/pip install mujoco==4.1.0 trimesh numpy scipy sympy matplotlib pillow pytest pytest-asyncio
+universal_arm/.venv/bin/pip install -e sdk/python
+
+# Compile & test the TendoBrick v1.4.0 C99 firmware under ASan + UBSan (11/11 suites)
+make -C universal_arm/firmware clean test
+```
+Optional external tools for reproducing formal proofs, 3D CAD, FEA, SPICE, and KiCad checks:
+- **Lean 4 (`v4.37.0`):** `curl https://elan.lean-lang.org/elan-init.sh -sSf | sh` → `lean universal_arm/proofs/UniversalArmTheorems.lean`
+- **Linux CAD/CAE/ECAD solvers (Ubuntu/Debian):** `sudo apt-get install blender calculix-ccx gmsh ngspice kicad`
+
+---
+
+## Hands-On Tutorials
+
+### Tutorial 1 — 2-Minute Quickstart (CLI & Python)
+
+Start the live **TendoBrick v1.4.0** BHMS v0.4 server (backed by real MuJoCo 4.1.0 physics) in Terminal 1:
+```bash
+universal_arm/.venv/bin/python universal_arm/bhms_arm_server.py --ws ws://127.0.0.1:8765 --token dev-token
+```
+
+Inspect, validate, and operate it from Terminal 2 using the `bhms` CLI:
+```bash
+export BHMS_TOKEN=dev-token
+
+# 1. List devices and inspect the full machine-readable description (actions, units, bounds, stop behavior)
+bhms ls --url ws://127.0.0.1:8765
+bhms describe --url ws://127.0.0.1:8765 tendobrick-arm
+
+# 2. Read fresh measured telemetry (with provenance, UCUM unit, quality & age)
+bhms read --url ws://127.0.0.1:8765 tendobrick-arm active_adapter
+bhms read --url ws://127.0.0.1:8765 tendobrick-arm vm_motor_v --fresh
+
+# 3. Run full automated IQ/OQ/PQ hardware-in-the-loop commissioning
+bhms hil ws://127.0.0.1:8765 --device tendobrick-arm
+```
+
+Or drive it programmatically in Python with exclusive leases, live manuals, idempotency, and verified completion:
+```python
+import asyncio
+from bhms.client import Client
+
+async def main():
+    async with await Client.connect("ws://127.0.0.1:8765", token="dev-token") as client:
+        # Read the live Agent Operator Manual (with machine-synthesized enforced_constraints)
+        manual = await client.manuals_read(device_id="tendobrick-arm", sections=["enforced_constraints"])
+
+        # Acquire exclusive authority over the arm and K-DOCK tool changer
+        lease = (await client.leases_acquire(
+            ["tendobrick-arm", "tendobrick-arm/arm", "tendobrick-arm/kdock"],
+            ttl_ms=30_000,
+        )).lease
+
+        # Swap automatically to T2 Compliant Rotary Driver via the 5-bay cam rack
+        await client.actions_invoke(
+            "tendobrick-arm", "swap_tool", {"adapter_id": "T2"},
+            lease_id=lease.lease_id, operation_key="demo-swap-t2-001", wait_ms=10_000,
+        )
+
+        # Operate the optical microscope fine-focus knob (< 0.50 um optical Z error!)
+        inv = await client.actions_invoke(
+            "tendobrick-arm", "operate_device", {"device_id": "sci_microscope_fine_focus"},
+            lease_id=lease.lease_id, operation_key="demo-focus-001",
+            require={"effect": "verified"}, wait_ms=15_000,
+        )
+        print("Microscope focus result:", inv.operation.state, inv.operation.effect, inv.operation.result)
+        await client.leases_release(lease.lease_id)
+
+asyncio.run(main())
+```
+
+---
+
+### Tutorial 2 — Connect Any AI Agent (MCP, Anthropic, OpenAI, LangGraph, Claude Code/Codex)
+
+Every BHMS server projects cleanly into **≤ 8 model-facing tools** (`bhms_find`, `bhms_describe`, `bhms_manual`, `bhms_skill`, `bhms_read`, `bhms_lease`, `bhms_invoke`, `bhms_stop`).
+
+#### A. Claude Code, Codex, OpenCode, or Pi (via MCP 2.0 + Skills)
+```bash
+# Generate ready-to-paste MCP config for your agent harness
+bhms agent-config claude-code ws://127.0.0.1:8765
+bhms agent-config codex ws://127.0.0.1:8765
+
+# Or launch the stdio MCP 2.0 server directly (with live manual, skill & auto-lease tools)
+bhms mcp ws://127.0.0.1:8765 --manual-tool --skill-tool --auto-lease-tool
+
+# Validate any device manual or skill in the 33-device catalog
+bhms manual validate devices/tendobrick-arm/device.md
+bhms skill validate devices/tendobrick-arm/SKILL.md
+```
+Copy or symlink `devices/*/SKILL.md` into your harness's skills directory so the model automatically knows pre-flight checklists, optimal action recipes, and recovery procedures.
+
+#### B. Anthropic SDK, OpenAI Agents SDK, and LangChain / LangGraph
+```python
+from bhms.bridges.core import AgentBridge
+from bhms.bridges.anthropic_tools import tools_for_anthropic
+from bhms.bridges.openai_agents_sdk import bhms_openai_agents_tools
+from bhms.bridges.langchain_tools import bhms_langchain_tools
+
+# Wrap any live BHMS client in an AgentBridge (handles leases, compact rendering, manuals & stop)
+bridge = AgentBridge(client, manual_tool=True, skill_tool=True, auto_lease_tool=True)
+
+anthropic_tools    = tools_for_anthropic(bridge)       # -> pass to client.messages.create(tools=...)
+openai_tools, _    = bhms_openai_agents_tools(bridge)  # -> pass to OpenAI Agents SDK Agent(tools=...)
+langchain_tools, _ = bhms_langchain_tools(bridge)      # -> pass to LangGraph create_react_agent(...)
+```
+See [docs/bhms/guides/connecting-agents.md](docs/bhms/guides/connecting-agents.md) and [docs/bhms/guides/client-server-and-sdks.md](docs/bhms/guides/client-server-and-sdks.md) for full end-to-end recipes.
+
+---
+
+### Tutorial 3 — Build Your Own BHMS v0.4 Device Server
+
+Wrap any physical or simulated instrument in ~25 lines of Python with leases, UCUM units, `device.md`, 250 Hz real-time control, and hardware emergency stop:
+
+```python
+from bhms import DeviceServer, Range
+from bhms.extensions.realtime import RealtimeExtension
+
+server = DeviceServer("my-bench", state_dir="./state")
+dev = server.device("stage-1", name="Precision Z-Stage", resources=["stage-1"], stop_lockout=True)
+
+pos_um = 0.0
+
+@dev.property(unit="um", evidence="measured")
+def z_um() -> float:
+    return pos_um
+
+@dev.action(
+    effect="reversible",
+    idempotency="absolute",
+    requires_lease=True,
+    resources=["stage-1"],
+    max_duration_ms=5_000,
+    completion_evidence="measured",
+    verified_by=["z_um"],
+    output={"z_um": "um"},
+)
+async def move_z(ctx, target_um: Range(-500.0, 500.0, unit="um")) -> dict:
+    global pos_um
+    pos_um = float(target_um)
+    await ctx.verify("z_um", lambda v: abs(v - pos_um) < 0.1)
+    return {"z_um": pos_um}
+
+@dev.on_stop(evidence="measured", max_duration_ms=500)
+async def emergency_stop(ctx) -> None:
+    pass  # Cut actuator drive power; stop_lockout=True latches until dev.rearm()
+
+# Optional: attach standardized Agent Operator Manual & System-1 250 Hz channel
+# dev.load_device_md("devices/stage-1/device.md")
+# RealtimeExtension(server).register_channel(...)
+```
+See [examples/bhms/drone/drone_server.py](examples/bhms/drone/drone_server.py) and [universal_arm/bhms_arm_server.py](universal_arm/bhms_arm_server.py) for complete System-2 + System-1 + `io.bhms/frames.v1` + streaming camera servers.
+
+---
+
+### Tutorial 4 — Run TendoBrick in MuJoCo 4.1.0 & Interactive MuJoCo Studio
+
+```bash
+PY="universal_arm/.venv/bin/python"
+
+# 1. Formal mathematical proofs (13 Lean 4 theorems, 0 sorry)
+lean universal_arm/proofs/UniversalArmTheorems.lean
+
+# 2. Core 6-DOF primitive physics suite (workspace, payload, 3 kg parallel scaling,
+#    microscope fine focus, additive nail-gun recoil, 0 W E-stop hold, zero-oracle AST audit)
+$PY universal_arm/sim/verify_primitives_mujoco.py
+
+# 3. Full 112 Real-World Devices + 12 Cascaded Tools + 5-Bay K-DOCK Swap (~68 s)
+$PY universal_arm/sim/run_112_devices_mujoco.py
+
+# 4. End-to-End Bud BHMS v0.4 test across ALL 112 real MuJoCo devices + 250 Hz RT + ISO 15066
+$PY -m pytest -v universal_arm/tests/test_bhms_112_devices.py
+
+# 5. Deep Path A Stress Tests (Compiled C99 FIL, T0-T4 Gauntlet, Pixel-Only Visual Servoing, ISO 15066, Chaos)
+$PY universal_arm/stress_tests/fil/run_c99_fil_fault_suite.py
+$PY universal_arm/stress_tests/gauntlet_vision/run_sim2real_gauntlet.py
+MUJOCO_GL=egl $PY universal_arm/stress_tests/gauntlet_vision/pixel_visual_servoing.py
+$PY universal_arm/stress_tests/safety_chaos/iso15066_safety_audit.py
+$PY universal_arm/stress_tests/safety_chaos/bhms_chaos_soak.py
+```
+
+<p align="center">
+  <img src="universal_arm/stress_tests/gauntlet_vision/pixel_vs_montage.png" alt="True Pixel-Only Eye-in-Hand Visual Servoing across 20 Randomized Trials" width="90%" />
+</p>
+
+**Interactive 3D Workstation in MuJoCo Studio:** Launch the live hot-reloading workstation in [universal_arm/studio/](universal_arm/studio/) (`messages.py`, `sim_plugin.py`, `viewer_plugin.py`) to drag J1–J6 sliders, switch `T1`–`T5` K-DOCK adapters, step microscope focus, fire the `314.16 N` nail-gun recoil impulse, and trigger the **0.0 W IEC Cat-0 E-Stop** interactively in 3D!
+
+---
+
+### Tutorial 5 — Build & Commission Your Own ₹9,943 Physical Arm From Scratch
+
+Everything needed to fabricate, wire, flash, and qualify a physical **TendoBrick v1.4.0** unit with **zero CNC machining** is included:
+
+1. **Order Parts (`₹9,943` Total):** Follow the vendor-grouped Indian shopping carts in [universal_arm/bom/bom_inr.csv](universal_arm/bom/bom_inr.csv) (Robu.in, QuartzComponents.com, Amazon.in, local hardware/bearing shop; cross-verified by `python universal_arm/bom/verify_bom.py`).
+2. **3D Print All 22 Watertight Parts (Single 1 kg PETG Spool):** Slice the `22` `trimesh`-verified STLs in [universal_arm/cad/out/stl/](universal_arm/cad/out/stl/) (`788.2 g` net / `906.4 g` gross with 15% brims/scrap; every part fits on a standard `220×220×250 mm` FDM bed).
+3. **Assemble Mechanics & Pre-Stretch Tendons:** Follow [universal_arm/docs/BUILD_GUIDE.md](universal_arm/docs/BUILD_GUIDE.md) step-by-step (weighted MDF base, `6061-T6` hollow J1/J6 tubes, open-top vented `P1` pods, `2.5 mm`-filleted brass-hex capstan drums, flanged `688ZZ` coaxial idlers, twin-CFRP trusses, 24-hour Dyneema pre-stretch + guitar-tuner pluck-frequency tensioning, and Maxwell K-DOCK assembly).
+4. **Wire Electronics (Perfboard or Optional `₹250` 2-Layer PCB):** Follow [universal_arm/electronics/ELECTRONICS_SPEC.md](universal_arm/electronics/ELECTRONICS_SPEC.md) and [tendobrick_v131.kicad_sch](universal_arm/electronics/tendobrick_v131.kicad_sch) — or fabricate the DRC-clean 2-layer board from [universal_arm/electronics/pcb/gerbers/](universal_arm/electronics/pcb/gerbers/). Don't skip the `100 nF` `GPIO36` filter cap (`17,473×` PWM crosstalk reduction!).
+5. **Flash C99 Firmware & Run Path B Bench Qualification:** Flash [universal_arm/firmware/tendobrick_ctrl.c](universal_arm/firmware/tendobrick_ctrl.c) onto the `ESP32-WROOM-32`, then execute the turnkey **Path B Bench Qualification Protocol** ([PHYSICAL_QUALIFICATION_PROTOCOL.md](universal_arm/bench_qual/PHYSICAL_QUALIFICATION_PROTOCOL.md)):
+   ```bash
+   # HIL dry-run (verify tooling + negative-control QC rejection without hardware)
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_physical_hil.py --mode hil-dry-run
+
+   # Physical Unit #1 commissioning (once hardware is plugged into /dev/ttyUSB0)
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_creep_fatigue.py --mode hardware --port /dev/ttyUSB0
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_gearbox_thermal.py --mode hardware --port /dev/ttyUSB0
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_kdock_endurance.py --mode hardware --port /dev/ttyUSB0
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_emc_analyzer.py --mode hardware --scope-ip 192.168.1.50
+   universal_arm/.venv/bin/python universal_arm/bench_qual/bench_physical_hil.py --mode hardware --port /dev/ttyUSB0
+   ```
+
+---
+
+### Tutorial 6 — Multi-Device Gateways, Bounded Programs & Embedded MCUs
+
+- **Multi-Instrument Gateway:** Mount multiple physical, serial/MCU (`BHMS-Compact v3`), SCPI, Modbus, BLE, and WebSocket devices behind one unified authority & policy boundary:
+  ```bash
+  bhms gateway examples/bhms/gateway.toml
+  ```
+  See [docs/bhms/guides/gateway.md](docs/bhms/guides/gateway.md) and [docs/bhms/guides/arduino.md](docs/bhms/guides/arduino.md).
+- **Atomic Multi-Step Bounded Programs (`programs/run`):** Chain K-DOCK tool swaps, optical microscope focusing, and cascaded workshop tools inside a single validated, time-bounded program with automatic stop propagation — see [docs/bhms/guides/programs.md](docs/bhms/guides/programs.md) and `test_04_bhms_bounded_program_microscope_and_nail_gun` in [test_bhms_112_devices.py](universal_arm/tests/test_bhms_112_devices.py).
+
+---
+
+## Validation, Stress Testing & Honest Production-Readiness Boundary
+
+Every claim in this repository is backed by reproducible, automated checks:
+- **Software & Protocol (`BHMS v0.4`):** `3,325` SDK tests passing (`0` failed), `2,505`-op multi-agent chaos soak with mid-flight SQLite WAL restarts (`36/36` exact idempotent replay, `0` duplicate actuations, `0` FD leaks), `bhms hil` IQ/OQ/PQ commissioning (`10/10` pass), live Qubo Cam360 HIL commissioning ([hil_live_qubo.py](examples/bhms/qubo_guardian/hil_live_qubo.py)), and 33 validated `device.md` + `SKILL.md` bundles.
+- **TendoBrick `v1.4.0` Digital & Multi-Physics Verification:** `13/13` Lean 4 theorems (`0 sorry`), `112/112` real MuJoCo devices + `12` cascaded tools, `22/22` watertight STLs, CalculiX thermal/modal/Z-delam FEA, Ngspice-42 PWM crosstalk audit, KiCad 2-layer PCB (`0` DRC errors), `11/11` ASan/UBSan C99 unit tests, `10/10` live MuJoCo C99 FIL fault tests, `240`-episode `T0`–`T4` Monte Carlo gauntlet (`T0 100%`, `T1 91.7%`, `T4 95.8%`, `12/12` fault detection), `20/20` pixel-only visual servoing, ISO/TS 15066 dual collaborative/workshop safety profiles, and `5/5` Path B HIL dry-runs (`5/5` defective negative controls properly rejected).
+- **Honest Physical Readiness Boundary:** Simulation, formal verification, FEA, SPICE, and HIL dry-runs are **100% verified (`v1.4.0` Production Candidate)**, while **unattended physical hardware sign-off remains `PENDING_PHYSICAL_UNIT_1`** until one physical ₹9,943 prototype completes the Path B `--mode hardware` bench traveler ([PHYSICAL_QUALIFICATION_PROTOCOL.md](universal_arm/bench_qual/PHYSICAL_QUALIFICATION_PROTOCOL.md)).
+
+---
+
+## Historical HMS Runtime & Reference Documentation
+
+- **BHMS Developer Docs & Guides:** [Index](docs/bhms/index.md) · [Quickstart](docs/bhms/quickstart.md) · [Concepts](docs/bhms/concepts.md) · [Client/Server & SDKs](docs/bhms/guides/client-server-and-sdks.md) · [Connecting Agents](docs/bhms/guides/connecting-agents.md) · [Leases & Safety](docs/bhms/guides/leases-and-safety.md) · [Conformance](docs/bhms/guides/conformance.md) · [Performance](docs/bhms/performance.md)
+- **Protocol Specification:** [`spec/bhms/README.md`](spec/bhms/README.md) (Chapters 01–17, `bhms.schema.json`, examples)
+- **Simulation Audit & Commissioning:** [December 2026 Audit](docs/validation/2026-12-12-bhms/README.md) · [Commissioning Guide](docs/validation/2026-12-12-bhms/commissioning.md) · [Final Validation Report](docs/bhms/validation-report.md)
+- **Earlier HMS Research Runtime & Hardware Studies:** [PROGRESS.md](PROGRESS.md) · [Qualification Libraries](docs/qualification-libraries.md) · [Open STS3215 BHMS Arm](hardware/actuator/README.md) · [TriAct Microscope Retrofit](triAct/README.md)

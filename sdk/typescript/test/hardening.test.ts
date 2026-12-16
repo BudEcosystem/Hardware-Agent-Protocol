@@ -514,24 +514,27 @@ test("reconciliation of an operation that required a verified effect: a completi
 // ------------------------------------------------------------------------------------------------ review fix round 1
 
 /** A device whose dispatch-time freshness read waits on a gate, so the test can act while it is in flight. */
-interface Gate { open?: () => void; reads: number; parkAt: number; ran: number }
+interface Gate { finishSlow?: () => void; open?: () => void; reads: number; parkAt: number; ran: number }
 
 /**
- * A device whose freshness read number `gate.parkAt` waits on a gate, so the test can act while it is in flight. `poke` and
- * `grip` need pressure at most 20 ms old: the sample taken at admission is too old once `slow` (80 ms) has finished, so
- * dispatch reads again.
+ * Keep the first action running until the second is queued. Its settlement invalidates the
+ * on-demand sample from admission (OBS-006), forcing a new read at dispatch. Let the test
+ * change the lease during that second read without also testing a 20 ms freshness deadline.
  */
 function gatedDevice(srv: DeviceServer, gate: Gate): void {
   const d = srv.device("rig-1", { resources: ["rig-1/a"] });
   d.reportAlive();
-  d.property("pressure", { unit: "kPa", evidence: "measured" }, async () => {
+  d.property("pressure", { unit: "kPa", evidence: "measured", timeoutMs: 3000 }, async () => {
     gate.reads += 1;
     if (gate.reads === gate.parkAt) await new Promise<void>((resolve) => { gate.open = resolve; });
     return 1;
   });
-  d.action("slow", { effect: "reversible", idempotency: "absolute", maxDurationMs: 2000 }, () => sleep(80).then(() => ({})));
-  d.action("poke", { effect: "reversible", idempotency: "absolute", maxDurationMs: 1000, requiresFresh: { pressure: 20 } }, () => { gate.ran += 1; return {}; });
-  d.action("grip", { effect: "reversible", idempotency: "absolute", maxDurationMs: 1000, requiresLease: true, requiresFresh: { pressure: 20 } }, () => { gate.ran += 1; return {}; });
+  d.action("slow", { effect: "reversible", idempotency: "absolute", maxDurationMs: 5000 }, async () => {
+    await new Promise<void>(resolve => { gate.finishSlow = resolve; });
+    return {};
+  });
+  d.action("poke", { effect: "reversible", idempotency: "absolute", maxDurationMs: 1000, requiresFresh: { pressure: 2000 } }, () => { gate.ran += 1; return {}; });
+  d.action("grip", { effect: "reversible", idempotency: "absolute", maxDurationMs: 1000, requiresLease: true, requiresFresh: { pressure: 2000 } }, () => { gate.ran += 1; return {}; });
 }
 
 test("LSE-014 / OPS-041: a lease taken by another principal while the dispatch-time freshness read runs refuses the queued operation", async () => {
@@ -541,8 +544,11 @@ test("LSE-014 / OPS-041: a lease taken by another principal while the dispatch-t
     const alice = await t.connect({ principal: "alice", scopes: ["read", "invoke:*/*", "lease"] });
     const bob = await t.connect({ principal: "bob", scopes: ["read", "invoke:*/*", "lease"] });
     await alice.actionsInvoke("rig-1", "slow", {}, { operationKey: key("slow") });
-    gate.parkAt = gate.reads + 2; // the read after the admission read of poke is its dispatch-time read: it parks
+    await until("slow handler", () => gate.finishSlow !== undefined);
+    gate.parkAt = gate.reads + 2;
     const op = (await alice.actionsInvoke("rig-1", "poke", {}, { operationKey: key("poke") })).operation;
+    assert.equal(op.state, "accepted");
+    gate.finishSlow!();
     await until("the dispatch-time read", () => gate.open !== undefined);
     const lease = (await bob.leasesAcquire(["rig-1/a"], 30_000)).lease;
     gate.open!();
@@ -561,8 +567,11 @@ test("LSE-010 / OPS-041: a lease revoked while the dispatch-time freshness read 
   try {
     const lease = (await t.client.leasesAcquire(["rig-1/a"], 30_000)).lease;
     await t.client.actionsInvoke("rig-1", "slow", {}, { leaseId: lease.leaseId, operationKey: key("slow") });
+    await until("slow handler", () => gate.finishSlow !== undefined);
     gate.parkAt = gate.reads + 2;
     const op = (await t.client.actionsInvoke("rig-1", "grip", {}, { leaseId: lease.leaseId, operationKey: key("grip") })).operation;
+    assert.equal(op.state, "accepted");
+    gate.finishSlow!();
     await until("the dispatch-time read", () => gate.open !== undefined);
     t.srv.leases.revokeCovering(["rig-1/a"]);
     gate.open!();
@@ -713,4 +722,37 @@ test("OPS-072: a late return after lease hold preserves the failed operation and
     assert.deepEqual(after.result, before.result);
     assert.ok(after.history?.some((entry) => entry.kind === "correction" && entry.detail?.includes("late completed")));
   } finally { finish(); await t.close(); }
+});
+
+test("LSE-012: a rejected hold reports an operation-scoped fault without declaring physical success", { timeout: 4000 }, async () => {
+  let finish!: () => void, release!: () => void, started!: () => void;
+  const holding = new Promise<void>((resolve) => { release = resolve; });
+  const moving = new Promise<void>((resolve) => { finish = resolve; });
+  const entered = new Promise<void>((resolve) => { started = resolve; });
+  const t = await custom((srv) => {
+    const dev = srv.device("rig-1", { resources: ["rig-1/motor"] });
+    dev.onHold(async () => { await holding; throw new Error("private connection detail"); });
+    dev.action("move", { effect: "reversible", idempotency: "absolute", maxDurationMs: 10000,
+      requiresLease: true, onLeaseLoss: "hold" }, async () => { started(); await moving; return {}; });
+  });
+  try {
+    const lease = (await t.client.leasesAcquire(["rig-1/motor"], 30000)).lease;
+    const op = (await t.client.actionsInvoke("rig-1", "move", {}, { leaseId: lease.leaseId })).operation;
+    await entered;
+    t.srv.leases.revokeCovering(["rig-1/motor"]);
+    const before = (await t.client.operationsGet(op.operationId)).operation;
+    assert.equal(before.error?.bhmsCode, "LEASE_EXPIRED");
+    assert.match(before.error!.message, /unconfirmed/);
+    release();
+    await new Promise<void>((resolve) => setImmediate(resolve));
+    const faults = (await t.client.eventsRead({ types: ["device.fault"] })).events;
+    assert.equal(faults.length, 1);
+    assert.equal(faults[0].operationId, op.operationId);
+    assert.equal(faults[0].data?.code, "HOLD_UNCONFIRMED");
+    const after = (await t.client.operationsGet(op.operationId)).operation;
+    assert.deepEqual(after.error, before.error);
+    assert.equal(after.effect, before.effect);
+    assert.ok(after.history?.some((h) => h.kind === "evidence" && h.detail?.includes("HOLD unconfirmed")));
+    assert.doesNotMatch(JSON.stringify({ faults, after }), /private connection detail/);
+  } finally { release(); finish(); await t.close(); }
 });

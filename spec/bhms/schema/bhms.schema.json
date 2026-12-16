@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "urn:bhms:schema:2026-11-15",
-  "title": "BHMS protocol 2026-11-15",
-  "description": "Normative JSON Schema for BHMS v0.2 (spec/bhms). A message that fails this schema is a bug in its sender. Servers also serve 2026-11-13 (v0.1) requests: 03-lifecycle.md 3.3.",
-  "x-bhms-protocolVersion": "2026-11-15",
+  "$id": "urn:bhms:schema:2027-01-15",
+  "title": "BHMS protocol 2027-01-15",
+  "description": "Normative JSON Schema for BHMS v0.4 (spec/bhms). See 03-lifecycle.md section 3.3 for version negotiation.",
+  "x-bhms-protocolVersion": "2027-01-15",
   "x-bhms-methods": {
     "server/discover": {
       "params": "#/$defs/DiscoverParams",
@@ -38,7 +38,8 @@
       "result": "#/$defs/ActionsInvokeResult",
       "request": "#/$defs/ActionsInvokeRequest",
       "response": "#/$defs/ActionsInvokeResponse",
-      "tier": "core"
+      "tier": "core",
+      "dryRunResult": "#/$defs/ActionsDryRunResult"
     },
     "operations/get": {
       "params": "#/$defs/OperationsGetParams",
@@ -153,6 +154,118 @@
       "response": "#/$defs/OperationsResolveResponse",
       "tier": "optional",
       "capability": "operations.resolve"
+    },
+    "blobs/write": {
+      "params": "#/$defs/BlobsWriteParams",
+      "result": "#/$defs/BlobsWriteResult",
+      "request": "#/$defs/BlobsWriteRequest",
+      "response": "#/$defs/BlobsWriteResponse",
+      "tier": "optional",
+      "capability": "blobs"
+    },
+    "blobs/read": {
+      "params": "#/$defs/BlobsReadParams",
+      "result": "#/$defs/BlobsReadResult",
+      "request": "#/$defs/BlobsReadRequest",
+      "response": "#/$defs/BlobsReadResponse",
+      "tier": "optional",
+      "capability": "blobs"
+    },
+    "blobs/delete": {
+      "params": "#/$defs/BlobsDeleteParams",
+      "result": "#/$defs/BlobsDeleteResult",
+      "request": "#/$defs/BlobsDeleteRequest",
+      "response": "#/$defs/BlobsDeleteResponse",
+      "tier": "optional",
+      "capability": "blobs"
+    },
+    "streams/open": {
+      "params": "#/$defs/StreamsOpenParams",
+      "result": "#/$defs/StreamsOpenResult",
+      "request": "#/$defs/StreamsOpenRequest",
+      "response": "#/$defs/StreamsOpenResponse",
+      "tier": "optional",
+      "capability": "streams"
+    },
+    "streams/pull": {
+      "params": "#/$defs/StreamsPullParams",
+      "result": "#/$defs/StreamsPullResult",
+      "request": "#/$defs/StreamsPullRequest",
+      "response": "#/$defs/StreamsPullResponse",
+      "tier": "optional",
+      "capability": "streams"
+    },
+    "streams/stats": {
+      "params": "#/$defs/StreamsStatsParams",
+      "result": "#/$defs/StreamsStatsResult",
+      "request": "#/$defs/StreamsStatsRequest",
+      "response": "#/$defs/StreamsStatsResponse",
+      "tier": "optional",
+      "capability": "streams"
+    },
+    "streams/close": {
+      "params": "#/$defs/StreamsCloseParams",
+      "result": "#/$defs/StreamsCloseResult",
+      "request": "#/$defs/StreamsCloseRequest",
+      "response": "#/$defs/StreamsCloseResponse",
+      "tier": "optional",
+      "capability": "streams"
+    },
+    "leases/delegate": {
+      "params": "#/$defs/LeasesDelegateParams",
+      "result": "#/$defs/LeasesDelegateResult",
+      "request": "#/$defs/LeasesDelegateRequest",
+      "response": "#/$defs/LeasesDelegateResponse",
+      "tier": "optional",
+      "capability": "leases"
+    },
+    "leases/list": {
+      "params": "#/$defs/LeasesListParams",
+      "result": "#/$defs/LeasesListResult",
+      "request": "#/$defs/LeasesListRequest",
+      "response": "#/$defs/LeasesListResponse",
+      "tier": "optional",
+      "capability": "leases"
+    },
+    "programs/validate": {
+      "params": "#/$defs/ProgramsValidateParams",
+      "result": "#/$defs/ProgramsValidateResult",
+      "request": "#/$defs/ProgramsValidateRequest",
+      "response": "#/$defs/ProgramsValidateResponse",
+      "tier": "optional",
+      "capability": "programs"
+    },
+    "manuals/toc": {
+      "params": "#/$defs/ManualsTocParams",
+      "result": "#/$defs/ManualsTocResult",
+      "request": "#/$defs/ManualsTocRequest",
+      "response": "#/$defs/ManualsTocResponse",
+      "tier": "optional",
+      "capability": "manuals"
+    },
+    "manuals/read": {
+      "params": "#/$defs/ManualsReadParams",
+      "result": "#/$defs/ManualsReadResult",
+      "request": "#/$defs/ManualsReadRequest",
+      "response": "#/$defs/ManualsReadResponse",
+      "tier": "optional",
+      "capability": "manuals"
+    },
+    "streams/push": {
+      "params": "#/$defs/StreamsPushParams",
+      "result": "#/$defs/StreamsPushResult",
+      "request": "#/$defs/StreamsPushRequest",
+      "response": "#/$defs/StreamsPushResponse",
+      "tier": "optional",
+      "capability": "streams"
+    },
+    "streams/pipe": {
+      "params": "#/$defs/StreamsPipeParams",
+      "result": "#/$defs/StreamsPipeResult",
+      "request": "#/$defs/StreamsPipeRequest",
+      "response": "#/$defs/StreamsPipeResponse",
+      "tier": "optional",
+      "capability": "streams"
     }
   },
   "x-bhms-notifications": {
@@ -179,6 +292,11 @@
     "notifications/event": {
       "params": "#/$defs/EventNotificationParams",
       "notification": "#/$defs/EventNotification",
+      "direction": "server-to-client"
+    },
+    "notifications/stream/frame": {
+      "params": "#/$defs/StreamFrameNotificationParams",
+      "notification": "#/$defs/StreamFrameNotification",
       "direction": "server-to-client"
     },
     "notifications/cancelled": {
@@ -267,36 +385,46 @@
     "DEVICE_FAULT": {
       "code": -32017,
       "retry": "after-reconcile"
+    },
+    "FRAME_MISMATCH": {
+      "code": -32602,
+      "retry": "never",
+      "meaning": "A spatial coordinate or pose was given in a coordinate frame other than the declared x-bhms-frame"
+    },
+    "PRECONDITION_FAILED": {
+      "code": -32018,
+      "retry": "never",
+      "meaning": "A non-staleness precondition failed (user declined elicitation, delegation cycle/hop limit, uncommissioned device)"
     }
   },
   "x-bhms-agent-tools": {
     "bhms_find": {
-      "description": "Find devices (and saved programs) by text, capability, tag or status; with no arguments it lists every device. Start here.",
+      "description": "Find devices and saved programs. Only text filters programs. Include the program name and location in text. With no arguments list all. Page with cursor or program_cursor.",
       "input": "#/$defs/AgentFindInput",
       "result": "#/$defs/AgentFindData"
     },
     "bhms_describe": {
-      "description": "Describe one device: its actions with argument units and bounds, properties, effects, lease and stop behaviour.",
+      "description": "Inspect a device or saved program.",
       "input": "#/$defs/AgentDescribeInput",
       "result": "#/$defs/AgentDescribeData"
     },
     "bhms_read": {
-      "description": "Read a device property. The result says how the value was obtained (measured, reported, commanded...), its quality and age.",
+      "description": "Read evidence, quality and age. A challenge forces fresh sampling. Transaction reads can consume samples.",
       "input": "#/$defs/AgentReadInput",
       "result": "#/$defs/PropertiesReadResult"
     },
     "bhms_invoke": {
-      "description": "Invoke a device action and wait up to wait_ms for the outcome. Pass operation_key when you may retry; after a timeout call bhms_operation, or repeat this call with the SAME operation_key and identical arguments: it returns the original operation instead of acting twice.",
+      "description": "Invoke one action with a fresh operation_key. After timeout call bhms_operation with the id or original operation_key on the same server and account. Do not repeat uncertain work.",
       "input": "#/$defs/AgentInvokeInput",
       "result": "#/$defs/ActionsInvokeResult"
     },
     "bhms_operation": {
-      "description": "Get an operation's current state, or wait up to wait_ms for it to settle. Use this instead of re-invoking.",
+      "description": "Get or wait. Key lookup requires server support. A miss leaves the outcome unknown.",
       "input": "#/$defs/AgentOperationInput",
       "result": "#/$defs/OperationsWaitResult"
     },
     "bhms_cancel": {
-      "description": "Ask one operation to stop. Cancellation is a request: check the returned cancel.state. Use bhms_stop to halt a device.",
+      "description": "Request cancellation and check cancel.state. Use bhms_stop to halt a device.",
       "input": "#/$defs/AgentCancelInput",
       "result": "#/$defs/OperationsCancelResult"
     },
@@ -306,7 +434,7 @@
       "result": "#/$defs/StopResult"
     },
     "bhms_run_program": {
-      "description": "Run a bounded program (inline or by program_digest from bhms_find) as one operation. The whole program is validated before any step runs.",
+      "description": "Run a bounded program inline or by program_digest with a fresh operation_key. Check lost replies with bhms_operation.",
       "input": "#/$defs/AgentRunProgramInput",
       "result": "#/$defs/ProgramsRunResult"
     }
@@ -513,8 +641,12 @@
       "additionalProperties": false
     },
     "ResultType": {
-      "description": "Result kind; only 'complete' in this version.",
-      "const": "complete"
+      "description": "Result kind ('complete' for ordinary results, 'input_required' for v0.4 MRTR elicitation).",
+      "type": "string",
+      "enum": [
+        "complete",
+        "input_required"
+      ]
     },
     "RequestMeta": {
       "description": "Per-request metadata. bhms/protocolVersion is required.",
@@ -642,7 +774,9 @@
         "INTERNAL",
         "UNSUPPORTED_VERSION",
         "UNVERIFIED",
-        "DEVICE_FAULT"
+        "DEVICE_FAULT",
+        "FRAME_MISMATCH",
+        "PRECONDITION_FAILED"
       ],
       "description": "BHMS error code (10-errors.md)."
     },
@@ -780,7 +914,8 @@
                   -32015,
                   -32016,
                   -32017,
-                  -32602
+                  -32602,
+                  -32018
                 ]
               }
             }
@@ -1329,6 +1464,58 @@
           }
         },
         {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "bhmsCode": {
+                    "const": "FRAME_MISMATCH"
+                  }
+                },
+                "required": [
+                  "bhmsCode"
+                ]
+              }
+            },
+            "required": [
+              "data"
+            ]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32602
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "data": {
+                "properties": {
+                  "bhmsCode": {
+                    "const": "PRECONDITION_FAILED"
+                  }
+                },
+                "required": [
+                  "bhmsCode"
+                ]
+              }
+            },
+            "required": [
+              "data"
+            ]
+          },
+          "then": {
+            "properties": {
+              "code": {
+                "const": -32018
+              }
+            }
+          }
+        },
+        {
           "properties": {
             "data": {
               "properties": {
@@ -1635,6 +1822,14 @@
             "grants": {
               "type": "boolean",
               "description": "The server honours program-scoped grants programs:run:<digest> (BHMS-PRG-023; announced to 2026-11-15 requests only)."
+            },
+            "v3": {
+              "type": "boolean",
+              "description": "The server supports Programs v0.3 control flow steps (announced to 2026-12-15 requests only)."
+            },
+            "resumable": {
+              "type": "boolean",
+              "description": "The server honours opt-in resumable program checkpoints (announced to 2026-12-15 requests only)."
             }
           },
           "required": [
@@ -1642,6 +1837,55 @@
             "limits"
           ],
           "additionalProperties": false
+        },
+        "blobs": {
+          "type": "object",
+          "properties": {
+            "maxBytes": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "defaultTtlMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "maxBytes"
+          ],
+          "additionalProperties": false
+        },
+        "streams": {
+          "type": "object",
+          "properties": {
+            "maxConcurrent": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "transports": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "inline-base64",
+                  "blob-ref",
+                  "ws-binary",
+                  "http-octet",
+                  "unix-shm"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "maxConcurrent",
+            "transports"
+          ],
+          "additionalProperties": false
+        },
+        "topology": {
+          "type": "boolean",
+          "description": "The server expands resource topology graphs transitively and exposes schemaDigest/effectiveDigest."
         },
         "compact": {
           "type": "object",
@@ -1685,6 +1929,50 @@
         },
         "extensions": {
           "$ref": "#/$defs/Extensions"
+        },
+        "manuals": {
+          "type": "object",
+          "properties": {
+            "scopes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "server",
+                  "device"
+                ]
+              },
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "scopes"
+          ],
+          "additionalProperties": false
+        },
+        "elicitation": {
+          "type": "object",
+          "properties": {
+            "modes": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "form",
+                  "url"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "defaultTtlMs": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "modes"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1721,7 +2009,7 @@
     "Scope": {
       "type": "string",
       "description": "Authorization scope (07-leases-and-authority.md 7.4). programs:run:<digest> is a program-scoped grant (8.3, BHMS-PRG-023; since 2026-11-15).",
-      "pattern": "^(read|lease|stop|admin|operations:read|operations:resolve|programs:run|programs:run:sha256:[0-9a-f]{64}|programs:register|invoke:.+|stop:.+)$"
+      "pattern": "^(read|lease|stop|admin|blobs:write|streams:write|operations:read|operations:resolve|programs:run|programs:run:sha256:[0-9a-f]{64}|programs:register|discovery:read|discovery:commission|provisioning:read|provisioning:flash|invoke:.+|stop:.+)$"
     },
     "Principal": {
       "type": "object",
@@ -2103,8 +2391,11 @@
         "i16",
         "u32",
         "i32",
+        "u64",
+        "i64",
         "f32",
-        "bool"
+        "bool",
+        "bytes"
       ],
       "description": "BHMS-Compact wire type."
     },
@@ -2128,9 +2419,69 @@
       ],
       "additionalProperties": false
     },
+    "CompactCheck": {
+      "type": "object",
+      "not": {
+        "required": [
+          "equals",
+          "tolerance"
+        ],
+        "properties": {
+          "equals": {
+            "type": "boolean"
+          }
+        }
+      },
+      "properties": {
+        "property": {
+          "$ref": "#/$defs/Name"
+        },
+        "argument": {
+          "$ref": "#/$defs/Name"
+        },
+        "equals": {
+          "type": [
+            "number",
+            "boolean"
+          ]
+        },
+        "tolerance": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "property"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "argument"
+          ]
+        },
+        {
+          "required": [
+            "equals"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
     "CompactActionLayout": {
       "type": "object",
       "properties": {
+        "checks": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/CompactCheck"
+          }
+        },
+        "runGuardMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000
+        },
         "index": {
           "type": "integer",
           "minimum": 0,
@@ -2245,6 +2596,9 @@
         "maxAgeMs": {
           "type": "integer",
           "minimum": 0
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
         }
       },
       "required": [
@@ -2343,6 +2697,35 @@
         "resources"
       ],
       "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "compact"
+            ],
+            "properties": {
+              "compact": {
+                "required": [
+                  "runGuardMs"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "onLeaseLoss"
+            ],
+            "properties": {
+              "requiresLease": {
+                "const": true
+              },
+              "onLeaseLoss": {
+                "const": "hold"
+              }
+            }
+          }
+        }
+      ],
       "if": {
         "properties": {
           "effect": {
@@ -2407,6 +2790,10 @@
         "summary": {
           "type": "string",
           "maxLength": 1000
+        },
+        "stopLockout": {
+          "type": "boolean",
+          "description": "When true, calling stop latches lockout until explicit operator re-arm."
         }
       },
       "required": [
@@ -2516,8 +2903,31 @@
         "extensions": {
           "$ref": "#/$defs/Extensions"
         },
+        "topology": {
+          "$ref": "#/$defs/ResourceTopology"
+        },
+        "schemaDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "effectiveDigest": {
+          "$ref": "#/$defs/Digest"
+        },
         "digest": {
           "$ref": "#/$defs/Digest"
+        },
+        "deviceKind": {
+          "type": "string",
+          "enum": [
+            "native",
+            "passive-mediated",
+            "coupled-bhms",
+            "coupled-mediated",
+            "composite",
+            "virtual"
+          ]
+        },
+        "mediation": {
+          "type": "object"
         }
       },
       "required": [
@@ -2545,6 +2955,18 @@
         },
         "digest": {
           "$ref": "#/$defs/Digest"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -2685,6 +3107,24 @@
         "source": {
           "type": "string",
           "maxLength": 128
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "clockDomain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "clockUncertaintyNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "monotonicNs": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "required": [
@@ -2755,14 +3195,41 @@
         },
         "fresh": {
           "type": "boolean"
+        },
+        "leaseId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "properties": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/Name"
+          }
         }
       },
       "required": [
         "_meta",
-        "deviceId",
-        "property"
+        "deviceId"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "property"
+          ]
+        },
+        {
+          "required": [
+            "properties"
+          ]
+        }
+      ]
     },
     "PropertiesReadResult": {
       "type": "object",
@@ -2775,13 +3242,39 @@
         },
         "observation": {
           "$ref": "#/$defs/Observation"
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "observations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/Observation"
+          }
+        },
+        "errors": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/OperationError"
+          }
         }
       },
       "required": [
-        "resultType",
-        "observation"
+        "resultType"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "observation"
+          ]
+        },
+        {
+          "required": [
+            "observations"
+          ]
+        }
+      ]
     },
     "PropertiesReadRequest": {
       "type": "object",
@@ -3279,6 +3772,9 @@
         },
         "descriptionDigest": {
           "$ref": "#/$defs/Digest"
+        },
+        "dryRun": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -3349,7 +3845,17 @@
           "$ref": "#/$defs/RequestId"
         },
         "result": {
-          "$ref": "#/$defs/ActionsInvokeResult"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ActionsInvokeResult"
+            },
+            {
+              "$ref": "#/$defs/ActionsDryRunResult"
+            },
+            {
+              "$ref": "#/$defs/InputRequiredResult"
+            }
+          ]
         }
       },
       "required": [
@@ -4357,6 +4863,19 @@
         "ttlMs": {
           "type": "integer",
           "minimum": 1
+        },
+        "parentLeaseId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "mode": {
+          "type": "string"
+        },
+        "allowedActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         }
       },
       "required": [
@@ -4392,6 +4911,9 @@
         "waitMs": {
           "type": "integer",
           "minimum": 0
+        },
+        "priority": {
+          "type": "integer"
         }
       },
       "required": [
@@ -4894,7 +5416,30 @@
         "arguments": {
           "type": "object"
         },
+        "require": {
+          "$ref": "#/$defs/Requirement"
+        },
+        "maxSampleAgeMs": {
+          "description": "Saved read or waitUntil names and their age limits at child admission. The earliest expiry also bounds the child deadline.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/VariableName"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 86400000
+          }
+        },
+        "requireQuality": {
+          "const": "valid"
+        },
         "saveAs": {
+          "$ref": "#/$defs/VariableName"
+        },
+        "appendTo": {
           "$ref": "#/$defs/VariableName"
         }
       },
@@ -4928,12 +5473,23 @@
         "fresh": {
           "type": "boolean"
         },
+        "challenge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
         "timeoutMs": {
           "type": "integer",
           "minimum": 1,
           "maximum": 60000
         },
+        "requireQuality": {
+          "const": "valid"
+        },
         "saveAs": {
+          "$ref": "#/$defs/VariableName"
+        },
+        "appendTo": {
           "$ref": "#/$defs/VariableName"
         }
       },
@@ -4973,6 +5529,9 @@
           "minimum": 10
         },
         "saveAs": {
+          "$ref": "#/$defs/VariableName"
+        },
+        "appendTo": {
           "$ref": "#/$defs/VariableName"
         }
       },
@@ -5091,13 +5650,151 @@
         },
         {
           "$ref": "#/$defs/RepeatStep"
+        },
+        {
+          "$ref": "#/$defs/IfStep"
+        },
+        {
+          "$ref": "#/$defs/LetStep"
+        },
+        {
+          "$ref": "#/$defs/BreakIfStep"
+        },
+        {
+          "$ref": "#/$defs/ParallelStep"
         }
       ]
+    },
+    "IfStep": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "if"
+        },
+        "id": {
+          "$ref": "#/$defs/Name"
+        },
+        "predicate": {
+          "$ref": "#/$defs/Predicate"
+        },
+        "then": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        },
+        "else": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "maxItems": 256
+        }
+      },
+      "required": [
+        "kind",
+        "predicate",
+        "then"
+      ],
+      "additionalProperties": false
+    },
+    "LetStep": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "let"
+        },
+        "id": {
+          "$ref": "#/$defs/Name"
+        },
+        "expr": {},
+        "convertTo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "description": "Convert a saved numeric observation in a v0.4 program to this registered unit."
+        },
+        "saveAs": {
+          "$ref": "#/$defs/VariableName"
+        },
+        "appendTo": {
+          "$ref": "#/$defs/VariableName"
+        }
+      },
+      "required": [
+        "kind",
+        "expr",
+        "saveAs"
+      ],
+      "additionalProperties": false
+    },
+    "BreakIfStep": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "breakIf"
+        },
+        "id": {
+          "$ref": "#/$defs/Name"
+        },
+        "predicate": {
+          "$ref": "#/$defs/Predicate"
+        }
+      },
+      "required": [
+        "kind",
+        "predicate"
+      ],
+      "additionalProperties": false
+    },
+    "ParallelStep": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "parallel"
+        },
+        "id": {
+          "$ref": "#/$defs/Name"
+        },
+        "branches": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/Step"
+            },
+            "minItems": 1,
+            "maxItems": 64
+          },
+          "minItems": 2,
+          "maxItems": 16
+        }
+      },
+      "required": [
+        "kind",
+        "branches"
+      ],
+      "additionalProperties": false
     },
     "Program": {
       "type": "object",
       "description": "Bounded program (08-programs.md).",
       "properties": {
+        "descriptionDigests": {
+          "description": "The reviewed devices/describe digest for every explicitly addressed device.",
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 256,
+          "propertyNames": {
+            "$ref": "#/$defs/DeviceId"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/Digest"
+          }
+        },
         "bhmsProgram": {
           "$ref": "#/$defs/ProtocolVersion"
         },
@@ -5123,6 +5820,22 @@
           },
           "minItems": 1,
           "maxItems": 256
+        },
+        "finally": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Step"
+          },
+          "minItems": 1,
+          "maxItems": 64
+        },
+        "cleanupDurationMs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600000
+        },
+        "resumable": {
+          "type": "boolean"
         },
         "output": {
           "type": "object",
@@ -5318,7 +6031,14 @@
           "$ref": "#/$defs/RequestId"
         },
         "result": {
-          "$ref": "#/$defs/ProgramsRunResult"
+          "oneOf": [
+            {
+              "$ref": "#/$defs/ProgramsRunResult"
+            },
+            {
+              "$ref": "#/$defs/InputRequiredResult"
+            }
+          ]
         }
       },
       "required": [
@@ -5513,6 +6233,33 @@
         "_meta"
       ],
       "additionalProperties": false
+    },
+    "ProgramsSearchParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "cursor": {
+          "$ref": "#/$defs/Cursor"
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      },
+      "required": [
+        "_meta",
+        "text"
+      ],
+      "additionalProperties": false,
+      "description": "Optional io.bhms/registry.v1/search request. Returns ProgramsListResult."
     },
     "ProgramsListResult": {
       "type": "object",
@@ -5919,7 +6666,7 @@
       "properties": {
         "text": {
           "type": "string",
-          "description": "Words; a device matches when any word occurs in its id, name, summary, tags or capabilities.",
+          "description": "Match any word in id, name, summary, tags, capabilities or program description.",
           "minLength": 1,
           "maxLength": 200
         },
@@ -5937,6 +6684,9 @@
         },
         "cursor": {
           "$ref": "#/$defs/Cursor"
+        },
+        "program_cursor": {
+          "$ref": "#/$defs/Cursor"
         }
       },
       "additionalProperties": false
@@ -5950,8 +6700,10 @@
         "topic": {
           "enum": [
             "program-grammar"
-          ],
-          "description": "A guide instead of a device: program-grammar is the bhms_run_program format."
+          ]
+        },
+        "program_digest": {
+          "$ref": "#/$defs/Digest"
         }
       },
       "additionalProperties": false,
@@ -5964,6 +6716,11 @@
         {
           "required": [
             "topic"
+          ]
+        },
+        {
+          "required": [
+            "program_digest"
           ]
         }
       ]
@@ -5985,13 +6742,37 @@
         "fresh": {
           "type": "boolean",
           "description": "Require a new measurement."
+        },
+        "properties": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/Name"
+          }
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
         }
       },
       "required": [
-        "device_id",
-        "property"
+        "device_id"
       ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "property"
+          ]
+        },
+        {
+          "required": [
+            "properties"
+          ]
+        }
+      ]
     },
     "AgentInvokeInput": {
       "type": "object",
@@ -6008,11 +6789,11 @@
         },
         "operation_key": {
           "$ref": "#/$defs/AgentOperationKey",
-          "description": "Optional idempotency key. Reuse the same key with identical arguments to retry safely."
+          "description": "Reuse only for identical intent and arguments."
         },
         "wait_ms": {
           "type": "integer",
-          "description": "Milliseconds to wait for the outcome (default 5000, max 60000).",
+          "description": "Wait in ms. Default 5000.",
           "minimum": 0,
           "maximum": 60000
         },
@@ -6034,17 +6815,29 @@
         "operation_id": {
           "$ref": "#/$defs/ServerId"
         },
+        "operation_key": {
+          "$ref": "#/$defs/AgentOperationKey"
+        },
         "wait_ms": {
           "type": "integer",
-          "description": "Milliseconds to wait for the outcome (default 5000, max 60000).",
+          "description": "Wait in ms. Default 5000.",
           "minimum": 0,
           "maximum": 60000
         }
       },
-      "required": [
-        "operation_id"
-      ],
-      "additionalProperties": false
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "operation_id"
+          ]
+        },
+        {
+          "required": [
+            "operation_key"
+          ]
+        }
+      ]
     },
     "AgentCancelInput": {
       "type": "object",
@@ -6114,11 +6907,11 @@
         },
         "operation_key": {
           "$ref": "#/$defs/AgentOperationKey",
-          "description": "Optional idempotency key. Reuse the same key with identical arguments to retry safely."
+          "description": "Reuse only for identical intent and arguments."
         },
         "wait_ms": {
           "type": "integer",
-          "description": "Milliseconds to wait for the outcome (default 5000, max 60000).",
+          "description": "Wait in ms. Default 5000.",
           "minimum": 0,
           "maximum": 60000
         }
@@ -6163,6 +6956,9 @@
           "type": "integer",
           "minimum": 0,
           "description": "Present when no device matched: how many devices an unfiltered bhms_find lists (its first page when there are more)."
+        },
+        "nextProgramCursor": {
+          "$ref": "#/$defs/Cursor"
         }
       },
       "required": [
@@ -6191,13 +6987,16 @@
       "additionalProperties": false
     },
     "AgentDescribeData": {
-      "description": "Structured content of bhms_describe: a device description, or a guide when topic was given.",
+      "description": "A device description, guide or registered program.",
       "oneOf": [
         {
           "$ref": "#/$defs/DevicesDescribeResult"
         },
         {
           "$ref": "#/$defs/AgentTopicData"
+        },
+        {
+          "$ref": "#/$defs/ProgramsGetResult"
         }
       ]
     },
@@ -6348,9 +7147,2211 @@
         "remaining"
       ],
       "additionalProperties": false
+    },
+    "ResourceTopology": {
+      "type": "object",
+      "description": "Resource aliasing, containment DAG, and mutual exclusion (17-drivers-and-topology.md).",
+      "properties": {
+        "aliases": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ResourceId"
+          }
+        },
+        "partOf": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/ResourceId"
+          }
+        },
+        "exclusiveWith": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ResourceId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "operates": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DeviceId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "operatedBy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DeviceId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "observes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DeviceId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "observedBy": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DeviceId"
+            },
+            "uniqueItems": true
+          }
+        },
+        "stopCoupledWith": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/DeviceId"
+            },
+            "uniqueItems": true
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "BlobDescriptor": {
+      "type": "object",
+      "properties": {
+        "blobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/Time"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "blobId",
+        "mediaType",
+        "byteLength",
+        "digest",
+        "createdAt"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsWriteParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "dataBase64": {
+          "type": "string"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ttlMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "targetDeviceId": {
+          "$ref": "#/$defs/DeviceId"
+        }
+      },
+      "required": [
+        "_meta",
+        "dataBase64",
+        "mediaType"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsWriteResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "blob": {
+          "$ref": "#/$defs/BlobDescriptor"
+        }
+      },
+      "required": [
+        "resultType",
+        "blob"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsWriteRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "blobs/write"
+        },
+        "params": {
+          "$ref": "#/$defs/BlobsWriteParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsWriteResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/BlobsWriteResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsReadParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "blobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "length": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "_meta",
+        "blobId"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsReadResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "blob": {
+          "$ref": "#/$defs/BlobDescriptor"
+        },
+        "dataBase64": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resultType",
+        "blob",
+        "dataBase64"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsReadRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "blobs/read"
+        },
+        "params": {
+          "$ref": "#/$defs/BlobsReadParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsReadResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/BlobsReadResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsDeleteParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "blobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "_meta",
+        "blobId"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsDeleteResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "deleted": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "resultType",
+        "deleted"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsDeleteRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "blobs/delete"
+        },
+        "params": {
+          "$ref": "#/$defs/BlobsDeleteParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "BlobsDeleteResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/BlobsDeleteResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamFrame": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "acquiredAt": {
+          "$ref": "#/$defs/Time"
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "inline-base64",
+            "blob-ref",
+            "ws-binary",
+            "http-octet",
+            "unix-shm"
+          ]
+        },
+        "dataBase64": {
+          "type": "string"
+        },
+        "blobId": {
+          "type": "string"
+        },
+        "shmOffset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "ptsNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "source",
+            "sink",
+            "duplex"
+          ]
+        },
+        "eos": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "streamId",
+        "deviceId",
+        "source",
+        "sequence",
+        "acquiredAt",
+        "mediaType",
+        "byteLength",
+        "digest",
+        "delivery"
+      ],
+      "additionalProperties": false
+    },
+    "StreamDescriptor": {
+      "type": "object",
+      "properties": {
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "inline-base64",
+            "blob-ref",
+            "ws-binary",
+            "http-octet",
+            "unix-shm"
+          ]
+        },
+        "dropPolicy": {
+          "type": "string",
+          "enum": [
+            "drop-oldest",
+            "drop-newest",
+            "block-producer"
+          ]
+        },
+        "maxBuffered": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "source",
+            "sink",
+            "duplex"
+          ]
+        },
+        "leaseId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "closeOnDisconnect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "streamId",
+        "deviceId",
+        "source",
+        "delivery",
+        "dropPolicy",
+        "maxBuffered"
+      ],
+      "additionalProperties": false
+    },
+    "StreamStats": {
+      "type": "object",
+      "properties": {
+        "produced": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "delivered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "buffered": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "produced",
+        "delivered",
+        "dropped",
+        "buffered",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsOpenParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "delivery": {
+          "type": "string",
+          "enum": [
+            "inline-base64",
+            "blob-ref",
+            "ws-binary",
+            "http-octet",
+            "unix-shm"
+          ]
+        },
+        "maxBuffered": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dropPolicy": {
+          "type": "string",
+          "enum": [
+            "drop-oldest",
+            "drop-newest",
+            "block-producer"
+          ]
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "source",
+            "sink",
+            "duplex"
+          ]
+        },
+        "leaseId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "onLeaseLoss": {
+          "type": "string"
+        },
+        "closeOnDisconnect": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "_meta",
+        "deviceId",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsOpenResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "stream": {
+          "$ref": "#/$defs/StreamDescriptor"
+        }
+      },
+      "required": [
+        "resultType",
+        "stream"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsOpenRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/open"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsOpenParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsOpenResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsOpenResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPullParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "maxFrames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 256
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "_meta",
+        "streamId"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPullResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "frames": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/StreamFrame"
+          }
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "resultType",
+        "frames",
+        "dropped",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPullRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/pull"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsPullParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPullResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsPullResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsStatsParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "_meta",
+        "streamId"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsStatsResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "stats": {
+          "$ref": "#/$defs/StreamStats"
+        }
+      },
+      "required": [
+        "resultType",
+        "stats"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsStatsRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/stats"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsStatsParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsStatsResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsStatsResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsCloseParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "pipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "_meta"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "streamId"
+          ]
+        },
+        {
+          "required": [
+            "pipeId"
+          ]
+        }
+      ]
+    },
+    "StreamsCloseResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "closed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "resultType",
+        "closed"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsCloseRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/close"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsCloseParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsCloseResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsCloseResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamFrameNotificationParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/NotificationMeta"
+        },
+        "frame": {
+          "$ref": "#/$defs/StreamFrame"
+        }
+      },
+      "required": [
+        "frame"
+      ],
+      "additionalProperties": false
+    },
+    "StreamFrameNotification": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "method": {
+          "const": "notifications/stream/frame"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamFrameNotificationParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesDelegateParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "parentLeaseId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "delegateTo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceId"
+          },
+          "minItems": 1,
+          "maxItems": 64,
+          "uniqueItems": true
+        },
+        "ttlMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "allowedActions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "_meta",
+        "parentLeaseId",
+        "delegateTo"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesDelegateResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "lease": {
+          "$ref": "#/$defs/Lease"
+        }
+      },
+      "required": [
+        "resultType",
+        "lease"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesDelegateRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "leases/delegate"
+        },
+        "params": {
+          "$ref": "#/$defs/LeasesDelegateParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesDelegateResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/LeasesDelegateResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesListParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "resource": {
+          "$ref": "#/$defs/ResourceId"
+        }
+      },
+      "required": [
+        "_meta"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesListResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "leases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Lease"
+          }
+        },
+        "queueDepth": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "resultType",
+        "leases"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesListRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "leases/list"
+        },
+        "params": {
+          "$ref": "#/$defs/LeasesListParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "LeasesListResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/LeasesListResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramsValidateParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "program": {
+          "type": "object"
+        },
+        "arguments": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "_meta",
+        "program"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramsValidateResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "valid": {
+          "type": "boolean"
+        },
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "info": {
+          "type": "object"
+        },
+        "error": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "resultType",
+        "valid"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramsValidateRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "programs/validate"
+        },
+        "params": {
+          "$ref": "#/$defs/ProgramsValidateParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "ProgramsValidateResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/ProgramsValidateResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsTocParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        }
+      },
+      "required": [
+        "_meta"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsTocResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "target": {
+          "$ref": "#/$defs/ManualTarget"
+        },
+        "title": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ManualProvenance"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "ttlMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cacheScope": {
+          "$ref": "#/$defs/ManualCacheScope"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManualTocEntry"
+          }
+        },
+        "pinnedTo": {
+          "$ref": "#/$defs/ManualPinnedTo"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "device.md/1.0",
+            "legacy"
+          ]
+        }
+      },
+      "required": [
+        "resultType",
+        "target",
+        "title",
+        "provenance",
+        "stale",
+        "ttlMs",
+        "cacheScope",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsTocRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "manuals/toc"
+        },
+        "params": {
+          "$ref": "#/$defs/ManualsTocParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsTocResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/ManualsTocResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsReadParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "required": [
+        "_meta"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsReadResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "target": {
+          "$ref": "#/$defs/ManualTarget"
+        },
+        "title": {
+          "type": "string"
+        },
+        "provenance": {
+          "$ref": "#/$defs/ManualProvenance"
+        },
+        "stale": {
+          "type": "boolean"
+        },
+        "ttlMs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cacheScope": {
+          "$ref": "#/$defs/ManualCacheScope"
+        },
+        "sections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ManualSection"
+          }
+        },
+        "pinnedTo": {
+          "$ref": "#/$defs/ManualPinnedTo"
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "device.md/1.0",
+            "legacy"
+          ]
+        }
+      },
+      "required": [
+        "resultType",
+        "target",
+        "title",
+        "provenance",
+        "stale",
+        "ttlMs",
+        "cacheScope",
+        "sections"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsReadRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "manuals/read"
+        },
+        "params": {
+          "$ref": "#/$defs/ManualsReadParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "ManualsReadResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/ManualsReadResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPushParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "streamId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "dataBase64": {
+          "type": "string"
+        },
+        "blobId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mediaType": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "ptsNs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "metadata": {
+          "type": "object"
+        },
+        "eos": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "_meta",
+        "streamId"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "dataBase64"
+          ],
+          "not": {
+            "required": [
+              "blobId"
+            ]
+          }
+        },
+        {
+          "required": [
+            "blobId"
+          ],
+          "not": {
+            "required": [
+              "dataBase64"
+            ]
+          }
+        },
+        {
+          "required": [
+            "eos"
+          ],
+          "properties": {
+            "eos": {
+              "const": true
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "dataBase64"
+                ]
+              },
+              {
+                "required": [
+                  "blobId"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "StreamsPushResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "frame": {
+          "$ref": "#/$defs/StreamFrame"
+        },
+        "creditsRemaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "accepted": {
+          "type": "boolean"
+        },
+        "sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "creditsAvailable": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "resultType",
+        "frame",
+        "creditsRemaining"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPushRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/push"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsPushParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPushResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsPushResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "StreamEndpoint": {
+      "type": "object",
+      "properties": {
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "stream": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "deviceId",
+        "stream"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPipeParams": {
+      "type": "object",
+      "properties": {
+        "_meta": {
+          "$ref": "#/$defs/RequestMeta"
+        },
+        "source": {
+          "$ref": "#/$defs/StreamEndpoint"
+        },
+        "sink": {
+          "$ref": "#/$defs/StreamEndpoint"
+        },
+        "maxBuffered": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "onSourceLost": {
+          "type": "string"
+        },
+        "leaseId": {
+          "$ref": "#/$defs/ServerId"
+        }
+      },
+      "required": [
+        "_meta",
+        "source",
+        "sink"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPipeResult": {
+      "type": "object",
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "pipe": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "resultType",
+        "pipe"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPipeRequest": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "method": {
+          "const": "streams/pipe"
+        },
+        "params": {
+          "$ref": "#/$defs/StreamsPipeParams"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "method",
+        "params"
+      ],
+      "additionalProperties": false
+    },
+    "StreamsPipeResponse": {
+      "type": "object",
+      "properties": {
+        "jsonrpc": {
+          "const": "2.0"
+        },
+        "id": {
+          "$ref": "#/$defs/RequestId"
+        },
+        "result": {
+          "$ref": "#/$defs/StreamsPipeResult"
+        }
+      },
+      "required": [
+        "jsonrpc",
+        "id",
+        "result"
+      ],
+      "additionalProperties": false
+    },
+    "ActionsDryRunResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "resultType": {
+          "$ref": "#/$defs/ResultType"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "admitted": {
+          "const": true
+        },
+        "deviceId": {
+          "$ref": "#/$defs/DeviceId"
+        },
+        "action": {
+          "$ref": "#/$defs/Name"
+        },
+        "admittedArguments": {
+          "type": "object"
+        },
+        "requiredResources": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ResourceId"
+          }
+        },
+        "requiresLease": {
+          "type": "boolean"
+        },
+        "projectedCharges": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "effect": {
+          "$ref": "#/$defs/EffectClass"
+        },
+        "maxDurationMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dryRun": {
+          "const": true
+        },
+        "wouldAdmit": {
+          "const": true
+        }
+      },
+      "required": [
+        "resultType",
+        "admitted",
+        "deviceId",
+        "action",
+        "admittedArguments",
+        "requiredResources",
+        "requiresLease"
+      ]
+    },
+    "ManualTarget": {
+      "type": "object",
+      "description": "Target of a BHMS Agent Manual (server or individual device).",
+      "oneOf": [
+        {
+          "properties": {
+            "scope": {
+              "const": "server"
+            },
+            "serverName": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            }
+          },
+          "required": [
+            "scope",
+            "serverName"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "properties": {
+            "scope": {
+              "const": "device"
+            },
+            "deviceId": {
+              "$ref": "#/$defs/DeviceId"
+            }
+          },
+          "required": [
+            "scope",
+            "deviceId"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "ManualProvenance": {
+      "type": "string",
+      "description": "Origin trust label of the manual.",
+      "enum": [
+        "operator-commissioned",
+        "vendor-signed",
+        "server-declared",
+        "machine-synthesized"
+      ]
+    },
+    "ManualCacheScope": {
+      "type": "string",
+      "description": "Caching visibility scope of a manual response.",
+      "enum": [
+        "private",
+        "principal-scoped",
+        "public"
+      ]
+    },
+    "ManualPinnedTo": {
+      "type": "object",
+      "description": "Cryptographic digests binding an authored device.md manual to a device contract.",
+      "properties": {
+        "schemaDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "effectiveDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "manualDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "firmwareVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "additionalProperties": false
+    },
+    "ManualReferences": {
+      "type": "object",
+      "description": "Declared entity references within a manual chapter for safe scope filtering.",
+      "properties": {
+        "actions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "properties": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "programs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "devices": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "streams": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "ManualTocEntry": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "machine-synthesized",
+            "authored",
+            "sidecar"
+          ]
+        },
+        "tokensEst": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "references": {
+          "$ref": "#/$defs/ManualReferences"
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "tokensEst",
+        "summary"
+      ],
+      "additionalProperties": false
+    },
+    "ManualSection": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "source": {
+          "type": "string",
+          "enum": [
+            "machine-synthesized",
+            "authored",
+            "sidecar"
+          ]
+        },
+        "tokensEst": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "content": {
+          "type": "string"
+        },
+        "contentDigest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "references": {
+          "$ref": "#/$defs/ManualReferences"
+        },
+        "stale": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "source",
+        "tokensEst",
+        "content"
+      ],
+      "additionalProperties": false
+    },
+    "ElicitationDescriptor": {
+      "type": "object",
+      "description": "MCP 2.0-aligned stateless elicitation challenge (form or out-of-band url mode).",
+      "properties": {
+        "elicitationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "form",
+            "url"
+          ]
+        },
+        "requestState": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Time"
+        },
+        "schema": {
+          "type": "object"
+        },
+        "requestedSchema": {
+          "type": "object"
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "elicitationId",
+        "mode",
+        "prompt",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "ElicitationOperationStub": {
+      "type": "object",
+      "description": "Pending operation handle awaiting human elicitation input.",
+      "properties": {
+        "operationId": {
+          "$ref": "#/$defs/ServerId"
+        },
+        "state": {
+          "const": "awaiting_input"
+        },
+        "expiresAt": {
+          "$ref": "#/$defs/Time"
+        }
+      },
+      "required": [
+        "operationId",
+        "state",
+        "expiresAt"
+      ],
+      "additionalProperties": false
+    },
+    "InputRequiredResult": {
+      "type": "object",
+      "description": "Stateless MRTR elicitation result requiring human confirmation before execution (BHMS-LIF-012).",
+      "properties": {
+        "resultType": {
+          "const": "input_required"
+        },
+        "_meta": {
+          "$ref": "#/$defs/ResultMeta"
+        },
+        "requestState": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "elicitation": {
+          "$ref": "#/$defs/ElicitationDescriptor"
+        },
+        "operation": {
+          "$ref": "#/$defs/ElicitationOperationStub"
+        }
+      },
+      "required": [
+        "resultType",
+        "elicitation"
+      ],
+      "additionalProperties": false
     }
   },
   "x-bhms-supportedVersions": [
+    "2027-01-15",
+    "2026-12-15",
     "2026-11-15",
     "2026-11-13"
   ]

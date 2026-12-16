@@ -64,28 +64,32 @@ static void bus_flush(void *c) {
 #define BUS_WRITE_BUDGET_US 3000u /* a 54-byte frame takes 0.54 ms: 3 ms is a stuck UART */
 
 static void __not_in_flash_func(bus_write)(void *c, const uint8_t *buf, size_t n) {
-    uint32_t irq = save_and_disable_interrupts();
     uint32_t t0 = time_us_32();
+    uint32_t irq;
     size_t i;
     (void)c;
     gpio_put(PIN_BUS_TXEN_N, 0);
     for (i = 0; i < n; ++i) {
-        /* Every wait is bounded by one budget: with interrupts off nothing may spin forever. */
+        /* Keep estop_irq (priority 0) unmasked while streaming frame bytes; mask only the last-bit turnaround. */
         while (!uart_is_writable(uart0)) {
             pump_rx();
-            if ((uint32_t)(time_us_32() - t0) > BUS_WRITE_BUDGET_US) goto release;
+            if ((uint32_t)(time_us_32() - t0) > BUS_WRITE_BUDGET_US) goto release_unmasked;
         }
         uart_get_hw(uart0)->dr = buf[i];
         pump_rx();
     }
+    irq = save_and_disable_interrupts();
     while ((uart_get_hw(uart0)->fr & UART_UARTFR_BUSY_BITS) != 0) {
         pump_rx();
         if ((uint32_t)(time_us_32() - t0) > BUS_WRITE_BUDGET_US) break;
     }
-release:
-    gpio_put(PIN_BUS_TXEN_N, 1); /* always give the line back: the echo check reports a short frame */
+    gpio_put(PIN_BUS_TXEN_N, 1); /* always give the line back within ~1-5 us of stop bit */
     pump_rx();
     restore_interrupts(irq);
+    return;
+release_unmasked:
+    gpio_put(PIN_BUS_TXEN_N, 1);
+    pump_rx();
 }
 
 static size_t bus_read(void *c, uint8_t *buf, size_t n, uint32_t timeout_us) {
@@ -207,7 +211,17 @@ int hw_init(void) {
     adc_gpio_init(PIN_ADC_AUX1);
     adc_gpio_init(PIN_ADC_AUX2);
     adc_gpio_init(PIN_ADC_VIN);
-    /* INA219: configuration 0x299F, calibration 0x4000 (INTERFACE.md section 6). */
+    /* INA219: 9-clock SCL bus recovery if watchdog reset mid-I2C-read, then config. */
+    gpio_init(PIN_I2C_SDA);
+    gpio_init(PIN_I2C_SCL);
+    gpio_set_dir(PIN_I2C_SDA, GPIO_IN);
+    gpio_set_dir(PIN_I2C_SCL, GPIO_OUT);
+    for (int clk = 0; clk < 9; ++clk) {
+        gpio_put(PIN_I2C_SCL, 0);
+        busy_wait_us(5);
+        gpio_put(PIN_I2C_SCL, 1);
+        busy_wait_us(5);
+    }
     i2c_init(i2c0, I2C_BAUD);
     gpio_set_function(PIN_I2C_SDA, GPIO_FUNC_I2C);
     gpio_set_function(PIN_I2C_SCL, GPIO_FUNC_I2C);

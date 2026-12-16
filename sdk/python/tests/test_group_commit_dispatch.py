@@ -46,10 +46,10 @@ class SyncSpy:
 
 
 @pytest.fixture
-async def rig(tmp_path, monkeypatch):
+async def rig(tmp_path, monkeypatch, request):
     spy = SyncSpy()
     monkeypatch.setattr(store_module.os, "fdatasync", spy)
-    srv = DeviceServer("group-commit", state_dir=tmp_path / "state")
+    srv = DeviceServer("group-commit", state_dir=tmp_path / "state", async_sync=getattr(request, "param", True))
     calls: list[tuple[str, int]] = []  # (operation id, the store's synced commit when its handler started)
     for i in range(DEVICES):
         dev = srv.device(f"dev-{i}", resources=[f"dev-{i}"])
@@ -109,8 +109,6 @@ async def test_a_failed_intent_sync_sends_nothing_and_says_so(rig):
 
 async def test_a_stop_during_the_intent_sync_ends_the_operation_without_calling_the_handler(rig, monkeypatch):
     srv, client, spy, calls = rig
-    shared = srv.store.wait_synced  # as on a busy server: the intent's sync runs in the sync thread, never inline
-    monkeypatch.setattr(srv.store, "wait_synced", lambda ticket, inline=False: shared(ticket))
     spy.gate = threading.Event()  # the intent's fsync is held
     invoke = asyncio.ensure_future(client.actions_invoke("dev-2", "set_point", {"value": 9}, wait_ms=0))
     for _ in range(200):
@@ -127,7 +125,8 @@ async def test_a_stop_during_the_intent_sync_ends_the_operation_without_calling_
     assert "before the handler was called" in op.history[-1].detail
 
 
-async def test_a_lone_client_pays_no_thread_hand_off_and_concurrent_clients_share_the_sync_thread(rig, monkeypatch):
+@pytest.mark.parametrize("rig", [False], indirect=True)
+async def test_inline_mode_keeps_a_lone_client_on_the_loop_and_shares_concurrent_syncs(rig, monkeypatch):
     srv, client, spy, calls = rig
     threads: list[str] = []
     inner = spy.__call__
@@ -147,7 +146,8 @@ async def test_a_lone_client_pays_no_thread_hand_off_and_concurrent_clients_shar
     assert any(name.startswith("bhms-store-sync") for name in threads) and len(threads) < 48
 
 
-async def test_operations_queued_on_one_device_are_synced_inline(rig, monkeypatch):
+@pytest.mark.parametrize("rig", [False], indirect=True)
+async def test_inline_mode_syncs_queued_operations_on_one_device_inline(rig, monkeypatch):
     """Intents that cannot share a sync (one device runs one operation at a time) gain nothing from the sync thread:
     each is synced on the event loop, without the hand-off that a loaded host makes expensive."""
     srv, client, spy, calls = rig

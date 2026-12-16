@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f5f4ef" />
+    <title>TriAct · Instrument console</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="#acquisition" aria-label="TriAct acquisition"
+          ><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>TriAct</a
+        >
+        <span class="console-name">Instrument console</span>
+        <nav aria-label="Workspace">
+          <a href="#acquisition" id="nav-acquisition" aria-current="page">Acquisition</a
+          ><a href="#history" id="nav-history">Run history</a>
+        </nav>
+        <span class="mode"><i></i><span id="run-mode">Simulation</span></span>
+      </div>
+    </header>
+    <main>
+      <div id="notice" role="alert" hidden></div>
+      <section id="acquisition" aria-labelledby="title">
+        <div class="page-heading">
+          <div>
+            <h1 id="title">Stage micrometer survey</h1>
+            <p id="task-description">
+              Locate two etched rings, bring them into focus and measure their spacing.
+            </p>
+          </div>
+          <div class="actions">
+            <label id="source-label"
+              >Survey mode<select id="source">
+                <option value="stage">Stage</option>
+                <option value="gemko">Gemko · dry objectives</option>
+                <optgroup label="Gemko cassette">
+                  <option value="slot-1">Cassette · Slot 01</option>
+                  <option value="slot-2">Cassette · Slot 02</option>
+                  <option value="slot-3">Cassette · Slot 03</option>
+                  <option value="rack-cassette">Cassette · Slot 04</option>
+                  <option value="slot-5">Cassette · Slot 05</option>
+                  <option value="slot-6">Cassette · Slot 06</option>
+                </optgroup>
+              </select></label
+            ><button id="stop" class="light" hidden>
+              <span aria-hidden="true">■</span> Stop run</button
+            ><button class="primary" id="start">
+              <span aria-hidden="true">＋</span> New survey
+            </button>
+          </div>
+        </div>
+        <div class="workspace">
+          <section class="card camera" aria-labelledby="optical-heading">
+            <div class="card-head">
+              <h2 id="optical-heading">Optical view</h2>
+              <div class="view-actions"><button id="photosites" aria-expanded="false" aria-controls="photosite-panel" hidden>Inspect photosites</button><span class="status" id="run-status">Idle</span></div>
+            </div>
+            <div class="view" id="view">
+              <span class="view-tag" id="view-tag">Standby</span>
+              <div id="standby">
+                <img
+                  src="/instrument.webp"
+                  alt="Gemko retrofit with a slide loader on the left and a desktop hub on the right"
+                /><span>Instrument render</span>
+              </div>
+              <img id="frame-image" alt="Microscope camera frame" hidden />
+              <div id="photosite-outline" aria-hidden="true" hidden></div>
+              <svg
+                id="annotation"
+                viewBox="0 0 256 256"
+                preserveAspectRatio="xMidYMid meet"
+                aria-hidden="true"
+                hidden
+              >
+                <path id="dimension-path" />
+                <text id="dimension-label" text-anchor="middle"></text>
+              </svg>
+              <svg id="specimen-marks" class="specimen-marks" role="img" preserveAspectRatio="none" hidden></svg>
+              <div id="image-layers">
+                <button id="dimensions" aria-pressed="true" hidden>Dimensions</button>
+                <button id="specimen-labels" aria-pressed="true" hidden>Point labels</button>
+              </div>
+              <button id="expand" aria-label="Expand optical view" title="Expand optical view">
+                <svg
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  viewBox="0 0 20 20"
+                  aria-hidden="true"
+                >
+                  <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5" />
+                </svg>
+              </button>
+              <div class="scale" id="scale" hidden><span id="scale-text">10 µm</span><i></i></div>
+            </div>
+            <section id="photosite-panel" aria-labelledby="photosite-heading" hidden>
+              <div class="photosite-heading">
+                <h3 id="photosite-heading">Native photosites</h3>
+                <label>Display <select id="photosite-zoom" aria-label="Photosite display magnification" title="At 1×, one native photosite spans one CSS pixel at the current browser zoom.">
+                  <option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option>
+                </select></label>
+              </div>
+              <div class="photosite-main">
+                <div id="photosite-window" tabindex="0" aria-label="Scrollable native region image"><div id="photosite-stack"><img id="photosite-image" alt="" hidden /><svg id="photosite-marks" class="specimen-marks" role="img" preserveAspectRatio="none" hidden></svg></div></div>
+                <div class="photosite-data">
+                  <p id="photosite-help">Click the frame to centre the region, or enter coordinates from its top-left photosite.</p>
+                  <form id="photosite-form">
+                    <label>X<input id="photosite-x" type="number" min="0" step="1" required /></label>
+                    <label>Y<input id="photosite-y" type="number" min="0" step="1" required /></label>
+                    <label>Width<input id="photosite-width" type="number" min="1" step="1" required /></label>
+                    <label>Height<input id="photosite-height" type="number" min="1" step="1" required /></label>
+                    <button>Inspect</button>
+                  </form>
+                  <p id="photosite-status" role="status" aria-live="polite"></p>
+                  <div id="photosite-result" hidden>
+                    <dl><div><dt>Counts</dt><dd id="photosite-range"></dd></div><div><dt>Mean</dt><dd id="photosite-mean"></dd></div></dl>
+                    <p id="photosite-format"></p>
+                    <a id="photosite-download" aria-describedby="photosite-encoding" download>Save region PNG ↓</a> <span id="photosite-encoding"></span>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <div class="film">
+              <div class="film-title">
+                <h3>Captured frames</h3>
+                <span class="mono" id="frame-counter">0 frames</span
+                ><a id="raw" hidden download>Sensor data ↓</a
+                ><button id="latest" hidden>Jump to latest</button>
+              </div>
+              <div class="strip" id="strip" aria-label="Select camera frame"></div>
+            </div>
+            <div class="position" aria-label="Instrument position at the selected frame">
+              <div><span>Objective</span><strong id="objective">—</strong></div>
+              <div><span>Stage X</span><strong id="x">—</strong></div>
+              <div><span>Stage Y</span><strong id="y">—</strong></div>
+              <div><span>Focus Z</span><strong id="z">—</strong></div>
+            </div>
+          </section>
+          <section class="card activity" aria-labelledby="activity-heading">
+            <div class="card-head">
+              <h2 id="activity-heading">Agent activity</h2>
+              <span id="event-count" class="count">0 events</span>
+            </div>
+            <div id="custody" hidden>
+              <p>Slide location <span id="cursor"></span></p>
+              <div>
+                <span id="custody-slot" data-location="cassette_slot_04">Slot 04</span><i>↔</i
+                ><span data-location="loader_gripper">Gripper</span><i>↔</i
+                ><span data-location="microscope_stage">Stage</span>
+              </div>
+            </div>
+            <div id="timeline" tabindex="0" aria-label="Run activity, latest first">
+              <p class="empty">Start a survey to see actions and camera evidence.</p>
+            </div>
+            <p id="run-detail" role="status" hidden></p>
+            <div class="trace-bar">
+              <span id="run-time">No run selected</span
+              ><a id="trace" hidden download="triact-events.jsonl"
+                >Download trace <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </section>
+        </div>
+        <div class="below">
+          <section class="card result">
+            <div class="card-head">
+              <h2 id="result-heading">Measurement</h2>
+              <span class="count" id="measure-objective"></span>
+            </div>
+            <div class="measure" id="measurements">
+              <div><span>Ring centre spacing</span><strong id="measure">—</strong></div>
+              <div><span>Pixel size</span><strong id="pixel">—</strong></div>
+            </div>
+            <div id="focus-plot" hidden>
+              <p id="focus-caption"></p>
+              <div id="focus-planes" role="group" aria-label="Inspect images by focus position"></div>
+              <p class="focus-axis">Fine-focus position · pulses</p>
+            </div>
+            <div id="stage-map" hidden>
+              <h3>Stage registration</h3>
+              <p id="stage-fit"></p>
+              <div id="stage-probes" role="group" aria-label="View stage registration images"></div>
+              <p id="stage-prediction" hidden></p>
+              <a id="stage-source" class="frame-link" hidden>View source calibration run</a>
+            </div>
+            <div id="gauge-result" hidden>
+              <h3>Axial ring spacing</h3>
+              <div id="gauge-progress" role="status"></div>
+              <div id="gauge-attempts"></div>
+              <p id="gauge-comparison" role="status"></p>
+            </div>
+            <section id="field-survey" hidden aria-labelledby="field-survey-heading">
+              <h3 id="field-survey-heading">Surveyed fields</h3>
+              <table>
+                <thead><tr><th scope="col">Carriage X, Y (mm)</th><th scope="col">Marks</th><th scope="col">Peak drop</th><th scope="col">Exposures</th></tr></thead>
+                <tbody id="field-visits"></tbody>
+              </table>
+              <p id="field-conclusion" role="status"></p>
+            </section>
+            <div id="optics-result" hidden>
+              <h3>Iris and condenser</h3>
+              <p id="optics-reading" role="status"></p>
+              <div id="optics-positions"></div>
+            </div>
+            <div id="lamp-result" hidden>
+              <h3>Field illumination</h3>
+              <p id="lamp-reading"></p>
+              <div id="lamp-images" role="group" aria-label="Inspect illumination exposures"></div>
+            </div>
+            <button id="measured-frame" class="frame-link" hidden>View measured frame</button>
+            <p id="measure-note">Awaiting a calibrated observation.</p>
+          </section>
+          <section class="card instrument">
+            <img src="/instrument.webp" alt="TriAct installed on the reference microscope" />
+            <div>
+              <h2>Reference instrument</h2>
+              <strong>Gemko Labwell retrofit</strong>
+              <p>Detachable slide loader · Desktop hub</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="history" hidden aria-labelledby="history-title">
+        <div class="page-heading">
+          <div>
+            <h1 id="history-title">Run history</h1>
+            <p>Open a survey to review its images, measurements and activity.</p>
+          </div>
+        </div>
+        <div class="card history-list" id="history-list"></div>
+      </section>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

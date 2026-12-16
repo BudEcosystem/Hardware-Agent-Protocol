@@ -14,10 +14,10 @@
  */
 
 export type BhmsCode =
-  | "INVALID_ARGUMENT" | "OUT_OF_RANGE" | "UNIT_MISMATCH" | "UNKNOWN_DEVICE" | "UNKNOWN_ACTION" | "UNSUPPORTED"
+  | "INVALID_ARGUMENT" | "OUT_OF_RANGE" | "UNIT_MISMATCH" | "FRAME_MISMATCH" | "UNKNOWN_DEVICE" | "UNKNOWN_ACTION" | "UNSUPPORTED"
   | "LEASE_REQUIRED" | "LEASE_CONFLICT" | "LEASE_EXPIRED" | "FENCED" | "KEY_CONFLICT" | "STALE"
   | "DEVICE_UNAVAILABLE" | "UNAUTHORIZED" | "BUSY" | "DEADLINE_EXCEEDED" | "INTERNAL" | "UNSUPPORTED_VERSION"
-  | "UNVERIFIED" | "DEVICE_FAULT";
+  | "UNVERIFIED" | "DEVICE_FAULT" | "PRECONDITION_FAILED";
 
 export type RetryClass = "never" | "same-key" | "after-reconcile" | "backoff";
 
@@ -28,6 +28,7 @@ export const CODES: Readonly<Record<BhmsCode, { number: number; retry: RetryClas
   INVALID_ARGUMENT: { number: -32602, retry: "never" },
   OUT_OF_RANGE: { number: -32602, retry: "never" },
   UNIT_MISMATCH: { number: -32602, retry: "never" },
+  FRAME_MISMATCH: { number: -32602, retry: "never" },
   UNKNOWN_DEVICE: { number: -32001, retry: "never" },
   UNKNOWN_ACTION: { number: -32002, retry: "never" },
   UNSUPPORTED: { number: -32003, retry: "never" },
@@ -45,6 +46,7 @@ export const CODES: Readonly<Record<BhmsCode, { number: number; retry: RetryClas
   UNSUPPORTED_VERSION: { number: -32015, retry: "never" },
   UNVERIFIED: { number: -32016, retry: "after-reconcile" },
   DEVICE_FAULT: { number: -32017, retry: "after-reconcile" },
+  PRECONDITION_FAILED: { number: -32018, retry: "never" },
 };
 
 /** Codes that describe admitted work and never appear as a JSON-RPC error (BHMS-ERR-012). */
@@ -88,7 +90,7 @@ export class BhmsError extends Error {
   constructor(code: BhmsCode, message: string, options: ErrorOptions = {}) {
     super(message);
     this.name = "BhmsError";
-    if (!(code in CODES)) throw new RangeError(`unknown BHMS error code ${String(code)}`);
+    if (!Object.hasOwn(CODES, code)) throw new RangeError(`unknown BHMS error code ${String(code)}`);
     const retry = options.retry ?? CODES[code].retry;
     if (!RETRY_VALUES.includes(retry)) throw new RangeError(`invalid retry class ${String(retry)}`);
     this.bhmsCode = code;
@@ -131,7 +133,7 @@ export function fromJsonRpc(err: JsonRpcErrorObject): BhmsError | undefined {
   const data = err.data as Partial<ErrorData> | undefined;
   if (typeof data !== "object" || data === null || typeof data.bhmsCode !== "string") return undefined;
   const code = data.bhmsCode;
-  if (!(code in CODES)) return undefined;
+  if (!Object.hasOwn(CODES, code)) return undefined;
   if (typeof data.mayHaveActed !== "boolean" || typeof data.hint !== "string" || !RETRY_VALUES.includes(data.retry as RetryClass)) {
     return undefined;
   }

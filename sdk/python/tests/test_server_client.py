@@ -18,8 +18,13 @@ from bhms.transport import TransportClosed
 
 EXAMPLES = Path(__file__).resolve().parents[3] / "spec" / "bhms" / "examples"
 STDIO_SERVER = Path(__file__).parent / "helpers" / "stdio_server.py"
-CAPS = {k: v for k, v in json.loads((EXAMPLES / "server.discover.response.json").read_text())["message"]
-        ["result"]["capabilities"].items() if k in ("leases", "events", "programs", "operations")}
+CAPS = {
+    **{k: v for k, v in json.loads((EXAMPLES / "server.discover.response.json").read_text())["message"]
+       ["result"]["capabilities"].items() if k in ("leases", "events", "programs", "operations")},
+    "manuals": {"scopes": ["server", "device"]},
+    "blobs": {"maxBytes": 16777216, "defaultTtlMs": 300000},
+    "streams": {"maxConcurrent": 32, "transports": ["inline-base64", "blob-ref"]},
+}
 
 
 def example(name: str) -> dict:
@@ -159,6 +164,19 @@ async def test_missing_meta_and_version_errors_follow_lif_011_and_019(make_env):
                                    "params": {"_meta": {"bhms/protocolVersion": "1999-01-01"}}}))["error"]
     assert err["code"] == -32015 and err["data"]["bound"] == list(SUPPORTED_VERSIONS)
     assert err["data"]["field"] == "_meta.bhms/protocolVersion"
+
+
+async def test_request_metadata_keeps_caller_fields_separate_from_application_fields(make_env):
+    env = await make_env()
+    register_examples(env.server, {})
+    for key in ("principal", "scopes"):
+        meta = {"bhms/protocolVersion": "2027-01-15", f"com.example/{key}": "lab"}
+        msg = {"jsonrpc": "2.0", "id": 1, "method": "devices/list", "params": {"_meta": meta}}
+        assert "result" in await raw_request(env, msg)
+        meta[key] = None
+        data = (await raw_request(env, msg))["error"]["data"]
+        assert data["bhmsCode"] == "INVALID_ARGUMENT" and data["field"] == f"_meta.{key}"
+        assert not data["mayHaveActed"]
 
 
 async def test_unknown_method_gets_32601_even_for_bhms_looking_names(make_env):

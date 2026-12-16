@@ -1,0 +1,436 @@
+{
+  "model": "R4 circuit-level engineering examples, ngspice",
+  "focus": {
+    "healthy": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": null,
+      "trip_to_vm1_below_1V_ms": null
+    },
+    "datum_open_or_broken_wire": {
+      "loop_V_datum_ceiling_at_55ms": [
+        5.0,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 1.105,
+      "trip_to_vm1_below_1V_ms": 6.185
+    },
+    "ceiling_open_or_broken_wire": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        5.0
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 1.105,
+      "trip_to_vm1_below_1V_ms": 6.185
+    },
+    "datum_cable_pair_shorted": {
+      "loop_V_datum_ceiling_at_55ms": [
+        0.0032,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 0.916,
+      "trip_to_vm1_below_1V_ms": 5.986
+    },
+    "manual_stop": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 0.0,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 0.0,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 0.912,
+      "trip_to_vm1_below_1V_ms": 5.992
+    },
+    "input_brownout": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 0.0,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 0.0,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 0.913,
+      "trip_to_vm1_below_1V_ms": 5.983
+    },
+    "worst_light_load_slow_relay": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        5.0
+      ],
+      "during_55ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 0.0,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9963,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 7.995,
+      "trip_to_vm1_below_1V_ms": 9.065
+    },
+    "welded_no_contact_efuse_healthy_light_load": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        5.0
+      ],
+      "during_55ms": {
+        "vm1_V": 7.3463,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 4.308,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9963,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 14.735,
+      "trip_to_vm1_below_1V_ms": null
+    },
+    "welded_no_and_shorted_efuse": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        5.0
+      ],
+      "during_55ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": null,
+      "trip_to_vm1_below_1V_ms": null
+    },
+    "log_to_vm_crossfeed_on_trip": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        5.0
+      ],
+      "during_55ms": {
+        "vm1_V": 2.0963,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 2.101,
+        "permit": 0.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 2.0963,
+        "vm2_V": 0.0,
+        "vm3_V": 11.9422,
+        "log1_V": 2.101,
+        "permit": 0.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9567,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.9577,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 5.234,
+      "trip_to_vm1_below_1V_ms": null
+    },
+    "single_vm_output_short": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 0.024,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": 0.0,
+      "trip_to_vm1_below_1V_ms": 0.0
+    },
+    "welded_nc_limit_switch": {
+      "loop_V_datum_ceiling_at_55ms": [
+        2.5008,
+        2.5008
+      ],
+      "during_55ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_restore_before_rearm_82ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "after_manual_edge_105ms": {
+        "vm1_V": 11.9422,
+        "vm2_V": 11.9422,
+        "vm3_V": 11.9422,
+        "log1_V": 11.974,
+        "permit": 1.0
+      },
+      "trip_to_vm1_below_9V_ms": null,
+      "trip_to_vm1_below_1V_ms": null
+    }
+  },
+  "phase": [
+    {
+      "supply_V": 10.5,
+      "assumed_L_mH": 2,
+      "phase_current_range_mA": [
+        129.59,
+        135.03
+      ],
+      "rise_to_120mA_ms": 0.0285,
+      "release_to_1mA_ms": 0.18
+    },
+    {
+      "supply_V": 10.5,
+      "assumed_L_mH": 8,
+      "phase_current_range_mA": [
+        129.07,
+        135.01
+      ],
+      "rise_to_120mA_ms": 0.114,
+      "release_to_1mA_ms": 0.721
+    },
+    {
+      "supply_V": 10.5,
+      "assumed_L_mH": 24,
+      "phase_current_range_mA": [
+        129.07,
+        135.02
+      ],
+      "rise_to_120mA_ms": 0.3416,
+      "release_to_1mA_ms": 2.164
+    },
+    {
+      "supply_V": 12,
+      "assumed_L_mH": 2,
+      "phase_current_range_mA": [
+        129.59,
+        135.03
+      ],
+      "rise_to_120mA_ms": 0.0245,
+      "release_to_1mA_ms": 0.181
+    },
+    {
+      "supply_V": 12,
+      "assumed_L_mH": 8,
+      "phase_current_range_mA": [
+        129.06,
+        135.0
+      ],
+      "rise_to_120mA_ms": 0.0965,
+      "release_to_1mA_ms": 0.725
+    },
+    {
+      "supply_V": 12,
+      "assumed_L_mH": 24,
+      "phase_current_range_mA": [
+        129.02,
+        135.02
+      ],
+      "rise_to_120mA_ms": 0.2896,
+      "release_to_1mA_ms": 2.159
+    }
+  ],
+  "power": {
+    "representative_nine_axes_W_each_secondary": 2.52,
+    "combined_input_budget_W": 49.7,
+    "combined_at_12V_A": 4.142,
+    "all_branches_at_nominal_current_limits_W": 77.38,
+    "all_limits_exceeds_60W": true
+  },
+  "supply": {
+    "working": {
+      "rail_V": 11.504,
+      "supply_A": 3.969
+    },
+    "all_limits_resistive": {
+      "rail_V": 9.307,
+      "supply_A": 5.0
+    },
+    "restored": {
+      "rail_V": 11.504,
+      "supply_A": 3.969
+    }
+  }
+}

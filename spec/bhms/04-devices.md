@@ -86,6 +86,34 @@ triggers reconciliation (BHMS-OPS-082). Evidence of reachability is any answer t
 gave: a successful probe, a read, an action that completed or failed with the device's own
 report (Task 8c: a completed action has to count, or a device visibly at work reads `offline`).
 
+### 4.2.1 Optional ranked device search
+
+`devices/list` preserves ascending ID order for every filter, including text
+(BHMS-LIF-062). To rank across page boundaries, a server can advertise
+`capabilities.extensions["io.bhms/catalog.v1"]` with `search: true` and
+`ownerEpoch` equal to the `epoch` in the same discovery result. Use the
+extension only when both fields match. This distinguishes the current catalog
+from an upstream advertisement copied by an older gateway.
+
+`io.bhms/catalog.v1/search` uses `DevicesListParams` with `filter.text`
+required and returns `DevicesListResult`. The other filters and visibility
+rules are the same as for `devices/list`. A gateway searches its own catalog
+using the IDs and summaries it serves to the caller. It never sends this
+request to the instruments. The method grants no additional permissions.
+
+Apply all filters before paging. Rank by the number of distinct matching words
+under BHMS-DEV-013, counting each word once across all fields. Discard zero
+scores. Break ties by ascending `deviceId` in code point order. Return at
+most the smaller of `limit` (default 100) and `limits.maxPageSize`.
+Continue with unchanged filters and the opaque `nextCursor` in `cursor`.
+The page size can change.
+
+Scope cursors to the method, server, caller, filter and ranked matches.
+If the IDs, order or description digests of matching devices change, reject
+the continuation. Use `INVALID_ARGUMENT` with field `cursor` for invalid,
+expired or foreign positions. Start a fresh search and recheck device
+identity before acting. An enumeration does not reserve equipment.
+
 ## 4.3 `devices/describe`
 
 `{deviceId, digest?}` → `{description: DeviceDescription}`.
@@ -144,7 +172,7 @@ Description members:
 | `requiresLease` | bool | yes | Whether `leaseId` is required |
 | `resources` | string[] | yes | Resources the action uses (subset of device `resources`) |
 | `onLeaseLoss` | `finish` \| `cancel` \| `hold` | no (default `finish`) | Behaviour of a running operation whose lease expires or is revoked |
-| `requiresFresh` | `[{property, maxAgeMs}]` | no | Machine-checked freshness preconditions: each named property of this device must have a `valid` observation no older than `maxAgeMs` at admission and dispatch (BHMS-OBS-030) |
+| `requiresFresh` | `[{property, maxAgeMs, deviceId?}]` | no | Each named property must have a `valid` observation no older than `maxAgeMs` at admission and dispatch (BHMS-OBS-030). Omitting `deviceId` selects this device. |
 | `preconditions` | string ≤ 500 | no | Untrusted text describing required state; never machine-checked |
 | `compact` | `CompactActionLayout` | no | Byte layout on a BHMS-Compact endpoint (§11) |
 
@@ -193,8 +221,14 @@ hazardous effect is never started by a caller that does not hold exclusive contr
 of what it acts on. The schema enforces it; a description that violates it is
 invalid.
 
-**BHMS-DEV-034** Every `requiresFresh[i].property` MUST name a property of the same
-device, and the list MUST NOT name a property twice.
+**BHMS-DEV-034** Each `requiresFresh` entry MUST reference an existing property
+on the selected device. The list MUST NOT repeat a (device, property) pair.
+The default is the device declaring the action. From `2027-01-15`, an explicit
+`deviceId` can select another device in the same server inventory. For example,
+a stage can require `{"deviceId":"meter","property":"level","maxAgeMs":200}`.
+A gateway mounting the server under `rack` advertises the reference as
+`rack/meter` so a caller can look up the source. Already qualified references
+are resolved in the gateway inventory. Earlier versions use only local properties.
 
 **BHMS-DEV-035** An action whose result carries a measurement (a value computed
 from a sensor acquisition: a focus score, a mean intensity, a mass, an absorbance)
@@ -207,6 +241,10 @@ members SHOULD be omitted or `null` rather than filled with a plausible value
 (compare BHMS-OBS-001). An operation that `completed` says the device did what
 was asked; it does not say that the reading means anything. Without the indicator
 a client cannot tell "no specimen" from a real reading.
+
+Place these indicators at the top level of an action result when it is
+intended for use by a [guarded program step](08-programs.md#measurement-quality).
+If reporting both, set `valid` to true exactly when `quality` is `"valid"`.
 
 ## 4.5 Schemas, units and arguments
 
@@ -231,28 +269,47 @@ MUST NOT convert a unit that is not in the registry.
 
 | Dimension | Codes |
 |---|---|
-| length | `m`, `cm`, `mm`, `um`, `nm` |
-| angle | `rad`, `deg`, `mrad` (angles are not dimensionless) |
-| time | `s`, `ms`, `us`, `min`, `h` |
+| length | `m`, `km`, `dm`, `cm`, `mm`, `um`, `nm`, `pm`, `[in_i]`, `[ft_i]` |
+| area | `m2`, `cm2`, `mm2` |
+| angle | `rad`, `deg`, `mrad`, `urad` |
+| time | `s`, `ms`, `us`, `ns`, `min`, `h`, `d` |
+| velocity | `m/s`, `cm/s`, `mm/s`, `um/s`, `km/h` |
+| acceleration | `m/s2`, `mm/s2`, `[g]` |
+| angular velocity | `rad/s`, `deg/s` |
 | temperature | `K`, `Cel`, `[degF]` |
-| volume | `L`, `mL`, `uL`, `nL`, `m3` |
-| mass | `kg`, `g`, `mg`, `ug` |
-| pressure | `Pa`, `kPa`, `bar`, `mbar`, `[psi]` |
-| flow | `L/min`, `mL/min`, `uL/min`, `L/h` |
-| current / voltage | `A`, `mA` / `V`, `mV` |
-| power | `W`, `mW`, `kW` |
-| frequency | `Hz`, `kHz` |
-| rotational speed | `{rev}/min`, `{rev}/s` (revolutions per time; not a frequency and not an angular rate) |
-| substance concentration | `mol/L`, `mmol/L`, `umol/L` |
-| dimensionless | `1`, `%`, `[ppm]` (`50 %` = `0.5` of `1`; `[ppm]` is 10⁻⁶) |
+| volume | `L`, `dL`, `cL`, `mL`, `uL`, `nL`, `pL`, `m3`, `cm3`, `mm3` |
+| mass | `kg`, `g`, `mg`, `ug`, `ng`, `t` |
+| force | `N`, `kN`, `mN`, `uN` |
+| torque | `N.m`, `mN.m` |
+| pressure | `Pa`, `hPa`, `kPa`, `MPa`, `bar`, `mbar`, `[psi]`, `Torr`, `mm[Hg]` |
+| flow | `L/min`, `mL/min`, `uL/min`, `nL/min`, `L/h`, `mL/h`, `L/s`, `mL/s`, `uL/s` |
+| current / voltage / slew | `A`, `mA`, `uA`, `nA`, `V`, `kV`, `mV`, `uV`, `V/s`, `mV/s` |
+| resistance / capacitance / inductance / charge / conductance | `Ohm`, `kOhm`, `MOhm`, `mOhm`, `F`, `mF`, `uF`, `nF`, `pF`, `H`, `mH`, `uH`, `C`, `mC`, `uC`, `S`, `mS`, `uS` |
+| frequency | `Hz`, `kHz`, `MHz`, `GHz` |
+| rotational speed | `{rev}/s`, `{rev}/min` |
+| power / energy / irradiance | `W`, `kW`, `mW`, `uW`, `nW`, `J`, `kJ`, `mJ`, `uJ`, `W/m2`, `mW/cm2`, `uW/cm2` |
+| amount / substance concentration | `mol`, `mmol`, `umol`, `nmol`, `mol/L`, `mmol/L`, `umol/L`, `nmol/L` |
+| photometrics / attenuation / acidity | `lx`, `lm`, `cd`, `dB`, `[pH]` |
+| dimensionless | `%`, `1`, `[ppm]`, `[ppb]` |
 
 The registry is implemented by `bhms.protocol.units` (exact rational
-conversion). Codes are UCUM, case-sensitive: revolutions per minute are written
+conversion) and expanded in v0.3 (`2026-12-15`) with 95+ UCUM units (including
+force `N`, `mN`, `kN`, torque `N.m`, velocity `m/s`, `mm/s`, acceleration `m/s2`,
+energy/irradiance `J`, `mW/cm2`, `uW/cm2`, vacuum pressures `Torr`, `mm[Hg]`,
+amount of substance `mol`, `mmol`, `umol`, capacitance/resistance/inductance `F`,
+`Ohm`, `H`, photometrics `lx`, `lm`, `cd`, acidity `pH`, attenuation `dB`) plus
+compound dimensional algebra (`<num>/<den>` and `<a.b>` products/quotients).
+Codes are UCUM, case-sensitive: revolutions per minute are written
 `{rev}/min` (the UCUM annotation `{rev}` says what is counted; `rpm`, `r/min` and a
 bare `/min` are not registry codes), parts per million `[ppm]`, millimolar
 `mmol/L`. Rotational speed is its own dimension, as angle is: a client converts
 `{rev}/min` to `{rev}/s` but never to `Hz` or `rad`/time, so a rotor speed cannot be
 mistaken for a signal frequency.
+
+In `2026-12-15`, `DeviceDescription` MAY additionally declare `topology` (`aliases`,
+`partOf`, `exclusiveWith`, see chapter 17) plus compatibility digests
+`schemaDigest` (canonical interface digest excluding prose) and `effectiveDigest`
+(digest narrowed to the authenticated caller's policy).
 
 Common spellings that are **not** registry codes, and the code to write instead. An SDK
 MUST refuse them where a unit is declared (BHMS-DEV-042 makes the registry the vocabulary)
@@ -335,9 +392,17 @@ A description served on behalf of a BHMS-Compact endpoint carries the byte
 layout of each action and property, so the gateway can translate. The layout is
 part of the description and therefore of its digest.
 
-`CompactActionLayout = {index, args: CompactField[], result: CompactField[]}`;
+`CompactActionLayout = {index, args: CompactField[], result: CompactField[], runGuardMs?, checks?: CompactCheck[]}`;
+`CompactCheck = {property, argument, tolerance?} | {property, equals, tolerance?}`;
 `CompactField = {name, type, scale?}`; `CompactValue = {index, type, scale?}`;
 `type` ∈ `u8, i8, u16, i16, u32, i32, f32, bool`. Semantics are in §11.4.
+
+On leased actions with `onLeaseLoss: "hold"`, the optional integer
+`runGuardMs` declares a local run permit window of 100 through 60,000 ms.
+Include it in the digest. Its presence selects [guarded execution](11-compact-binding.md#guarded-execution)
+even for a gateway that could otherwise use ordinary HOLD. Omit the field
+when the board does not implement the guard. A per-action window cannot
+establish a device-wide `safety.onDisconnect` policy.
 
 **BHMS-DEV-070** The `args` of a compact layout MUST map every member of the
 action's `input` exactly once (a fixed-width frame cannot omit a member), and
@@ -346,6 +411,32 @@ gateway applies and records (BHMS-DEV-044). Every `result` field MUST name a
 member of `output`. `index` values MUST be unique per device among actions and
 among properties.
 
+An action with `compact.checks` MUST have an effect other than `none`,
+declare `completionEvidence: "measured"` and list each property in
+`verifiedBy` exactly once. Its nonempty checks MUST cover those properties
+exactly once. Each property MUST have a Compact layout, `evidence: "measured"`
+and `readEffect: "none"`. Each check specifies exactly one of the following.
+
+- `argument` names a mapped input member. Use the admitted argument after
+  applying defaults and unwrapping quantities in the declared unit (BHMS-DEV-043).
+- `equals` gives a literal boolean or finite number in the property's units.
+
+A boolean property requires a boolean target and forbids `tolerance`. A numeric
+property requires a numeric target and a declared `x-bhms-unit`. A numeric
+argument MUST declare the same unit. Numeric tolerance is finite, nonnegative
+and expressed in that unit. It defaults to zero. These rules are checked
+before mounting the device. No check evaluates code supplied by the endpoint.
+
+For example, a filter that measures its output wavelength in nm and its lock
+state can require both checks in the same action layout.
+
+```json
+{"checks": [
+  {"property": "observed", "argument": "target", "tolerance": 0.5},
+  {"property": "locked", "equals": true}
+]}
+```
+
 **BHMS-DEV-071** A compact field with `scale` MUST be mirrored in the
 description: the corresponding `input` member (and, for result fields, the
 `output` member; for properties, the property `schema`) MUST declare
@@ -353,8 +444,9 @@ description: the corresponding `input` member (and, for result fields, the
 field type's range times `scale`. This makes every gateway refusal under
 BHMS-CMP-010 predictable from the description. Because decimal steps such as 0.1
 are not exact in binary floating point, BHMS validators MUST evaluate
-`multipleOf` with a relative tolerance of 1e-9 (or exact decimal arithmetic),
-the same tolerance as BHMS-CMP-010.
+`multipleOf` on floats via `|q - round(q)| <= max(1e-9, 1e-12 * |q|)` (or exact
+decimal arithmetic), so `0.3` / `0.1` and `50.1` / `0.1` pass while `50000000.03` /
+`0.1` is rejected properly (BHMS-DEV-071 / BHMS-CMP-010).
 A compact field of an integer wire type (`u8`, `i8`, `u16`, `i16`, `u32`, `i32`)
 without `scale` carries the value unchanged, so its mirrored schema MUST be
 `type: "integer"` or declare `multipleOf: 1`, with `minimum` and `maximum` inside
@@ -362,3 +454,7 @@ the type's range; a bare `number` schema would admit fractions the wire cannot
 carry. A `bool` field mirrors `type: "boolean"`; an `f32` field mirrors `number`.
 A description that omits this mirroring is invalid, so a gateway never has to
 round a value (BHMS-CMP-010).
+
+## 4.9 Projections and batch reads
+
+**BHMS-DEV-073** From `2027-01-15`, when requested, servers MUST project selected description sections and return batch observations keyed by property name.

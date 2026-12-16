@@ -1,4 +1,4 @@
-# BHMS — Bud HMS Protocol, version 2026-11-15 (v0.2)
+# BHMS — Bud HMS Protocol, version 2027-01-15 (v0.4)
 
 BHMS lets AI agents, programs and people **discover, observe and operate physical
 devices** through one small protocol. It borrows MCP's shape (JSON-RPC 2.0,
@@ -40,6 +40,8 @@ The normative chapters are:
 | [13-security.md](13-security.md) | Identity, scopes, untrusted text, stop authority |
 | [14-conformance.md](14-conformance.md) | Every requirement ID and how it is tested |
 | [15-mappings.md](15-mappings.md) | BHMS ↔ MCP, WoT TD 1.1, OPC UA, ROS 2 actions, Home Assistant |
+| [16-streams-and-blobs.md](16-streams-and-blobs.md) | Binary blobs (`blobs/*`), streams (`streams/*`), `ws-binary`, `http-octet`, `unix-shm`, `ImageContent` |
+| [17-drivers-and-topology.md](17-drivers-and-topology.md) | `ResourceTopology`, `schemaDigest`/`effectiveDigest`, bus locking, `bhms.drivers`, SBC profile |
 | [CHANGELOG.md](CHANGELOG.md) | Version history |
 
 Machine-readable sources:
@@ -61,16 +63,16 @@ advertised by `server/discover` (BHMS-LIF-020).
 |---|---|---|---|
 | `server/discover` | core | `{}` → `{supportedVersions, serverInfo, capabilities, epoch, limits, instructions?, principal?}` | 03 |
 | `devices/list` | core | `{filter?, cursor?, limit?}` → `{devices: DeviceSummary[], nextCursor?}` | 04 |
-| `devices/describe` | core | `{deviceId, digest?}` → `{description: DeviceDescription}` | 04 |
-| `properties/read` | core | `{deviceId, property, maxAgeMs?, fresh?}` → `{observation}` | 05 |
-| `actions/invoke` | core | `{deviceId, action, arguments, operationKey?, leaseId?, deadlineMs?, waitMs?, require?, descriptionDigest?}` → `{operation, replayed}` | 06 |
+| `devices/describe` | core | `{deviceId, digest?, sections?, names?}` → `{description: DeviceDescription}` | 04 |
+| `properties/read` | core | `{deviceId, property \| properties, maxAgeMs?, fresh?, leaseId?, challenge?}` → `{observation \| observations, deviceId?, errors?}` | 05, 17 |
+| `actions/invoke` | core | `{deviceId, action, arguments, operationKey?, leaseId?, deadlineMs?, waitMs?, require?, descriptionDigest?, dryRun?}` → `{operation, replayed}` | 06 |
 | `operations/get` | core | `{operationId}` → `{operation}` | 06 |
 | `operations/wait` | core | `{operationId, timeoutMs}` → `{operation}` | 06 |
 | `operations/list` | core | `{deviceId?, state?, parentOperationId?, cursor?, limit?}` → `{operations, nextCursor?}` | 06 |
 | `operations/cancel` | core | `{operationId, reason?}` → `{operation}` | 06 |
 | `stop` | core | `{deviceIds \| scope: "all", reason, waitMs?}` → `{stops: DeviceStop[]}` | 07 |
 | `subscriptions/listen` | core | `{notifications}` → stream of notifications, then `{endReason}` when the server ends it | 03 |
-| `leases/acquire` | `leases` | `{resources, ttlMs, waitMs?}` → `{lease}` | 07 |
+| `leases/acquire` | `leases` | `{resources, ttlMs, waitMs?, priority?}` → `{lease}` | 07 |
 | `leases/renew` | `leases` | `{leaseId, ttlMs}` → `{lease}` | 07 |
 | `leases/release` | `leases` | `{leaseId}` → `{lease}` | 07 |
 | `events/read` | `events` | `{after?, limit?, deviceId?, types?}` → `{events, cursor, gap}` | 09 |
@@ -79,9 +81,26 @@ advertised by `server/discover` (BHMS-LIF-020).
 | `programs/get` | `programs.registry` | `{digest}` → `{program, info}` | 08 |
 | `programs/list` | `programs.registry` | `{cursor?, limit?}` → `{programs: ProgramInfo[], nextCursor?}` | 08 |
 | `operations/resolve` | `operations.resolve` | `{operationId, resolution?}` → `{operation}` | 06 |
+| `blobs/write` | `blobs` | `{dataBase64, mediaType, ttlMs?, targetDeviceId?}` → `{blob}` | 16 |
+| `blobs/read` | `blobs` | `{blobId, offset?, length?}` → `{blob, dataBase64}` | 16 |
+| `blobs/delete` | `blobs` | `{blobId}` → `{deleted}` | 16 |
+| `streams/open` | `streams` | `{deviceId, source, delivery?, maxBuffered?, dropPolicy?, mimeType?, direction?, leaseId?, onLeaseLoss?, closeOnDisconnect?}` → `{stream}` | 16 |
+| `streams/pull` | `streams` | `{streamId, maxFrames?, timeoutMs?}` → `{frames, dropped, closed}` | 16 |
+| `streams/stats` | `streams` | `{streamId}` → `{stats}` | 16 |
+| `streams/close` | `streams` | `{streamId \| pipeId}` → `{closed}` | 16 |
+| `leases/delegate` | `leases` | `{parentLeaseId, delegateTo, resources?, ttlMs?, allowedActions?}` → `{lease}` | 07 |
+| `leases/list` | `leases` | `{resource?}` → `{leases, queueDepth?}` | 07 |
+| `programs/validate` | `programs` | `{program, arguments?}` → `{valid, digest?, issues?, info?, error?}` | 08 |
+| `manuals/toc` | `manuals` | `{deviceId?}` → `{target, title, provenance, stale, ttlMs, cacheScope, sections, pinnedTo?, format?}` | 12 |
+| `manuals/read` | `manuals` | `{deviceId?, sections?}` → `{target, title, provenance, stale, ttlMs, cacheScope, sections, pinnedTo?, format?}` | 12 |
+| `streams/push` | `streams` | `{streamId, dataBase64?, blobId?, mediaType?, ptsNs?, metadata?, eos?}` → `{frame, creditsRemaining, accepted?, sequence?, creditsAvailable?}` | 16 |
+| `streams/pipe` | `streams` | `{source, sink, maxBuffered?, onSourceLost?, leaseId?}` → `{pipe}` | 16 |
 
 Every result additionally carries `resultType: "complete"` and MAY carry `_meta`.
 Every request's `params` carries `_meta` with `bhms/protocolVersion`.
+
+For `actions/invoke` with `dryRun: true`, the alternative result is
+[`ActionsDryRunResult`](06-operations.md#612-preflight). It has no operation ID.
 
 ## Notifications
 
@@ -92,6 +111,7 @@ Every request's `params` carries `_meta` with `bhms/protocolVersion`.
 | `notifications/operation` | server → client | `subscriptions/listen` (`operations`) | 06 |
 | `notifications/observation` | server → client | `subscriptions/listen` (`observations`) | 05 |
 | `notifications/event` | server → client | `subscriptions/listen` (`events`) | 09 |
+| `notifications/stream/frame` | server → client | `subscriptions/listen` / `streams/open` | 16 |
 | `notifications/cancelled` | client → server | Abandon an in-flight request (including a subscription) | 03 |
 
 ## Conventions
@@ -108,8 +128,6 @@ CMP compact binding, AGT agent surface, SEC security, CNF conformance).
 Identifiers are never reused; a withdrawn requirement keeps its number with the
 note "withdrawn".
 
-The protocol version string for this revision is **`2026-11-15`** (v0.2). Servers of this
-revision also serve **`2026-11-13`** (v0.1) requests with v0.1 behaviour (§3.3, BHMS-LIF-026).
-What v0.2 adds — cumulative budgets of grants, program-scoped grants, late-report evidence, the
-request credential carrier, compact link allowances and measured compact completion — is listed
-with its evidence in [CHANGELOG.md](CHANGELOG.md).
+The protocol version string for this revision is **`2027-01-15`** (v0.4). Servers of this
+revision also serve **`2026-12-15`** (v0.3), **`2026-11-15`** (v0.2) and **`2026-11-13`** (v0.1) requests with backwards-compatible behaviour (§3.3, BHMS-LIF-026).
+What v0.4 adds — Agent Manuals, MCP 2.0 MRTR Elicitation, bidirectional streams/piping, fair/delegated leases, `dryRun`/batch reads, coordinate frames, mediation/Ghost Hand safety, and opt-in `io.bhms/*` Layer 2 extensions — is summarized in [CHANGELOG.md](CHANGELOG.md).

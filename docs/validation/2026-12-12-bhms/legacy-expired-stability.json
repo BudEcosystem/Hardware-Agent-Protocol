@@ -1,0 +1,34 @@
+{
+  "stations": 32,
+  "property": "stable",
+  "maxAgeMs": 1000,
+  "refusals": [
+    {
+      "bhmsCode": "STALE",
+      "field": "maxAgeMs",
+      "bound": 1000,
+      "mayHaveActed": false,
+      "retry": "after-reconcile",
+      "hint": "ask for a larger maxAgeMs or check the device's acquisition latency",
+      "message": "balance.stable: the newest observation is 1180 ms old, above maxAgeMs 1000"
+    },
+    {
+      "bhmsCode": "STALE",
+      "field": "maxAgeMs",
+      "bound": 1000,
+      "mayHaveActed": false,
+      "retry": "after-reconcile",
+      "hint": "Check acquisition and transport delays.",
+      "message": "observation exceeds the requested age at response time"
+    },
+    {
+      "bhmsCode": "STALE",
+      "field": "maxAgeMs",
+      "bound": 1000,
+      "mayHaveActed": false,
+      "retry": "after-reconcile",
+      "hint": "Check acquisition and transport delays.",
+      "message": "observation exceeds the requested age at response time"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "$comment": "manuals/read response (v0.4).",
+  "against": "#/$defs/ManualsReadResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 32,
+    "result": {
+      "resultType": "complete",
+      "target": {
+        "scope": "server",
+        "serverName": "lab"
+      },
+      "title": "Lab",
+      "provenance": "server-declared",
+      "stale": false,
+      "ttlMs": 60000,
+      "cacheScope": "private",
+      "sections": [
+        {
+          "id": "overview",
+          "title": "Overview",
+          "source": "authored",
+          "tokensEst": 4,
+          "content": "Lab instruments"
+        }
+      ]
+    }
+  }
+}

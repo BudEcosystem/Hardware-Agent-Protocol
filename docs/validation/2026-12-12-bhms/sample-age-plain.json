@@ -1,0 +1,119 @@
+{
+  "simulated": true,
+  "guarded": false,
+  "limitMs": 250,
+  "records": [
+    {
+      "step": "read",
+      "pauseMs": 0,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 30",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "read",
+      "pauseMs": 25,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 31",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "read",
+      "pauseMs": 425,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 32",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "read",
+      "pauseMs": 600,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 33",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "waitUntil",
+      "pauseMs": 0,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 34",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "waitUntil",
+      "pauseMs": 25,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 35",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "waitUntil",
+      "pauseMs": 425,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 36",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    },
+    {
+      "step": "waitUntil",
+      "pauseMs": 600,
+      "state": "completed",
+      "error": null,
+      "acted": null,
+      "trace": [
+        "read",
+        "set 37",
+        "measure"
+      ],
+      "children": 1,
+      "replayed": true
+    }
+  ]
+}

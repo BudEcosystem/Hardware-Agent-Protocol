@@ -1,0 +1,1070 @@
+[
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "revision": "r0",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      17,
+      15,
+      13,
+      12,
+      10,
+      9
+    ],
+    "usedAges": [
+      16,
+      14,
+      13,
+      11
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 108.0,
+      "right": 72.0
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        2,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "invalid",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        null
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "input_power",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "late",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "maxAgeMs",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "revision": "r0",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      12,
+      11,
+      10,
+      9,
+      8,
+      7
+    ],
+    "usedAges": [
+      12,
+      11,
+      10,
+      9
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 108,
+      "right": 72
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        2,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "invalid",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        null
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "input_power",
+    "retry": "never"
+  },
+  {
+    "gateway": "python",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "late",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "maxAgeMs",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "revision": "r0",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      24,
+      21,
+      18,
+      16,
+      14,
+      12
+    ],
+    "usedAges": [
+      22,
+      19,
+      17,
+      15
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 108,
+      "right": 72
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        2,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "invalid",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        null
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "input_power",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "late",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "maxAgeMs",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "revision": "r0",
+    "sequence": [
+      1,
+      2
+    ],
+    "sameEpoch": true,
+    "challenges": 6,
+    "ages": [
+      19,
+      15,
+      14,
+      11,
+      9,
+      7
+    ],
+    "usedAges": [
+      16,
+      15,
+      12,
+      10
+    ],
+    "values": {
+      "selected_port": "right",
+      "input_power": 180,
+      "left": 108,
+      "right": 72
+    },
+    "units": {
+      "selected_port": null,
+      "input_power": "mW",
+      "left": "mW",
+      "right": "mW"
+    }
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        2,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r1"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        3,
+        1,
+        90,
+        "right"
+      ],
+      [
+        5,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        54.0
+      ],
+      [
+        "right",
+        36.0
+      ],
+      [
+        "revision",
+        "r2"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "revision",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "invalid",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        null
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "input_power",
+    "retry": "never"
+  },
+  {
+    "gateway": "node",
+    "sdk": "node",
+    "station": "Pine",
+    "fault": "late",
+    "changes": [],
+    "trace": [
+      [
+        "revision",
+        "r0"
+      ],
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "left",
+        108.0
+      ],
+      [
+        "right",
+        72.0
+      ],
+      [
+        "revision",
+        "r0"
+      ]
+    ],
+    "other": {},
+    "error": "STALE",
+    "field": "maxAgeMs",
+    "retry": "never"
+  }
+]

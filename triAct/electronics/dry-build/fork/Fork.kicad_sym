@@ -1,0 +1,187 @@
+(kicad_symbol_lib
+	(version 20231120)
+	(generator "kicad_symbol_editor")
+	(symbol "WireLands"
+		(pin_names (offset 0.8))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 12 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "4 individual soldered leads"
+			(at 0 9 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(symbol "WireLands_0_1"
+			(rectangle
+				(start -14 7.62)
+				(end 14 -12.7)
+				(stroke
+					(width 0.18)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "WireLands_1_1"
+			(pin passive line
+				(at -17.78 5.08 0)
+				(length 3.78)
+				(name "Anode" (effects (font (size 0.9 0.9))))
+				(number "1" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 0 0)
+				(length 3.78)
+				(name "Cathode" (effects (font (size 0.9 0.9))))
+				(number "2" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 -5.08 0)
+				(length 3.78)
+				(name "Emitter" (effects (font (size 0.9 0.9))))
+				(number "3" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 -10.16 0)
+				(length 3.78)
+				(name "Collector" (effects (font (size 0.9 0.9))))
+				(number "4" (effects (font (size 0.95 0.95))))
+			)
+		)
+	)
+	(symbol "Fork"
+		(pin_names (offset 0.8))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 12 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "EE-SX1320"
+			(at 0 9 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://omronfs.omron.com/en_US/ecb/products/pdf/en-ee_sx1320.pdf"
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(symbol "Fork_0_1"
+			(rectangle
+				(start -14 7.62)
+				(end 14 -12.7)
+				(stroke
+					(width 0.18)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Fork_1_1"
+			(pin passive line
+				(at -17.78 5.08 0)
+				(length 3.78)
+				(name "LED anode" (effects (font (size 0.9 0.9))))
+				(number "1" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 0 0)
+				(length 3.78)
+				(name "LED cathode" (effects (font (size 0.9 0.9))))
+				(number "2" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 -5.08 0)
+				(length 3.78)
+				(name "Detector emitter" (effects (font (size 0.9 0.9))))
+				(number "3" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 -10.16 0)
+				(length 3.78)
+				(name "Detector collector" (effects (font (size 0.9 0.9))))
+				(number "4" (effects (font (size 0.95 0.95))))
+			)
+		)
+	)
+	(symbol "Terminator"
+		(pin_names (offset 0.8))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 0 12 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Value" "215k 1% 0402"
+			(at 0 9 0)
+			(effects (font (size 1.15 1.15)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf"
+			(at 0 0 0)
+			(effects
+				(font (size 1.15 1.15))
+				(hide yes)
+			)
+		)
+		(symbol "Terminator_0_1"
+			(rectangle
+				(start -14 7.62)
+				(end 14 -12.7)
+				(stroke
+					(width 0.18)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Terminator_1_1"
+			(pin passive line
+				(at -17.78 5.08 0)
+				(length 3.78)
+				(name "Collector end" (effects (font (size 0.9 0.9))))
+				(number "1" (effects (font (size 0.95 0.95))))
+			)
+			(pin passive line
+				(at -17.78 0 0)
+				(length 3.78)
+				(name "Emitter end" (effects (font (size 0.9 0.9))))
+				(number "2" (effects (font (size 0.95 0.95))))
+			)
+		)
+	)
+)

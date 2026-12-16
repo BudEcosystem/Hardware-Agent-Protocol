@@ -1,0 +1,324 @@
+{
+  "compiled_sha256": {
+    "uvc-burst": "a810d7542736af56f66482d02d73eef54687a2fc907662ff881dae4fd9a908cd",
+    "uvc-test-double": "9726a3849e647f8a4bda39e91c515434f4528387449339c7cd9b402f87b7b83e"
+  },
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "files_sha256": {
+    "Makefile": "bed46b7ec2ceecabc24cdd24366d106369c005ad159fc7d5192dc6d908fc4917",
+    "test_uvc.py": "d29bac7d4729ce1c9cf128cb8f6dafb60a8a0a85ca3fad4ffa233dc0c19bd065",
+    "tests/uvc_fake.c": "70c2d5c9b38f7a916afab6f9567185c42dacc14f54ae16c384966258ccfe4b6b",
+    "uvc.py": "291bd92bb25b5b6ddfff585aab261b97f56aba68e4fb0eac5fa046b8bcf595fd",
+    "uvc_burst.c": "dc9883a4df6fddeaf3185fac7310f1cb30b66798ac8c68c6a71bab25abefd0d1",
+    "uvc_io.h": "79cf73a172f6ff196cd9030afdd8641e99cc02737054cdb201b480d37a158774"
+  },
+  "kernel": "7.0.0-42-generic",
+  "kernel_or_device_emulation": false,
+  "observations": {
+    "inspect_only": {
+      "backend": "native-test-double",
+      "controls": {
+        "auto_white_balance": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 1
+        },
+        "autogain": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 1
+        },
+        "contrast": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 7
+        },
+        "exposure_100us": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": true,
+          "step": 1,
+          "value": 36
+        },
+        "exposure_auto": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": true,
+          "step": 1,
+          "value": 0
+        },
+        "focus": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": true,
+          "step": 1,
+          "value": 12
+        },
+        "focus_auto": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": true,
+          "step": 1,
+          "value": 1
+        },
+        "gain": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": true,
+          "step": 1,
+          "value": 2
+        },
+        "sharpness": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 7
+        },
+        "white_balance_temperature": {
+          "flags": 16,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 3600
+        },
+        "zoom_absolute": {
+          "flags": 0,
+          "max": 10000,
+          "min": 0,
+          "required": false,
+          "step": 1,
+          "value": 100
+        }
+      },
+      "fourcc": 1448695129,
+      "height": 480,
+      "period": [
+        1,
+        15
+      ],
+      "width": 640
+    },
+    "normal": {
+      "backend": "native-test-double",
+      "buffer_age_ns": [
+        1321539,
+        784790
+      ],
+      "controls": {
+        "auto_white_balance": 0,
+        "autogain": 0,
+        "contrast": 5,
+        "exposure_100us": 100,
+        "exposure_auto": 1,
+        "focus": 14,
+        "focus_auto": 0,
+        "gain": 3,
+        "sharpness": 7,
+        "white_balance_temperature": 4000,
+        "zoom_absolute": 100
+      },
+      "first_timestamp_after_stream_start_ns": 99999651,
+      "fourcc": "MJPG",
+      "height": 2448,
+      "interframe_ns": 33333000,
+      "period": [
+        1,
+        30
+      ],
+      "preserved_jpeg_bytes": [
+        292837,
+        297164
+      ],
+      "sequences": [
+        2,
+        3
+      ],
+      "source": "fixture",
+      "width": 3264
+    },
+    "readonly": {
+      "backend": "native-test-double",
+      "buffer_age_ns": [
+        261568,
+        263885
+      ],
+      "controls": {
+        "auto_white_balance": 0,
+        "autogain": 0,
+        "contrast": 5,
+        "exposure_100us": 100,
+        "exposure_auto": 1,
+        "focus": 14,
+        "focus_auto": 0,
+        "gain": 3,
+        "sharpness": 7,
+        "white_balance_temperature": 4000,
+        "zoom_absolute": 100
+      },
+      "first_timestamp_after_stream_start_ns": 99999724,
+      "fourcc": "MJPG",
+      "height": 2448,
+      "interframe_ns": 33333000,
+      "period": [
+        1,
+        30
+      ],
+      "preserved_jpeg_bytes": [
+        292837,
+        297164
+      ],
+      "sequences": [
+        2,
+        3
+      ],
+      "source": "fixture",
+      "width": 3264
+    },
+    "retries": {
+      "backend": "native-test-double",
+      "buffer_age_ns": [
+        2866152,
+        293802
+      ],
+      "controls": {
+        "auto_white_balance": 0,
+        "autogain": 0,
+        "contrast": 5,
+        "exposure_100us": 100,
+        "exposure_auto": 1,
+        "focus": 14,
+        "focus_auto": 0,
+        "gain": 3,
+        "sharpness": 7,
+        "white_balance_temperature": 4000,
+        "zoom_absolute": 100
+      },
+      "first_timestamp_after_stream_start_ns": 99999634,
+      "fourcc": "MJPG",
+      "height": 2448,
+      "interframe_ns": 33333000,
+      "period": [
+        1,
+        30
+      ],
+      "preserved_jpeg_bytes": [
+        292837,
+        297164
+      ],
+      "sequences": [
+        2,
+        3
+      ],
+      "source": "fixture",
+      "width": 3264
+    },
+    "rollover": {
+      "backend": "native-test-double",
+      "buffer_age_ns": [
+        275941,
+        262826
+      ],
+      "controls": {
+        "auto_white_balance": 0,
+        "autogain": 0,
+        "contrast": 5,
+        "exposure_100us": 100,
+        "exposure_auto": 1,
+        "focus": 14,
+        "focus_auto": 0,
+        "gain": 3,
+        "sharpness": 7,
+        "white_balance_temperature": 4000,
+        "zoom_absolute": 100
+      },
+      "first_timestamp_after_stream_start_ns": 99999030,
+      "fourcc": "MJPG",
+      "height": 2448,
+      "interframe_ns": 33334000,
+      "period": [
+        1,
+        30
+      ],
+      "preserved_jpeg_bytes": [
+        292837,
+        297164
+      ],
+      "sequences": [
+        4294967295,
+        0
+      ],
+      "source": "fixture",
+      "width": 3264
+    }
+  },
+  "original_jpeg_sha256": [
+    "c9062539790b2e270650507d1d67cc1c815e9cceb3a8b28881d8433c3b9c4a73",
+    "e71f5c0580da719159dd6ac5b24053d9f362b34c6fc10b2a6000c5aa8aa0083c"
+  ],
+  "production_backend": "linux-v4l2",
+  "refusals": {
+    "automatic_wb": "Automatic imaging mode cannot be enrolled",
+    "bad_clock": "Unreliable camera timestamp, data or sequence",
+    "bad_source": "Unreliable camera timestamp, data or sequence",
+    "broken_jpeg": "Native JPEG cannot be decoded at the enrolled geometry.",
+    "control_clamped": "Manual readback differs: sharpness",
+    "control_drift": "Manual readback differs: sharpness",
+    "error_buffer": "Unreliable camera timestamp, data or sequence",
+    "exposure_exceeds_one_frame": "Invalid measured UVC setting exposure_100us.",
+    "extra_encoded_exposure": "Native JPEG entropy data could not be strictly decoded as two frames.",
+    "fps_drift": "Registered MJPEG size, progressive field or frame period differs from readback",
+    "future_clock": "Invalid buffer clock",
+    "hardware_caller_rejects_test_binary": "Captured UVC mode or processing controls differ from enrollment.",
+    "hung_up": "UVC stream unavailable",
+    "identity_changed_during_capture": "UVC connection changed during acquisition.",
+    "inventory_blocks_double_as_hardware": "Inventory did not identify the same physical UVC connection.",
+    "missing_eoi": "Invalid native MJPEG payload.",
+    "missing_sharpness": "Supported control missing from enrollment: sharpness",
+    "missing_zoom": "Supported control missing from enrollment: zoom_absolute",
+    "one_replayed_frame_after_restart": "UVC camera repeated previous image bytes.",
+    "overflow": "Unreliable camera timestamp, data or sequence",
+    "pre_challenge_buffers": "UVC frame lacks a qualified capture time or buffer.",
+    "regular_file_hardware_python": "Expected an opened USB Video Class character device.",
+    "regular_file_production_binary": "Expected an opened V4L2 character device",
+    "repeat_sequence": "Unreliable camera timestamp, data or sequence",
+    "replayed_after_intervening_burst_and_restart": "UVC camera repeated previous image bytes.",
+    "replayed_bytes": "The camera frames do not form two distinct, fresh exposures at the enrolled cadence.",
+    "rounded_fps": "Registered MJPEG size, progressive field or frame period differs from readback",
+    "rounded_mode": "Registered MJPEG size, progressive field or frame period differs from readback",
+    "slow_cadence": "Camera cadence changed during measurement",
+    "stale_clock": "Unreliable camera timestamp, data or sequence",
+    "timeout": "UVC stream unavailable",
+    "trailing_bytes": "The camera frames do not form two distinct, fresh exposures at the enrolled cadence.",
+    "truncated_burst": "Invalid native MJPEG payload.",
+    "truncated_scan_with_eoi": "Native JPEG entropy data could not be strictly decoded as two frames.",
+    "unenrolled_helper": "UVC helper differs from the registered executable.",
+    "unplug": "DQBUF: No such device",
+    "unplug_replug_before_capture": "The non-unique USB camera connection needs a fresh registration.",
+    "unsupported_hue": "Enrolled camera control is unavailable",
+    "unsupported_range": "Invalid or unreadable enrolled camera setting",
+    "wrong_decoded_shape": "Native JPEG cannot be decoded at the enrolled geometry.",
+    "wrong_driver": "Expected an identified, streaming USB video interface"
+  },
+  "result": "passed",
+  "scope": "Native user-space transport and decoded synthetic JPEGs. No USB camera present or opened.",
+  "strict_decoder": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+  "test_backend": "native-test-double",
+  "tests_run": 8
+}

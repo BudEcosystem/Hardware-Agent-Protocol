@@ -13,6 +13,7 @@ from bhms.protocol.types._base import (
     _text, _Wire,
 )
 from bhms.protocol.types.devices import Observation
+from bhms.protocol.types._base import EffectClass
 
 
 # --------------------------------------------------------------------------- operations
@@ -122,6 +123,21 @@ class ActionsInvokeParams(_Params):
     wait_ms: Optional[NonNegInt] = None
     require: Optional[Requirement] = None
     description_digest: Optional[Digest] = None
+    dry_run: Optional[bool] = None
+
+
+class ActionsDryRunResult(_Result):
+    admitted: Literal[True]
+    device_id: DeviceId
+    action: Name
+    admitted_arguments: dict[str, Any]
+    required_resources: list[ResourceId]
+    requires_lease: bool
+    projected_charges: list[dict[str, Any]] | None = None
+    effect: EffectClass | None = None
+    max_duration_ms: PosInt | None = None
+    dry_run: Literal[True] | None = None
+    would_admit: Literal[True] | None = None
 
 
 class ActionsInvokeResult(_Result):
@@ -291,6 +307,9 @@ class SubscriptionsListenResult(_Wire):
 
 
 class Lease(_Wire):
+    parent_lease_id: ServerId | None = None
+    mode: str | None = None
+    allowed_actions: list[Annotated[str, Field(min_length=1)]] | None = None
     lease_id: ServerId
     resources: Annotated[list[ResourceId], Field(min_length=1, max_length=64)]
     fence: PosInt
@@ -304,6 +323,7 @@ class LeasesAcquireParams(_Params):
     resources: Annotated[list[ResourceId], Field(min_length=1, max_length=64)]
     ttl_ms: PosInt
     wait_ms: Optional[NonNegInt] = None
+    priority: Optional[int] = None
 
 
 class LeasesRenewParams(_Params):

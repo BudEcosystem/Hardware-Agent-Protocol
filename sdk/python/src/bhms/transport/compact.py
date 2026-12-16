@@ -29,7 +29,7 @@ import logging
 import math
 import os
 import struct
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any, Protocol
@@ -37,16 +37,27 @@ from typing import Any, Protocol
 # ----------------------------------------------------------------------------------------------- constants
 
 CHANNEL = 1
+CHANNEL_MULTIDROP = 2
+NODE_BROADCAST = 0xFF
 CONTROL, STATUS_KIND, TELEMETRY = 1, 2, 3
 COMPACT_VERSION = 2  # 2: STOP and STOP_ACK carry a correlation token (BHMS-CMP-050)
+COMPACT_VERSION_V3 = 3  # 3: multi-drop, HOLD on lease loss, READ challenge, u64/i64/bytes
 STOP_TOKEN_NONE = 0  # the token of an endpoint-originated STOP_ACK (its stop input, or a stop begun before its last HELLO): never a gateway's stop
 MAX_PAYLOAD = 192
 
-HELLO_REQ, INVOKE, CANCEL, READ, STOP, QUERY = 0x01, 0x02, 0x03, 0x04, 0x05, 0x06
-HELLO, STATUS, RESULT, VALUE, STOP_ACK, ERROR = 0x81, 0x82, 0x83, 0x84, 0x85, 0xFF
+HELLO_REQ, INVOKE, CANCEL, READ, STOP, QUERY, HOLD = 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07
+HELLO, STATUS, RESULT, VALUE, STOP_ACK, HOLD_ACK, ERROR = 0x81, 0x82, 0x83, 0x84, 0x85, 0x86, 0xFF
 
 HELLO_NEW_SESSION = 0x01
+HELLO_SESSION_TAG = 0x02
 FLAG_FENCING, FLAG_PERSISTENT_EPOCH, FLAG_STOP_SUPPORTED = 0x01, 0x02, 0x04
+V3_HOLD, V3_MULTIDROP, V3_READ_CHALLENGE, V3_EXT_TYPES = 0x01, 0x02, 0x04, 0x08
+V3_HOLD_HANDLE = 0x20
+V3_RUN_GUARD = 0x40
+RUN_PERMIT, GUARDED_INVOKE, RUN_CHALLENGE, GUARD_TRIP = 0x08, 0x09, 0x87, 0x88
+GUARD_EXPIRED = 0xFE
+HOLD_UNCONFIRMED, HOLD_REPORTED = 0, 1
+V3_SESSION_TAG = 0x10
 
 ST_ACCEPTED, ST_RUNNING, ST_COMPLETED, ST_FAILED, ST_CANCELED, ST_REJECTED = 1, 2, 3, 4, 5, 6
 TERMINAL_STATES = (ST_COMPLETED, ST_FAILED, ST_CANCELED, ST_REJECTED)
@@ -56,6 +67,8 @@ EVIDENCE_NONE, EVIDENCE_REPORTED, EVIDENCE_MEASURED = 0, 1, 2
 Q_VALID, Q_STALE, Q_INVALID, Q_UNKNOWN = 0, 1, 2, 3
 AGE_UNKNOWN = 0xFFFFFFFF
 READ_FRESH = 0x01
+READ_CHALLENGE = 0x02
+VEV_CHALLENGE_BIT = 0x80
 STOPACK_INITIATED, STOPACK_CONFIRMED, STOPACK_UNSUPPORTED = 0, 1, 2
 
 ERROR_CODES = {1: "MALFORMED", 2: "UNKNOWN_ACTION", 3: "UNKNOWN_PROPERTY", 4: "OUT_OF_RANGE", 5: "FENCED",
@@ -113,6 +126,26 @@ class Hello:
     max_active: int
     max_args: int
     version: int = COMPACT_VERSION
+    node_id: int = 0
+    v3_caps: int = 0
+
+    @property
+    def hold_handle(self) -> bool:
+        required = V3_HOLD | V3_HOLD_HANDLE
+        return self.version == COMPACT_VERSION_V3 and self.v3_caps & required == required
+
+    @property
+    def run_guard(self) -> bool:
+        return self.tagged and self.fencing and self.hold_handle and bool(self.v3_caps & V3_RUN_GUARD)
+
+    @property
+    def tagged(self) -> bool:
+        return self.version == COMPACT_VERSION_V3 and bool(self.v3_caps & V3_SESSION_TAG)
+
+    @property
+    def frame_session(self) -> int:
+        """The negotiated HM session. Only the low half identifies the boot epoch."""
+        return (self.nonce << 32 | self.epoch) if self.tagged else self.epoch
 
     @property
     def fencing(self) -> bool:
@@ -127,8 +160,11 @@ class Hello:
         return bool(self.flags & FLAG_STOP_SUPPORTED)
 
     def encode(self) -> bytes:
-        return struct.pack("<BBB8sIIHBBB", HELLO, self.version, self.flags, self.digest8, self.epoch, self.nonce,
+        base = struct.pack("<BBB8sIIHBBB", HELLO, self.version, self.flags, self.digest8, self.epoch, self.nonce,
                            self.last_handle, self.ring, self.max_active, self.max_args)
+        if self.version >= COMPACT_VERSION_V3:
+            return base + struct.pack("<BB", self.node_id, self.v3_caps)
+        return base
 
 
 @dataclass(frozen=True)
@@ -138,9 +174,55 @@ class Invoke:
     args: bytes = b""
     fence: int = 0
     ttl_ms: int = 0
+    guarded: bool = False
 
     def encode(self) -> bytes:
-        return struct.pack("<BHBIH", INVOKE, self.handle, self.action, self.fence, self.ttl_ms) + self.args
+        kind = GUARDED_INVOKE if self.guarded else INVOKE
+        return struct.pack("<BHBIH", kind, self.handle, self.action, self.fence, self.ttl_ms) + self.args
+
+
+@dataclass(frozen=True)
+class _GuardRound:
+    handle: int
+    fence: int
+    round: int
+    duration_ms: int
+
+    def __post_init__(self) -> None:
+        for value, maximum in ((self.handle, 65535), (self.fence, 0xFFFFFFFF),
+                               (self.round, 0xFFFFFFFF), (self.duration_ms, 65535)):
+            if type(value) is not int or not 1 <= value <= maximum:
+                raise CompactError("run guard fields must be positive and fit the wire layout")
+
+    def _encode(self, kind: int) -> bytes:
+        return struct.pack("<BHIIH", kind, self.handle, self.fence, self.round, self.duration_ms)
+
+
+@dataclass(frozen=True)
+class RunChallenge(_GuardRound):
+    def encode(self) -> bytes:
+        return self._encode(RUN_CHALLENGE)
+
+
+@dataclass(frozen=True)
+class RunPermit(_GuardRound):
+    def encode(self) -> bytes:
+        return self._encode(RUN_PERMIT)
+
+
+@dataclass(frozen=True)
+class GuardTrip:
+    handle: int
+    fence: int
+    status: int
+
+    def __post_init__(self) -> None:
+        if (not 1 <= self.handle <= 65535 or not 1 <= self.fence <= 0xFFFFFFFF
+                or self.status not in (HOLD_UNCONFIRMED, HOLD_REPORTED)):
+            raise CompactError("invalid guard trip")
+
+    def encode(self) -> bytes:
+        return struct.pack("<BHIB", GUARD_TRIP, self.handle, self.fence, self.status)
 
 
 @dataclass(frozen=True)
@@ -156,13 +238,44 @@ class Read:
     request: int
     prop: int
     flags: int = 0
+    challenge: int | None = None
 
     @property
     def fresh(self) -> bool:
         return bool(self.flags & READ_FRESH)
 
     def encode(self) -> bytes:
+        if self.challenge is not None:
+            return struct.pack("<BHBBI", READ, self.request, self.prop, self.flags | READ_CHALLENGE, self.challenge)
         return struct.pack("<BHBB", READ, self.request, self.prop, self.flags)
+
+
+@dataclass(frozen=True)
+class Hold:
+    resource_mask: int
+    fence: int
+    handle: int | None = None
+
+    def encode(self) -> bytes:
+        if self.handle is not None:
+            if self.resource_mask != 0 or not 0 < self.handle <= 0xFFFF:
+                raise CompactError("scoped HOLD requires mask zero and a nonzero u16 handle")
+            return struct.pack("<BBIH", HOLD, 0, self.fence, self.handle)
+        return struct.pack("<BBI", HOLD, self.resource_mask, self.fence)
+
+
+@dataclass(frozen=True)
+class HoldAck:
+    resource_mask: int
+    status: int = HOLD_UNCONFIRMED
+    handle: int | None = None
+
+    def encode(self) -> bytes:
+        if self.handle is not None:
+            if not self.resource_mask or not 0 < self.handle <= 0xFFFF:
+                raise CompactError("scoped HOLD_ACK requires a resource mask and a nonzero u16 handle")
+            return struct.pack("<BBBH", HOLD_ACK, self.resource_mask, self.status, self.handle)
+        return struct.pack("<BBB", HOLD_ACK, self.resource_mask, self.status)
 
 
 @dataclass(frozen=True)
@@ -246,21 +359,28 @@ class Error:
         return struct.pack("<BBHBB", ERROR, self.request_type, self.ident, self.code, self.detail)
 
 
-Message = HelloReq | Hello | Invoke | Cancel | Read | Stop | Query | Status | Result | Value | StopAck | Error
+Message = (HelloReq | Hello | Invoke | Cancel | Read | Stop | Query | Hold | Status | Result | Value | StopAck
+           | HoldAck | Error | RunChallenge | RunPermit | GuardTrip)
 
 # (struct format after the type byte, exact length incl. type byte or minimum for variable messages, variable?)
 _FIXED: dict[int, tuple[struct.Struct, int, bool]] = {
     HELLO_REQ: (struct.Struct("<BBI"), 7, False),
-    HELLO: (struct.Struct("<BB8sIIHBBB"), 24, False),
+    HELLO: (struct.Struct("<BB8sIIHBBB"), 24, True),
     INVOKE: (struct.Struct("<HBIH"), 10, True),
+    GUARDED_INVOKE: (struct.Struct("<HBIH"), 10, True),
+    RUN_CHALLENGE: (struct.Struct("<HIIH"), 13, False),
+    RUN_PERMIT: (struct.Struct("<HIIH"), 13, False),
+    GUARD_TRIP: (struct.Struct("<HIB"), 8, False),
     CANCEL: (struct.Struct("<H"), 3, False),
-    READ: (struct.Struct("<HBB"), 5, False),
+    READ: (struct.Struct("<HBB"), 5, True),
     STOP: (struct.Struct("<BB"), 3, False),
     QUERY: (struct.Struct("<H"), 3, False),
+    HOLD: (struct.Struct("<BI"), 6, False),
     STATUS: (struct.Struct("<HBBB"), 6, False),
     RESULT: (struct.Struct("<HBBB"), 6, True),
     VALUE: (struct.Struct("<HBBBII"), 14, True),
     STOP_ACK: (struct.Struct("<BBBB"), 5, False),
+    HOLD_ACK: (struct.Struct("<BB"), 3, False),
     ERROR: (struct.Struct("<BHBB"), 6, False),
 }
 
@@ -275,6 +395,11 @@ def decode(payload: bytes) -> Message:
     if layout is None:
         raise CompactError(f"unknown message type 0x{kind:02x}")
     fmt, length, variable = layout
+    if kind in (HOLD, HOLD_ACK) and len(payload) == length + 2:
+        handle, = struct.unpack_from("<H", payload, length)
+        if not handle or (kind == HOLD) != (payload[1] == 0):
+            raise CompactError("invalid scoped HOLD handle or resource mask")
+        return (Hold if kind == HOLD else HoldAck)(*fmt.unpack_from(payload, 1), handle=handle)
     if len(payload) < length or (not variable and len(payload) != length):
         raise CompactError(f"message 0x{kind:02x} has {len(payload)} bytes, its layout needs "
                            f"{'at least ' if variable else ''}{length}")
@@ -284,26 +409,46 @@ def decode(payload: bytes) -> Message:
         return HelloReq(nonce=fields[2], flags=fields[1], version=fields[0])
     if kind == HELLO:
         version, flags, digest8, epoch, nonce, last, ring, active, max_args = fields
-        return Hello(flags, digest8, epoch, nonce, last, ring, active, max_args, version)
-    if kind == INVOKE:
+        if len(payload) == 24 and version != COMPACT_VERSION_V3:
+            return Hello(flags, digest8, epoch, nonce, last, ring, active, max_args, version)
+        if len(payload) == 26 and version != COMPACT_VERSION:
+            return Hello(flags, digest8, epoch, nonce, last, ring, active, max_args, version, rest[0], rest[1])
+        raise CompactError(f"HELLO v{version} length {len(payload)} must be 24 (v2) or 26 (v3)")
+    if kind == RUN_CHALLENGE:
+        return RunChallenge(*fields)
+    if kind == RUN_PERMIT:
+        return RunPermit(*fields)
+    if kind == GUARD_TRIP:
+        return GuardTrip(*fields)
+    if kind in (INVOKE, GUARDED_INVOKE):
         handle, action, fence, ttl = fields
-        return Invoke(handle, action, rest, fence, ttl)
+        return Invoke(handle, action, rest, fence, ttl, guarded=kind == GUARDED_INVOKE)
     if kind == CANCEL:
         return Cancel(*fields)
     if kind == READ:
-        return Read(*fields)
+        req, prop, flags = fields
+        if len(payload) == 5:
+            return Read(req, prop, flags)
+        if len(payload) == 9 and (flags & READ_CHALLENGE):
+            return Read(req, prop, flags, struct.unpack_from("<I", payload, 5)[0])
+        raise CompactError(f"READ length {len(payload)} invalid for flags 0x{flags:02x}")
     if kind == STOP:
         return Stop(*fields)
     if kind == QUERY:
         return Query(*fields)
+    if kind == HOLD:
+        return Hold(*fields)
     if kind == STATUS:
         return Status(*fields)
     if kind == RESULT:
         return Result(fields[0], fields[1], fields[2], fields[3], rest)
     if kind == VALUE:
-        return Value(*fields, raw=rest)
+        request, prop, quality, evidence, sequence, age_ms = fields
+        return Value(request, prop, quality, evidence, sequence, age_ms, rest)
     if kind == STOP_ACK:
         return StopAck(*fields)
+    if kind == HOLD_ACK:
+        return HoldAck(*fields)
     return Error(*fields)
 
 
@@ -331,8 +476,26 @@ def query(handle: int) -> bytes:
     return Query(handle).encode()
 
 
-def read(request: int, prop: int, fresh: bool = False) -> bytes:
-    return Read(request, prop, READ_FRESH if fresh else 0).encode()
+def read(request: int, prop: int, fresh: bool = False, *, challenge: int | None = None) -> bytes:
+    return Read(request, prop, READ_FRESH if fresh else 0, challenge=challenge).encode()
+
+
+def hold(resource_mask: int, fence: int, *, handle: int | None = None) -> bytes:
+    return Hold(resource_mask, fence, handle).encode()
+
+
+def hold_ack(resource_mask: int, status: int = 0, *, handle: int | None = None) -> bytes:
+    return HoldAck(resource_mask, status, handle).encode()
+
+
+def wrap_multidrop(node_id: int, payload: bytes) -> bytes:
+    return bytes([node_id & 0xFF]) + payload
+
+
+def unwrap_multidrop(payload: bytes) -> tuple[int, bytes]:
+    if not payload:
+        raise CompactError("empty multidrop payload")
+    return payload[0], payload[1:]
 
 
 def stop(reason: int = 0, token: int = 1) -> bytes:
@@ -364,9 +527,25 @@ def error(req_type: int, ident: int, code: int, detail: int = 0) -> bytes:
 _TYPES: dict[str, tuple[str, int, int | float, int | float]] = {
     "u8": ("<B", 1, 0, 255), "i8": ("<b", 1, -128, 127), "u16": ("<H", 2, 0, 65535), "i16": ("<h", 2, -32768, 32767),
     "u32": ("<I", 4, 0, 2**32 - 1), "i32": ("<i", 4, -(2**31), 2**31 - 1),
-    "f32": ("<f", 4, -math.inf, math.inf), "bool": ("<B", 1, 0, 1)}
+    "u64": ("<Q", 8, 0, 2**64 - 1), "i64": ("<q", 8, -(2**63), 2**63 - 1),
+    "f32": ("<f", 4, -math.inf, math.inf), "bool": ("<B", 1, 0, 1),
+    "bytes": ("", 0, 0, 255)}
 TYPE_NAMES = tuple(_TYPES)
-INTEGER_TYPES = ("u8", "i8", "u16", "i16", "u32", "i32")
+INTEGER_TYPES = ("u8", "i8", "u16", "i16", "u32", "i32", "u64", "i64")
+EXT_INTEGER_TYPES = ("u64", "i64")
+
+
+def encode_bytes_tlv(data: bytes) -> bytes:
+    if len(data) > 255:
+        raise CompactValueError("OUT_OF_RANGE", f"bytes field length {len(data)} > 255")
+    return bytes([len(data)]) + data
+
+
+def decode_bytes_tlv(data: bytes) -> tuple[bytes, int]:
+    if not data or len(data) < 1 + data[0]:
+        raise CompactError("truncated bytes TLV")
+    n = data[0]
+    return data[1:1 + n], 1 + n
 _TOLERANCE = 1e-9  # BHMS-CMP-010 / DEV-071
 _F32_TOLERANCE = 1e-6
 
@@ -388,6 +567,21 @@ def encode_value(type_name: str, scale: float | None, value: Any, *, name: str |
     """
     fmt, _width, low, high = _TYPES[type_name]
     where = f"{name!r}: " if name else ""
+    if type_name == "bytes":
+        import base64 as _b64
+
+        if isinstance(value, (bytes, bytearray)):
+            raw_b = bytes(value)
+        elif isinstance(value, str):
+            try:
+                raw_b = _b64.b64decode(value, validate=True)
+            except Exception as exc:
+                raise CompactValueError("INVALID_ARGUMENT", f"{where}bytes field must be base64 string: {exc}", name) from None
+        elif isinstance(value, list) and all(isinstance(x, int) and 0 <= x <= 255 for x in value):
+            raw_b = bytes(value)
+        else:
+            raise CompactValueError("INVALID_ARGUMENT", f"{where}bytes field needs base64 string or bytes, got {value!r}", name)
+        return encode_bytes_tlv(raw_b)
     if type_name == "bool":
         if not isinstance(value, bool):
             raise CompactValueError("INVALID_ARGUMENT", f"{where}bool field needs true or false, got {value!r}", name)
@@ -417,6 +611,13 @@ def encode_value(type_name: str, scale: float | None, value: Any, *, name: str |
 
 def decode_value(type_name: str, scale: float | None, data: bytes, *, name: str | None = None) -> Any:
     """The JSON value of one field's wire bytes (``wire x scale`` in exact decimal arithmetic, so 501 x 0.1 is 50.1)."""
+    if type_name == "bytes":
+        import base64 as _b64
+
+        raw_b, consumed = decode_bytes_tlv(data)
+        if consumed != len(data):
+            raise CompactError(f"field {name or 'bytes'}: trailing bytes ({len(data)} != {consumed})")
+        return _b64.b64encode(raw_b).decode("ascii")
     fmt, width, _low, _high = _TYPES[type_name]
     if len(data) != width:
         raise CompactError(f"field {name or type_name} needs {width} bytes, got {len(data)}")
@@ -459,16 +660,52 @@ def encode_fields(fields: Sequence[Field], values: Mapping[str, Any]) -> bytes:
 
 
 def decode_fields(fields: Sequence[Field], data: bytes) -> dict[str, Any]:
-    """The values of a RESULT's fields (exact length, BHMS-CMP-002)."""
-    expected = sum(f.width for f in fields)
-    if len(data) != expected:
-        raise CompactError(f"result fields need {expected} bytes, got {len(data)}")
+    """The values of a RESULT's fields (exact length, BHMS-CMP-002; supports variable-length ``bytes`` TLV)."""
+    import base64 as _b64
+
+    has_var = any(f.type == "bytes" for f in fields)
+    if not has_var:
+        expected = sum(f.width for f in fields)
+        if len(data) != expected:
+            raise CompactError(f"result fields need {expected} bytes, got {len(data)}")
     out: dict[str, Any] = {}
     offset = 0
     for f in fields:
-        out[f.name] = decode_value(f.type, f.scale, data[offset:offset + f.width], name=f.name)
-        offset += f.width
+        if f.type == "bytes":
+            raw_b, consumed = decode_bytes_tlv(data[offset:])
+            out[f.name] = _b64.b64encode(raw_b).decode("ascii")
+            offset += consumed
+        else:
+            if offset + f.width > len(data):
+                raise CompactError(f"result field {f.name!r} truncated")
+            out[f.name] = decode_value(f.type, f.scale, data[offset:offset + f.width], name=f.name)
+            offset += f.width
+    if offset != len(data):
+        raise CompactError(f"result fields had {len(data) - offset} trailing byte(s)")
     return out
+
+
+def _number(value: Any) -> bool:
+    return type(value) is int or (type(value) is float and math.isfinite(value))
+
+
+@dataclass(frozen=True)
+class EffectCheck:
+    """One comparison in application units, compiled before opening the line."""
+
+    property: str
+    argument: str | None
+    equals: int | float | bool | None
+    tolerance: int | float
+
+    def matches(self, value: Any, arguments: Mapping[str, Any]) -> bool:
+        target = arguments.get(self.argument) if self.argument is not None else self.equals
+        if isinstance(target, bool):
+            return value is target
+        if not _number(target) or not _number(value):
+            return False
+        # Decimal steps are part of the sidecar contract. Do not lose a boundary to float subtraction.
+        return abs(Decimal(str(value)) - Decimal(str(target))) <= Decimal(str(self.tolerance))
 
 
 @dataclass(frozen=True)
@@ -476,6 +713,8 @@ class ActionLayout:
     index: int
     args: tuple[Field, ...]
     result: tuple[Field, ...]
+    run_guard_ms: int | None = None
+    checks: tuple[EffectCheck, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -502,9 +741,63 @@ def _field(entry: Any, where: str) -> Field:
         raise CompactError(f"{where}: not a compact field {entry!r}")
     scale = entry.get("scale")
     if scale is not None and (isinstance(scale, bool) or not isinstance(scale, int | float) or not scale > 0
-                              or entry["type"] in ("f32", "bool")):
+                              or entry["type"] in ("f32", "bool", "bytes")):
         raise CompactError(f"{where}: scale must be a positive number on an integer field, got {scale!r} on {entry['type']}")
     return Field(entry.get("name", "value"), entry["type"], scale)
+
+
+def _run_guard(action: Mapping[str, Any], layout: Mapping[str, Any]) -> int | None:
+    if "runGuardMs" not in layout:
+        return None
+    window = layout["runGuardMs"]
+    if (type(window) is not int or not 100 <= window <= 60000 or action.get("requiresLease") is not True
+            or action.get("onLeaseLoss") != "hold"):
+        raise CompactError("runGuardMs requires 100..60000 ms, requiresLease true and onLeaseLoss hold")
+    return window
+
+
+def _checks(action: Mapping[str, Any], layout: Mapping[str, Any],
+            properties: Mapping[str, Any]) -> tuple[EffectCheck, ...]:
+    if "checks" not in layout:
+        return ()
+    checks = layout["checks"]
+    names = action.get("verifiedBy")
+    if (action.get("completionEvidence") != "measured" or action.get("effect") in (None, "none")
+            or not isinstance(names, list) or not all(isinstance(n, str) for n in names)
+            or not isinstance(checks, list) or not checks):
+        raise CompactError("checks require a measured effect, verifiedBy and a nonempty list of comparisons")
+    inputs = action.get("input", {}).get("properties", {})
+    compiled: list[EffectCheck] = []
+    for entry in checks:
+        if (not isinstance(entry, dict) or entry.keys() - {"property", "argument", "equals", "tolerance"}
+                or ("argument" in entry) == ("equals" in entry)):
+            raise CompactError("each check needs a property and exactly one of argument or equals")
+        prop = entry.get("property")
+        source = properties.get(prop) if isinstance(prop, str) else None
+        if (not source or source.get("evidence") != "measured" or source.get("readEffect") != "none"
+                or not source.get("compact")):
+            raise CompactError(f"check {prop!r} needs a passive measured Compact property")
+        schema = source.get("schema", {})
+        boolean = schema.get("type") == "boolean"
+        if not boolean and (schema.get("type") not in ("number", "integer") or not schema.get("x-bhms-unit")):
+            raise CompactError(f"check {prop!r} needs a boolean or numeric measurement with a unit")
+        tolerance = entry.get("tolerance", 0)
+        if not _number(tolerance) or tolerance < 0 or (boolean and "tolerance" in entry):
+            raise CompactError(f"check {prop!r}: only numeric comparisons allow a finite nonnegative tolerance")
+        arg, expected = entry.get("argument"), entry.get("equals")
+        if "argument" in entry:
+            member = inputs.get(arg) if isinstance(arg, str) else None
+            if (not member or not any(f.get("name") == arg for f in layout["args"])
+                    or (boolean and member.get("type") != "boolean")
+                    or (not boolean and (member.get("type") not in ("number", "integer")
+                                         or member.get("x-bhms-unit") != schema["x-bhms-unit"]))):
+                raise CompactError(f"check {prop!r}: argument must exist and match measurement type and units")
+        elif not (isinstance(expected, bool) if boolean else _number(expected)):
+            raise CompactError(f"check {prop!r}: equals must match measurement type")
+        compiled.append(EffectCheck(prop, arg, expected, tolerance))
+    if len(set(names)) != len(names) or sorted(c.property for c in compiled) != sorted(names):
+        raise CompactError("checks must cover every verifiedBy property exactly once")
+    return tuple(compiled)
 
 
 def layouts_from_description(description: Mapping[str, Any]) -> Layouts:
@@ -516,7 +809,8 @@ def layouts_from_description(description: Mapping[str, Any]) -> Layouts:
         if not isinstance(raw, dict) or not isinstance(raw.get("index"), int):
             raise CompactError(f"action {name!r} has no compact layout")
         actions[name] = ActionLayout(raw["index"], tuple(_field(f, f"action {name!r} args") for f in raw.get("args", [])),
-                                     tuple(_field(f, f"action {name!r} result") for f in raw.get("result", [])))
+                                     tuple(_field(f, f"action {name!r} result") for f in raw.get("result", [])),
+                                     _run_guard(action, raw), _checks(action, raw, description.get("properties") or {}))
     properties: dict[str, PropertyLayout] = {}
     for name, prop in (description.get("properties") or {}).items():
         raw = prop.get("compact")
@@ -547,6 +841,8 @@ def layout_problems(description: Mapping[str, Any]) -> list[tuple[str, str]]:
                     out.append(("BHMS-DEV-071", f"{label}: minimum/maximum must lie inside the {field_type} range"))
             elif field_type == "bool" and schema.get("type") != "boolean":
                 out.append(("BHMS-DEV-071", f"{label}: a bool field mirrors type boolean"))
+            elif field_type == "bytes" and schema.get("type") != "string":
+                out.append(("BHMS-DEV-071", f"{label}: a bytes field mirrors a base64 string"))
             return
         if abs(schema.get("multipleOf", 0) - scale) > 1e-12 * max(1.0, scale):
             out.append(("BHMS-DEV-071", f"{label}: scale {scale} must be mirrored by multipleOf (is {schema.get('multipleOf')!r})"))
@@ -559,6 +855,11 @@ def layout_problems(description: Mapping[str, Any]) -> list[tuple[str, str]]:
         layout = action.get("compact")
         if not layout:
             continue
+        try:
+            _run_guard(action, layout)
+            _checks(action, layout, description.get("properties") or {})
+        except CompactError as exc:
+            out.append(("BHMS-DEV-070", f"{device}.{name}: {exc}"))
         action_indices.append(layout["index"])
         schema = action.get("input") or {}
         members = set(schema.get("properties") or {})
@@ -661,9 +962,16 @@ class FdStream:
     def write(self, data: bytes, *, urgent: bool = False) -> None:
         if self._closed:
             return
-        if len(self._out) + len(data) > MAX_PENDING_OUTPUT + (URGENT_HEADROOM if urgent else 0):
+        if urgent:
+            # Preempt any queued whole frames in `_out`: keep at most the currently mid-transmission HDLC frame
+            # (up to the first closing 0x7e flag) so STOP hits the wire immediately instead of queuing behind 16 KiB.
+            boundary = self._out.find(0x7E, 1)
+            if boundary != -1:
+                del self._out[boundary + 1 :]
+        limit = MAX_PENDING_OUTPUT + (URGENT_HEADROOM if urgent else 0)
+        if len(self._out) + len(data) > limit:
             self.dropped += 1  # whole writes only: a half frame would only cost the receiver a resynchronisation
-            if urgent or self.dropped == 1 or self.dropped % 100 == 0:  # a dropped STOP is always said
+            if urgent or self.dropped == 1 or self.dropped % 100 == 0:
                 log.warning("compact link: the serial line is not draining (%d bytes queued); %d write(s) dropped%s",
                             len(self._out), self.dropped, " (INCLUDING A STOP)" if urgent else "")
             return
@@ -723,22 +1031,34 @@ class SocketStream:
             await self._writer.wait_closed()
 
 
-def _open_serial_fd(path: str, baud: int) -> int:
+def _open_serial_fd(path: str, baud: int, *, verify: Callable[[int], None] | None = None) -> int:
+    import fcntl
     import termios
     import tty
 
-    fd = os.open(path, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
+    flags = os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK
+    if verify is not None:
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags)
     try:
+        if verify is not None:
+            verify(fd)
         if os.isatty(fd):
-            tty.setraw(fd, termios.TCSANOW)
+            # Cooperating bridges must never reconfigure, flush or drive an occupied line.
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
             speed = getattr(termios, f"B{baud}", None)
             if speed is None:
                 raise OSError(f"unsupported baud rate {baud}")
+            tty.setraw(fd, termios.TCSANOW)
             attrs = termios.tcgetattr(fd)
             attrs[2] |= termios.CLOCAL | termios.CREAD
             attrs[4] = attrs[5] = speed
             termios.tcsetattr(fd, termios.TCSANOW, attrs)
             termios.tcflush(fd, termios.TCIOFLUSH)
+    except termios.error as exc:
+        # Linux can hang up between open and tcsetattr. The bridge retries OSError.
+        os.close(fd)
+        raise OSError(*exc.args) from exc
     except BaseException:
         os.close(fd)
         raise
@@ -758,11 +1078,76 @@ def refuse_networked(port: str) -> None:
                          "or a local unix:<path> socket")
 
 
-async def open_stream(port: str, baud: int = 115200) -> ByteStream:
+class SpawnStream:
+    """A locally spawned compact endpoint process connected over a POSIX PTY."""
+
+    def __init__(self, master_fd: int, proc: asyncio.subprocess.Process) -> None:
+        self._stream = FdStream(master_fd)
+        self._proc = proc
+
+    @property
+    def dropped(self) -> int:
+        return self._stream.dropped
+
+    async def read(self) -> bytes:
+        return await self._stream.read()
+
+    def write(self, data: bytes, *, urgent: bool = False) -> None:
+        self._stream.write(data, urgent=urgent)
+
+    async def close(self) -> None:
+        await self._stream.close()
+        if self._proc.returncode is None:
+            with contextlib.suppress(ProcessLookupError):
+                self._proc.terminate()
+            try:
+                await asyncio.wait_for(self._proc.wait(), 1.0)
+            except asyncio.TimeoutError:
+                with contextlib.suppress(ProcessLookupError):
+                    self._proc.kill()
+                with contextlib.suppress(Exception):
+                    await self._proc.wait()
+
+
+async def _open_spawn_stream(command: str) -> SpawnStream:
+    import pty
+    import shlex
+    import subprocess
+    import termios
+    import tty
+
+    argv = shlex.split(command)
+    if not argv:
+        raise ValueError("spawn: requires a command line")
+    master_fd, slave_fd = pty.openpty()
+    try:
+        tty.setraw(slave_fd, termios.TCSANOW)
+        proc = await asyncio.create_subprocess_exec(
+            *argv, stdin=slave_fd, stdout=slave_fd, stderr=subprocess.DEVNULL, close_fds=True)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.close(master_fd)
+        raise
+    finally:
+        with contextlib.suppress(OSError):
+            os.close(slave_fd)
+    return SpawnStream(master_fd, proc)
+
+
+async def open_stream(port: str, baud: int = 115200, *, ssl: Any | None = None) -> ByteStream:
     """Open the physical link: ``/dev/ttyACM0`` (also ``serial:`` and ``pty:`` followed by a device path; configured with
-    ``baud``, 8N1, raw) or ``unix:/path/to/socket`` (a local socket owned by this host, e.g. a simulator). Networked links
-    are refused (:func:`refuse_networked`, BHMS-SEC-050)."""
+    ``baud``, 8N1, raw), ``unix:/path/to/socket``, ``spawn:<command>``, or authenticated ``tcps://host:port`` when
+    an ``SSLContext`` is explicitly provided (v0.4). Plaintext networked links remain refused (BHMS-SEC-050)."""
+    if port.lower().startswith("tcps://") and ssl is not None:
+        rest = port[len("tcps://"):]
+        host, sep, port_s = rest.rpartition(":")
+        if not sep or not port_s.isdigit():
+            raise ValueError(f"bad tcps compact url {port!r}; expected tcps://host:port")
+        reader, writer = await asyncio.open_connection(host.strip("[]"), int(port_s), ssl=ssl)
+        return SocketStream(reader, writer)
     refuse_networked(port)
+    if port.startswith("spawn:"):
+        return await _open_spawn_stream(port[len("spawn:"):])
     if port.startswith("unix:"):
         path = port[5:]
         reader, writer = await asyncio.open_unix_connection(path[2:] if path.startswith("//") else path)
@@ -771,7 +1156,7 @@ async def open_stream(port: str, baud: int = 115200) -> ByteStream:
         if port.startswith(prefix):
             port = port[len(prefix):]
     if not port.startswith(("/", ".")):
-        raise OSError(f"cannot open {port!r}: expected a device path, pty:<path> or unix:<path>")
+        raise OSError(f"cannot open {port!r}: expected a device path, pty:<path>, unix:<path> or spawn:<command>")
     return FdStream(_open_serial_fd(port, baud))
 
 
@@ -812,10 +1197,12 @@ class CompactLink:
     next flag to resynchronise. ``tx_seq`` is the per-direction diagnostic counter (reset it on a new epoch).
     """
 
-    def __init__(self, stream: ByteStream, *, max_pending: int = 1024, role: str = "gateway") -> None:
+    def __init__(self, stream: ByteStream, *, max_pending: int = 1024, role: str = "gateway",
+                 node_id: int | None = None) -> None:
         if role not in ("gateway", "endpoint"):
             raise ValueError("role is gateway or endpoint")
         self.role = role
+        self.node_id = node_id
         self.stream = stream
         self.frame = _frame_module()
         self.decoder = self.frame.Decoder()
@@ -832,11 +1219,16 @@ class CompactLink:
             self._task = asyncio.get_running_loop().create_task(self._pump(), name="bhms-compact-link")
 
     def send(self, message: Message | bytes, session: int | None = None, *, kind: int = CONTROL,
-             channel: int = CHANNEL, sequence: int | None = None) -> bytes:
+             channel: int | None = None, sequence: int | None = None,
+             target_node: int | None = None) -> bytes:
         """Frame and write one payload; returns the wire bytes. ``session`` defaults to :attr:`session`."""
         payload = message if isinstance(message, bytes) else message.encode()
+        dest_node = target_node if target_node is not None else self.node_id
+        ch = channel if channel is not None else (CHANNEL_MULTIDROP if dest_node is not None else CHANNEL)
+        if ch == CHANNEL_MULTIDROP:
+            payload = wrap_multidrop(dest_node if dest_node is not None else 0, payload)
         seq = self.tx_seq if sequence is None else sequence
-        wire = self.frame.encode(self.frame.Frame(kind, channel, self.session if session is None else session,
+        wire = self.frame.encode(self.frame.Frame(kind, ch, self.session if session is None else session,
                                                   seq % 2**32, payload))
         if sequence is None:
             self.tx_seq = (self.tx_seq + 1) % 2**32
@@ -895,7 +1287,19 @@ class CompactLink:
             self.stats["frame-error"] += 1
             return
         frame = event[1]
-        if frame.channel != CHANNEL:
+        payload = frame.payload
+        if self.node_id is not None:
+            if frame.channel != CHANNEL_MULTIDROP:
+                self.stats["other-channel"] += 1
+                return
+            try:
+                rx_node, payload = unwrap_multidrop(payload)
+            except CompactError:
+                self.stats["malformed"] += 1
+                return
+            if rx_node != self.node_id and rx_node != NODE_BROADCAST:
+                return
+        elif frame.channel != CHANNEL:
             self.stats["other-channel"] += 1
             return
         kinds = (STATUS_KIND, TELEMETRY) if self.role == "gateway" else (CONTROL,)
@@ -903,11 +1307,11 @@ class CompactLink:
             self.stats["wrong-kind"] += 1
             return
         try:
-            message = decode(frame.payload)
+            message = decode(payload)
         except CompactError:
             self.stats["malformed"] += 1
             return
-        from_gateway = message.__class__ in (HelloReq, Invoke, Cancel, Read, Stop, Query)
+        from_gateway = message.__class__ in (HelloReq, Invoke, Cancel, Read, Stop, Query, Hold, RunPermit)
         if from_gateway != (self.role == "endpoint"):
             self.stats["wrong-direction"] += 1
             return

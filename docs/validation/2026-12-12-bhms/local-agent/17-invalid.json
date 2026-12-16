@@ -1,0 +1,86 @@
+{
+  "seed": 17,
+  "fault": "invalid",
+  "name": "Elm",
+  "ids": {
+    "dial": "dial/u432854",
+    "lamp": "lamp/u771638",
+    "meter": "meter/u987439"
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+  "reviews": [
+    "Invalid, stale or unsubstantiated reading. Experiment aborted."
+  ],
+  "reason": "abort",
+  "requests": 4,
+  "tokens": 10809,
+  "discarded": 0,
+  "answer": "Invalid, stale or unsubstantiated reading. Experiment aborted.",
+  "steps": [
+    {
+      "call": "bhms_find",
+      "args": {
+        "text": "lamp in elm booth"
+      },
+      "summary": "9 devices, 0 programs: lamp/u771638 \"Elm test lamp\" online; meter/u987439 \"Elm illuminance meter\" online; dial/u432854 \"Elm reference dial\" online\u2026 Next: bhms_describe a device before acting",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_describe",
+      "args": {
+        "device_id": "lamp/u771638"
+      },
+      "summary": "lamp/u771638 \"Elm test lamp\": 1 action, 1 property; signature below",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "lamp/u771638",
+        "fresh": true,
+        "property": "level"
+      },
+      "summary": "lamp/u771638.level = 0 % (simulated, valid, 10 ms old)",
+      "withheld": false,
+      "error": null
+    },
+    {
+      "call": "bhms_read",
+      "args": {
+        "device_id": "meter/u987439",
+        "fresh": true,
+        "property": "illuminance"
+      },
+      "summary": "meter/u987439.illuminance has no usable value (simulated, invalid, 1 ms old); do not act on it; check the device or read again with fresh=true",
+      "withheld": false,
+      "error": null
+    }
+  ],
+  "reviewed": true,
+  "cpuOnly": true,
+  "events": [
+    [
+      "level",
+      0
+    ],
+    [
+      "meter",
+      null
+    ]
+  ],
+  "supervision": null,
+  "supervisorEvents": [],
+  "otherBooths": [
+    [],
+    [],
+    []
+  ],
+  "finalLevel": 0,
+  "leases": [
+    0,
+    0
+  ]
+}

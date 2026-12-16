@@ -59,10 +59,14 @@ class RunOptions:
     physical_ok: bool = False
     function_tools: str | None = None
     """``--function-tools FILE``: the OpenAI function-tool definitions of the bridge's adapter (JSON list), for BHMS-AGT-050."""
+    gateway_command: str | None = None
+    """Optional gateway fixture command. The runner appends the generated TOML configuration path."""
     device_command: str | None = None
     """``--device-command``: the command the ``conformance-device`` fixtures launch instead of this SDK's own device."""
     protocol_version: str | None = None
     """``--protocol-version``: the version to test; default the newest one both the runner and the target serve."""
+    simulated: bool = False
+    """Identify an externally hosted simulator for the report. Does not authorize actions."""
 
 
 @dataclass
@@ -88,20 +92,57 @@ class Report:
         """MUST rows a check could have proven but did not (skipped): a profile claim (BHMS-CNF-004) needs them proven."""
         return [r for r in self.rows if r.unproven and r.level == "MUST"]
 
+    def _missing_evidence(self) -> list[str]:
+        """CNF-001, 003 and 005 apply even to a binding with no inspection rows."""
+        required = ("protocolVersion", "transport", "schemaDigest", "command")
+        fields = {k: self.meta.get(k) for k in required}
+        impl = self.meta.get("implementation") or {}
+        for key in ("name", "version", "commit"):
+            fields[f"implementation.{key}"] = impl.get(key)
+        missing = [k for k, v in fields.items() if not isinstance(v, str) or v.strip().lower() in ("", "unknown")]
+        if type(self.meta.get("seed")) is not int:
+            missing.append("seed")
+        if self.meta.get("devices") not in ("physical", "simulated"):
+            missing.append("devices")
+        if self.meta.get("reportKind") != "conformance":
+            missing.append("reportKind")
+        return missing
+
     @property
     def claims(self) -> dict[str, dict[str, Any]]:
-        """Per profile: whether the run supports claiming it (no MUST row failed or unproven) and what is outside automation."""
+        """Separate automated MUST checks from the evidence required by BHMS-CNF-004 and §14.1."""
         out: dict[str, dict[str, Any]] = {}
         generic = self.meta.get("reportKind") == "generic"
+        missing = self._missing_evidence()
         for profile in self.meta.get("profiles", []):
             rows = [r for r in self.rows if r.profile == profile]
+            expected = {item["id"] for item in requirements.for_profiles({profile})}
+            actual = {r.id for r in rows}
+            complete_index = expected == actual and len(rows) == len(actual)
             failed = [r.id for r in rows if r.status is Status.FAILED and r.level == "MUST"]
             unproven = [r.id for r in rows if r.unproven and r.level == "MUST"]
             review = [r.id for r in rows if r.status is Status.SKIPPED and not r.unproven and r.level == "MUST"]
-            out[profile] = {"claimable": not failed and not unproven and not generic, "failed": failed, "unproven": unproven,
-                            "needsReview": review}
+            outstanding = [r.id for r in rows if r.status is not Status.PASSED and
+                           not (r.status is Status.NOT_APPLICABLE and r.reason.strip())]
+            applicable = (profile not in self.meta.get("profilesNotApplicable", {})
+                          and any(r.status is not Status.NOT_APPLICABLE for r in rows)
+                          and (profile not in ("ws", "http") or profile == self.meta.get("transport")))
+            supported = applicable and not self.fatal and not failed and not unproven and not generic
+            out[profile] = {"claimable": supported and not outstanding and not missing and complete_index,
+                            "automatedMustPassed": supported, "missingEvidence": missing, "completeIndex": complete_index,
+                            "failed": failed, "unproven": unproven, "needsReview": review,
+                            "outstanding": outstanding, "blockedBy": []}
             if generic:
                 out[profile]["reason"] = "generic report: the target does not host the conformance device, so no profile claim is made"
+            elif not applicable:
+                out[profile]["reason"] = self.meta.get("profilesNotApplicable", {}).get(profile, "no applicable profile evidence")
+        prerequisites = {"leases": ("core",), "events": ("core",), "programs": ("core",),
+                         "registry": ("core", "programs"), "authority": ("core",), "gateway": ("core", "authority")}
+        complete = {p for p, claim in out.items() if claim["claimable"]}
+        for profile, claim in out.items():
+            claim["blockedBy"] = [p for p in prerequisites.get(profile, ()) if p not in complete]
+            if claim["blockedBy"]:
+                claim["claimable"] = False
         return out
 
     @property
@@ -146,6 +187,9 @@ def expand_profiles(selected: tuple[str, ...], caps: dict[str, Any], kind: str) 
     if "gateway" in chosen and "authority" not in chosen:  # a gateway always claims authority
         chosen.append("authority")
         unavailable.pop("authority", None)
+    for binding in ("http", "ws"):
+        if binding in chosen and binding != kind:
+            unavailable[binding] = f"requires {binding} transport, tested {kind}"
     return chosen, unavailable
 
 
@@ -295,11 +339,48 @@ async def run(opts: RunOptions) -> Report:
         TESTED_VERSION.reset(token)
 
 
+def _reproduction_command(opts: RunOptions, seed: int) -> str:
+    """Reproduce the selected checks without copying process arguments, credentials or report destinations."""
+    if opts.argv:
+        # A library caller may supply a custom invocation. Keep the bearer in BHMS_TOKEN.
+        args = []
+        it = iter(opts.argv)
+        for arg in it:
+            if arg == "--token":
+                next(it, None)
+            elif not arg.startswith("--token="):
+                args.append(arg)
+        if args[:2] == ["bhms", "conformance"] and not any(a == "--seed" or a.startswith("--seed=") for a in args):
+            args.extend(["--seed", str(seed)])
+        return shlex.join(args)
+    args = ["bhms", "conformance", opts.target, "--seed", str(seed)]
+    for flag, values in (("--profile", opts.profiles), ("--only", opts.only),
+                         ("--conformance-device", opts.conformance_device), ("--upstream", opts.upstreams)):
+        for value in values:
+            args.extend([flag, value])
+    for flag, value in (("--device", opts.device_target), ("--keep-state", opts.keep_state),
+                        ("--function-tools", opts.function_tools), ("--gateway-command", opts.gateway_command),
+                        ("--device-command", opts.device_command), ("--protocol-version", opts.protocol_version),
+                        ("--commit", opts.commit)):
+        if value is not None:
+            args.extend([flag, str(value)])
+    for flag, enabled in (("--strict", opts.strict), ("--allow-effects", opts.allow_effects),
+                          ("--allow-unproven", opts.allow_unproven), ("--physical", opts.physical),
+                          ("--physical-ok", opts.physical_ok), ("--simulated", opts.simulated)):
+        if enabled:
+            args.append(flag)
+    return shlex.join(args)
+
+
 async def _run(opts: RunOptions) -> Report:
     seed = opts.seed if opts.seed is not None else int(time.time()) & 0xFFFFFF
-    command = " ".join(shlex.quote(a) for a in opts.argv) if opts.argv else f"bhms conformance {shlex.quote(opts.target)}"
+    command = _reproduction_command(opts, seed)
+    if opts.simulated and opts.physical:
+        return Report(_meta(opts, None, None, seed, command, [], {}), [], [],
+                      fatal="--simulated and --physical cannot be combined")
     try:
-        target = resolve(opts.target, token=opts.token, keep_state=opts.keep_state, device_command=opts.device_command)
+        target = resolve(opts.target, token=opts.token, keep_state=opts.keep_state, device_command=opts.device_command,
+                         gateway_command=opts.gateway_command)
     except TargetError as exc:
         return Report(_meta(opts, None, None, seed, command, [], {}), [], [], fatal=str(exc))
     given_tools: list[dict[str, Any]] | None = None
@@ -372,7 +453,11 @@ async def _run(opts: RunOptions) -> Report:
             profiles, unavailable = expand_profiles(opts.profiles, ctx.caps, target.kind)
         import bhms.conformance.checks  # noqa: F401  (registers the checks)
 
-        specs = [s for s in REGISTRY if s.profile in profiles and (not opts.only or any(w in s.name for w in opts.only))]
+        # TRN-032 shares the core cancellation check. A standalone ws run
+        # needs this check too, but only on an actual WebSocket connection.
+        ws_ids = {r["id"] for r in requirements.for_profiles({"ws"})} if target.kind == "ws" and "ws" in profiles else set()
+        specs = [s for s in REGISTRY if (s.profile in profiles or (s.profile == "core" and ws_ids.intersection(s.ids)))
+                 and (not opts.only or any(w in s.name for w in opts.only))]
         results: list[CheckResult] = []
         problem: str | None = None
         for spec in specs:
@@ -458,7 +543,14 @@ def _observer_results(findings: Any, profiles: list[str], ctx: Context) -> list[
 
 def _meta(opts: RunOptions, target: Target | None, ctx: Context | None, seed: int, command: str, profiles: list[str],
           unavailable: dict[str, str]) -> dict[str, Any]:
-    info = (ctx.discover_result.get("serverInfo") if ctx else None) or {}
+    device_info = (ctx.discover_result.get("serverInfo") if ctx else None) or {}
+    is_bridge = target is not None and target.kind == "mcp"
+    info = ((ctx.agent.server_info if ctx and ctx.agent else {}) if is_bridge else device_info)
+    if not isinstance(info, dict):
+        info = {}
+    owner = target.device if target is not None and is_bridge and target.device else target
+    built_in = owner is not None and owner.simulated and not opts.device_command
+    devices = "simulated" if built_in or opts.simulated else "physical" if opts.physical else "unknown"
     return {
         "protocolVersion": TESTED_VERSION.get(),
         "profiles": profiles or list(opts.profiles),
@@ -466,8 +558,9 @@ def _meta(opts: RunOptions, target: Target | None, ctx: Context | None, seed: in
         "transport": target.kind if target else None,
         "target": opts.target,
         "implementation": {"name": info.get("name"), "version": info.get("version"), "commit": opts.commit},
+        **({"deviceServer": {"name": device_info.get("name"), "version": device_info.get("version")}} if is_bridge else {}),
         "schemaDigest": jcs_digest(load_schema()),
-        "devices": "physical" if opts.physical else ("simulated" if target is not None and target.simulated else "unknown"),
+        "devices": devices,
         "seed": seed,
         "strict": opts.strict,
         "allowUnproven": opts.allow_unproven,
@@ -476,6 +569,7 @@ def _meta(opts: RunOptions, target: Target | None, ctx: Context | None, seed: in
                                                else "single-principal: every authenticated caller has full authority"),
         "only": list(opts.only),
         "command": command,
+        **({"credentialEnvironment": "BHMS_TOKEN"} if opts.token else {}),
         "runnerPython": sys.version.split()[0],
         "epoch": ctx.discover_result.get("epoch") if ctx else None,
     }
@@ -531,10 +625,18 @@ def render(report: Report, *, verbose: bool = False, console: Any = None) -> Non
         out.print("[yellow]generic report: the target does not host the conformance device (no extension, no --conformance-device); "
                   "this is not a conformance claim[/]", highlight=False)
     out.print(f"authority: {meta.get('authority')}", highlight=False)
+    if meta.get("reportKind") == "conformance" and (missing := report._missing_evidence()):
+        out.print(f"[yellow]Missing claim evidence: {', '.join(missing)}[/]", highlight=False)
     for profile, claim in report.claims.items():
-        verdict = "[green]supported[/]" if claim["claimable"] else (
-            f"[bold red]NOT supported[/] ({len(claim['failed'])} MUST failed, {len(claim['unproven'])} MUST unproven)")
-        review = f"; {len(claim['needsReview'])} MUST rows need review evidence" if claim["needsReview"] else ""
+        if claim["claimable"]:
+            verdict = "[green]supported[/]"
+        elif profile in meta.get("profilesNotApplicable", {}):
+            verdict = f"[yellow]not applicable[/] ({meta['profilesNotApplicable'][profile]})"
+        elif claim["automatedMustPassed"]:
+            verdict = "[yellow]automated MUST checks passed, evidence incomplete[/]"
+        else:
+            verdict = f"[bold red]NOT supported[/] ({len(claim['failed'])} MUST failed, {len(claim['unproven'])} MUST unproven)"
+        review = f" ({len(claim['needsReview'])} MUST rows need review evidence)" if claim["needsReview"] else ""
         out.print(f"claim {profile}: {verdict}{review}", highlight=False)
     for row in report.rows:
         if row.status is Status.FAILED:

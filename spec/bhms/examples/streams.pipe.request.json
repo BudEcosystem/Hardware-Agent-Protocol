@@ -1,0 +1,22 @@
+{
+  "$comment": "streams/pipe request (v0.4).",
+  "against": "#/$defs/StreamsPipeRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 34,
+    "method": "streams/pipe",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      },
+      "source": {
+        "deviceId": "camera",
+        "stream": "video"
+      },
+      "sink": {
+        "deviceId": "screen",
+        "stream": "video"
+      }
+    }
+  }
+}

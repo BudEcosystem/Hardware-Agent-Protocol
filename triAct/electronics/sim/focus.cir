@@ -1,0 +1,103 @@
+TriAct R4 | physical focus feed, supervised loop, latched stop, three channel equivalents
+* The runner substitutes stimulus lines and a writable output filename.
+* Units are SI. Grounds of the three ideal isolated secondary supplies each have
+* a numerical zero-volt reference for numerical convergence. They are separate cable nets.
+.param light=0 late=0 welded=0 bypass=0
+@include_params
+Vin vin 0 @source
+V5 v5 0 5
+Vack ack 0 PWL(0 0 3.99m 0 4m 3.3 6m 3.3 6.01m 0 89.99m 0 90m 3.3 92m 3.3 92.01m 0)
+Vfault fault 0 PWL(0 0 29.99m 0 30m 1 64.99m 1 65m 0)
+Vdatum datum_contact 0 @datum
+Vceiling ceil_contact 0 @ceiling
+Vshorted short_cmd 0 @shorted
+Vestop global_ok 0 @global
+Vloadfault overload 0 @overload
+* Each two-wire, normally closed loop has the resistor at its far end.
+Rdp v5 datum 2.2k
+Rdw datum ds .4
+Sdatum ds dr datum_contact 0 SIGNAL
+Rdeol dr 0 2.2k
+Sdshort ds 0 short_cmd 0 SIGNAL
+Cdf datum 0 220n
+Rcp v5 ceiling 2.2k
+Rcw ceiling cs .4
+Sceiling cs cr ceil_contact 0 SIGNAL
+Rceol cr 0 2.2k
+Ccf ceiling 0 220n
+* Ratiometric 1/3 and 2/3 comparator thresholds, drain AND of both windows.
+Bwindow allow 0 V=(V(datum)>1.6667 && V(datum)<3.3333 && V(ceiling)>1.6667 && V(ceiling)<3.3333 && V(global_ok)>.5 && V(vin)>9.8) ? 1 : 0
+* Edge-driven set, dominant asynchronous clear. A held RUN button cannot rearm.
+Cedge ack edge 10n
+Redge edge 0 1k
+Bedges set 0 V=(V(edge)>1.1 && V(allow)>.5) ? 1 : 0
+Bclear clear 0 V=1-V(allow)
+Vone one 0 1
+Sset one memory set 0 SIGNAL
+Srst memory 0 clear 0 SIGNAL
+Cmemory memory 0 100n ic=0
+Rmemory memory 0 1T
+Bpermit permit 0 V=V(memory)>.5 && V(allow)>.5 ? 1 : 0
+* Third channel represents an unrelated armed axis; global stop and input brownout
+* also clear its latch. A focus-limit fault alone keeps it running.
+Bother_ok ok3 0 V=(V(global_ok)>.5 && V(vin)>9.8) ? 1 : 0
+Bother_set set3 0 V=(V(edge)>1.1 && V(ok3)>.5) ? 1 : 0
+Bother_clr clr3 0 V=1-V(ok3)
+Sset3 one other set3 0 SIGNAL
+Srst3 other 0 clr3 0 SIGNAL
+Cmemory3 other 0 100n ic=0
+Rmemory3 other 0 1T
+Bp3 permit3 0 V=V(other)>.5 && V(ok3)>.5 ? 1 : 0
+.model SIGNAL SW(Ron=1 Roff=1e12 Vt=.5 Vh=.01)
+.model CONTACT SW(Ron=.08 Roff=1e9 Vt=.5 Vh=.01)
+* Two focus channels: one light-load corner, one representative motor load.
+* Normal operation then restoration after correction and a separate re-arm edge.
+X1 vin permit overload log1 vm1 rtn1 sec1 chan idle={light} delay={late} stuck={welded} crossfeed={bypass}
+X2 vin permit 0 log2 vm2 rtn2 sec2 chan
+X3 vin permit3 0 log3 vm3 rtn3 sec3 chan
+.subckt chan primary permit trip log vm g supply params: idle=0 delay=0 stuck=0 crossfeed=0
+Vreference g 0 0
+* Regulated terminal voltage is assumed over its 9..18 V rated input range.
+* Below that interval converter output is conservatively left at 12 V during
+* the dip to test the independent upstream undervoltage interlock.
+Biso supply g V=12
+Rlg supply lsrc .16
+Blog lsrc lpre I=min(.1,max(0,V(lsrc,lpre)/.15))
+Rlog lpre log .45
+Rlogic log g 350
+Clog log g 4.7u
+* Worst-case welded series eFuse switch AND relay contact path can be injected
+* independently of the healthy system. The optional bridge ties LOG to VM.
+* The eFuse is modeled only in CC and shutdown; thermal trip/latch timing omitted.
+Bhigh supply protect I=(V(permit)>.5 || stuck>1.5) ? min(.3,max(0,V(supply,protect)/.15)) : 0
+Roff protect g 10Meg
+Cprotect protect g 1u
+* First-order pickup/dropout proxies. Switch thresholds give controlled 5 ms
+* nominal contact break/make, plus added pessimistic release delay when requested.
+Rcoil permit coil 1k
+Ccoil coil 0 {7.214u*(1+delay)} ic=0
+Bno no 0 V=(V(coil)>.51 || stuck>.5) ? 1 : 0
+Bnc nc 0 V=(V(coil)<.49 && stuck<.5) ? 1 : 0
+Sno protect feed no 0 CONTACT
+Snc feed dump nc 0 CONTACT
+Rdump dump g 22
+Rwire feed vm .45
+Rbleed vm g 2.2k
+Cbulk vm g 22u
+* Averaged running load for a 30-ohm example winding under chopper control.
+* It disconnects at the modeled 9 V VM-good threshold. Light=1 omits it.
+Bdrive vm g I=(V(vm,g)>9 && idle<.5) ? V(vm,g)/150 : 0
+Sshort vm g trip 0 CONTACT
+Rcross log vm {crossfeed>.5 ? .05 : 1e10}
+.ends chan
+.ic V(memory)=0 V(other)=0
+.options method=gear reltol=.001 abstol=1e-10
+.tran 10u 110m uic
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata @output v(datum) v(ceiling) v(permit) v(vm1,rtn1) v(vm2,rtn2) v(vm3,rtn3) v(log1,rtn1) v(vin)
+quit
+.endc
+.end

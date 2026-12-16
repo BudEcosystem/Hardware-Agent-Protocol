@@ -1,0 +1,39 @@
+part or selection,quantity,references
+"Phoenix MSTBA 2,5/2-G-5,08 (mates MSTB 2,5/2-ST-5,08)",1,J1
+Littelfuse 0218.315MXP T315mA plus holder,1,F1
+Local maintained DC disconnect 12V / 1A or greater,1,S1
+1N5819,2,D1 D2
+100uF 25V aluminium + to rail,1,C1
+Pololu 2832 D24V10F6,1,U1
+100uF 16V aluminium + to rail,1,C2
+100nF X7R 25V,11,C3 C5 C7 C8 C9 C10 C11 C12 C13 C14 C15
+ST L7805CV,1,U2
+330nF X7R 25V,1,C4
+Pololu 2130 md17a with AISEN trace cut,1,U3
+Yageo RC1206FR-071R5L 1.50 ohm 1% 0.25W,1,R1
+Molex Micro-Fit 3.0 43650-0200,1,J3
+Molex Micro-Fit 3.0 43645-0200 + 2x 43030-0007,1,J4
+Retained Pololu 2367 6V MP100:1,1,M1
+100nF X7R 25V directly at brush tabs,1,C6
+TLV6700DDCR,1,U4
+124k 1%,1,R2
+10.0k 1%,2,R3 R5
+154k 1%,1,R4
+10k 1%,7,R6 R7 R21 R22 R23 R24 R25
+LTC6993CS6-1#TRMPBF,1,U5
+249k 0.1% 25ppm,1,R8
+1.00M 1%,1,R9
+887k 1%,1,R10
+100 ohm 1%,5,R11 R13 R15 R17 R19
+4.70k 1%,5,R12 R14 R16 R18 R20
+"Phoenix MSTBA 2,5/10-G-5,08 + MSTB 2,5/10-ST-5,08",1,J2
+Raspberry Pi Pico H SC0917,1,U6
+SN74HC32N,1,U7
+SN74HC14N,1,U8
+SN74HC08N,3,U9 U10 U11
+SN74HC74N,1,U12
+TPS3808G33DBVR,1,U13
+Mean Well GST18A12-P1J plus local IEC mains cord,1,PS1
+Adafruit 368 2.1mm barrel jack to terminal adapter,1,X1
+Bourns RLB1314-102KL 1mH 0.31A,1,L1
+Yageo RC2512FR-073R3L 3.3 ohm 1% 1W,1,R26

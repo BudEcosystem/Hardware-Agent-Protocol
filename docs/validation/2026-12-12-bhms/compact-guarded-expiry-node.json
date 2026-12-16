@@ -1,0 +1,119 @@
+{
+  "via": "typescript",
+  "leaseEnd": "expiry",
+  "devices": 12,
+  "tools": 27,
+  "guardMs": 750,
+  "holds": 12,
+  "completed": 0,
+  "rows": [
+    {
+      "station": "axis00",
+      "fault": "intact",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis01",
+      "fault": "lost-ack",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis02",
+      "fault": "lost-command",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis03",
+      "fault": "intact",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis04",
+      "fault": "lost-ack",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis05",
+      "fault": "lost-command",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis06",
+      "fault": "intact",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis07",
+      "fault": "lost-ack",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis08",
+      "fault": "lost-command",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis09",
+      "fault": "intact",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis10",
+      "fault": "lost-ack",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    },
+    {
+      "station": "axis11",
+      "fault": "lost-command",
+      "state": "failed",
+      "held": 1,
+      "completed": 0,
+      "guardTrip": true,
+      "holdSent": true
+    }
+  ]
+}

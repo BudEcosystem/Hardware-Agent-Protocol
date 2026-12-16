@@ -12,7 +12,7 @@ from bhms.protocol.types._base import (
     _bounded_int, _Params, _pattern, _Plain, _Result, _text, _Wire,
 )
 from bhms.protocol.types.devices import Budget, CapabilityFilter, DevicesDescribeResult, DeviceSummary
-from bhms.protocol.types.operations import Operation
+from bhms.protocol.types.operations import Operation, Requirement
 
 
 # --------------------------------------------------------------------------- programs
@@ -52,7 +52,12 @@ class InvokeStep(_Wire):
     device_id: DeviceId
     action: Name
     arguments: dict[str, Any]
+    require: Optional[Requirement] = None
+    max_sample_age_ms: Optional[Annotated[dict[VariableName, _bounded_int(1, 86_400_000)],
+                                          Field(min_length=1, max_length=256)]] = None
+    require_quality: Optional[Literal["valid"]] = None
     save_as: Optional[VariableName] = None
+    append_to: Optional[VariableName] = None
 
 
 class ReadStep(_Wire):
@@ -62,8 +67,11 @@ class ReadStep(_Wire):
     property: Name
     max_age_ms: Optional[NonNegInt] = None
     fresh: Optional[bool] = None
+    challenge: Optional[_text(64, 1)] = None
     timeout_ms: Optional[_bounded_int(1, 60_000)] = None
+    require_quality: Optional[Literal["valid"]] = None
     save_as: VariableName
+    append_to: Optional[VariableName] = None
 
 
 class WaitUntilStep(_Wire):
@@ -75,6 +83,7 @@ class WaitUntilStep(_Wire):
     timeout_ms: _bounded_int(1, 3_600_000)
     poll_ms: Optional[_bounded_int(ge=10)] = None
     save_as: Optional[VariableName] = None
+    append_to: Optional[VariableName] = None
 
 
 class AssertStep(_Wire):
@@ -98,17 +107,51 @@ class RepeatStep(_Wire):
     steps: Annotated[list[Step], Field(min_length=1, max_length=256)]
 
 
-Step = Annotated[Union[InvokeStep, ReadStep, WaitUntilStep, AssertStep, SleepStep, RepeatStep],
+class IfStep(_Wire):
+    kind: Literal["if"]
+    id: Optional[Name] = None
+    predicate: Predicate
+    then: Annotated[list[Step], Field(min_length=1, max_length=256)]
+    else_: Optional[Annotated[list[Step], Field(min_length=1, max_length=256)]] = Field(None, alias="else")
+
+
+class LetStep(_Wire):
+    kind: Literal["let"]
+    id: Optional[Name] = None
+    expr: Any
+    convert_to: Optional[_text(64, 1)] = None
+    save_as: VariableName
+    append_to: Optional[VariableName] = None
+
+
+class BreakIfStep(_Wire):
+    kind: Literal["breakIf"]
+    id: Optional[Name] = None
+    predicate: Predicate
+
+
+class ParallelStep(_Wire):
+    kind: Literal["parallel"]
+    id: Optional[Name] = None
+    branches: Annotated[list[Annotated[list[Step], Field(min_length=1, max_length=64)]], Field(min_length=2, max_length=16)]
+
+
+Step = Annotated[Union[InvokeStep, ReadStep, WaitUntilStep, AssertStep, SleepStep, RepeatStep,
+                       IfStep, LetStep, BreakIfStep, ParallelStep],
                  Field(discriminator="kind")]
 
 
 class Program(_Wire):
     bhms_program: ProtocolVersion
+    description_digests: Optional[Annotated[dict[DeviceId, Digest], Field(min_length=1, max_length=256)]] = None
     name: Name
     description: _text(1000)
     input: ObjectSchema
     max_duration_ms: _bounded_int(1, 86_400_000)
     steps: Annotated[list[Step], Field(min_length=1, max_length=256)]
+    finally_: Optional[Annotated[list[Step], Field(min_length=1, max_length=64)]] = Field(None, alias="finally")
+    cleanup_duration_ms: Optional[_bounded_int(1, 3_600_000)] = None
+    resumable: Optional[bool] = None
     output: Optional[dict[VariableName, Any]] = None
 
 
@@ -170,6 +213,10 @@ class ProgramsListParams(_Params):
     limit: Optional[_bounded_int(1, 1000)] = None
 
 
+class ProgramsSearchParams(ProgramsListParams):
+    text: _text(200, 1)
+
+
 class ProgramsListResult(_Result):
     programs: list[ProgramInfo]
     next_cursor: Optional[Cursor] = None
@@ -217,6 +264,7 @@ class AgentFindInput(_Plain):
     tag: Optional[Tag] = None
     status: Optional[DeviceStatus] = None
     cursor: Optional[Cursor] = None
+    program_cursor: Optional[Cursor] = None
 
 
 AgentTopic = Literal["program-grammar"]
@@ -225,19 +273,28 @@ AgentTopic = Literal["program-grammar"]
 class AgentDescribeInput(_Plain):
     device_id: Optional[DeviceId] = None
     topic: Optional[AgentTopic] = None
+    program_digest: Optional[Digest] = None
 
     @model_validator(mode="after")
     def _one_subject(self) -> AgentDescribeInput:
-        if (self.device_id is None) == (self.topic is None):
-            raise ValueError("give exactly one of device_id or topic")
+        if sum(x is not None for x in (self.device_id, self.topic, self.program_digest)) != 1:
+            raise ValueError("give exactly one of device_id, topic or program_digest")
         return self
 
 
 class AgentReadInput(_Plain):
     device_id: DeviceId
-    property: Name
+    property: Optional[Name] = None
+    properties: Optional[Annotated[list[Name], Field(min_length=1, max_length=64)]] = None
     max_age_ms: Optional[NonNegInt] = None
     fresh: Optional[bool] = None
+    challenge: Optional[_text(64, 1)] = None
+
+    @model_validator(mode="after")
+    def _one_selector(self) -> AgentReadInput:
+        if (self.property is None) == (self.properties is None):
+            raise ValueError("give exactly one of property or properties")
+        return self
 
 
 class AgentInvokeInput(_Plain):
@@ -250,8 +307,15 @@ class AgentInvokeInput(_Plain):
 
 
 class AgentOperationInput(_Plain):
-    operation_id: ServerId
+    operation_id: Optional[ServerId] = None
+    operation_key: Optional[AgentOperationKey] = None
     wait_ms: Optional[AgentWait] = None
+
+    @model_validator(mode="after")
+    def _one_reference(self) -> AgentOperationInput:
+        if (self.operation_id is None) == (self.operation_key is None):
+            raise ValueError("give exactly one of operation_id or operation_key")
+        return self
 
 
 class AgentCancelInput(_Plain):
@@ -289,6 +353,7 @@ class AgentFindData(_Wire):
     devices: list[DeviceSummary]
     programs: Optional[list[ProgramInfo]] = None
     next_cursor: Optional[Cursor] = None
+    next_program_cursor: Optional[Cursor] = None
     total_devices: Optional[NonNegInt] = None
 
 
@@ -297,7 +362,7 @@ class AgentTopicData(_Wire):
     text: str = Field(max_length=4000)
 
 
-AgentDescribeData = Union[DevicesDescribeResult, AgentTopicData]
+AgentDescribeData = Union[DevicesDescribeResult, AgentTopicData, ProgramsGetResult]
 
 
 class AgentFunctionResult(_Wire):

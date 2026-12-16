@@ -1,0 +1,132 @@
+{
+  "via": "python",
+  "leaseEnd": "release",
+  "devices": 12,
+  "tools": 39,
+  "holds": 12,
+  "completed": 0,
+  "unconfirmed": 8,
+  "rows": [
+    {
+      "station": "axis00",
+      "fault": "intact",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": false,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis01",
+      "fault": "lost-ack",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis02",
+      "fault": "lost-command",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": false,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis03",
+      "fault": "intact",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": false,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis04",
+      "fault": "lost-ack",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis05",
+      "fault": "lost-command",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": false,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis06",
+      "fault": "intact",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": false,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis07",
+      "fault": "lost-ack",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis08",
+      "fault": "lost-command",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": false,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis09",
+      "fault": "intact",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": false,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis10",
+      "fault": "lost-ack",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": true,
+      "held": 1,
+      "completed": 0
+    },
+    {
+      "station": "axis11",
+      "fault": "lost-command",
+      "code": "LEASE_EXPIRED",
+      "immutable": true,
+      "faultLinked": true,
+      "reported": false,
+      "held": 1,
+      "completed": 0
+    }
+  ],
+  "guardMs": 750
+}

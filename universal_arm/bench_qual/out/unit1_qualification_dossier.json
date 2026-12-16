@@ -1,0 +1,106 @@
+{
+  "dossier_schema": "tendobrick-path-b-qualification-dossier-v1",
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "generated_utc": "2026-12-16T03:10:30Z",
+  "unit_serial": "TB-V131-UNIT-001",
+  "operator": "automated-bench-qual",
+  "execution_mode": "HIL_EMULATED_DRY_RUN",
+  "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+  "hardware_probe": {
+    "status": "NO_USB_SERIAL_OR_VIDEO_DETECTED",
+    "serial_ports": [],
+    "video_devices": [],
+    "usbtmc_devices": []
+  },
+  "all_dry_run_and_negative_controls_passed": true,
+  "all_primary_stages_passed": true,
+  "all_negative_controls_rejected": true,
+  "missing_stages": [],
+  "stages": {
+    "B1_CREEP_FATIGUE": {
+      "present": true,
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b1_creep_fatigue_report.json",
+      "file_sha256": "sha256:2ed5fa391c412fe690f02a272e84aa644cc0eb0084fed03f5a3b930aea263601",
+      "report_sha256": "sha256:b732b9e2014b88c3a5c5527f03c33becd19230a16ff67b8dd34c1499c2715bf5",
+      "execution_mode": "HIL_EMULATED_DRY_RUN",
+      "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+      "primary_unit_passed": true,
+      "negative_control_properly_rejected": true
+    },
+    "B2_GEARBOX_THERMAL": {
+      "present": true,
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b2_gearbox_thermal_report.json",
+      "file_sha256": "sha256:a223f7300bbf4c4e9caf2bf0c131eb9ad4ee08dfc660055910574d23692daec9",
+      "report_sha256": "sha256:980e4dd451c52b0daed13109db00aa617ae8bbaa5f0863c37b4f6bb72b7dfc45",
+      "execution_mode": "HIL_EMULATED_DRY_RUN",
+      "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+      "primary_unit_passed": true,
+      "negative_control_properly_rejected": true
+    },
+    "B3_KDOCK_ENDURANCE": {
+      "present": true,
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b3_kdock_endurance_report.json",
+      "file_sha256": "sha256:46843475ef8e1a073e8cb74acc39fa9a3b40f76562cb398ce86171f0524fc6c5",
+      "report_sha256": "sha256:9773fb7d169864b0820f63dec1654d6c18b1661c724579a9cb6c567dfe1c2f15",
+      "execution_mode": "HIL_EMULATED_DRY_RUN",
+      "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+      "primary_unit_passed": true,
+      "negative_control_properly_rejected": true
+    },
+    "B4_EMC_EMI_ANALYZER": {
+      "present": true,
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b4_emc_report.json",
+      "file_sha256": "sha256:491d72bee8fd7c1329b9e0239bba1592a8c4ba62d0e01c8b374bcdfdfce01030",
+      "report_sha256": "sha256:704c975a17d719ea76734fff29a6508374a476903a654fb41e625a5196657ee4",
+      "execution_mode": "HIL_EMULATED_DRY_RUN",
+      "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+      "primary_unit_passed": true,
+      "negative_control_properly_rejected": true
+    },
+    "B5_PHYSICAL_HIL": {
+      "present": true,
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b5_physical_hil_report.json",
+      "file_sha256": "sha256:44f80c579c88f93841c0a4b50393e65eaecac873ff605548056d94567a3b5c5e",
+      "report_sha256": "sha256:b3eb55a8feb5e2db49578b5b9afcea7f85d2cafc4ac234a0a4451db02bb8f643",
+      "execution_mode": "HIL_EMULATED_DRY_RUN",
+      "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+      "primary_unit_passed": true,
+      "negative_control_properly_rejected": true
+    }
+  },
+  "artifact_sha256_manifest": {
+    "b1_creep_fatigue_png": {
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b1_creep_fatigue.png",
+      "size_bytes": 353260,
+      "sha256": "sha256:74162bb8d2037222e5d494e0dffa5ede600bc0c3d0d6fc4c3ab0f852826ad5bd"
+    },
+    "b5_bhms_hil_report_json": {
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b5_bhms_hil_report.json",
+      "size_bytes": 15303,
+      "sha256": "sha256:ba5904799f5c6a3f6051d7f507ad6eb652c15ec022aefa04791e7dcfb4a5d7a0"
+    },
+    "b5_bhms_hil_cert_md": {
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b5_bhms_hil_cert.md",
+      "size_bytes": 2849,
+      "sha256": "sha256:4ba278793f5a87e7f269aa1cf0d911cd34bf689b8bce36bb148e2a4ebadaba30"
+    },
+    "firmware_libtendobrick_so": {
+      "path": "/home/bud/Desktop/bud/hms/universal_arm/stress_tests/fil/libtendobrick.so",
+      "size_bytes": 33944,
+      "sha256": "sha256:9df9904b21b1c6ef3e8ff6387596a0be822d2495c6f8f62f427d8fca71073ce4"
+    }
+  },
+  "mandatory_human_physical_signoffs_remaining": [
+    {
+      "id": "BHMS-SEC-042",
+      "requirement": "Independent physical IEC 60204-1 Cat-0 mushroom E-stop relay drop under 500 g load witnessed on Unit #1",
+      "status": "PENDING_PHYSICAL_UNIT_1"
+    },
+    {
+      "id": "BHMS-SEC-050",
+      "requirement": "Physical cable/network ownership, SMPS 11.80 V trim, and Unit #1 serial identity verified on bench",
+      "status": "PENDING_PHYSICAL_UNIT_1"
+    }
+  ],
+  "dossier_sha256": "sha256:a6030e31dca12ec6515dd4e8ae49ab4f80c89f0f6d8f370b009e0dbe075b4c48"
+}

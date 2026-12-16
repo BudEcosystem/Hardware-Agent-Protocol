@@ -46,7 +46,10 @@ SYSTEM_PROMPT = (
 MIN_OUTPUT_TOKENS = 64
 
 
-def tools_for_openai(source: Client | AgentBridge | None = None, *, api: Api = "responses") -> list[dict[str, Any]]:
+def tools_for_openai(source: Client | AgentBridge | None = None, *, api: Api = "responses",
+                     session_lease_tool: bool = False, stream_tools: bool = False,
+                     manual_tool: bool = False, skill_tool: bool = False,
+                     resolve_tool: bool = False, discovery_tool: bool = False) -> list[dict[str, Any]]:
     """The agent tools as OpenAI function definitions.
 
     Args:
@@ -59,9 +62,14 @@ def tools_for_openai(source: Client | AgentBridge | None = None, *, api: Api = "
     if isinstance(source, AgentBridge):
         defs = source.tool_definitions()
     elif source is None:
-        defs = tool_definitions()
+        defs = tool_definitions(include_lease_tool=session_lease_tool, include_stream_tools=stream_tools,
+                                include_manual_tool=manual_tool, include_skill_tool=skill_tool,
+                                include_resolve_tool=resolve_tool, include_discovery_tool=discovery_tool)
     else:
-        defs = tool_definitions(source.server.capabilities if source.server is not None else None)
+        defs = tool_definitions(source.server.capabilities if source.server is not None else None,
+                                include_lease_tool=session_lease_tool, include_stream_tools=stream_tools,
+                                include_manual_tool=manual_tool, include_skill_tool=skill_tool,
+                                include_resolve_tool=resolve_tool, include_discovery_tool=discovery_tool)
     out: list[dict[str, Any]] = []
     for tool in defs:
         if api == "responses":
@@ -142,7 +150,11 @@ def _usage(response: dict[str, Any]) -> tuple[int, int]:
 
 async def run_agent(client: Client | AgentBridge, model: str, task: str, budget: int, *, api: Api = "responses",
                     llm: Any = None, max_steps: int = 12, system: str = SYSTEM_PROMPT,
-                    max_output_tokens: int = 2000) -> AgentRun:
+                    max_output_tokens: int = 2000, session_lease_tool: bool = False,
+                    stream_tools: bool = False, manual_tool: bool = False, skill_tool: bool = False,
+                    resolve_tool: bool = False, discovery_tool: bool = False,
+                    operation_journal: Any = None,
+                    image_projection_max_bytes: int = 4 * 1024 * 1024) -> AgentRun:
     """Run ``task`` with ``model`` until it answers or the budget is spent.
 
     Args:
@@ -153,7 +165,11 @@ async def run_agent(client: Client | AgentBridge, model: str, task: str, budget:
             ``AsyncOpenAI`` built from :func:`load_api_key`. Tests pass recorded responses.
         max_steps: maximum tool calls executed.
     """
-    bridge = client if isinstance(client, AgentBridge) else AgentBridge(client)
+    bridge = (client if isinstance(client, AgentBridge)
+              else AgentBridge(client, session_lease_tool=session_lease_tool, stream_tools=stream_tools,
+                               manual_tool=manual_tool, skill_tool=skill_tool, resolve_tool=resolve_tool,
+                               discovery_tool=discovery_tool, operation_journal=operation_journal,
+                               image_projection_max_bytes=image_projection_max_bytes))
     owned = bridge is not client
     own_llm = llm is None
     llm = _create_client() if own_llm else llm
@@ -191,7 +207,8 @@ def _left(budget: int, run: AgentRun, cap: int, new_chars: int) -> int | None:
     return None if room < MIN_OUTPUT_TOKENS else min(cap, room)
 
 
-async def _execute(bridge: AgentBridge, run: AgentRun, name: str, raw: Any) -> str:
+async def _execute_with_images(bridge: AgentBridge, run: AgentRun, name: str, raw: Any
+                               ) -> tuple[str, tuple[tuple[str, str], ...]]:
     try:
         arguments = json.loads(raw) if isinstance(raw, str) and raw.strip() else (raw or {})
     except ValueError:
@@ -202,7 +219,12 @@ async def _execute(bridge: AgentBridge, run: AgentRun, name: str, raw: Any) -> s
     else:
         result = await bridge.call(name, arguments)
         run.steps.append(AgentStep(name, arguments, result.summary, result.is_error))
-    return json.dumps(result.function_output(), ensure_ascii=False, separators=(",", ":"))
+    return json.dumps(result.function_output(), ensure_ascii=False, separators=(",", ":")), result.images
+
+
+async def _execute(bridge: AgentBridge, run: AgentRun, name: str, raw: Any) -> str:
+    out, _ = await _execute_with_images(bridge, run, name, raw)
+    return out
 
 
 async def _loop_responses(bridge: AgentBridge, llm: Any, model: str, task: str, budget: int, tools: list[dict[str, Any]],
@@ -239,8 +261,16 @@ async def _loop_responses(bridge: AgentBridge, llm: Any, model: str, task: str, 
             if len(run.steps) >= max_steps:
                 run.stopped = "max_steps"
                 return
-            output = await _execute(bridge, run, call["name"], call.get("arguments"))
+            output, images = await _execute_with_images(bridge, run, call["name"], call.get("arguments"))
             pending.append({"type": "function_call_output", "call_id": call["call_id"], "output": output})
+            if images:
+                pending.append({
+                    "role": "user",
+                    "content": [
+                        {"type": "input_text", "text": f"Image(s) captured by {call['name']}:"},
+                        *[{"type": "input_image", "image_url": f"data:{mime};base64,{b64}"} for b64, mime in images],
+                    ],
+                })
 
 
 def _responses_text(response: dict[str, Any]) -> str:
@@ -287,12 +317,22 @@ async def _loop_chat(bridge: AgentBridge, llm: Any, model: str, task: str, budge
             {"id": c["id"], "type": "function", "function": {"name": c["function"]["name"],
                                                                "arguments": c["function"].get("arguments", "")}}
             for c in calls]})
+        pending_images: list[tuple[str, str, str]] = []
         for call in calls:
             if len(run.steps) >= max_steps:
                 run.stopped = "max_steps"
                 return
-            output = await _execute(bridge, run, call["function"]["name"], call["function"].get("arguments"))
+            output, images = await _execute_with_images(bridge, run, call["function"]["name"], call["function"].get("arguments"))
             messages.append({"role": "tool", "tool_call_id": call["id"], "content": output})
+            for b64, mime in images:
+                pending_images.append((call["function"]["name"], b64, mime))
+        if pending_images:
+            content: list[dict[str, Any]] = [
+                {"type": "text", "text": f"Image(s) captured by {', '.join(dict.fromkeys(n for n, _, _ in pending_images))}:"}
+            ]
+            for _, b64, mime in pending_images:
+                content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
+            messages.append({"role": "user", "content": content})
 
 
 __all__ = ["AgentRun", "AgentStep", "load_api_key", "run_agent", "tools_for_openai"]

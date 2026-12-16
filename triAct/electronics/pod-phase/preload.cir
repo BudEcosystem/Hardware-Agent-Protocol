@@ -1,0 +1,47 @@
+DRV8428 phase-preload interface. Voltage-mode terminal test, no winding dynamical model.
+* Controlled MCU switch represents output disconnect at reset and explicit push-pull thereafter.
+VLOG log 0 @vdd
+VVM vm 0 PWL(0 0 1m 12 79m 12 80m 8 85m 8)
+VRESET outcfg 0 PWL(0 0 4.99m 0 5m 1 69.99m 1 70m 0 71.99m 0 72m 1)
+VPB2 requested 0 PWL(0 0 34.999m 0 35m @vdd 53.999m @vdd 54m 0 59.999m 0 60m @vdd)
+SOUT requested pb2 outcfg 0 GPIO
+.model GPIO SW(Ron=35 Roff=10G Vt=.5 Vh=.01)
+Ileak 0 pb2 @leak
+R17 pb2 en @r17
+R18 en 0 @r18
+RDRV en 0 @rinternal
+C11 en 0 @ceff
+* U4 EN/nFAULT open-drain, TI Fig 7-15 R2 typ 16k. External fault stimulus.
+VFAULT short 0 PWL(0 0 44.999m 0 45m 1 51.999m 1 52m 0)
+SFAULT en 0 short 0 FLTSW
+.model FLTSW SW(Ron=@fault_sink Roff=10G Vt=.5 Vh=.01)
+* Q3 low-current Level 1 transfer approximation, Vgs selected at Id=1mA, Vds=Vgs.
+MQ3 feedback en 0 0 LIMITS
+.model LIMITS NMOS(VTO=@vto KP=.05 LAMBDA=0)
+R19 log feedback 10k
+Cfb feedback 0 15p
+* Original nSLEEP path. TPS3808 open-drain delayed release is an imposed nominal time.
+* Falling detection uses the physical sense resistor ratio and 0.405 V nominal threshold.
+R7 vm sense 215k
+R8 sense 0 10k
+VSUP powerup 0 PWL(0 1 20.99m 1 21m 0)
+Bsuper reset 0 V=max(v(powerup),u(0.405-v(sense)))
+SSUP sleep 0 reset 0 RESETOD
+.model RESETOD SW(Ron=12 Roff=1G Vt=.5 Vh=.01)
+Varm arm 0 PWL(0 0 5.99m 0 6m @vdd 66.999m @vdd 67m 0 72.99m 0 73m @vdd)
+R12 arm 0 100k
+R11 vm gate 100k
+MQ2 gate arm 0 0 LIMITS
+MQ1 sleep gate 0 0 LIMITS
+R9 vm sleep 33k
+R10 sleep 0 12k
+Cs sleep 0 65p
+.tran 2u 85m
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata trace.txt v(pb2) v(en) v(feedback) v(sleep) v(vm)
+quit
+.endc
+.end

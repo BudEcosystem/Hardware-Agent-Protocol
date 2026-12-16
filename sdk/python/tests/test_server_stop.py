@@ -130,7 +130,7 @@ async def test_stop_returns_initiated_promptly_and_reports_later(tmp_path):  # B
         sub = await client.subscribe(events={"types": ["stop"]})
         release.set()
         item = await asyncio.wait_for(sub.__anext__(), 2)
-        assert item.params.event.data == {"outcome": "confirmed", "reason": "stop now"}
+        assert item.params.event.data == {"outcome": "confirmed", "reason": "stop now", "phase": "outcome"}
         await sub.cancel()
     finally:
         await client.close()

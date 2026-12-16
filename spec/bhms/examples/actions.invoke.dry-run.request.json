@@ -1,0 +1,20 @@
+{
+  "$comment": "Check a proposed stage position without dispatch.",
+  "against": "#/$defs/ActionsInvokeRequest",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 67,
+    "method": "actions/invoke",
+    "params": {
+      "_meta": {
+        "bhms/protocolVersion": "2027-01-15"
+      },
+      "deviceId": "stage-1",
+      "action": "move_x",
+      "arguments": {
+        "x": 12
+      },
+      "dryRun": true
+    }
+  }
+}

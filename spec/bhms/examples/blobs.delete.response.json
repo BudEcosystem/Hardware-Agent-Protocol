@@ -1,0 +1,12 @@
+{
+  "$comment": "Result of blobs/delete.",
+  "against": "#/$defs/BlobsDeleteResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 23,
+    "result": {
+      "resultType": "complete",
+      "deleted": true
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "native_sha256": "a28b8ed6c9afd7738d3928cd62032bd2aa502df5e48feca874a70ba0336ac42c",
+  "donor_sha256": "29c5e7a9fb0f1f93e0c37e65b9613b0109e6e39bada6bca63ed67b8f5907a073",
+  "equal_contact_survey_frames": 19,
+  "equal_native_fit_frames": 17,
+  "glass_seated_295": {
+    "glass_center_mm": [
+      0.3,
+      -31.77,
+      156.0
+    ],
+    "jaw_near_projected_y_gap_mm": 0.0,
+    "jaw_far_projected_y_gap_mm": 0.0,
+    "heel_projected_x_gap_mm": 7.748603820800781e-07,
+    "host_short_projected_x_gap_mm": -7.748603820800781e-07,
+    "host_long_projected_y_gap_mm": -3.5762786865234375e-07
+  },
+  "jaws_released_298": {
+    "glass_center_mm": [
+      0.3,
+      -31.77,
+      156.0
+    ],
+    "jaw_near_projected_y_gap_mm": 1.75,
+    "jaw_far_projected_y_gap_mm": 1.2900009155273438,
+    "heel_projected_x_gap_mm": 7.748603820800781e-07,
+    "host_short_projected_x_gap_mm": -7.748603820800781e-07,
+    "host_long_projected_y_gap_mm": -3.5762786865234375e-07
+  },
+  "pin_engaged_1860": {
+    "coded_contact_1_gap_z_mm": -2.86102294921875e-06,
+    "coded_contact_1_center_xy_distance_mm": 0.00011140203881355929,
+    "coded_contact_2_gap_z_mm": -2.86102294921875e-06,
+    "coded_contact_2_center_xy_distance_mm": 0.00011140203881355929,
+    "plunger_tip_z_mm": 158.35000610351562,
+    "journal_overlap_straight_mm": 2.6999938964843864
+  },
+  "pin_blocked_1950": {
+    "coded_contact_1_gap_z_mm": 4.649996995925903,
+    "coded_contact_1_center_xy_distance_mm": 6.000111579895037,
+    "coded_contact_2_gap_z_mm": 4.649996995925903,
+    "coded_contact_2_center_xy_distance_mm": 6.000111579895037,
+    "plunger_tip_z_mm": 163.55000615119934,
+    "journal_overlap_straight_mm": 0.0
+  },
+  "donor_receipts_sha256": {
+    "contact.json": "2693c59906b2edefe257c486629d112fd9155453604a9d60b8cb3c93a7975de5",
+    "quick-fit.json": "b28a10d86baedabf3a9496e204480a430617a670fb3cc91ea0edabbc6f8a62e5"
+  },
+  "method": "Exact equality of complete numerical and named-mesh contact receipts, excluding native identity."
+}

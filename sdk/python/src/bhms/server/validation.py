@@ -119,8 +119,29 @@ class ArgumentValidator:
         if not isinstance(node, dict):
             return value, False
         unit = node.get("x-bhms-unit")
-        if isinstance(unit, str) and isinstance(value, dict) and set(value) == {"value", "unit"}:
+        declared_frame = node.get("x-bhms-frame")
+        if isinstance(declared_frame, str) and isinstance(value, dict) and isinstance(value.get("frame"), str):
+            sent_frame = value["frame"]
+            if sent_frame != declared_frame:
+                raise BhmsError(
+                    "FRAME_MISMATCH",
+                    f"{path}: coordinate frame {sent_frame!r} does not match declared frame {declared_frame!r}",
+                    field=_join(path, "frame"),
+                    bound=declared_frame,
+                    hint=f"transform coordinates into frame {declared_frame!r} via io.bhms.frames.v1 before invoking",
+                )
+        if isinstance(unit, str) and isinstance(value, dict) and set(value) in ({"value", "unit"}, {"value", "unit", "frame"}):
             sent_unit, number = value["unit"], value["value"]
+            if "frame" in value:
+                sent_frame = value["frame"]
+                if not isinstance(declared_frame, str) or sent_frame != declared_frame:
+                    raise BhmsError(
+                        "FRAME_MISMATCH",
+                        f"{path}: coordinate frame {sent_frame!r} does not match declared frame {declared_frame!r}",
+                        field=path,
+                        bound=declared_frame,
+                        hint=f"transform coordinates into frame {declared_frame!r} via io.bhms.frames.v1 before invoking",
+                    )
             if sent_unit == unit:
                 return number, True
             raise self._unit_mismatch(path, number, sent_unit, unit)
@@ -167,13 +188,13 @@ class ArgumentValidator:
         errors = list(self._validator.iter_errors(admitted))
         if errors:
             raise self._refusal(errors, admitted)
-        if bounds:
-            self.check_envelope(admitted, bounds)
         if self._has_defaults:
             missing = {k: copy.deepcopy(m["default"]) for k, m in self._members.items()
                        if isinstance(m, dict) and "default" in m and k not in admitted}
             if missing:
                 admitted = {**admitted, **missing}
+        if bounds:
+            self.check_envelope(admitted, bounds)
         return admitted
 
     def _refusal(self, errors: list[Any], instance: Any) -> BhmsError:
@@ -211,11 +232,14 @@ class ArgumentValidator:
         if keyword == "multipleOf":
             step = error.validator_value
             value = error.instance
-            lower = math.floor(value / step) * step
+            try:
+                lower = math.floor(value / step) * step
+                example = f"{_fmt(round(lower, 12))} or {_fmt(round(lower + step, 12))}"
+            except (OverflowError, ZeroDivisionError, ValueError):
+                example = f"a finite multiple of {_fmt(step)}"
             return BhmsError("INVALID_ARGUMENT", f"{path} {_fmt(value)}{unit_text} is not a multiple of "
                              f"{_fmt(step)}{unit_text}", field=path, bound={"multipleOf": step},
-                             hint=f"send a multiple of {_fmt(step)}{unit_text}, for example {_fmt(round(lower, 12))} or "
-                                  f"{_fmt(round(lower + step, 12))}")
+                             hint=f"send a multiple of {_fmt(step)}{unit_text}, for example {example}")
         if keyword in _RANGE_KEYWORDS:
             bound = {keyword: error.validator_value}
             return BhmsError("OUT_OF_RANGE", _range_message(path, error.instance, keyword, error.validator_value,

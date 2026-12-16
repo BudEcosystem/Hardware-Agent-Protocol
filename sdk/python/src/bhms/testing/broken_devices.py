@@ -3,7 +3,7 @@
 ``python -m bhms.testing.broken_devices <defect> [--undeclared] [--log FILE]`` serves the conformance device over stdio (in-memory journal) behind a
 :class:`Mutator`, a transport wrapper that rewrites the JSON messages between the client and a healthy
 :class:`~bhms.server.server.DeviceServer` (``--list`` names the defects; ``--expect`` prints the check each one must fail).
-A defect is a pair of message transforms (and, for one, a patch of the lease manager), so the implementation under test is
+A defect is a pair of message transforms or a patch of the simulated server, so the implementation under test is
 the real SDK with exactly one behaviour changed; the conformance runner knows nothing about it.
 
 Each defect records ``checks`` (the runner checks that fail when only those and its ``drive`` checks run; ``observers.all-traffic``
@@ -40,8 +40,6 @@ class State:
     keys: dict[str, Message] = field(default_factory=dict)
     listens: list[Any] = field(default_factory=list)
     completed: set[str] = field(default_factory=set)
-    leases_active: int = 0
-    pending_methods: dict[Any, str] = field(default_factory=dict)
     sent_extra: set[Any] = field(default_factory=set)
 
 
@@ -54,7 +52,6 @@ class Defect:
     incoming: Callable[[Any, State], Any] | None = None
     outgoing: Callable[[Message, State], list[Message]] | None = None
     patch: Callable[[Any], None] | None = None
-    delay_stop_s: float = 0.0
     full: tuple[str, ...] = ()
     """Every check that fails when the runner runs its FULL applicable check set (measured; the slow test asserts it)."""
     drive: tuple[str, ...] = ()
@@ -111,6 +108,14 @@ def _extra_notification(msg: Message, state: State) -> list[Message]:
     return [msg]
 
 
+def _lost_invalid(msg: Message, state: State) -> list[Message]:
+    if msg.get("method") == "notifications/observation":
+        params = msg["params"]
+        if params["property"] == "position" and params["observation"]["quality"] == "invalid":
+            return []
+    return [msg]
+
+
 def _stale_as_fresh(msg: Any, state: State) -> Any:
     if isinstance(msg, dict) and msg.get("method") == "properties/read":
         msg["params"].pop("fresh", None)
@@ -149,19 +154,6 @@ def _accept_fabricated_cursor(msg: Any, state: State) -> Any:
     return msg
 
 
-def _track_leases(msg: Message, state: State) -> list[Message]:
-    method = state.pending_methods.pop(msg.get("id"), None)
-    if method == "leases/acquire" and isinstance(msg.get("result"), dict):
-        state.leases_active += 1
-    return [msg]
-
-
-def _remember_methods(msg: Any, state: State) -> Any:
-    if isinstance(msg, dict) and "id" in msg and "method" in msg:
-        state.pending_methods[msg["id"]] = msg["method"]
-    return msg
-
-
 def _confirmed_without_evidence(msg: Message, state: State) -> list[Message]:
     result = msg.get("result")
     if isinstance(result, dict) and isinstance(result.get("stops"), list):
@@ -177,7 +169,7 @@ def _accept_batch(msg: Any, state: State) -> Any:
 
 def _accept_null_id(msg: Any, state: State) -> Any:
     if isinstance(msg, dict) and "method" in msg and ("id" in msg) and (msg["id"] is None or isinstance(msg["id"], (dict, list, bool))):
-        msg["id"] = 1_000_000 + len(state.pending_methods)
+        msg["id"] = 1_000_000
     return msg
 
 
@@ -255,6 +247,19 @@ def _chain(*functions: Callable[[Message, State], list[Message]]) -> Callable[[M
     return run
 
 
+def _stop_waits_for_leases(server: Any) -> None:
+    # Use the fixture's live lease state. A count of successful acquisitions
+    # would also delay stops after release, expiry and revocation.
+    original = server.stopper.stop
+
+    async def delayed(principal: Any, params: Any) -> Any:
+        if server.leases.active():
+            await asyncio.sleep(3)
+        return await original(principal, params)
+
+    server.stopper.stop = delayed
+
+
 def _lease_not_enforced(server: Any) -> None:
     from bhms.protocol.errors import BhmsError
     from bhms.runtime.leases import Lease
@@ -279,27 +284,34 @@ DEFECTS: dict[str, Defect] = {d.name: d for d in (
     Defect("key-reuse-across-requests", "a key reused for a different request returns the first operation instead of KEY_CONFLICT",
            ("operations.idempotency",), ("BHMS-OPS-031",), incoming=_reuse_key),
     Defect("replayed-always-false", "a replayed operation is reported as a new one",
-           ("operations.idempotency", "operations.concurrent-same-key"), ("BHMS-OPS-030", "BHMS-OPS-032"), outgoing=_replayed_always_false),
+           ("operations.idempotency", "operations.concurrent-same-key", "programs.reviewed-descriptions"),
+           ("BHMS-OPS-030", "BHMS-OPS-032", "BHMS-PRG-022"), outgoing=_replayed_always_false),
     Defect("completed-without-evidence", "an unverifiable effect is reported completed and verified with no evidence",
-           ("operations.require-verified", "observers.all-traffic"), ("BHMS-OPS-007", "BHMS-OPS-006"), outgoing=_unverified_completes),
+           ("operations.require-verified", "observers.all-traffic", "programs.verified-step"),
+           ("BHMS-OPS-007", "BHMS-OPS-006", "BHMS-PRG-011"), outgoing=_unverified_completes),
     Defect("no-result-type", "properties/read results omit resultType", ("observers.all-traffic",), ("BHMS-LIF-012",),
            outgoing=_drop_result_type, drive=("observations.read-semantics",)),
     Defect("unrequested-notifications", "a subscription also delivers notification types it did not ask for",
            ("lifecycle.subscription-stream",), ("BHMS-LIF-041",), outgoing=_extra_notification),
-    Defect("lease-not-enforced", "a lease-requiring action runs without a valid lease",
-           ("leases.enforcement-at-admission",), ("BHMS-LSE-010",), patch=_lease_not_enforced),
+    Defect("lease-not-enforced", "an action or transaction read runs without its required lease",
+           ("leases.enforcement-at-admission", "observations.retained-after-effect"),
+           ("BHMS-LSE-010", "BHMS-OBS-011"), patch=_lease_not_enforced),
+    Defect("lost-quality-change", "the subscription suppresses invalid position measurements",
+           ("observations.subscription-delivery",), ("BHMS-OBS-021",), outgoing=_lost_invalid),
     Defect("stale-served-as-fresh", "fresh and maxAgeMs are ignored: the retained sample is returned",
            ("observations.read-semantics", "observations.retained-after-effect"), ("BHMS-OBS-004", "BHMS-OBS-006"), incoming=_stale_as_fresh),
     Defect("wrong-description-digest", "the description digest is not the digest of the description",
-           ("descriptions.digest-and-immutability",), ("BHMS-DEV-021",), outgoing=_bad_digest),
+           ("descriptions.digest-and-immutability", "programs.reviewed-descriptions"), ("BHMS-DEV-021",), outgoing=_bad_digest),
     Defect("wrong-error-number", "OUT_OF_RANGE is sent with another JSON-RPC code",
            ("observers.all-traffic",), ("BHMS-ERR-010",), outgoing=_wrong_error_number, drive=("arguments.vectors-refusals",)),
     Defect("no-may-have-acted", "error data omits mayHaveActed",
-           ("arguments.vectors-refusals", "observers.all-traffic"), ("BHMS-ERR-001",), outgoing=_no_may_have_acted, drive=("arguments.vectors-refusals",)),
+           ("arguments.vectors-refusals", "observers.all-traffic", "programs.measurement-quality",
+            "programs.observation-units", "programs.reviewed-descriptions", "programs.verified-step"),
+           ("BHMS-ERR-001",), outgoing=_no_may_have_acted),
     Defect("fabricated-cursor-accepted", "a cursor the server never minted is silently ignored",
            ("lifecycle.cursors-and-ordering",), ("BHMS-LIF-060",), incoming=_accept_fabricated_cursor),
     Defect("stop-waits-for-leases", "stop is held back while a lease is active",
-           ("stop.not-blocked-by-load",), ("BHMS-AUTH-020",), incoming=_remember_methods, outgoing=_track_leases, delay_stop_s=3.0),
+           ("stop.not-blocked-by-load",), ("BHMS-AUTH-020",), patch=_stop_waits_for_leases),
     Defect("confirmed-without-evidence", "stop reports confirmed for a device with no stop procedure",
            ("observers.all-traffic", "stop.semantics"), ("BHMS-AUTH-022",), outgoing=_confirmed_without_evidence),
     Defect("batch-accepted", "a JSON-RPC batch is processed instead of rejected",
@@ -330,6 +342,7 @@ _EXACT: dict[str, tuple[str, ...]] = {
         "operations.concurrent-same-key",
         "operations.idempotency",
         "programs.registry",
+        "programs.reviewed-descriptions",
     ),
     "unrequested-notifications": (
         "events.no-notification-without-listen",
@@ -339,24 +352,27 @@ _EXACT: dict[str, tuple[str, ...]] = {
         "leases.enforcement-at-admission",
         "leases.held-lease-blocks-everyone",
         "leases.loss-behaviour",
+        "observations.retained-after-effect",
         "operations.lease-expiry-before-dispatch",
     ),
+    # Stripping fresh from explicit reads leaves the subscription poller intact. Test lost delivery separately.
     "stale-served-as-fresh": (
         "observations.read-semantics",
         "observations.required-fresh",
         "observations.retained-after-effect",
         "observations.stale-and-invalid-sensors",
-        "observations.subscription-delivery",
     ),
     "wrong-description-digest": (
         "descriptions.digest-and-immutability",
         "descriptions.stale-digest",
         "devices.description-change",
+        "programs.reviewed-descriptions",
     ),
     "no-may-have-acted": (
         "arguments.refusals-from-description",
         "arguments.unexecutable-refusals",
         "arguments.vectors-refusals",
+        "descriptions.list-text-filter",
         "descriptions.stale-digest",
         "descriptions.unknown-device-hint",
         "devices.description-change",
@@ -382,14 +398,22 @@ _EXACT: dict[str, tuple[str, ...]] = {
         "operations.lost-reply-becomes-unknown",
         "operations.require-verified",
         "operations.wait-semantics",
+        "programs.measurement-quality",
+        "programs.observation-units",
         "programs.registry",
+        "programs.reviewed-descriptions",
         "programs.validation-refusals",
+        "programs.verified-step",
         "stop.closed-parameters",
         "stop.target-validation",
+        "v03.blobs-roundtrip",
+        "v03.streams-lifecycle",
     ),
     "fabricated-cursor-accepted": (
+        "descriptions.list-text-filter",
         "lifecycle.cursors-and-ordering",
         "lifecycle.minted-identifiers",
+        "programs.registry",
     ),
     "stop-waits-for-leases": (
         "stop.not-blocked-by-load",
@@ -399,6 +423,7 @@ _EXACT: dict[str, tuple[str, ...]] = {
         "lifecycle.earlier-version-behaviour",
         "lifecycle.params-and-meta-required",
         "lifecycle.version-negotiation",
+        "v04.downgrade-strips-v04-caps",
     ),
     "unknown-members-ignored": (
         "lifecycle.closed-params",
@@ -441,8 +466,6 @@ class Mutator(Transport):
                     params = msg.get("params") or {}
                     handle.write(json.dumps({"method": msg["method"], "action": params.get("action"), "deviceId": params.get("deviceId"),
                                              "deviceIds": params.get("deviceIds"), "scope": params.get("scope")}) + "\n")
-            if self.defect.delay_stop_s and isinstance(msg, dict) and msg.get("method") == "stop" and self.state.leases_active:
-                await asyncio.sleep(self.defect.delay_stop_s)
             return data
 
     async def send(self, data: bytes) -> None:

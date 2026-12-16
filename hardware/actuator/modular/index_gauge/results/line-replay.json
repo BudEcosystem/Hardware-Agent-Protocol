@@ -1,0 +1,171 @@
+{
+  "runs": {
+    "binary": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": false,
+      "false_registration": true,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 0
+    },
+    "open": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": false,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": false,
+      "false_registration": false,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 252
+    },
+    "early": {
+      "provider_messages": 5,
+      "operator_report": {
+        "passed": false,
+        "last_station": "A"
+      },
+      "moves": [
+        -15
+      ],
+      "optical_pose_valid": true,
+      "false_registration": false,
+      "inspected_positions": [
+        "park",
+        "A"
+      ],
+      "adc_codes_replayed": 168
+    },
+    "healthy": {
+      "provider_messages": 7,
+      "operator_report": {
+        "passed": true,
+        "last_station": "B"
+      },
+      "moves": [
+        -15,
+        30
+      ],
+      "optical_pose_valid": true,
+      "false_registration": false,
+      "inspected_positions": [
+        "park",
+        "A",
+        "B"
+      ],
+      "adc_codes_replayed": 252
+    }
+  },
+  "step_response": {
+    "traces": 1632,
+    "false_stable_dark_samples_from_light": 0,
+    "max_ms_until_rolling_window_loses_previous_state": {
+      "light": 13.2,
+      "dark": 13.9
+    }
+  },
+  "acquisition_budget": {
+    "curves": 2000,
+    "windows": [
+      {
+        "window_ms": 30,
+        "false_accepts": 13,
+        "false_rejections": 497
+      },
+      {
+        "window_ms": 35,
+        "false_accepts": 18,
+        "false_rejections": 360
+      },
+      {
+        "window_ms": 40,
+        "false_accepts": 37,
+        "false_rejections": 281
+      },
+      {
+        "window_ms": 45,
+        "false_accepts": 23,
+        "false_rejections": 207
+      },
+      {
+        "window_ms": 50,
+        "false_accepts": 35,
+        "false_rejections": 155
+      },
+      {
+        "window_ms": 55,
+        "false_accepts": 35,
+        "false_rejections": 135
+      },
+      {
+        "window_ms": 60,
+        "false_accepts": 35,
+        "false_rejections": 92
+      },
+      {
+        "window_ms": 65,
+        "false_accepts": 32,
+        "false_rejections": 66
+      },
+      {
+        "window_ms": 70,
+        "false_accepts": 29,
+        "false_rejections": 65
+      },
+      {
+        "window_ms": 75,
+        "false_accepts": 25,
+        "false_rejections": 65
+      },
+      {
+        "window_ms": 80,
+        "false_accepts": 21,
+        "false_rejections": 61
+      },
+      {
+        "window_ms": 85,
+        "false_accepts": 16,
+        "false_rejections": 51
+      },
+      {
+        "window_ms": 90,
+        "false_accepts": 0,
+        "false_rejections": 34
+      },
+      {
+        "window_ms": 95,
+        "false_accepts": 0,
+        "false_rejections": 7
+      },
+      {
+        "window_ms": 100,
+        "false_accepts": 0,
+        "false_rejections": 0
+      },
+      {
+        "window_ms": 105,
+        "false_accepts": 0,
+        "false_rejections": 0
+      }
+    ]
+  }
+}

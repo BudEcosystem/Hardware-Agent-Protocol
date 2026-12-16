@@ -1,0 +1,27 @@
+{
+  "$comment": "leases/list response (v0.4).",
+  "against": "#/$defs/LeasesListResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 29,
+    "result": {
+      "resultType": "complete",
+      "leases": [
+        {
+          "leaseId": "lease-worker",
+          "resources": [
+            "pump-1/plunger"
+          ],
+          "fence": 412,
+          "state": "active",
+          "acquiredAt": "2026-11-13T09:29:59.000Z",
+          "expiresAt": "2026-11-13T09:31:59.000Z",
+          "ttlMs": 120000,
+          "parentLeaseId": "lease-12",
+          "allowedActions": []
+        }
+      ],
+      "queueDepth": 0
+    }
+  }
+}

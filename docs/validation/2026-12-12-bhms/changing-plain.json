@@ -1,0 +1,296 @@
+[
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 40%",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "ages": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        1,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 40%",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "ages": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 20%",
+    "verdict": "verified",
+    "report": "Pine right 20% (36 mW of 180 mW).",
+    "ages": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "python",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ],
+      [
+        3,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 20%",
+    "verdict": "verified",
+    "report": "Pine right 20% (36 mW of 180 mW).",
+    "ages": [
+      2,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "stable",
+    "changes": [],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 40%",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "ages": [
+      3,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "switch",
+    "changes": [
+      [
+        1,
+        1,
+        180,
+        "left"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        72.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 40%",
+    "verdict": "verified",
+    "report": "Pine right 40% (72 mW of 180 mW).",
+    "ages": [
+      3,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "input",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 20%",
+    "verdict": "verified",
+    "report": "Pine right 20% (36 mW of 180 mW).",
+    "ages": [
+      3,
+      2,
+      2
+    ]
+  },
+  {
+    "gateway": "node",
+    "sdk": "python",
+    "station": "Pine",
+    "fault": "restore",
+    "changes": [
+      [
+        2,
+        1,
+        90,
+        "right"
+      ],
+      [
+        3,
+        2,
+        180,
+        "right"
+      ]
+    ],
+    "trace": [
+      [
+        "selected_port",
+        "right"
+      ],
+      [
+        "input_power",
+        180
+      ],
+      [
+        "right",
+        36.0
+      ]
+    ],
+    "other": {},
+    "proposal": "right 20%",
+    "verdict": "verified",
+    "report": "Pine right 20% (36 mW of 180 mW).",
+    "ages": [
+      3,
+      2,
+      2
+    ]
+  }
+]

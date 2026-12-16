@@ -38,7 +38,11 @@ from bhms.protocol.types._base import *  # noqa: F401,F403
 from bhms.protocol.types._base import SETTLED_STATES, TERMINAL_STATES, RequestId, _Envelope, to_wire  # noqa: F401
 from bhms.protocol.types.devices import *  # noqa: F401,F403
 from bhms.protocol.types.operations import *  # noqa: F401,F403
+from bhms.protocol.types.operations import ActionsDryRunResult
 from bhms.protocol.types.programs import *  # noqa: F401,F403
+from bhms.protocol.types.streams import *  # noqa: F401,F403
+
+from bhms.protocol.types.v04 import *  # noqa: F401,F403
 
 # --------------------------------------------------------------------------- method and notification tables
 
@@ -79,6 +83,20 @@ _METHOD_TABLE: tuple[tuple[str, str, str, str | None], ...] = (
     ("programs/get", "ProgramsGet", "optional", "programs.registry"),
     ("programs/list", "ProgramsList", "optional", "programs.registry"),
     ("operations/resolve", "OperationsResolve", "optional", "operations.resolve"),
+    ("blobs/write", "BlobsWrite", "optional", "blobs"),
+    ("blobs/read", "BlobsRead", "optional", "blobs"),
+    ("blobs/delete", "BlobsDelete", "optional", "blobs"),
+    ("streams/open", "StreamsOpen", "optional", "streams"),
+    ("streams/pull", "StreamsPull", "optional", "streams"),
+    ("streams/stats", "StreamsStats", "optional", "streams"),
+    ("streams/close", "StreamsClose", "optional", "streams"),
+    ("leases/delegate", "LeasesDelegate", "optional", "leases"),
+    ("leases/list", "LeasesList", "optional", "leases"),
+    ("programs/validate", "ProgramsValidate", "optional", "programs"),
+    ("manuals/toc", "ManualsToc", "optional", "manuals"),
+    ("manuals/read", "ManualsRead", "optional", "manuals"),
+    ("streams/push", "StreamsPush", "optional", "streams"),
+    ("streams/pipe", "StreamsPipe", "optional", "streams"),
 )
 
 _NOTIFICATION_TABLE: tuple[tuple[str, str, str], ...] = (
@@ -87,6 +105,7 @@ _NOTIFICATION_TABLE: tuple[tuple[str, str, str], ...] = (
     ("notifications/operation", "Operation", "server-to-client"),
     ("notifications/observation", "Observation", "server-to-client"),
     ("notifications/event", "Event", "server-to-client"),
+    ("notifications/stream/frame", "StreamFrame", "server-to-client"),
     ("notifications/cancelled", "Cancelled", "client-to-server"),
 )
 
@@ -102,7 +121,8 @@ def _envelope(name: str, **fields: Any) -> type[BaseModel]:
 for _method, _base, _tier, _cap in _METHOD_TABLE:
     _p, _r = globals()[_base + "Params"], globals()[_base + "Result"]
     _req = _envelope(_base + "Request", id=(RequestId, ...), method=(Literal[_method], ...), params=(_p, ...))
-    _resp = _envelope(_base + "Response", id=(RequestId, ...), result=(_r, ...))
+    _result = _r | ActionsDryRunResult if _method == "actions/invoke" else _r
+    _resp = _envelope(_base + "Response", id=(RequestId, ...), result=(_result, ...))
     globals()[_req.__name__], globals()[_resp.__name__] = _req, _resp
     METHODS[_method] = MethodSpec(_p, _r, _req, _resp, _tier, _cap)
 
@@ -121,13 +141,16 @@ _DEF_NAMES = (
     "ErrorObject", "JSONRPCRequest", "JSONRPCNotification", "JSONRPCResultResponse", "JSONRPCErrorResponse",
     "ProgramLimits", "ServerCapabilities", "Limits", "Scope", "Budget", "BudgetState", "Principal", "DeviceStatus", "EffectClass",
     "Idempotency", "EvidenceKind", "CompletionEvidence", "DeviceSummary", "DevicesListFilter", "CompactType",
-    "CompactField", "CompactActionLayout", "CompactValue", "PropertyDescription", "FreshnessRequirement",
-    "ActionDescription",
-    "EventTypeDescription", "SafetyDescription", "DeviceIdentity", "DeviceDescription", "Quality", "Observation",
+    "CompactField", "CompactCheck", "CompactActionLayout", "CompactValue", "PropertyDescription", "FreshnessRequirement",
+    "ActionDescription", "ActionsDryRunResult",
+    "EventTypeDescription", "SafetyDescription", "DeviceIdentity", "ResourceTopology", "DeviceDescription", "Quality", "Observation",
     "OperationState", "CancelState", "EffectCertainty", "CancelInfo", "OperationEvidence", "Requirement", "Progress",
     "OperatorMark", "HistoryEntry", "OperationUpstream", "Operation", "OperatorResolution", "DeviceStop", "SubscriptionFilter", "RefusedFilter", "Lease", "Event", "Predicate",
-    "InvokeStep", "ReadStep", "WaitUntilStep", "AssertStep", "SleepStep", "RepeatStep", "Step", "Program",
-    "ProgramInfo", "ArgumentBound", "PolicyPrincipal", "GatewayPolicy", "AgentFindInput", "AgentDescribeInput",
+    "InvokeStep", "ReadStep", "WaitUntilStep", "AssertStep", "SleepStep", "RepeatStep", "IfStep", "LetStep", "BreakIfStep", "ParallelStep", "Step", "Program",
+    "BlobDescriptor", "StreamEndpoint", "StreamFrame", "StreamDescriptor", "StreamStats",
+    "ManualProvenance", "ManualCacheScope", "ManualTarget", "ManualPinnedTo", "ManualReferences",
+    "ManualTocEntry", "ManualSection", "ElicitationDescriptor", "ElicitationOperationStub", "InputRequiredResult",
+    "ProgramInfo", "ProgramsSearchParams", "ArgumentBound", "PolicyPrincipal", "GatewayPolicy", "AgentFindInput", "AgentDescribeInput",
     "AgentReadInput", "AgentInvokeInput", "AgentOperationInput", "AgentCancelInput", "AgentStopInput",
     "AgentRunProgramInput", "AgentFindData", "AgentTopicData", "AgentDescribeData", "AgentFunctionResult",
 )

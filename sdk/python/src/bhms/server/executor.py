@@ -40,6 +40,7 @@ import contextlib
 import inspect
 import logging
 import threading
+import time
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -73,6 +74,8 @@ class Execution:
     deadline: float
     bound_ms: int
     bound_kind: str
+    principal: Principal
+    waiting_bus: bool = False
     cancelled: asyncio.Event = field(default_factory=asyncio.Event)
     cancel_reason: str | None = None
     task: asyncio.Task[None] | None = None
@@ -85,6 +88,11 @@ class Execution:
     confirmed: list[bool] = field(default_factory=list)
     loop: asyncio.AbstractEventLoop = field(default_factory=asyncio.get_running_loop)
     loop_thread: int = field(default_factory=threading.get_ident)
+
+    def interrupt_wait(self) -> None:
+        """Wake only a task waiting on bus acquisition. Never cancel a running driver or the journal barrier."""
+        if self.waiting_bus and self.task is not None:
+            self.task.cancel()
 
     def mark_running(self, detail: str | None) -> None:
         if self.rec.state == "dispatching":
@@ -162,9 +170,11 @@ class Executor:
 
     def inhibiting(self, resources: tuple[str, ...]) -> str | None:
         """The id of an unresolved ``unknown`` operation on any of ``resources``, if one exists."""
-        for resource in resources:
-            ids = self._inhibited.get(resource)
-            if ids:
+        if not self._inhibited or not resources:
+            return None
+        topology = self.server.topology()
+        for resource, ids in self._inhibited.items():
+            if ids and topology.overlaps(resources, (resource,)):
                 return sorted(ids)[0]
         return None
 
@@ -256,16 +266,25 @@ class Executor:
             validator = ArgumentValidator(spec.input, field_prefix=field_prefix)
         return validator.admit(arguments, bounds=bounds)
 
-    def check_lease(self, principal: Principal, spec: ActionSpec, lease_id: str | None) -> Lease | None:
+    def check_lease(self, principal: Principal, device: Device, spec: ActionSpec, lease_id: str | None) -> Lease | None:
         """Step 8 (BHMS-LSE-010, BHMS-LSE-014): a lease passed for an action that does not require one must still be
         valid, and a lease held on one of the action's resources refuses a request that does not present it."""
-        return self.server.leases.admit(principal, lease_id, spec.resources, required=spec.requires_lease)
+        return self.server.leases.admit(principal, lease_id, spec.resources, required=spec.requires_lease,
+                                        action_ref=f"{device.device_id}/{spec.name}")
 
     def check_state(self, device: Device, spec: ActionSpec) -> None:
-        """Step 9 except ``requiresFresh``: reachability, journal, unknown inhibition, capacity."""
+        """Step 9 except ``requiresFresh``: reachability, lockout, journal, unknown inhibition, capacity."""
         if device.status == "offline":
             raise BhmsError("DEVICE_UNAVAILABLE", f"{device.device_id} is offline", field="deviceId",
                             retry="same-key", hint="retry with the same operationKey when the device is back online")
+        if device.is_stop_latched and spec.name not in ("rearm", "unlatch_stop", "clear_stop") and spec.effect != "none":
+            raise BhmsError(
+                "PRECONDITION_FAILED",
+                f"{device.device_id} is in post-stop safety lockout and must be explicitly re-armed before {spec.name}",
+                field="action",
+                may_have_acted=False,
+                hint="verify physical safety and invoke rearm / unlatch_stop (or realtime/rearm) before resuming",
+            )
         self.server.require_journal()
         self._check_inhibition(spec.resources)
         queued = sum(1 for q in self._queued.values() if q.device is device)
@@ -274,16 +293,20 @@ class Executor:
                             bound=self.queue_limit, retry="same-key",
                             hint="retry later with the same operationKey, or wait for queued work to finish")
 
+    @staticmethod
+    def _check_pin(device: Device, pin: str | None) -> None:
+        if pin is not None and pin != device.digest:
+            raise BhmsError("STALE", f"{device.device_id}'s description changed since you read it",
+                            field="descriptionDigest", bound=device.digest,
+                            hint="fetch devices/describe again and review the new units and constraints")
+
     async def admit(self, principal: Principal, params: Any, key: str, key_origin: str, request_digest: str, *,
                     parent_id: str | None = None, deadline_ns: int | None = None,
                     admitted: dict[str, Any] | None = None, private: dict[str, Any] | None = None
                     ) -> OperationRecord:
         """Steps 3–10 for ``actions/invoke`` params (a model); returns the recorded operation."""
         device, spec = self.resolve(principal, params.device_id, params.action)
-        if params.description_digest is not None and params.description_digest != device.digest:
-            raise BhmsError("STALE", f"{device.device_id}'s description changed since you read it",
-                            field="descriptionDigest", bound=device.digest,
-                            hint="fetch devices/describe again, re-plan against the new description, and resend")
+        self._check_pin(device, params.description_digest)
         if admitted is None:
             admitted = self.admit_arguments(principal, device, spec, params.arguments)
         require = params.require.model_dump(by_alias=True) if params.require is not None else None
@@ -291,15 +314,28 @@ class Executor:
             raise BhmsError("UNSUPPORTED", f"{device.device_id}/{spec.name} cannot verify its effect "
                             f"(completionEvidence is {spec.completion_evidence})", field="require",
                             hint="drop require, or use an action whose completionEvidence is measured")
-        self.check_lease(principal, spec, params.lease_id)
+        self.check_lease(principal, device, spec, params.lease_id)
         self.check_state(device, spec)
         if spec.requires_fresh:
-            await self.server.observations.require_fresh(device, spec.requires_fresh, principal, params.lease_id)
-        lease = self.check_lease(principal, spec, params.lease_id)  # re-check after the awaits above
+            generation = self.server.stopper.generation.get(device.device_id, 0)
+
+            def before_acquire() -> None:
+                if (self.server.stopper.generation.get(device.device_id, 0) != generation
+                        or self.server.programs.stopped(parent_id)):
+                    raise BhmsError("DEVICE_UNAVAILABLE", "stopped while collecting preconditions", may_have_acted=False)
+                self._check_pin(device, params.description_digest)
+                self.check_lease(principal, device, spec, params.lease_id)
+
+            await self.server.observations.require_fresh(device, spec.requires_fresh, principal, params.lease_id,
+                                                         before_acquire=before_acquire)
+            before_acquire()
+        lease = self.check_lease(principal, device, spec, params.lease_id)  # re-check after the awaits above
         self._check_inhibition(spec.resources)
         # Budgets (BHMS-AUTH-031/032): checked here, with no await before the record is written, and reserved in the
         # operation's own transaction, so two admissions can never both spend what remains.
         reservation = self.server.budgets.charges(principal, key, device.device_id, spec.name, admitted, spec.input)
+        deadline_mono_ns = time.monotonic_ns() + int(params.deadline_ms * 1_000_000) if params.deadline_ms is not None else (
+            None if deadline_ns is None else time.monotonic_ns() + max(0, deadline_ns - now_ns()))
         if deadline_ns is None and params.deadline_ms is not None:
             deadline_ns = now_ns() + params.deadline_ms * 1_000_000
         immediate = self._free(spec.resources)
@@ -309,14 +345,17 @@ class Executor:
                 action=spec.name, parent_id=parent_id, arguments=params.arguments, admitted=admitted,
                 request_digest=request_digest, require=require, lease_id=lease.lease_id if lease else None,
                 fence=lease.fence if lease else None, deadline_ns=deadline_ns,
-                private={"resources": list(spec.resources), "effectClass": spec.effect, **(private or {})},
+                private={"resources": list(spec.resources), "effectClass": spec.effect,
+                         **({"deadlineMonoNs": deadline_mono_ns} if deadline_mono_ns is not None else {}),
+                         **(private or {}),
+                         **({"descriptionDigest": params.description_digest} if params.description_digest else {})},
                 dispatch=immediate, barrier=True, defer_sync=True, reservation=reservation)
         except StoreError as exc:
             self.server.journal_failed(exc)
             raise BhmsError("BUSY", "the operation journal cannot be written; nothing was recorded or sent",
                             retry="same-key", hint="retry later with the same operationKey") from None
         if immediate:
-            self._start(rec, device, spec, admitted)
+            self._start(rec, device, spec, admitted, principal)
             # The answer never precedes the durable intent. When the sync fails the execution settles the operation
             # (failed, nothing sent) without calling the handler: answer with that outcome, not with dispatching.
             try:
@@ -356,10 +395,12 @@ class Executor:
     # ------------------------------------------------------------------ queueing and dispatch
 
     def _free(self, resources: tuple[str, ...]) -> bool:
-        if any(r in self._busy for r in resources):
+        topo = self.server.topology()
+        if resources and topo.overlaps(resources, self._busy.keys()):
             return False
-        wanted = set(resources)
-        return not any(wanted.intersection(w.resources) for w in self._waiting)
+        if not resources:
+            return True
+        return not any(topo.overlaps(resources, w.resources) for w in self._waiting)
 
     def _enqueue(self, rec: OperationRecord, device: Device, spec: ActionSpec, admitted: dict[str, Any],
                  principal: Principal) -> None:
@@ -398,16 +439,17 @@ class Executor:
 
     def pump(self) -> None:
         """Dispatch queued operations whose resources became free (FIFO per resource)."""
+        topo = self.server.topology()
         blocked: set[str] = set()
         for rec in list(self._waiting):
             resources = rec.resources
-            if any(r in self._busy or r in blocked for r in resources):
-                blocked.update(resources)
+            if resources and (topo.overlaps(resources, self._busy.keys()) or topo.overlaps(resources, blocked)):
+                blocked.update(topo.cover(resources))
                 continue
             queued = self._drop_queued(rec)
             if queued is None:
                 continue
-            for resource in resources:
+            for resource in topo.cover(resources):
                 self._busy[resource] = rec.id  # reserved while the pre-dispatch checks run
             self._pending[rec.id] = rec  # still visible to stop and cancel until the dispatch commit
             task = self._spawn(self._dispatch_queued(rec, queued))
@@ -425,8 +467,15 @@ class Executor:
             error = self._recheck(rec, queued)
             if error is None and queued.spec.requires_fresh and rec.state == "accepted":
                 try:
+                    def before_acquire() -> None:
+                        if rec.state != "accepted":
+                            raise BhmsError("DEVICE_UNAVAILABLE", "action canceled before acquisition")
+                        if error := self._recheck(rec, queued):
+                            raise error
+
                     await self.server.observations.require_fresh(queued.device, queued.spec.requires_fresh,
-                                                                 queued.principal, rec.op.get("leaseId"))
+                                                                 queued.principal, rec.op.get("leaseId"),
+                                                                 before_acquire=before_acquire)
                 except BhmsError as exc:
                     error = exc
                 except Exception as exc:  # noqa: BLE001 - settle it: an accepted op must never be left untracked
@@ -447,7 +496,7 @@ class Executor:
                 self._reject(rec, BhmsError("INTERNAL", "the dispatch record could not be written, so nothing was "
                                             "sent to the device (BHMS-OPS-003)", hint="retry later with a new key"))
                 return
-            self._start(rec, queued.device, queued.spec, queued.admitted, reserved=True)
+            self._start(rec, queued.device, queued.spec, queued.admitted, queued.principal)
             return
         finally:
             self._pending.pop(rec.id, None)
@@ -457,12 +506,15 @@ class Executor:
 
     def _recheck(self, rec: OperationRecord, queued: _Queued) -> BhmsError | None:
         """BHMS-OPS-041: the time-dependent checks immediately before dispatch (synchronous)."""
+        deadline_mono = rec.private.get("deadlineMonoNs")
         deadline_ns = rec.private.get("deadlineNs")
-        if deadline_ns is not None and now_ns() >= deadline_ns:
+        if (deadline_mono is not None and time.monotonic_ns() >= deadline_mono) or (
+                deadline_mono is None and deadline_ns is not None and now_ns() >= deadline_ns):
             return BhmsError("DEADLINE_EXCEEDED", "the deadline passed before dispatch; nothing was sent",
                              hint="no effect occurred; resend with a later deadline")
         try:
-            self.check_lease(queued.principal, queued.spec, rec.op.get("leaseId"))
+            self._check_pin(queued.device, rec.private.get("descriptionDigest"))
+            self.check_lease(queued.principal, queued.device, queued.spec, rec.op.get("leaseId"))
             if queued.device.status == "offline":
                 raise BhmsError("DEVICE_UNAVAILABLE", f"{queued.device.device_id} went offline before dispatch",
                                 hint="nothing was sent; retry when the device is back")
@@ -473,9 +525,13 @@ class Executor:
         return None
 
     def _release(self, rec: OperationRecord) -> None:
-        for resource in rec.resources:
+        topo = self.server.topology()
+        for resource in topo.cover(rec.resources):
             if self._busy.get(resource) == rec.id:
                 del self._busy[resource]
+        # Defense-in-depth: clear any residual entries owned by rec.id even if topology changed.
+        for resource in [k for k, v in self._busy.items() if v == rec.id]:
+            del self._busy[resource]
 
     def _spawn(self, coro: Any) -> asyncio.Task[Any]:
         task = asyncio.get_running_loop().create_task(coro)
@@ -485,17 +541,22 @@ class Executor:
 
     # ------------------------------------------------------------------ execution
 
-    def _start(self, rec: OperationRecord, device: Device, spec: ActionSpec, admitted: dict[str, Any], *,
-               reserved: bool = False) -> None:
+    def _start(self, rec: OperationRecord, device: Device, spec: ActionSpec, admitted: dict[str, Any],
+               principal: Principal) -> None:
         loop = asyncio.get_running_loop()
         allowance = device.bound_allowance_ms
         bound_ms = spec.max_duration_ms + allowance
         bound_kind = "maxDurationMs" if not allowance else f"maxDurationMs plus a {allowance} ms link allowance"
+        deadline_mono = rec.private.get("deadlineMonoNs")
         deadline_ns = rec.private.get("deadlineNs")
-        if deadline_ns is not None and (deadline_ns - now_ns()) / 1e6 < bound_ms:
+        if deadline_mono is not None:
+            rem_ms = (deadline_mono - time.monotonic_ns()) / 1e6
+            if rem_ms < bound_ms:
+                bound_ms, bound_kind = max(0, int(rem_ms)), "deadline"
+        elif deadline_ns is not None and (deadline_ns - now_ns()) / 1e6 < bound_ms:
             bound_ms, bound_kind = max(0, int((deadline_ns - now_ns()) / 1e6)), "deadline"
         execution = Execution(self.server, device, spec, rec, admitted, loop.time() + bound_ms / 1000, bound_ms,
-                              bound_kind)
+                              bound_kind, principal)
         for resource in spec.resources:
             self._busy[resource] = rec.id
         self._running[rec.id] = execution
@@ -511,13 +572,55 @@ class Executor:
             self.server.journal_failed(exc)
             return "unsent", ("failed", "INTERNAL", f"the dispatch record could not be made durable ({exc}), so the "
                               "handler was not called (BHMS-OPS-003)")
-        if execution.deadline_hit:
+        return self._before_handler(execution)
+
+    def _before_handler(self, execution: Execution) -> tuple[str, Any] | None:
+        """BHMS-OPS-041. Revalidate after every wait, without acquiring more samples."""
+        if execution.deadline_hit or execution.loop.time() >= execution.deadline:
             return "unsent", ("failed", "DEADLINE_EXCEEDED", f"the {execution.bound_kind} of {execution.bound_ms} ms "
-                              "passed before the dispatch record was durable, so the handler was not called")
-        if execution.cancelled.is_set():
+                              "passed before the handler was called")
+        if execution.cancelled.is_set() or self.server.programs.stopped(execution.rec.op.get("parentOperationId")):
             return "unsent", ("canceled", None, f"{execution.cancel_reason or 'a cancellation'} arrived before the "
                               "handler was called")
+        dev, spec = execution.device, execution.spec
+        try:
+            self._check_pin(dev, execution.rec.private.get("descriptionDigest"))
+            self.check_lease(execution.principal, dev, spec, execution.rec.op.get("leaseId"))
+            if dev.status == "offline":
+                raise BhmsError("DEVICE_UNAVAILABLE", f"{dev.device_id} went offline before dispatch", field="deviceId")
+            self._check_inhibition(spec.resources)
+            self.server.require_journal()
+            if spec.requires_fresh:
+                self.server.observations.check_fresh(dev, spec.requires_fresh)
+        except BhmsError as error:
+            return "unsent", ("failed", error, error.message)
         return None
+
+    async def _dispatch_handler(self, execution: Execution) -> tuple[str, Any]:
+        unsent = await self._intent_durable(execution)
+        if unsent is not None:
+            return unsent
+        bus = execution.spec.bus or getattr(execution.device, "bus", None)
+        if bus is None:
+            return "returned", await self._call(execution)
+        lock = self.server.bus_lock(bus)
+        execution.waiting_bus = True
+        try:
+            await lock.acquire()
+        except asyncio.CancelledError:
+            unsent = self._before_handler(execution)
+            if unsent is not None:
+                return unsent
+            raise
+        finally:
+            execution.waiting_bus = False
+        try:
+            unsent = self._before_handler(execution)
+            if unsent is not None:
+                return unsent
+            return "returned", await self._call(execution)
+        finally:
+            lock.release()
 
     async def _call(self, execution: Execution) -> Any:
         spec = execution.spec
@@ -530,16 +633,13 @@ class Executor:
         if spec.blocking:
             return await asyncio.to_thread(handler, *args, **kwargs)
         outcome = handler(*args, **kwargs)
-        if inspect.isawaitable(outcome):
-            return await outcome
-        return outcome
+        return await outcome if inspect.isawaitable(outcome) else outcome
 
     async def _run(self, execution: Execution) -> None:
         outcome: tuple[str, Any]
         aborted = False
         try:
-            unsent = await self._intent_durable(execution)
-            outcome = unsent if unsent is not None else ("returned", await self._call(execution))
+            outcome = await self._dispatch_handler(execution)
         except Canceled as exc:
             outcome = ("canceled", exc)
         except DeviceFault as exc:
@@ -601,7 +701,7 @@ class Executor:
             return "verified", {"kind": "measured", "observations": execution.evidence}
         return "unverified", None
 
-    def _unsent(self, execution: Execution, state: str, code: str | None, why: str) -> None:
+    def _unsent(self, execution: Execution, state: str, code: str | BhmsError | None, why: str) -> None:
         """Record an operation whose handler was never called: provably no effect (``effect: none``)."""
         rec, journal = execution.rec, self.server.journal
         if rec.state not in ("dispatching", "running", "unknown"):
@@ -612,8 +712,11 @@ class Executor:
         if state == "canceled":
             journal.transition(rec, "canceled", effect="none", detail=detail, kind=kind)
             return
-        error = BhmsError(code or "INTERNAL", detail[:2000], may_have_acted=False,
-                          hint="nothing happened on the device; retry with a new operationKey").to_operation_error()
+        cause = code if isinstance(code, BhmsError) else None
+        error = BhmsError(cause.bhms_code if cause else code or "INTERNAL", detail[:2000], may_have_acted=False,
+                          field=cause.field if cause else None, bound=cause.bound if cause else None,
+                          hint=cause.hint if cause and cause.hint else
+                          "nothing happened on the device; retry with a new operationKey").to_operation_error()
         journal.transition(rec, "failed", error=error, effect="none", proof="the handler was never called", kind=kind,
                            detail=entry)
 
@@ -626,6 +729,10 @@ class Executor:
             return
         if spec.effect != "none":
             self.server.observations.after_effect(execution.device)  # BHMS-OBS-006: nothing retained predates the effect
+            for target_did in self.server.topology().operated_targets_of(execution.device.device_id):
+                target_dev = self.server.devices.get(target_did)
+                if target_dev is not None:
+                    self.server.observations.after_effect(target_dev)
         if rec.state in ("dispatching", "running"):
             if execution.deadline_hit and kind != "crashed":
                 journal.transition(rec, "failed", error=self._deadline_error(execution, terminated=True),
@@ -786,18 +893,26 @@ class Executor:
         if rec.settled or execution.task is None or execution.task.done():
             return
         execution.deadline_hit = True
-        try:
-            if execution.spec.cancel == "supported":
+        if execution.waiting_bus:
+            execution.interrupt_wait()
+            return
+        if execution.spec.cancel == "supported":
+            # Signal hardware cancellation unconditionally before attempting journal writes
+            # so a StoreError (degraded disk) never leaves hardware running past maxDurationMs.
+            execution.cancel_reason = "deadline"
+            execution.cancelled.set()
+            loop = asyncio.get_running_loop()
+            execution.grace = loop.call_later(self.cancel_grace_ms / 1000, self._unobserved, execution)
+            try:
                 if rec.op["cancel"]["state"] in ("none", "refused"):
                     self.server.journal.set_cancel(rec, "requested", reason=f"{execution.bound_kind} exceeded")
-                execution.cancel_reason = "deadline"
-                execution.cancelled.set()
-                loop = asyncio.get_running_loop()
-                execution.grace = loop.call_later(self.cancel_grace_ms / 1000, self._unobserved, execution)
-            else:
+            except StoreError as exc:
+                self.server.journal_failed(exc)
+        else:
+            try:
                 self._unobserved(execution)
-        except StoreError as exc:
-            self.server.journal_failed(exc)
+            except StoreError as exc:
+                self.server.journal_failed(exc)
 
     def _unobserved(self, execution: Execution) -> None:
         rec = execution.rec
@@ -834,6 +949,7 @@ class Executor:
         if execution is not None:
             execution.cancel_reason = execution.cancel_reason or "operations/cancel"
             execution.cancelled.set()
+            execution.interrupt_wait()
 
     def signal(self, rec: OperationRecord, reason: str) -> bool:
         """Set ``ctx.cancelled`` of a running handler (stop, lease loss); True when one was running."""
@@ -842,6 +958,7 @@ class Executor:
             return False
         execution.cancel_reason = execution.cancel_reason or reason
         execution.cancelled.set()
+        execution.interrupt_wait()
         return True
 
     def queued_for(self, device_id: str) -> list[OperationRecord]:
@@ -863,6 +980,22 @@ class Executor:
 
     # ------------------------------------------------------------------ lease loss and reconciliation
 
+    async def _command_hold(self, execution: Execution) -> None:
+        """Report a missing acknowledgement without changing the terminal operation (BHMS-LSE-012)."""
+        rec, device = execution.rec, execution.device
+        try:
+            if device.hold_handler is None:
+                raise RuntimeError("missing hold handler")
+            await _call_hook(device.hold_handler, ActionContext(execution))
+        except Exception:  # noqa: BLE001 - driver failure text may contain private connection details
+            detail = "HOLD unconfirmed after lease loss. Inspect the device before continuing."
+            try:
+                device.emit("device.fault", {"code": "HOLD_UNCONFIRMED"}, severity="error",
+                            message=detail, operation_id=rec.id)
+                self.server.journal.annotate(rec, "evidence", detail)
+            except StoreError as exc:
+                self.server.journal_failed(exc)
+
     def on_lease_end(self, lease: Lease, reason: str) -> None:
         """Apply ``onLeaseLoss`` to running operations admitted under ``lease`` (BHMS-LSE-012)."""
         journal = self.server.journal
@@ -873,24 +1006,33 @@ class Executor:
             policy = execution.spec.lease_loss
             try:
                 journal.annotate(rec, "lease", f"lease {lease.lease_id} {reason}; onLeaseLoss {policy}")
-                if policy == "cancel" and execution.spec.cancel == "supported":
-                    if rec.op["cancel"]["state"] in ("none", "refused"):
-                        journal.set_cancel(rec, "requested", reason=f"lease {reason}")
-                    execution.cancel_reason = "lease-lost"
-                    execution.cancelled.set()
-                elif policy == "hold":
-                    execution.cancel_reason = "hold"
-                    execution.cancelled.set()
-                    hold = execution.device.hold_handler
-                    if hold is not None:
-                        self._spawn(_call_hook(hold, ActionContext(execution)))
-                    journal.transition(rec, "failed", error=BhmsError(
-                        "LEASE_EXPIRED", f"lease {lease.lease_id} {reason} while running; the device was commanded "
-                        "to hold its current state", may_have_acted=True,
-                        hint="read the device state, acquire a new lease and decide how to continue")
-                        .to_operation_error(), detail="onLeaseLoss hold")
             except StoreError as exc:
                 self.server.journal_failed(exc)
+            if execution.waiting_bus:
+                execution.interrupt_wait()
+                continue
+            if not execution.called:
+                continue  # the dispatch guard rechecks the lease before calling the driver
+            if policy == "cancel" and execution.spec.cancel == "supported":
+                execution.cancel_reason = "lease-lost"
+                execution.cancelled.set()
+                try:
+                    if rec.op["cancel"]["state"] in ("none", "refused"):
+                        journal.set_cancel(rec, "requested", reason=f"lease {reason}")
+                except StoreError as exc:
+                    self.server.journal_failed(exc)
+            elif policy == "hold":
+                execution.cancel_reason = "hold"
+                execution.cancelled.set()
+                self._spawn(self._command_hold(execution))
+                try:
+                    journal.transition(rec, "failed", error=BhmsError(
+                        "LEASE_EXPIRED", f"HOLD unconfirmed. Lease {reason} during execution.",
+                        may_have_acted=True,
+                        hint="read the device state, acquire a new lease and decide how to continue")
+                        .to_operation_error(), detail="onLeaseLoss hold")
+                except StoreError as exc:
+                    self.server.journal_failed(exc)
 
     async def reconcile(self, device: Device) -> list[OperationRecord]:
         """Ask ``device.reconcile`` about each of its ``unknown`` operations (BHMS-OPS-005)."""

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from collections import Counter
 from pathlib import Path
 
 from bhms.conformance import requirements
@@ -12,12 +13,16 @@ SPEC = Path(__file__).resolve().parents[3] / "spec" / "bhms"
 
 
 def test_packaged_index_equals_the_specification():
-    rows = requirements.parse_index((SPEC / "14-conformance.md").read_text())
+    chapter = (SPEC / "14-conformance.md").read_text()
+    rows = requirements.parse_index(chapter)
     assert [dict(r) for r in requirements.load()] == rows
-    assert len(rows) == 285
+    assert len(rows) == 296
+    counts = Counter(r["method"] for r in rows)
+    breakdown = ", ".join(f"{method} {counts[method]}" for method in sorted(counts))
+    assert f"The index contains {len(rows)} requirements — {breakdown}." in chapter
     added = {r["id"] for r in rows if r["since"] == "2026-11-15"}  # section 14.6: what v0.2 added
     assert len(added) == 23 and {"BHMS-AUTH-030", "BHMS-PRG-023", "BHMS-OPS-072", "BHMS-LIF-026"} <= added
-    assert {r["since"] for r in rows} == {"2026-11-13", "2026-11-15"}
+    assert {r["since"] for r in rows} == {"2026-11-13", "2026-11-15", "2026-12-15", "2027-01-15"}
 
 
 def test_index_rows_are_well_formed():

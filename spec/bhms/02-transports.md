@@ -107,10 +107,9 @@ cancel is acknowledged with 202 and ignored (BHMS-LIF-051), so clients that shar
 a credential or an address cannot cancel each other's requests. Closing the
 response stream remains the primary cancellation signal (BHMS-TRN-042).
 
-There is no stream resumption: a broken response stream loses that request, and
-the client re-issues it with a new JSON-RPC id. Because operations are durable
-and keyed, re-issuing `actions/invoke` with the same `operationKey` is safe
-(BHMS-OPS-030).
+A broken response stream cannot resume. Losing a response does not cancel an
+admitted operation. Reconcile an uncertain effect under BHMS-LIF-053 before
+taking further action. A new JSON-RPC id alone provides no replay protection.
 
 ## 2.5 BHMS-Compact
 

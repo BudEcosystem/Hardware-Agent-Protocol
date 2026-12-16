@@ -1,0 +1,22 @@
+{
+  "$comment": "streams/pipe response (v0.4).",
+  "against": "#/$defs/StreamsPipeResponse",
+  "message": {
+    "jsonrpc": "2.0",
+    "id": 34,
+    "result": {
+      "resultType": "complete",
+      "pipe": {
+        "pipeId": "pipe-01",
+        "source": {
+          "deviceId": "camera",
+          "stream": "video"
+        },
+        "sink": {
+          "deviceId": "screen",
+          "stream": "video"
+        }
+      }
+    }
+  }
+}

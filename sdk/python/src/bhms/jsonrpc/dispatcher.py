@@ -38,6 +38,8 @@ from bhms.jsonrpc.session import (METHOD_NOT_FOUND, Complete, JsonRpcError, Noti
                                     drain_detached)
 from bhms.protocol import schema
 from bhms.protocol.errors import BhmsError
+from bhms.protocol.lookup import JOURNAL_METHODS, LOOKUP_EXTENSION, check_identity
+from bhms.protocol.stream_support import STREAM_EXTENSION
 from bhms.protocol.types import METHODS, to_wire
 from bhms.protocol.version import PROTOCOL_VERSION, SUPPORTED_VERSIONS, discover_for
 from bhms.transport.base import Transport
@@ -45,7 +47,13 @@ from bhms.transport.base import Transport
 log = logging.getLogger("bhms.jsonrpc")
 
 META_VERSION_FIELD = "_meta.bhms/protocolVersion"
-_EXTENSION_NAME = re.compile(r"^(?!bhms/)(?:[a-z0-9][a-z0-9.-]*/[^/\s]+/[^/\s]+|x-[a-z0-9-]+/[^/\s]+)$")
+_EXTENSION_NAME = re.compile(r"^(?!bhms/)(?:[a-z][a-z0-9-]*\.[a-z0-9.-]+/[^/\s]+(?:/[^/\s]+){0,2}|x-[a-z0-9-]+/[^/\s]+)$")
+_V04_METHODS = frozenset({
+    "streams/push", "streams/pipe",
+    "manuals/toc", "manuals/read",
+    "leases/delegate", "leases/list",
+    "programs/validate",
+})
 
 MethodHandler = Callable[[Any, RequestContext], Awaitable[Any]]
 PrincipalResolver = Callable[[RequestContext], dict[str, Any] | None]
@@ -86,6 +94,7 @@ class Server:
                  drain_timeout: float = 10.0) -> None:
         self.drain_timeout = drain_timeout
         self._detached: dict[asyncio.Task[None], RequestContext] = {}  # this server's detached handler tasks
+        self.connection_streams = False
         self._cancellable: set[str] = {"subscriptions/listen", "operations/wait"}
         self.server_info = server_info
         self.capabilities: dict[str, Any] = {
@@ -99,7 +108,12 @@ class Server:
         self.max_wait_ms = max_wait_ms
         self.strict = strict
         self._handlers: dict[str, MethodHandler] = {"server/discover": self._discover}
+        self._extension_fallback: MethodHandler | None = None
         self.sessions: set[Session] = set()
+
+    def set_extension_fallback(self, handler: MethodHandler | None) -> None:
+        """Fallback handler for unregistered extension methods (used by Gateway to route to upstreams)."""
+        self._extension_fallback = handler
 
     # ------------------------------------------------------------------ registration
 
@@ -147,7 +161,10 @@ class Server:
         handler = self._handlers.get(ctx.method)
         spec = METHODS.get(ctx.method)
         if handler is None:
-            raise JsonRpcError(METHOD_NOT_FOUND, f"Method not found: {ctx.method}")
+            if self._extension_fallback is not None and _EXTENSION_NAME.match(ctx.method):
+                handler = self._extension_fallback
+            else:
+                raise JsonRpcError(METHOD_NOT_FOUND, f"Method not found: {ctx.method}")
         params = ctx.params
         if not isinstance(params, dict):
             raise _meta_error(META_VERSION_FIELD, "params must be an object carrying _meta.bhms/protocolVersion")
@@ -157,32 +174,52 @@ class Server:
         version = meta["bhms/protocolVersion"]
         if version not in self.supported_versions:  # also catches non-string versions
             raise _version_error(self.supported_versions)
+        # Reject ambiguous caller metadata even on extension methods. Namespaced
+        # application metadata remains opaque (BHMS-LIF-016, BHMS-AUTH-001).
+        for key in ("principal", "scopes"):
+            if key in meta:
+                raise BhmsError("INVALID_ARGUMENT", f"{key} is assigned by the server", field=f"_meta.{key}",
+                                hint="omit this field and check the caller returned by server/discover")
+        if (ctx.method in JOURNAL_METHODS and LOOKUP_EXTENSION in meta
+                and (self.capabilities.get("extensions") or {}).get(LOOKUP_EXTENSION, {}).get("bindIdentity") is True):
+            caller = self.principal(ctx) if self.principal else None
+            check_identity(meta[LOOKUP_EXTENSION], self.server_info["name"], self.epoch, (caller or {}).get("id"))
         argument: Any = params
         if spec is not None:
             if spec.capability is not None and not self.advertises(spec.capability):
                 raise BhmsError("UNSUPPORTED", f"{ctx.method} needs the {spec.capability!r} capability, which this "
                                 "server does not advertise", field=None,
                                 hint=f"check server/discover capabilities.{spec.capability} before calling {ctx.method}")
+            if ctx.method in _V04_METHODS and version < "2027-01-15":
+                raise BhmsError("UNSUPPORTED", f"{ctx.method} requires protocol 2027-01-15")
             if self.strict:
                 schema.validate(spec.params.__name__, params)
             try:
                 argument = spec.params.model_validate(params)
             except ValidationError as exc:
                 raise schema.from_pydantic_error(exc) from None
+        if ctx.method == "streams/open" and params.get("closeOnDisconnect") is True:
+            if not self._connection_streams(ctx):
+                raise BhmsError("UNSUPPORTED", "stream cleanup requires a persistent RPC connection",
+                                field="closeOnDisconnect")
         outcome = await handler(argument, ctx)
         if hasattr(outcome, "__aiter__"):
             return _wire_stream(outcome)
-        return self._finish_result(spec, outcome)
+        return self._finish_result(spec, outcome, dry_run=ctx.method == "actions/invoke" and params.get("dryRun") is True)
 
-    def _finish_result(self, spec: Any, outcome: Any) -> dict[str, Any]:
+    def _finish_result(self, spec: Any, outcome: Any, *, dry_run: bool = False) -> dict[str, Any]:
         result = to_wire(outcome) if isinstance(outcome, BaseModel) else outcome
         if not isinstance(result, dict):
             raise TypeError(f"handler returned {type(result).__name__}; a result object is required")
         if "resultType" not in result:
             result = {"resultType": "complete", **result}
-        if self.strict and spec is not None:
-            schema.validate(spec.result.__name__, result)
+        if self.strict and spec is not None and result.get("resultType") == "complete":
+            schema.validate("ActionsDryRunResult" if dry_run else spec.result.__name__, result)
         return result
+
+    def _connection_streams(self, ctx: RequestContext) -> bool:
+        return (self.connection_streams and "streams" in self.capabilities and ctx.session.peer.kind != "http"
+                and request_version(ctx) == PROTOCOL_VERSION)
 
     async def _discover(self, params: Any, ctx: RequestContext) -> dict[str, Any]:
         result: dict[str, Any] = {
@@ -195,6 +232,10 @@ class Server:
         principal = self.principal(ctx) if self.principal is not None else None
         if principal is not None:
             result["principal"] = principal
+        if self._connection_streams(ctx):
+            extensions = dict(self.capabilities.get("extensions") or {})
+            extensions[STREAM_EXTENSION] = {"closeOnDisconnect": True, "ownerEpoch": self.epoch}
+            result["capabilities"] = {**self.capabilities, "extensions": extensions}
         return discover_for(result, request_version(ctx))
 
     # ------------------------------------------------------------------ serving

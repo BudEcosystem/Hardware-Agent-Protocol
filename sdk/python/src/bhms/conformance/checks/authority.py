@@ -238,10 +238,11 @@ def _program(steps: list[dict[str, object]], name: str) -> dict[str, object]:
 async def programs_authority(c: Context) -> None:
     """programs:run, an invoke scope for every step and a covering lease are checked before step 1, at every run, whoever
     registered the program."""
-    device, pump = _axis(c), c.pump()
+    device = _axis(c)
+    out_dev, out_act, out_args = _outside_grant(c)
     base = await c.counter(device)
     own = _program([{"kind": "invoke", "deviceId": device, "action": "pulse", "arguments": {"count": 1}}], "auth_own")
-    outside = _program([{"kind": "invoke", "deviceId": pump, "action": "dispense", "arguments": {"volume": 5.0}}], "auth_outside")
+    outside = _program([{"kind": "invoke", "deviceId": out_dev, "action": out_act, "arguments": out_args}], "auth_outside")
     leased = _program([{"kind": "invoke", "deviceId": device, "action": "clamp", "arguments": {"force": 5}}], "auth_leased")
     async with c.fresh_wire("reader") as reader, c.fresh_wire("agent") as agent:
         c.refused(await reader.request("programs/run", {"program": own, "arguments": {}}), "UNAUTHORIZED",

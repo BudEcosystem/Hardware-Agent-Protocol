@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import asyncio
 import json
-import sys
 from pathlib import Path
 from typing import Annotated
 
@@ -42,6 +41,7 @@ def register(app: typer.Typer) -> None:
                                                         "the bridge fronts (fault injection, counters).")] = None,
             keep_state: Annotated[str | None, typer.Option(help="Directory for the state of fixtures the runner starts.")] = None,
             physical: Annotated[bool, typer.Option("--physical", help="State in the report that the devices are physical.")] = False,
+            simulated: Annotated[bool, typer.Option("--simulated", help="Identify an external simulator in the report. Does not authorize actions.")] = False,
             commit: Annotated[str, typer.Option(help="Implementation commit to record in the report.")] = "unknown",
             allow_unproven: Annotated[bool, typer.Option("--allow-unproven", help="Exit 0 although MUST rows that a check could have "
                                                          "proven were skipped (the report still says the claim is unsupported).")] = False,
@@ -52,6 +52,8 @@ def register(app: typer.Typer) -> None:
             function_tools: Annotated[Path | None, typer.Option("--function-tools", help="Agent profile: JSON list of the OpenAI "
                                                                  "function-tool definitions of the bridge's adapter (BHMS-AGT-050).")] = None,
             physical_ok: Annotated[bool, typer.Option("--physical-ok", help="With --physical: allow checks that move or change the devices.")] = False,
+            gateway_command: Annotated[str | None, typer.Option("--gateway-command", help="For gateway fixtures, start this command "
+                                       "with the generated gateway TOML path. The runner supplies the simulated upstream servers.")] = None,
             device_command: Annotated[str | None, typer.Option("--device-command", help="With a conformance-device fixture: launch this "
                                        "command (split like a shell line) instead of this SDK's own device, e.g. \"node dist/src/testing/"
                                        "conformanceDevice.js\". It must accept [URL] [--state-dir DIR] [--memory] [--principals FILE]. Relative paths in it "
@@ -77,10 +79,11 @@ def register(app: typer.Typer) -> None:
             raise typer.Exit(2)
         options = RunOptions(target=target, profiles=chosen, strict=strict, allow_effects=allow_effects, token=token, seed=seed,
                              only=tuple(only or ()), keep_state=keep_state, physical=physical, commit=commit,
-                             device_target=device, argv=("bhms", "conformance", *sys.argv[2:]), allow_unproven=allow_unproven, conformance_device=tuple(conformance_device or ()),
+                             device_target=device, allow_unproven=allow_unproven, conformance_device=tuple(conformance_device or ()),
                              upstreams=tuple(upstream or ()), physical_ok=physical_ok,
                              function_tools=str(function_tools) if function_tools else None, device_command=device_command,
-                             protocol_version=protocol_version)
+                             gateway_command=gateway_command,
+                             protocol_version=protocol_version, simulated=simulated)
         try:
             report = asyncio.run(run_conformance(options))
         except KeyboardInterrupt:

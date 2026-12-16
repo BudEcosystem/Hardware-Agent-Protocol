@@ -1,0 +1,370 @@
+{
+  "stock_sensor": "UCMOS03100KPA/TP603100A, ToupTek catalog; KPB has a different sensor",
+  "test_source_sha256": "e53649093c0080658bda5521c9e09386e199d0c3b92ded3e32e94960ee1523c3",
+  "fixture_mode": {
+    "output_px": [
+      512,
+      512
+    ],
+    "specimen_um_per_output_pixel": 2.0,
+    "field_mm": [
+      1.024,
+      1.024
+    ],
+    "effective_magnification": 3.2
+  },
+  "fixture_crop_unbinned_xywh": [
+    512,
+    256,
+    1024,
+    1024
+  ],
+  "conditional_stock_full_fields_mm": {
+    "4": {
+      "0.5": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 1.6,
+        "field_mm": [
+          3.2768,
+          2.4576000000000002
+        ],
+        "effective_magnification": 2.0
+      },
+      "1.0": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 0.8,
+        "field_mm": [
+          1.6384,
+          1.2288000000000001
+        ],
+        "effective_magnification": 4.0
+      }
+    },
+    "10": {
+      "0.5": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 0.64,
+        "field_mm": [
+          1.31072,
+          0.9830400000000001
+        ],
+        "effective_magnification": 5.0
+      },
+      "1.0": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 0.32,
+        "field_mm": [
+          0.65536,
+          0.49152000000000007
+        ],
+        "effective_magnification": 10.0
+      }
+    },
+    "40": {
+      "0.5": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 0.16,
+        "field_mm": [
+          0.32768,
+          0.24576000000000003
+        ],
+        "effective_magnification": 20.0
+      },
+      "1.0": {
+        "output_px": [
+          2048,
+          1536
+        ],
+        "specimen_um_per_output_pixel": 0.08,
+        "field_mm": [
+          0.16384,
+          0.12288000000000002
+        ],
+        "effective_magnification": 40.0
+      }
+    }
+  },
+  "infeasible_10x_half_relay_native_size_for_square": [
+    1600.0,
+    1600.0
+  ],
+  "native_fixture_carriage_mm_per_downstream_pulse": [
+    0.05,
+    -0.0625
+  ],
+  "generic_simlab_um_per_pulse": 1.1805555555555556,
+  "generic_simlab_field_um_at_4_10_40": {
+    "4": 640.0,
+    "10": 256.0,
+    "40": 64.0
+  },
+  "independent_rendered_motion": {
+    "phase_method": "2x2 CFA cell average phase correlation, convert back to native 512\u00b2 output coordinates",
+    "true_xy_mm": [
+      [
+        0,
+        0
+      ],
+      [
+        0.05,
+        0
+      ],
+      [
+        0,
+        -0.0625
+      ],
+      [
+        0.05,
+        -0.0625
+      ],
+      [
+        0.028,
+        -0.02
+      ],
+      [
+        -0.034,
+        -0.016
+      ],
+      [
+        0.018,
+        0.042
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "measured_xy_shift_px": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        24.61580063023888,
+        -0.022160879283774193
+      ],
+      [
+        0.004630042976344839,
+        31.596342371753025
+      ],
+      [
+        24.6403615830057,
+        31.582423976551638
+      ],
+      [
+        14.0609629214417,
+        9.961672923168237
+      ],
+      [
+        -17.388529225099603,
+        7.947723183344493
+      ],
+      [
+        9.372997871799441,
+        -20.675145410057326
+      ],
+      [
+        -0.0325438299785219,
+        0.017133237323236017
+      ]
+    ],
+    "sha256_of_fixture_raw_u16": [
+      "8e401eb4ab1383bf491d58423abca7f45f3a4564d43b9e0d2a63f492d68a7897",
+      "6f1f15bf4f0d4726ab376bec3596791216452f755d9d71942ea487195d95ca5d",
+      "b2554888f8a8cf1c99392cd73dcddb58f2cd0855955b926ee56819767929d87c",
+      "8119db540e6201f01ec4fa79b970009cdc146c129b26cdb19caaf5e1662dc5ff",
+      "0ed6e542231cead88a6b87da8432edc81e49a6eb2c761c0e4023a5bef0bdc3c3",
+      "f7aa4e384c420244251b006365f02cc2b8fbefe079b4bc0a0401940809f554f8",
+      "2a44daa0501b8ce22606fa79d90dd0dd4e3b7339dde66f6f9ce20f0fc36f70f7",
+      "c1f6884165c90a229a251c0565b10d6b2c5db44ab7d04ae0da1855f8de648764"
+    ],
+    "measured_stage_px_per_mm": [
+      [
+        492.448885336714,
+        -0.18037887317075582
+      ],
+      [
+        -0.38826769179284426,
+        -505.5854378631546
+      ]
+    ],
+    "held_out_and_return_max_error_px": 0.7665578112355026
+  },
+  "dimensional_affine_test": {
+    "gauge_px_per_mm": [
+      [
+        475.0000000000001,
+        -95.00000000000033
+      ],
+      [
+        94.99999999999997,
+        474.99999999999955
+      ]
+    ],
+    "stage_px_per_mm": [
+      [
+        -499.9999999999997,
+        25.000000000000878
+      ],
+      [
+        11.000000000002007,
+        505.0000000000023
+      ]
+    ],
+    "origin_px": [
+      255.99999999999986,
+      249.99999999999977
+    ],
+    "train_max_error_px": 4.0990372275064023e-13,
+    "holdout_max_error_px": 5.85238816540084e-13,
+    "holdout_rms_px": 3.9656235371920096e-13,
+    "gauge_specimen_um_per_image_x_y": [
+      2.0643803698756207,
+      2.0643803698756233
+    ]
+  },
+  "declared_stage_fixture_radial_error_mm": 0.2,
+  "actual_three_selected_fields": [
+    {
+      "centers_mm": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          0.0,
+          0.9
+        ]
+      ],
+      "displacement_px": [
+        600.0,
+        -450.0
+      ],
+      "two_read_margin_px": [
+        200.0,
+        200.0
+      ],
+      "guaranteed_overlap_xy_px": [
+        0.0,
+        0.0
+      ],
+      "guaranteed_axis_fractions": [
+        0.0,
+        0.0
+      ],
+      "guaranteed_area_fraction": 0.0
+    },
+    {
+      "centers_mm": [
+        [
+          -1.2,
+          0.0
+        ],
+        [
+          1.2,
+          0.0
+        ]
+      ],
+      "displacement_px": [
+        1200.0,
+        0.0
+      ],
+      "two_read_margin_px": [
+        200.0,
+        200.0
+      ],
+      "guaranteed_overlap_xy_px": [
+        0.0,
+        312.0
+      ],
+      "guaranteed_axis_fractions": [
+        0.0,
+        0.609375
+      ],
+      "guaranteed_area_fraction": 0.0
+    },
+    {
+      "centers_mm": [
+        [
+          0.0,
+          0.9
+        ],
+        [
+          1.2,
+          0.0
+        ]
+      ],
+      "displacement_px": [
+        600.0,
+        450.0
+      ],
+      "two_read_margin_px": [
+        200.0,
+        200.0
+      ],
+      "guaranteed_overlap_xy_px": [
+        0.0,
+        0.0
+      ],
+      "guaranteed_axis_fractions": [
+        0.0,
+        0.0
+      ],
+      "guaranteed_area_fraction": 0.0
+    }
+  ],
+  "example_adjacent_0_25mm_observed_centers": {
+    "displacement_px": [
+      125.0,
+      0.0
+    ],
+    "two_read_margin_px": [
+      200.0,
+      200.0
+    ],
+    "guaranteed_overlap_xy_px": [
+      187.0,
+      312.0
+    ],
+    "guaranteed_axis_fractions": [
+      0.365234375,
+      0.609375
+    ],
+    "guaranteed_area_fraction": 0.222564697265625
+  },
+  "example_0_50mm_centers_waypoint_only": {
+    "displacement_px": [
+      250.0,
+      0.0
+    ],
+    "two_read_margin_px": [
+      350.0,
+      350.0
+    ],
+    "guaranteed_overlap_xy_px": [
+      0.0,
+      162.0
+    ],
+    "guaranteed_axis_fractions": [
+      0.0,
+      0.31640625
+    ],
+    "guaranteed_area_fraction": 0.0
+  },
+  "scope": "Dimensioned dry optical fixture and analytical coverage lower bounds. No commissioning, sensor qualification, physical motion or clinical interpretation."
+}

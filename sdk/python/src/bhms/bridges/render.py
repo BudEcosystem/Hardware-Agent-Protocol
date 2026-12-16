@@ -20,6 +20,9 @@ import re
 from datetime import datetime
 from typing import Any
 
+from bhms.protocol.quality import measurement_quality
+from bhms.protocol.stream_support import STREAM_EXTENSION
+
 SUMMARY_LIMIT = 200
 SIGNATURE_TOKENS = 400
 DEVICE_TEXT_LIMIT = 60
@@ -168,11 +171,14 @@ def bounds_text(node: dict[str, Any]) -> str:
 
 def argument_text(name: str, node: dict[str, Any], required: bool, *, detail: bool = True) -> str:
     unit = node.get("x-bhms-unit")
+    frame = node.get("x-bhms-frame")
     text = f"{name}{'' if required else '?'}: {type_text(node)}"
     if not detail:
         return text
     if isinstance(unit, str) and unit != "1":
         text += f" {unit}"
+    if isinstance(frame, str) and frame:
+        text += f" @{frame}"
     bounds = bounds_text(node)
     if bounds:
         text += f" {bounds}"
@@ -255,9 +261,18 @@ def _action_line(name: str, action: dict[str, Any], level: int) -> str:
         out = output_text(action.get("output"))
         if out:
             line += f" -> {{{out}}}"
+        checks = (action.get("compact") or {}).get("checks")
+        if checks:
+            def condition(c: dict[str, Any]) -> str:
+                target = c["argument"] if "argument" in c else _json(c["equals"])
+                band = f"±{c['tolerance']}" if "tolerance" in c else ""
+                return f"{c['property']}={target}{band}"
+            line += " checks=" + ",".join(condition(c) for c in checks)
         fresh = action.get("requiresFresh") or []
         if fresh:
-            line += " fresh=" + ",".join(f"{f['property']}<={f.get('maxAgeMs', 0)}ms" for f in fresh)
+            line += " fresh=" + ",".join(
+                (f"{f['deviceId']}/" if f.get("deviceId") else "") + f"{f['property']}<={f.get('maxAgeMs', 0)}ms"
+                for f in fresh)
     return line
 
 
@@ -321,7 +336,9 @@ def signature_block(description: dict[str, Any], *, max_tokens: int = SIGNATURE_
 
 def _block(d: dict[str, Any], level: int) -> str:
     caps = ",".join(d.get("capabilities") or [])
-    lines = [f"{d.get('deviceId')} {quote(d.get('name', ''))} [{caps}]"]
+    kind = d.get("deviceKind")
+    kind_tag = f" ({kind})" if kind and kind != "native" else ""
+    lines = [f"{d.get('deviceId')}{kind_tag} {quote(d.get('name', ''))} [{caps}]"]
     actions, props = d.get("actions") or {}, d.get("properties") or {}
     if level >= 3:
         lines.append("actions: " + (", ".join(actions) or "none"))
@@ -329,6 +346,22 @@ def _block(d: dict[str, Any], level: int) -> str:
     else:
         lines += [_action_line(n, a, level) for n, a in actions.items()]
         lines += [_property_line(n, p, level) for n, p in props.items()]
+    ext = (d.get("extensions") or {}).get(STREAM_EXTENSION)
+    if isinstance(ext, dict):
+        for kind in ("sources", "sinks"):
+            channels = ext.get(kind)
+            if not isinstance(channels, dict):
+                continue
+            names = sorted(n for n in channels if isinstance(n, str) and re.fullmatch("[a-z][a-z0-9_]{0,63}", n))
+            if names:
+                count = 8 if level < 2 else 2 if level == 2 else 0
+                suffix = " (see structured description)" if len(names) > count else ""
+                lines.append(f"stream {kind}: " + (", ".join(names[:count]) if count else str(len(names))) + suffix)
+    topo = d.get("topology") or {}
+    if level <= 1 and isinstance(topo, dict):
+        rel_parts = [f"{k}={topo[k]}" for k in ("operates", "operatedBy", "stopCoupledWith", "exclusiveWith") if topo.get(k)]
+        if rel_parts:
+            lines.append("topology: " + "; ".join(rel_parts))
     safety = d.get("safety") or {}
     stop = safety.get("stop", "unsupported")
     lines.append(f"stop: {stop}{' (' + safety.get('stopEvidence', 'none') + ')' if stop == 'supported' else ''}; "
@@ -340,6 +373,32 @@ def _block(d: dict[str, Any], level: int) -> str:
 
 def age_text(age_ms: Any) -> str:
     return "age unknown" if age_ms is None else f"{duration(age_ms)} old"
+
+
+def summarize_batch(device_id: str, observations: dict[str, Any], *, incomplete: bool) -> str:
+    """Only show a sample if its full provenance and age fit alongside the value."""
+    warning = "Incomplete batch. Check for consumed samples before repeating a read. " if incomplete else ""
+    subject = f"{warning}{cut(clean(device_id), 40)} batch read ({len(observations)})"
+    omitted = " … see data"
+    # Show unusable and stale samples first so a long list cannot bury a bad reading.
+    items = sorted(observations.items(), key=lambda item: item[1].get("quality") == "valid")
+    for i, (prop, obs) in enumerate(items):
+        quality, evidence = obs.get("quality", "unknown"), obs.get("evidence", "unknown")
+        value = obs.get("value")
+        if value is None or quality in ("invalid", "unknown"):
+            text = "unusable"
+        elif isinstance(value, (dict, list)):
+            text = "see data"
+        else:
+            text = with_unit(value, obs.get("unit"))
+            if obs.get("uncertainty") is not None:
+                text += f" ±{num(obs['uncertainty'])}"
+        sample = clean(f"{prop}={text} ({evidence}, {quality}, {age_text(obs.get('ageMs'))})")
+        candidate = subject + (": " if not i else ", ") + sample
+        if len(candidate) + (len(omitted) if i + 1 < len(items) else 0) > SUMMARY_LIMIT:
+            return subject + omitted
+        subject = candidate
+    return subject
 
 
 def summarize_observation(device_id: str, prop: str, obs: dict[str, Any]) -> str:
@@ -376,10 +435,11 @@ def summarize_operation(op: dict[str, Any], *, replayed: bool = False, descripti
                         keyed: bool = True, show_key: bool = False, wait_hint: bool = True) -> str:
     """``pump-1.dispense op-7f3a completed: dispensed 50 uL (effect verified, 2.1 s)``.
 
-    Protected, never truncated: the subject's operation id, ``state``, the ``bhmsCode`` of a failed or rejected operation,
+    Protected, never truncated: ``state``, the ``bhmsCode`` of a failed or rejected operation,
     ``replayed`` (AGT-011), ``effect``, the phrase
     "outcome unknown \u2014 check before retrying" for a failure that may have acted or an unknown operation (AGT-020) and
-    ``(not retry-safe: no operation_key)`` (AGT-030). Only result values, the error message and the hint are cut.
+    ``(not retry-safe: no operation_key)`` (AGT-030). A quality warning can shorten a long id in the summary.
+    The structured operation always carries the full id and original result.
     """
     state, effect, op_id = op.get("state"), op.get("effect", "unknown"), op.get("operationId")
     if op.get("kind") == "program":
@@ -388,14 +448,21 @@ def summarize_operation(op: dict[str, Any], *, replayed: bool = False, descripti
         subject = f"{op.get('deviceId')}.{op.get('action')}"
     err = op.get("error") or {}
     took = op_duration_ms(op)
-    clauses = f"effect {effect}" + (f", {duration(took)}" if took is not None and state in SETTLED else "")
+    effect_text = f"effect {effect}"
+    if op.get("kind") == "program" and effect == "none" and state == "completed":
+        effect_text = "action effect none, reads can consume samples"
+    clauses = effect_text + (f", {duration(took)}" if took is not None and state in SETTLED else "")
     unknown = state == "unknown" or (state in ("failed", "rejected") and bool(err.get("mayHaveActed")))
     if unknown:
         clauses += f"; {OUTCOME_UNKNOWN}"
     if state == "canceled":
         clauses += f", cancel {(op.get('cancel') or {}).get('state', 'none')}"
     suffix = f"({clauses})" + ("" if keyed or not show_key else " (not retry-safe: no operation_key)")
-    colon = "" if replayed else ":"
+    quality = measurement_quality(op.get("result")) if state == "completed" else None
+    warning = quality not in (None, "valid")
+    if warning:
+        suffix = f"{quality} quality, do not use as measurement {suffix}"
+    colon = "" if replayed or warning else ":"
     state_text = f"replayed: {state}" if replayed else state
     code, message, hint = _error_text(err) if err and state in ("failed", "rejected") else ("", "", "")
     if code:  # the code is part of the head: whatever else is shortened, the model still sees why it failed
@@ -404,11 +471,15 @@ def summarize_operation(op: dict[str, Any], *, replayed: bool = False, descripti
     subject = cut(subject, 48 if fixed < 120 else 24)
     if code and SUMMARY_LIMIT - fixed - len(subject) < _NEXT_ROOM:  # keep room for the next step beside the protected code
         subject = cut(subject, max(8, SUMMARY_LIMIT - fixed - _NEXT_ROOM))
+    if warning and fixed + len(subject) > SUMMARY_LIMIT:
+        # Keep the full id in structured content when it would push the outcome out of the summary.
+        return compose(f"{subject} {op_id}", suffix=f"{state_text} {suffix}")
     head = f"{subject} {op_id} {state_text}{colon}"
     body, nxt = "", ""
     if state == "completed":
         output = ((description or {}).get("actions", {}).get(op.get("action"), {}) or {}).get("output")
-        body = _result_text(op.get("result"), output)
+        if not warning:
+            body = _result_text(op.get("result"), output)
     elif state in ("failed", "rejected"):
         body = message if code else state
         nxt = f"Next: {hint}" if hint else ""
@@ -477,27 +548,29 @@ def summarize_stop(stops: list[dict[str, Any]]) -> str:
 
 
 def summarize_find(devices: list[dict[str, Any]], programs: list[dict[str, Any]] | None, next_cursor: str | None, *,
-                   total: int | None = None, more: bool = False) -> str:
-    """``total`` is given when a filter matched no device: the number of devices an unfiltered find lists (``more``: and
-    further pages exist), so that "no match" is never read as "no devices"."""
+                   total: int | None = None, more: bool = False, more_programs: bool = False,
+                   programs_only: bool = False, capability: bool = False) -> str:
+    """Count the current page. Reserve space for continuation even when filters hid every program."""
     count = lambda n, what: f"{n} {what}{'s' if n != 1 else ''}"  # noqa: E731
+    heads, hints = [], []
     if total is not None:
-        head = f"0 devices match; {'at least ' if more else ''}{count(total, 'device')} exist{'s' if total == 1 and not more else ''}"
-        if programs:
-            head += f", {count(len(programs), 'program')} match{'es' if len(programs) == 1 else ''}"
-        return compose(head + ":", "", "call bhms_find with no arguments to list everything" if total else
-                       "this principal can read no device")
-    items = [f"{d['deviceId']} {quote(d['name'])} {d['status']}" for d in devices]
-    head = count(len(devices), "device")
+        heads.append(f"0 devices match; {'at least ' if more else ''}{count(total, 'device')} exist{'s' if total == 1 and not more else ''}")
+        hints.append("call bhms_find with no arguments to list everything" if total or more else "this principal can read no device")
+        if total and capability:
+            hints.append("Try text alone without a capability filter")
+    elif not programs_only:
+        heads.append(count(len(devices), "device"))
     if programs is not None:
-        head += f", {count(len(programs), 'program')}"
-        items += [f"program {p['name']} {str(p.get('digest', ''))[7:19]}" for p in programs]  # named (Task 14 learning 15)
-    nxt = ""
+        heads.append(count(len(programs), "program"))
     if next_cursor:
-        nxt = f'more: call bhms_find with cursor="{next_cursor}"'
-    elif devices:
-        nxt = "Next: bhms_describe a device before acting"
-    return compose(head + (":" if items else "; no device is visible to this principal"), "; ".join(items), nxt)
+        hints.append("nextCursor → cursor")
+    if more_programs:
+        hints.append("nextProgramCursor → program_cursor")
+    if not hints and (devices or programs):
+        hints.append("Next, use bhms_describe before acting")
+    items = [f"program {quote(p['name'])}" for p in programs or ()]
+    items.extend(f"{d['deviceId']} {quote(d['name'])} {d['status']}" for d in devices)
+    return compose(", ".join(heads) + (":" if items else "."), "; ".join(items), ". ".join(hints), next_first=True)
 
 
 def summarize_describe(description: dict[str, Any]) -> str:

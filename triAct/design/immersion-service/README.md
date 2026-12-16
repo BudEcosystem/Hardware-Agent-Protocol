@@ -1,0 +1,59 @@
+# Detachable immersion service for etched reference glass
+
+**The documented Gemko Labwell has 4×, 10× and 40× objectives. The 100× barrel in the review drawing cannot reach the glass within the retained upper focus limit.** At the modeled +2.0 mm trip its front is still 8.191 mm above the cover. The front service accessory can dispense, inspect and clean in that workspace. Its complete wet imaging cycle is conditional on a separately identified, compatible oil objective and a measured, collision-free approach. [As-built microscope dossier](../../TriAct_Micro_AF_CONTEXT.md) · [R4 turret geometry](../review/objective-clearance.json) · [Saved-workstation fit results](review/fit.json)
+
+![Front-mounted accessory beside the retained loader and desktop hub](review/installed.png)
+
+[Editable Blender study and keyed service sequence](review/Immersion-service.blend) · [Close view of the lens-access gap](review/service-gap.png) · [Open cartridge view](review/cassette-detail.png) · [Incremental materials allowance](COST.md)
+
+## Layout and consumables
+
+The operator lowers the 98 × 115 mm bench shoe onto a registered front mounting surface and secures its four M6 positions. The new service shelf extends the front footprint to Y = −337 mm, approximately 155 mm beyond the drawing’s previous front limit. The six-slot loader remains on the left, the desktop hub remains on the right, and the entire wet accessory can be removed for ordinary manual access. These datums assume a rigid shared bench. The actual stand, cage, front reach and operator clearance require measurement before machining.
+
+Three independently retractable wands share an X selector and a short force-limited Z approach. Their 14 mm lane spacing keeps both idle tools outside the objective gap. Each active tool travels 90.123 mm in Y from its front dock. The slide is clamped at the registered neutral XY, the spring retainer stays closed and the loader head stays withdrawn. The wet service deliberately attends a single known etched-glass site per load. Translating a coupled slide is outside this geometry.
+
+| Element | Service arrangement |
+|---|---|
+| Oil | Removable 100 µL syringe, encoder-monitored plunger, blunt anti-drip tip, parked prime gutter and removable closed waste vessel. The Hamilton reference barrel has a 1.46 mm bore and 7.75 mm OD. The modeled 4.0 µL trial stroke is 2.39 mm. The dose is a fixture assumption requiring wet calibration. [Source](https://www.hamiltoncompany.com/syringes/54658-01) |
+| Lens | Up-facing 3.2 mm paper shoe on a compliant steel wand. Its isolated feed crosses the used compartment inside a sleeve. A used patch is wound onto its own removable take-up roll. |
+| Glass | Separate keyed cassette, feed and take-up, with a down-facing 6 mm paper shoe. The stepped wand clears the stage retainer before descending to the cover. |
+| Approved cleaner | Two isolated dock tips condition fresh lens and glass patches separately. A 10 mm web advance supplies each new patch. Disposable compatible liners, tubing, dry-breaks and sealed liquid containers provide the intended wet path. The routing between the dock metering heads, removable vials and waste vessel remains a flexible-harness design item. |
+| Surface and coupling checks | Separate oblique cameras inspect the deposited drop and the accessible lens face. A third camera reads a token on the oil barrel. A removable left-eye pupil relay checks transmitted pupil uniformity. The existing trinocular ToupTek takes the etched reference image. The ocular and camera beam-selector settings must both be independently registered. |
+
+Each cassette starts with 12 usable fresh patches in the capacity trial. Blot, manufacturer-approved cleaner and a fresh final dry pass consume three patches per face per cycle. The resulting four-run capacity assumes the qualified cleaner and waste margins. Used media, waste vessel and reservoirs are replaced at the dock. The dual-cassette cutaway shows the web paths with the lids removed.
+
+## One complete cycle
+
+1. Verify the current oil objective and detent against its registered barrel token, qualified optical path, dry reference surfaces, oil/cleaner identities, travel limits, clear loader, fresh web and free waste capacity. The label on the physical objective and its manufacturer’s optical specifications are part of commissioning the token.
+2. With all wands parked, index the oil objective while the glass is still dry and held at the −4.0 mm service pose. Maintain that detent throughout dispensing, imaging and cleaning. Set the persistent wet-custody flag before the single plunger command. Confirm actual stroke, withdraw the nozzle and inspect the centered drop with calibrated side-view pixels.
+3. With all tools retracted, approach vertically. The separate reach gauge in the CAD places the front surface at Z = 157.64 mm. At the conditional +0.75 mm imaging pose the glass is at 157.50 mm, giving a 0.14 mm gap. Register the pupil in the ocular beam path, test for missing transmission/bubbles, then check the expected ruling contrast and spatial frequency in the camera path.
+4. Lower vertically to the service pose with the same objective indexed. Blot, wet-clean and dry the front lens. Use fresh patches for the three separate glass passes. A 16-segment center-out spiral has a 1.6 mm radius at the lens and 3.5 mm at the cover. The simulated force guard accepts 0.010–0.050 N. The permissible physical force must come from the actual optics and holder.
+5. Compare each surface with its registered clean image. Only after both have passed, the holder is secure and every tool reads home can the controller request dry-objective indexing or transfer into the dry cassette. Unknown delivery retains wet custody. Opening the study’s persistent ledger after an injected power loss blocks another dose and keeps the dry handoff inhibited. A physical interlock preventing independent commands to the turret and loader remains necessary before connecting this subsystem.
+
+The target working distance follows the scale of Nikon’s CFI BE2 Plan100X Oil, specified for a 0.17 mm cover. That is a **comparison optic**. The saved 100× Gemko drawing would need another 9.30 mm of effective front reach to match this gauge. The study does not assign a Nikon optic, extension tube or working distance to the Gemko. Measure the installed thread, finite/infinity optical system, shoulder-to-front reach, working distance, cover thickness, turret seating, runout and loaded braking allowance first. Published Nikon oils are specifically tested for Nikon objectives. Use the installed objective manufacturer’s approved oil, cleaner and lens-contact material. [Nikon objective data](https://www.microscope.healthcare.nikon.com/en_EU/products/optics/selector/comparison/-69161) · [Nikon immersion oil guidance](https://www.microscope.healthcare.nikon.com/en_EU/products/accessories/immersion-oil)
+
+Nikon describes inspection of the objective pupil for bubbles and using fresh lens paper for cleaning. Evident documents contamination of adjacent dry objectives when swung through pooled oil. The service sequence lowers the glass and keeps the same indexed oil position until both surfaces have passed. Nikon’s documented eyepiece-removal procedure motivates a pupil relay. Relay focus, field of view, barrel-token readability and full pupil coverage on this optical train still need physical calibration. [Nikon immersion procedure](https://www.microscope.healthcare.nikon.com/guides/ei/en/page/oil.html) · [Nikon lens cleaning guide](https://downloads.microscope.healthcare.nikon.com/phase7/literature/Brochures/how-to-clean-objectives_dl-r.pdf) · [Evident dry-objective contamination guidance](https://evidentscientific.com/en/microscope-resource/knowledge-hub/photomicrography/errors)
+
+## Available evidence
+
+- **Saved-mesh clearance.** The checker compares per-member continuous bounds for selector travel, insertion, local service and raised-stage approach against actual integrated workstation triangles and enclosed solids. The normal service guard is 0.20 mm on each side of the swept bounding prism. Paper/face tangency is intentional. Buried rulings are checked for physical intersection beneath the supported cover. The full-turn analytical minimum of the conditional gauge is 4.850 mm above the lowered glass. Five nominal rays reach each of the glass, lens and barrel-token targets. [External fit and ray results](review/fit.json)
+- **Service mechanism.** Independently moving members are checked using swept mesh surfaces, reverse vertex paths and containment over the full linear strokes, approach, center-out wiping and release. Interferences found during design included the selector bearings, the initial waste-cup position and the inactive lens wand near the inspection camera. The revised positions pass the saved-mesh path checks. Spring deformation, threaded contact, cable/tube flex, connector reach, wetting and wear require physical trials. [Internal motion results](review/mechanism.json)
+- **Finite-state optical trial.** Eleven fresh synthetic images retain SHA-256 evidence for the barrel identity, registered dry baselines, measured drop, pupil, etched ruling and two cleaned surfaces. A 4.0 µL generated spherical cap measured 4.15 µL from the digitized side silhouette. The post-coupling etched target resolved eight cycles at 0.533 normalized contrast. Four consecutive runs consumed the preloaded webs. Twenty-seven negative cases exercised absent or incorrect qualification, misindexing, a displaced or short drop, repeated imagery, missing coupling, web faults, force, inspection and retained residue. All blocked dry indexing and loader release. [Full state trace and fault table](review/wet-trial.json) · [Generated drop observation](review/observations/06-drop-side.png) · [Generated pupil observation](review/observations/08-pupil.png)
+- **Dry-side printing.** Four independent STLs passed manifold checks and produced extrusion at every layer in PrusaSlicer 2.7.2. The two keyed cassette bodies are separate parts. The ocular sleeve is a fit gauge for a measured split mounting solution. No printed surface has been qualified for fluid, solvent or optical contact. [Slicer evidence](review/slice.json) · [Glass cassette](review/glass-dry-web-cassette.stl) · [Lens cassette](review/lens-dry-web-cassette.stl) · [Vial carrier](review/dry-vial-carrier.stl) · [Ocular sleeve gauge](review/ocular-relay-sleeve-gauge.stl)
+
+The synthetic images exercise the evaluation code. Qualification requires a representative wetting/viscosity and temperature range, gravimetric dose calibration, multi-view or otherwise calibrated droplet-shape checks, positive/negative bubble and residue controls, and contact-force and cleaning lifetime tests on sacrificial coated optics. Grazing reflections can miss uniform films. An optical residue detection threshold must be established against independent inspection, along with material compatibility, safe housing, fluid containment, ventilation and recovery after interruption. No public microscope command or build-cost workbook is changed by this study.
+
+## Reproduce
+
+Run from this folder with Blender 4.5 LTS. The first command reads the integrated workstation in the sibling hub-chassis review directory and writes an independent editable study. The physical contact model is valid only at its specified XY datum and pose.
+
+```sh
+blender -b --python-exit-code 1 -P build.py
+blender -b review/Immersion-service.blend --python-exit-code 1 -P verify.py
+blender -b review/Immersion-service.blend --python-exit-code 1 -P mechanism.py
+blender -b review/Immersion-service.blend --python-exit-code 1 -P render.py
+python3 service_trial.py
+python3 slice_parts.py --slicer prusa-slicer
+```
+
+The optical trial uses Python with NumPy and Pillow. Re-running it replaces only the generated PNG observations in its review folder.

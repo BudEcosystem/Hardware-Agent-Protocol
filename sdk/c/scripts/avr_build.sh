@@ -1,15 +1,22 @@
 #!/bin/bash
-# Build the Arduino LedAnalog example for ATmega328P (Uno) and ATmega2560 (Mega)
+# Build LedAnalog (default) or GuardedLed (second argument) on Uno and Mega
 # with avr-gcc and the Debian/Ubuntu arduino-core-avr core, and report sizes.
-# Run inside the AVR image (scripts/docker/Dockerfile.avr); output in $1.
+# Run inside the AVR image or set BHMS_AVR_PREFIX to an extracted toolchain's usr directory.
 #
 #   Flash = text + data   (what the chip stores)      RAM = data + bss (static)
 set -eu
 SDK=$(cd "$(dirname "$0")/.." && pwd)
 OUT=${1:-"$SDK/build-avr"}
-CORE=/usr/share/arduino/hardware/arduino/avr
+PREFIX=${BHMS_AVR_PREFIX:-/usr}
+export PATH="$PREFIX/bin:$PATH"
+CORE="$PREFIX/share/arduino/hardware/arduino/avr"
 LIB="$SDK/arduino/BHMS/src"
-SKETCH="$SDK/arduino/BHMS/examples/LedAnalog/LedAnalog.ino"
+EXAMPLE=${2:-LedAnalog}
+case "$EXAMPLE" in
+    LedAnalog|GuardedLed) ;;
+    *) echo "expected LedAnalog or GuardedLed" >&2; exit 2 ;;
+esac
+SKETCH="$SDK/arduino/BHMS/examples/$EXAMPLE/$EXAMPLE.ino"
 mkdir -p "$OUT"
 : > "$OUT/sizes.txt"
 

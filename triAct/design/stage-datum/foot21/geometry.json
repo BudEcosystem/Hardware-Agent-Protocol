@@ -1,0 +1,63 @@
+{
+  "native_sha256": "ff531b83d63ef30d51f1f91bf265463be7732ca13fb9293309fc59bf348c9d05",
+  "donor_sha256": "995348ab5eaea5185fc68911031d71a9babe6d564ee5c4cc3376dfeb72920419",
+  "frame": 350,
+  "geometry_members": 2258,
+  "continuous_sweep_unexpected": [],
+  "fixed_against_host": [
+    [
+      "XY datum | Fixed 11 structural bondline",
+      "Mechanical stage \u2022 monolithic plate"
+    ],
+    [
+      "XY datum | Fixed 21 structural bondline",
+      "Mechanical stage \u2022 monolithic plate"
+    ],
+    [
+      "XY datum | Fixed 37 structural bondline",
+      "Mechanical stage \u2022 monolithic plate"
+    ],
+    [
+      "XY datum | Fixed 42 structural bondline",
+      "Mechanical stage \u2022 monolithic plate"
+    ]
+  ],
+  "fixed_against_moving": [],
+  "moving_against_host": [
+    {
+      "part": "XY datum | M1.6 flat tip clamp screw 47.0",
+      "host": "Stage X vernier",
+      "first_at_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "part": "XY datum | M1.6 flat tip clamp screw 49.75",
+      "host": "Stage X vernier",
+      "first_at_mm": [
+        0,
+        0
+      ]
+    },
+    {
+      "part": "XY datum | Rail end shoe and paired mark mast",
+      "host": "Stage X vernier",
+      "first_at_mm": [
+        0,
+        0
+      ]
+    }
+  ],
+  "viewing_volume_intrusions": {
+    "11": [],
+    "21": [],
+    "37": [],
+    "42": [],
+    "60": [],
+    "78": []
+  },
+  "unexpected_static_contacts": [],
+  "missing_intended_static_contacts": [],
+  "pass": true
+}

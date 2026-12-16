@@ -1,0 +1,77 @@
+{
+  "suite": "full",
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 2916.8
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": true,
+      "referenceMs": 1720.4,
+      "detectionMs": 1374.6,
+      "maskPairMs": 460.9,
+      "pickupMs": 1835.5
+    }
+  ],
+  "outcome": "failed",
+  "checkpoint": "open label",
+  "errorType": "RuntimeError",
+  "backend": "cpu",
+  "learned": true,
+  "localNotifications": 0,
+  "externalModelCalls": 0,
+  "framesProcessed": 211,
+  "diagnostics": {
+    "references": [
+      "closed"
+    ],
+    "cameraFresh": true,
+    "lastDoorState": "unknown",
+    "lastDetectorMs": 3046.72,
+    "lastReferenceAgeMs": 3089.7,
+    "expiredReferences": 1,
+    "expiredEvaluations": 0,
+    "cpuAttention": "sdpa",
+    "streamDrops": 0,
+    "observationGaps": 0,
+    "observationInterrupted": false,
+    "lastGapReason": null,
+    "pickupProfile": {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288
+    },
+    "profileTrials": [
+      {
+        "name": "full",
+        "referenceMaxSide": 640,
+        "detectionMaxSide": 640,
+        "maskSide": 1024,
+        "fits": false,
+        "referenceMs": 2916.8
+      },
+      {
+        "name": "reduced",
+        "referenceMaxSide": 448,
+        "detectionMaxSide": 384,
+        "maskSide": 288,
+        "fits": true,
+        "referenceMs": 1720.4,
+        "detectionMs": 1374.6,
+        "maskPairMs": 460.9,
+        "pickupMs": 1835.5
+      }
+    ],
+    "detectorLoaded": true,
+    "segmentationLoaded": true
+  }
+}

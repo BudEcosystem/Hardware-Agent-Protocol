@@ -64,6 +64,29 @@ async def _unknown(rig, op_id):
     return op if op["state"] == "unknown" else None
 
 
+@pytest.mark.parametrize("persistent", [True, False])
+async def test_power_cut_before_running_ack_cannot_execute_the_command_twice(tmp_path, native, persistent):
+    async with compact_rig(tmp_path, native, epoch=persistent) as rig:
+        wire = rig.wire
+        wire.drop(TO_GATEWAY, count=50, match=lambda m: isinstance(m, cp.Status))
+        op = await rig.invoke("lock", {"duration_ms": 5000}, wait_ms=0)
+        await rig.wait_for(lambda: rig.endpoint.count("LOCK-start") == 1, what="the native effect")
+        sent = wire.sent(cp.Invoke, TO_DEVICE)[0]
+        await wire.reboot()
+        unknown = await rig.wait_for(lambda: _unknown(rig, op["operationId"]), what="uncertain after reset")
+        assert unknown["error"]["mayHaveActed"] is True
+        rig.bridge._needs_hello.set()
+        await rig.wait_for(lambda: len(wire.sent(cp.Hello)) >= 2 and rig.bridge.up, what="reboot handshake")
+        attempts = wire.sent(cp.Invoke, TO_DEVICE)
+        assert all(a.session == sent.session and a.message == sent.message for a in attempts)
+        if not persistent:
+            assert len(attempts) == 1
+        after = wire.log[wire.log.index(sent) + 1:]
+        hello = next(i for i, s in enumerate(after) if isinstance(s.message, cp.Hello))
+        assert not any(isinstance(s.message, cp.Invoke) for s in after[hello:])
+        assert rig.endpoint.count("LOCK-start") == 1
+
+
 async def test_reboot_to_the_same_epoch_is_not_proof_and_keeps_the_inhibition_until_a_confirmed_stop(tmp_path, native):
     async with compact_rig(tmp_path, native, epoch=False) as rig:  # no persistent counter: the epoch repeats (CMP-020)
         op_id = await start_lock(rig)
@@ -170,7 +193,7 @@ async def test_stop_with_an_immediate_confirmation_needs_no_second_ack(tmp_path,
 
 async def test_stop_works_with_a_stale_session_and_reports_an_endpoint_without_a_stop_procedure(tmp_path, native):
     async with compact_rig(tmp_path, native, args=("--no-stop",)) as rig:
-        rig.bridge.epoch = rig.bridge._hello_epoch = 77  # the bridge's idea of the session is wrong: STOP is accepted
+        rig.bridge.epoch = rig.bridge._hello_session = 77  # the bridge's idea of the session is wrong: STOP is accepted
         # regardless (CMP-050)
         stop = to_wire(await rig.client.stop("test", device_ids=[rig.device], wait_ms=1500))["stops"][0]
         assert stop["outcome"] == "failed"  # the description promised a stop; the endpoint says it has none

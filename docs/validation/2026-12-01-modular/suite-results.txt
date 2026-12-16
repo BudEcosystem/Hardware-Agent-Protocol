@@ -1,0 +1,89 @@
+Local test runner output, 2026-12-01
+
+legacy-unittest
+----------------------------------------------------------------------
+Ran 866 tests in 494.685s
+
+OK
+
+python-final
+----------------------- documentation blocks not run: 5 ------------------------
+tests/test_docs_examples.py::test_page_runs[guides/conformance.md]: docs/bhms/guides/conformance.md:108 (slow)
+tests/test_docs_examples.py::test_page_runs[guides/conformance.md]: docs/bhms/guides/conformance.md:120 (slow)
+tests/test_docs_examples.py::test_page_runs[guides/conformance.md]: docs/bhms/guides/conformance.md:161 (slow)
+tests/test_docs_examples.py::test_page_runs[guides/connecting-agents.md]: docs/bhms/guides/connecting-agents.md:244 (needs OPENAI_API_KEY)
+tests/test_docs_examples.py::test_page_runs[quickstart.md]: docs/bhms/quickstart.md:365 (needs OPENAI_API_KEY)
+1614 passed, 3 skipped in 1265.87s (0:21:05)
+
+optional-tests
+s...............s.......s                                                [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_compact_simavr.py:47: opt-in: set BHMS_SIMAVR_SSH to the worker host that has the 9a AVR lab
+SKIPPED [1] tests/test_openai_tools.py:263: opt-in: BHMS_LIVE_OPENAI=1 (spends a few thousand tokens)
+SKIPPED [1] tests/test_bridge_mcp.py:242: the stateless 2026-07-28 era needs mcp 2.x (server/discover)
+22 passed, 3 skipped in 16.83s
+
+local-gateway-avr
+.                                                                        [100%]
+1 passed in 8.88s
+
+typescript
+1..319
+# tests 319
+# suites 0
+# pass 319
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9686.940493
+
+c
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   3.45 sec
+
+fw
+
+100% tests passed, 0 tests failed out of 11
+
+Total Test time (real) =  10.91 sec
+
+simlab-final
+..........................                                               [100%]
+236 passed, 6 skipped in 308.15s (0:05:08)
+
+ha-tests
+......                                                                   [100%]
+6 passed in 2.09s
+
+retained
+----------------------------------------------------------------------
+Ran 14 tests in 84.932s
+
+OK
+
+legacy-arm
+limits rear_limit             PASS
+limits home keyframe          PASS
+limits pick pre_grasp         PASS
+limits pick grasp             PASS
+limits pick pre_place         PASS
+limits pick place             PASS
+pick&place xy err 1.5 mm, lift 0.082 m, slip 0.1 mm PASS
+PASS
+
+pico
+   text	   data	    bss	    dec	    hex	filename
+  51784	      0	   5516	  57300	   dfd4	/tmp/bhms-modular-Rfu8j8/pico/bhms_arm.elf
+
+digest
+sha256:238ae39cebf1188c7ac5525d49406e64e2c695c6678ca7dc53fd173ea940023f
+{0x23, 0x8a, 0xe3, 0x9c, 0xeb, 0xf1, 0x18, 0x8c}
+
+fit-release
+{'kernel': 'OpenCASCADE via CadQuery', 'step_mates': 36, 'largest_interference_mm3': 0, 'one_mm_offset_interference_mm3': 102.10717206686726, 'wrong_45_deg_interference_mm3': 40.70011702720262, 'bolt_paths_per_module': 4, 'scope': 'Nominal solids and fastener access at the mating faces.'}
+
+workspace-final
+Accepted endpoints: 175 of 2048 round trips: 3

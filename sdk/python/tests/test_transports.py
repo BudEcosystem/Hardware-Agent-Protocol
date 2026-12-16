@@ -158,6 +158,21 @@ async def test_unix_socket_mode_is_configurable_and_stale_socket_replaced(tmp_pa
     await second.close()
 
 
+async def test_publication_preserves_concurrent_state_directory_permissions(tmp_path, monkeypatch):
+    before = tmp_path / "before"
+    before.mkdir(mode=0o700)
+    original = asyncio.start_unix_server
+    async def publish(*args, **kwargs):
+        # A different device can create its journal while registration yields.
+        state = tmp_path / "device-state"
+        await asyncio.to_thread(state.mkdir, mode=0o700)
+        assert stat.S_IMODE(state.stat().st_mode) == stat.S_IMODE(before.stat().st_mode)
+        return await original(*args, **kwargs)
+    monkeypatch.setattr(asyncio, "start_unix_server", publish)
+    listener = await tr.serve_unix(str(tmp_path / "rack"), lambda t: asyncio.sleep(0))
+    await listener.close()
+
+
 async def test_tcp_peer_address_and_non_loopback_requires_tls():
     async def noop(t):
         await asyncio.sleep(0)

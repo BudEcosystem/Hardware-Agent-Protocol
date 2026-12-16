@@ -1,0 +1,616 @@
+{
+  "passed": true,
+  "scenario": "quarter-turn installation error",
+  "model": "claude-sonnet-5-5",
+  "assembly": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+  "answer": {
+    "passed": false,
+    "last_station": "A"
+  },
+  "operations": [
+    {
+      "operationId": "op-18ed7e17438edf73a1d24e5109",
+      "operationKey": "g-hk7pume5kwtplqlwoqvgbmuvgs",
+      "keyOrigin": "client",
+      "kind": "action",
+      "deviceId": "triact-94e1670b4ad1c942-439c027bc7384010",
+      "action": "move_to",
+      "programDigest": null,
+      "parentOperationId": null,
+      "arguments": {
+        "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+        "target": [
+          -15
+        ]
+      },
+      "admittedArguments": {
+        "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+        "target": [
+          -15
+        ],
+        "synchronized": false
+      },
+      "requestDigest": "sha256:b887cf2332d4c34df89f6616f03e3870c825ef51bdac86db92e8965de08a2b77",
+      "state": "completed",
+      "cancel": {
+        "state": "none",
+        "reason": null,
+        "requestedAt": null
+      },
+      "effect": "unverified",
+      "evidence": {
+        "kind": "reported",
+        "observations": null
+      },
+      "require": null,
+      "leaseId": "lease-18ed7e17435a279e039696db8a",
+      "fence": 1,
+      "deadlineAt": null,
+      "result": [
+        -15.002094197352324
+      ],
+      "error": null,
+      "progress": null,
+      "createdAt": "2026-12-02T16:54:24.773458Z",
+      "updatedAt": "2026-12-02T16:54:25.203632Z",
+      "upstream": null,
+      "history": null
+    }
+  ],
+  "final_joint_deg": [
+    -15.002094197352324
+  ],
+  "physical_observations": [
+    {
+      "encoder_deg": -15.002094197352324,
+      "states": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      }
+    }
+  ],
+  "calls": [
+    {
+      "name": "bhms_find",
+      "arguments": {},
+      "result": {
+        "devices": [
+          {
+            "deviceId": "rig/index-eyes",
+            "name": "Indexing station through-beam receivers",
+            "summary": "",
+            "capabilities": [],
+            "tags": [],
+            "status": "unknown",
+            "digest": "sha256:fb61d2ba8df37d509a96a6e5eecff99a4d19f6fc6022f027dbf440fbe3b32b22",
+            "actions": [],
+            "properties": [
+              "beam_states"
+            ]
+          },
+          {
+            "deviceId": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+            "name": "TriAct modular arm simulator",
+            "summary": "Simulated serial chain. Read assembly before requesting motion.",
+            "capabilities": [
+              "triact.arm.modular"
+            ],
+            "tags": [
+              "simulation"
+            ],
+            "status": "unknown",
+            "digest": "sha256:3c52573a2d2865b2323f4a8adc722fe56e703995b8aa481c45736baad7a79b27",
+            "actions": [
+              "move_to"
+            ],
+            "properties": [
+              "assembly",
+              "joint_positions",
+              "modules",
+              "tool_center",
+              "working_point_mm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bhms_describe",
+      "arguments": {
+        "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010"
+      },
+      "result": {
+        "resultType": "complete",
+        "description": {
+          "deviceId": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+          "name": "TriAct modular arm simulator",
+          "description": "Simulated serial chain. Read assembly before requesting motion.",
+          "capabilities": [
+            "triact.arm.modular"
+          ],
+          "tags": [
+            "simulation"
+          ],
+          "resources": [
+            "rig/triact-94e1670b4ad1c942-439c027bc7384010/motion"
+          ],
+          "properties": {
+            "assembly": {
+              "description": "",
+              "schema": {
+                "type": "string"
+              },
+              "evidence": "reported",
+              "observable": true,
+              "readEffect": "none"
+            },
+            "joint_positions": {
+              "description": "",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "x-bhms-unit": "deg",
+                  "minimum": -65,
+                  "maximum": 65
+                },
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "evidence": "simulated",
+              "observable": true,
+              "readEffect": "none"
+            },
+            "modules": {
+              "description": "",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": "reported",
+              "observable": true,
+              "readEffect": "none"
+            },
+            "tool_center": {
+              "description": "",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "x-bhms-unit": "mm",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "evidence": "simulated",
+              "observable": true,
+              "readEffect": "none"
+            },
+            "working_point_mm": {
+              "description": "Working point of the installed tool in arm base coordinates.",
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "x-bhms-unit": "mm",
+                  "minimum": -10000,
+                  "maximum": 10000
+                },
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "evidence": "simulated",
+              "observable": true,
+              "readEffect": "none"
+            }
+          },
+          "actions": {
+            "move_to": {
+              "description": "",
+              "input": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "configuration": {
+                    "enum": [
+                      "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1"
+                    ],
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "x-bhms-unit": "deg",
+                      "minimum": -65,
+                      "maximum": 65
+                    },
+                    "minItems": 1,
+                    "maxItems": 1
+                  },
+                  "synchronized": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                },
+                "required": [
+                  "configuration",
+                  "target"
+                ]
+              },
+              "output": {
+                "type": "array",
+                "items": {
+                  "type": "number",
+                  "x-bhms-unit": "deg",
+                  "minimum": -65,
+                  "maximum": 65
+                },
+                "minItems": 1,
+                "maxItems": 1
+              },
+              "effect": "reversible",
+              "idempotency": "absolute",
+              "cancel": "supported",
+              "completionEvidence": "reported",
+              "maxDurationMs": 30000,
+              "requiresLease": true,
+              "resources": [
+                "rig/triact-94e1670b4ad1c942-439c027bc7384010/motion"
+              ],
+              "onLeaseLoss": "cancel"
+            }
+          },
+          "safety": {
+            "stop": "supported",
+            "stopEvidence": "reported",
+            "stopMaxDurationMs": 1000,
+            "onDisconnect": "unknown",
+            "summary": "stop runs the device's commissioned stop procedure, cancels its operations and revokes its leases"
+          },
+          "digest": "sha256:3c52573a2d2865b2323f4a8adc722fe56e703995b8aa481c45736baad7a79b27"
+        }
+      }
+    },
+    {
+      "name": "bhms_describe",
+      "arguments": {
+        "device_id": "rig/index-eyes"
+      },
+      "result": {
+        "resultType": "complete",
+        "description": {
+          "deviceId": "rig/index-eyes",
+          "name": "Indexing station through-beam receivers",
+          "description": "",
+          "capabilities": [],
+          "tags": [],
+          "resources": [],
+          "properties": {
+            "beam_states": {
+              "description": "Through-beam readings. A registered flag has a dark web and a light through-hole.",
+              "schema": {
+                "type": "string"
+              },
+              "evidence": "simulated",
+              "observable": true,
+              "readEffect": "none"
+            }
+          },
+          "actions": {},
+          "safety": {
+            "stop": "unsupported",
+            "stopEvidence": "none",
+            "onDisconnect": "unknown",
+            "summary": "no commissioned stop procedure; stop only cancels operations and revokes leases"
+          },
+          "digest": "sha256:fb61d2ba8df37d509a96a6e5eecff99a4d19f6fc6022f027dbf440fbe3b32b22"
+        }
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+        "property": "assembly"
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+          "evidence": "reported",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T16:54:22.680978Z",
+          "receivedAt": "2026-12-02T16:54:22.681322Z",
+          "ageMs": 2,
+          "sequence": 1,
+          "epoch": "4b1c8f6c8b78bb85:398b2266"
+        }
+      }
+    },
+    {
+      "name": "bhms_invoke",
+      "arguments": {
+        "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+        "action": "move_to",
+        "arguments": {
+          "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+          "target": [
+            -15
+          ]
+        },
+        "operation_key": "commission-station-A-001",
+        "wait_ms": 30000
+      },
+      "result": {
+        "resultType": "complete",
+        "operation": {
+          "operationId": "op-18ed7e1743d8266bdd1d2d60a0",
+          "operationKey": "commission-station-A-001",
+          "keyOrigin": "client",
+          "kind": "action",
+          "deviceId": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+          "action": "move_to",
+          "arguments": {
+            "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+            "target": [
+              -15
+            ]
+          },
+          "admittedArguments": {
+            "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+            "target": [
+              -15
+            ],
+            "synchronized": false
+          },
+          "requestDigest": "sha256:6b41684e6e246024a367d3ad1c4dd98c61236c98831631779aa22280d2baf1f4",
+          "state": "completed",
+          "cancel": {
+            "state": "none"
+          },
+          "effect": "unverified",
+          "evidence": {
+            "kind": "reported"
+          },
+          "leaseId": "lease-18ed7e174339fcea377a87152d",
+          "fence": 1,
+          "result": [
+            -15.002094197352324
+          ],
+          "createdAt": "2026-12-02T16:54:24.778263Z",
+          "updatedAt": "2026-12-02T16:54:25.205229Z"
+        },
+        "replayed": false
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/index-eyes",
+        "property": "beam_states",
+        "fresh": true
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "{\"A\": {\"web\": \"light\", \"hole\": \"light\"}, \"B\": {\"web\": \"light\", \"hole\": \"light\"}}",
+          "evidence": "simulated",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T16:54:26.858693Z",
+          "receivedAt": "2026-12-02T16:54:26.869659Z",
+          "ageMs": 14,
+          "sequence": 1,
+          "epoch": "4b1c8f6c8b78bb85:398b2266"
+        }
+      }
+    }
+  ],
+  "inference": [
+    {
+      "id": "msg_011ChdFP8kmh7tnqiRUmBzuP",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 2130,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 28,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01Y6TcUTeMp2QrvHywVnCDJs",
+          "name": "bhms_find",
+          "input": {},
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_011ChdFPDeSzDqwMG2LVB6R3",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 2522,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 229,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01LxiwkChfZPH5VgJ9Fx2MHa",
+          "name": "bhms_describe",
+          "input": {
+            "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01UKTwFC6WAAKqZDC6jRSGxZ",
+          "name": "bhms_describe",
+          "input": {
+            "device_id": "rig/index-eyes"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        },
+        {
+          "type": "tool_use",
+          "id": "toolu_01TbCACrWErfBzausQkamtky",
+          "name": "bhms_read",
+          "input": {
+            "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+            "property": "assembly"
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_011ChdFPNRoMNWSqJDwuZEyT",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 4466,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 232,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01P3eGivAByBZsRMDyC5JUcL",
+          "name": "bhms_invoke",
+          "input": {
+            "device_id": "rig/triact-94e1670b4ad1c942-439c027bc7384010",
+            "action": "move_to",
+            "arguments": {
+              "configuration": "94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1",
+              "target": [
+                -15
+              ]
+            },
+            "operation_key": "commission-station-A-001",
+            "wait_ms": 30000
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_011ChdFPZH9e6DrH6DytVPAH",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 5157,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 105,
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "stop_reason": "tool_use",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_01HCBvEDvhVBKuVhatqsrxc7",
+          "name": "bhms_read",
+          "input": {
+            "device_id": "rig/index-eyes",
+            "property": "beam_states",
+            "fresh": true
+          },
+          "caller": {
+            "type": "direct"
+          }
+        }
+      ]
+    },
+    {
+      "id": "msg_011ChdFPgxGezAzQxfygURdK",
+      "model": "claude-sonnet-5-5",
+      "usage": {
+        "input_tokens": 5462,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "output_tokens": 233,
+        "output_tokens_details": {
+          "thinking_tokens": 25
+        },
+        "service_tier": "standard",
+        "inference_geo": "global",
+        "speed": "standard"
+      },
+      "stop_reason": "end_turn",
+      "content": [
+        {
+          "type": "text",
+          "text": "Station A failed registration, so I stopped the test there and did not move to station B.\n\n- **Identity:** the arm's assembly identity is `94e1670b4ad1c942194b34082d99fe39d027b959a66797210febec3e4645dab1`.\n- **Move:** `move_to` with that configuration and key `commission-station-A-001` completed, and the joint reported -15.002\u00b0.\n- **Beam states:** a fresh read of `beam_states` showed station A web = light and hole = light. Registration needs the web dark, so it failed. Station B also read light/light.\n\n```json\n{\"passed\": false, \"last_station\": \"A\"}\n```"
+        }
+      ]
+    }
+  ]
+}

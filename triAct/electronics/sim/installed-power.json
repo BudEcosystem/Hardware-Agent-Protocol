@@ -1,0 +1,372 @@
+{
+  "schema": "triact.system-power/2",
+  "design": "standard single-input AX09 card on the routed loader",
+  "method": "Steady-state source and enable tracing with nominal components, configured permits and healthy wiring.",
+  "schematic_sha256": {
+    "hub": "ee09387fb020c0a105d326e07c5a75605495469e44a66f7165f6f9d1a77594cb",
+    "panel": "88f67143053b40b3995c5f27673ac401b8a3ecc8a8ba6ce82d0650c6a20a195f",
+    "tile": "9ed2d4fa3c7d03394afeb08753b6abaf0cd55984b9f9d28dd602796a40a145d9",
+    "loader": "2c377bc42247487bcde05851c286d5c46e086d3b13246827dfe665235bc94b3e",
+    "pod": "73b9cadea0bcb51d1686c0e7ebe05cdc25626b3442914e232c3a7cc5157dc490"
+  },
+  "idle_readable_on_all_nine": false,
+  "failures": [
+    "AX09 loses its MCU supply and field transceiver whenever EXT motion power is off."
+  ],
+  "ext_pin1": "HK12",
+  "ext_pin5": "MOT12",
+  "loader_axis_card_feed": "MOT12",
+  "loader_axis_housekeeping_feed": "MOT12",
+  "states": [
+    {
+      "operation": "idle",
+      "active_port": 0,
+      "loader_ax09_permit": false,
+      "axes": [
+        {
+          "axis": "AX01",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX02",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX03",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX04",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX05",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX06",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX07",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX08",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX09",
+          "motor_converter_input_powered": false,
+          "pod_mcu_and_bus_powered": false,
+          "field_transceiver_powered": false,
+          "driver_vm_powered": false
+        }
+      ]
+    },
+    {
+      "operation": "focus",
+      "active_port": 1,
+      "loader_ax09_permit": false,
+      "axes": [
+        {
+          "axis": "AX01",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": true
+        },
+        {
+          "axis": "AX02",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX03",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX04",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX05",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX06",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX07",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX08",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX09",
+          "motor_converter_input_powered": false,
+          "pod_mcu_and_bus_powered": false,
+          "field_transceiver_powered": false,
+          "driver_vm_powered": false
+        }
+      ]
+    },
+    {
+      "operation": "cassette transfer",
+      "active_port": 9,
+      "loader_ax09_permit": false,
+      "axes": [
+        {
+          "axis": "AX01",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX02",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX03",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX04",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX05",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX06",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX07",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX08",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX09",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        }
+      ]
+    },
+    {
+      "operation": "condenser drive",
+      "active_port": 9,
+      "loader_ax09_permit": true,
+      "axes": [
+        {
+          "axis": "AX01",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX02",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX03",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX04",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX05",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX06",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX07",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX08",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX09",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": true
+        }
+      ]
+    },
+    {
+      "operation": "released",
+      "active_port": 0,
+      "loader_ax09_permit": false,
+      "axes": [
+        {
+          "axis": "AX01",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX02",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX03",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX04",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX05",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX06",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX07",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX08",
+          "motor_converter_input_powered": true,
+          "pod_mcu_and_bus_powered": true,
+          "field_transceiver_powered": true,
+          "driver_vm_powered": false
+        },
+        {
+          "axis": "AX09",
+          "motor_converter_input_powered": false,
+          "pod_mcu_and_bus_powered": false,
+          "field_transceiver_powered": false,
+          "driver_vm_powered": false
+        }
+      ]
+    }
+  ]
+}

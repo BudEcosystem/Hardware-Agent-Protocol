@@ -1,0 +1,32 @@
+{
+  "uno": {
+    "chip": "atmega328p",
+    "portB": 5,
+    "denied": "failed",
+    "normal": "completed",
+    "blackout": "canceled",
+    "pinTransitions": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "tripDelivered": false,
+    "recoveredByQuery": true
+  },
+  "mega": {
+    "chip": "atmega2560",
+    "portB": 7,
+    "denied": "failed",
+    "normal": "completed",
+    "blackout": "canceled",
+    "pinTransitions": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "tripDelivered": false,
+    "recoveredByQuery": true
+  }
+}

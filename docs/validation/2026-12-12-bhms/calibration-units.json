@@ -1,0 +1,474 @@
+{
+  "records": {
+    "s00": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 130,
+        "response": 0.13
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          0.13
+        ],
+        [
+          "set",
+          130
+        ],
+        [
+          "feedback",
+          130
+        ],
+        [
+          "meter",
+          0.13
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s01": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 2.5,
+        "response": 2500
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          2500
+        ],
+        [
+          "set",
+          2.5
+        ],
+        [
+          "feedback",
+          2.5
+        ],
+        [
+          "meter",
+          2500
+        ]
+      ],
+      "units": [
+        "us",
+        "ms"
+      ]
+    },
+    "s02": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 0,
+        "response": 32
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          32
+        ],
+        [
+          "set",
+          0
+        ],
+        [
+          "feedback",
+          0
+        ],
+        [
+          "meter",
+          32
+        ]
+      ],
+      "units": [
+        "[degF]",
+        "Cel"
+      ]
+    },
+    "s03": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 77,
+        "response": 25
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          25
+        ],
+        [
+          "set",
+          77
+        ],
+        [
+          "feedback",
+          77
+        ],
+        [
+          "meter",
+          25
+        ]
+      ],
+      "units": [
+        "Cel",
+        "[degF]"
+      ]
+    },
+    "s04": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 0.015,
+        "response": 15
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          15
+        ],
+        [
+          "set",
+          0.015
+        ],
+        [
+          "feedback",
+          0.015
+        ],
+        [
+          "meter",
+          15
+        ]
+      ],
+      "units": [
+        "mm",
+        "m"
+      ]
+    },
+    "s05": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 50,
+        "response": 0.05
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          0.05
+        ],
+        [
+          "set",
+          50
+        ],
+        [
+          "feedback",
+          50
+        ],
+        [
+          "meter",
+          0.05
+        ]
+      ],
+      "units": [
+        "kHz",
+        "Hz"
+      ]
+    },
+    "s06": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 200,
+        "response": 0.2
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          0.2
+        ],
+        [
+          "set",
+          200
+        ],
+        [
+          "feedback",
+          200
+        ],
+        [
+          "meter",
+          0.2
+        ]
+      ],
+      "units": [
+        "V",
+        "mV"
+      ]
+    },
+    "s07": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 0.2,
+        "response": 20
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          20
+        ],
+        [
+          "set",
+          0.2
+        ],
+        [
+          "feedback",
+          0.2
+        ],
+        [
+          "meter",
+          20
+        ]
+      ],
+      "units": [
+        "%",
+        "1"
+      ]
+    },
+    "s08": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 90,
+        "response": 1.5
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          1.5
+        ],
+        [
+          "set",
+          90
+        ],
+        [
+          "feedback",
+          90
+        ],
+        [
+          "meter",
+          1.5
+        ]
+      ],
+      "units": [
+        "min",
+        "s"
+      ]
+    },
+    "s09": {
+      "case": "match",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "result": {
+        "goal": 0.043,
+        "response": 43
+      },
+      "state": "completed",
+      "trace": [
+        [
+          "sample",
+          43
+        ],
+        [
+          "set",
+          0.043
+        ],
+        [
+          "feedback",
+          0.043
+        ],
+        [
+          "meter",
+          43
+        ]
+      ],
+      "units": [
+        "nA",
+        "uA"
+      ]
+    },
+    "s10": {
+      "case": "limit",
+      "control": "UNIT_MISMATCH",
+      "effect": "none",
+      "error": "OUT_OF_RANGE",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "trace": [
+        [
+          "sample",
+          0.8
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s11": {
+      "case": "invalid",
+      "control": "UNIT_MISMATCH",
+      "effect": "none",
+      "error": "STALE",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "trace": [
+        [
+          "sample",
+          0.14
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s12": {
+      "case": "stale",
+      "control": "UNIT_MISMATCH",
+      "effect": "none",
+      "error": "STALE",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "trace": [
+        [
+          "sample",
+          0.15
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s13": {
+      "case": "feedback",
+      "control": "UNIT_MISMATCH",
+      "effect": "unverified",
+      "error": "UNVERIFIED",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "trace": [
+        [
+          "sample",
+          0.16
+        ],
+        [
+          "set",
+          160
+        ],
+        [
+          "feedback",
+          161
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s14": {
+      "case": "meter",
+      "control": "UNIT_MISMATCH",
+      "effect": "verified",
+      "error": "STALE",
+      "replayed": true,
+      "result": null,
+      "state": "failed",
+      "trace": [
+        [
+          "sample",
+          0.17
+        ],
+        [
+          "set",
+          170
+        ],
+        [
+          "feedback",
+          170
+        ],
+        [
+          "meter",
+          1.17
+        ]
+      ],
+      "units": [
+        "mW",
+        "uW"
+      ]
+    },
+    "s15": {
+      "case": "dimension",
+      "control": "UNIT_MISMATCH",
+      "effect": null,
+      "error": "UNIT_MISMATCH",
+      "replayed": false,
+      "result": null,
+      "state": "refused",
+      "trace": [],
+      "units": [
+        "ms",
+        "V"
+      ]
+    }
+  },
+  "simulated": true
+}

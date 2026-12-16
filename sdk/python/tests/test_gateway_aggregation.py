@@ -100,8 +100,10 @@ async def test_descriptions_are_cached_by_digest(tmp_path, monkeypatch):
     async with rig(tmp_path, names=("a",)) as r:
         assert calls.count("devices/describe") == 1
         up = r.gateway.upstreams["a"]
+        before = calls.count("devices/list")
         await up._sync(up.client)  # nothing changed upstream: no second describe
-        assert calls.count("devices/describe") == 1 and calls.count("devices/list") == 2
+        # A background health check can refresh the listing at the same time.
+        assert calls.count("devices/describe") == 1 and calls.count("devices/list") > before >= 1
 
 
 async def test_list_changed_is_propagated(tmp_path):
@@ -228,6 +230,7 @@ stdio = "{python} servers/stage.py --dir {config_dir}"
 name = "pump"
 url = "ws://127.0.0.1:9100"
 token_env = "PUMP_TOKEN"
+read_only = true
 timeout_ms = 99
 
 [principals.agent]
@@ -239,6 +242,7 @@ bounds = {"bench/stage-z/move_to" = {target = {maximum = 100}}}
     assert config.id == "lab" and config.state_dir == tmp_path / "st"
     assert config.listen == (f"unix:{tmp_path}/gw.sock", "ws://127.0.0.1:9000")
     bench, pump = config.upstreams
+    assert pump.read_only and not bench.read_only
     assert bench.timeout_ms == 1234 and pump.timeout_ms == 99 and pump.token == "t0k"
     assert "servers/stage.py" in bench.stdio and str(tmp_path) in bench.stdio and "{python}" not in bench.stdio
     assert config.principals["agent"]["bounds"]["bench/stage-z/move_to"]["target"]["maximum"] == 100
@@ -252,6 +256,7 @@ bounds = {"bench/stage-z/move_to" = {target = {maximum = 100}}}
     ('[gateway]\ndurability = "yolo"\n', "durability"),
     ('[principals.p]\nscopes = ["read"]\ntokens = ["plaintext-secret"]\n', "GatewayPolicy"),
     ('[[upstream]]\nname = "a"\nurl = "ws://h:1"\ntoken_env = "BHMS_NOT_SET_ANYWHERE"\n', "token_env"),
+    ('[[upstream]]\nname = "a"\nstdio = "example"\nread_only = "false"\n', "read_only"),
     ('[nonsense]\n', "unknown top-level"),
 ])
 def test_invalid_config_names_the_key(tmp_path, text, needle):

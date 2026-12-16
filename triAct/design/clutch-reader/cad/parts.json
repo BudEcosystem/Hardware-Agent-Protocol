@@ -1,0 +1,166 @@
+{
+  "CR01": {
+    "name": "Integral coded selector fork",
+    "role": "fork",
+    "material": "17-4 PH",
+    "bounds_mm": [
+      [
+        1.5471252308077164,
+        -6.907519716522566,
+        28.6
+      ],
+      [
+        26.56,
+        6.907519716522566,
+        34.32
+      ]
+    ],
+    "volume_mm3": 125.07856983802577,
+    "sha256": "3d2663a3ce186e8f96c374ad7788a32a715edb5c1205c8e44d96f243cbf8ad0f"
+  },
+  "CR02": {
+    "name": "Tapping bracket",
+    "role": "fixed",
+    "material": "6061-T6",
+    "bounds_mm": [
+      [
+        10.72,
+        2.65,
+        21.35
+      ],
+      [
+        16.65,
+        11.3,
+        36.3
+      ]
+    ],
+    "volume_mm3": 160.55512485751476,
+    "sha256": "3d8dc6f1c78a56c8c37283d19f881797aba6c45fb63c3915ccfdfa051fcc4f82"
+  },
+  "PCB": {
+    "name": "Rigid sensor card",
+    "role": "fixed",
+    "material": "FR4",
+    "bounds_mm": [
+      [
+        13.2,
+        1.9,
+        27.7
+      ],
+      [
+        14.0,
+        10.9,
+        36.7
+      ]
+    ],
+    "volume_mm3": 61.08236491744807
+  },
+  "H1": {
+    "name": "Head screw 1",
+    "role": "fixed",
+    "material": "stainless",
+    "bounds_mm": [
+      [
+        11.0,
+        7.1,
+        27.85
+      ],
+      [
+        15.0,
+        10.1,
+        30.85
+      ]
+    ],
+    "volume_mm3": 12.562045659462576
+  },
+  "H2": {
+    "name": "Head screw 2",
+    "role": "fixed",
+    "material": "stainless",
+    "bounds_mm": [
+      [
+        11.0,
+        7.1,
+        33.5
+      ],
+      [
+        15.0,
+        10.1,
+        36.5
+      ]
+    ],
+    "volume_mm3": 12.562045659462571
+  },
+  "D1": {
+    "name": "Deck screw 1",
+    "role": "fixed",
+    "material": "stainless",
+    "bounds_mm": [
+      [
+        13.2,
+        2.9133931252681498,
+        19.56
+      ],
+      [
+        16.199999999999996,
+        5.886606874731851,
+        23.56
+      ]
+    ],
+    "volume_mm3": 9.291414426796354
+  },
+  "D2": {
+    "name": "Deck screw 2",
+    "role": "fixed",
+    "material": "stainless",
+    "bounds_mm": [
+      [
+        13.2,
+        8.16339312526815,
+        19.56
+      ],
+      [
+        16.200000000000003,
+        11.13660687473185,
+        23.56
+      ]
+    ],
+    "volume_mm3": 9.291414426796354
+  },
+  "ENG": {
+    "name": "ENG GP1S396HCPSF",
+    "role": "fixed",
+    "material": "optical mould",
+    "bounds_mm": [
+      [
+        14.0,
+        3.0700000000000003,
+        30.75
+      ],
+      [
+        15.6,
+        5.33,
+        32.15
+      ]
+    ],
+    "volume_mm3": 3.1135999999999955
+  },
+  "REL": {
+    "name": "REL GP1S396HCPSF",
+    "role": "fixed",
+    "material": "optical mould",
+    "bounds_mm": [
+      [
+        14.0,
+        3.0700000000000003,
+        33.099999999999994
+      ],
+      [
+        15.6,
+        5.33,
+        34.5
+      ]
+    ],
+    "volume_mm3": 3.113600000000011
+  }
+}

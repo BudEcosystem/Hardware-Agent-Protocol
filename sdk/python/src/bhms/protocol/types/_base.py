@@ -111,9 +111,9 @@ Reference = _pattern(r"^\$\{[A-Za-z_][A-Za-z0-9_]*(\.[A-Za-z0-9_]+|\[[0-9]+\])*\
 ExtensionKey = _pattern(r"^(?!bhms/)[a-z][a-z0-9-]*(\.[a-z][a-z0-9-]*)*/[A-Za-z0-9]([A-Za-z0-9._-]*[A-Za-z0-9])?$")
 Extensions = dict[ExtensionKey, dict[str, Any]]
 JsonSchema = Union[dict[str, Any], bool]
-ResultType = Literal["complete"]
-Scope = _pattern(r"^(read|lease|stop|admin|operations:read|operations:resolve|programs:run|programs:run:sha256:[0-9a-f]{64}|"
-                 r"programs:register|invoke:.+|stop:.+)$")
+ResultType = Literal["complete", "input_required"]
+Scope = _pattern(r"^(read|lease|stop|admin|blobs:write|streams:write|operations:read|operations:resolve|programs:run|programs:run:sha256:[0-9a-f]{64}|"
+                 r"programs:register|discovery:read|discovery:commission|provisioning:read|provisioning:flash|invoke:.+|stop:.+)$")
 NonNegInt = _bounded_int(ge=0)
 PosInt = _bounded_int(ge=1)
 PositiveNumber = Annotated[float, Field(gt=0)]
@@ -154,7 +154,7 @@ EffectClass = Literal["none", "reversible", "irreversible", "hazardous"]
 Idempotency = Literal["idempotent", "absolute", "relative", "toggle"]
 EvidenceKind = Literal["measured", "reported", "commanded", "estimated", "simulated"]
 CompletionEvidence = Literal["measured", "reported", "none"]
-CompactType = Literal["u8", "i8", "u16", "i16", "u32", "i32", "f32", "bool"]
+CompactType = Literal["u8", "i8", "u16", "i16", "u32", "i32", "u64", "i64", "f32", "bool", "bytes"]
 Quality = Literal["valid", "stale", "invalid", "unknown"]
 OperationState = Literal["accepted", "dispatching", "running", "completed", "failed", "canceled", "rejected",
                          "unknown"]
@@ -241,6 +241,22 @@ class _Params(_Wire):
 class _Result(_Wire):
     result_type: ResultType
     meta: Optional[ResultMeta] = Field(None, alias="_meta")
+
+
+class _KeyedResult(_Result):
+    """Typed v0.4 result with the original wire lookup syntax for existing clients."""
+
+    def __getitem__(self, key: str) -> Any:
+        return to_wire(self)[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return to_wire(self).get(key, default)
+
+    def keys(self):
+        return to_wire(self).keys()
+
+    def __contains__(self, key: object) -> bool:
+        return key in to_wire(self)
 
 
 # --------------------------------------------------------------------------- errors

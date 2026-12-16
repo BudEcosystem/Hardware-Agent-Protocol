@@ -1,0 +1,51 @@
+{
+  "instruments": 64,
+  "timeoutMs": 1000,
+  "trials": [
+    {
+      "injectedFaults": false,
+      "journalDelayMs": 0,
+      "startupMs": 1025,
+      "maxTimerDelayMs": 806,
+      "first": {
+        "up": 64
+      },
+      "visibleAtStartup": 64,
+      "causes": {},
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    },
+    {
+      "injectedFaults": false,
+      "journalDelayMs": 24,
+      "startupMs": 3499,
+      "maxTimerDelayMs": 3223,
+      "first": {
+        "down": 43,
+        "up": 21
+      },
+      "visibleAtStartup": 21,
+      "causes": {
+        "OSError: SCPI identity unavailable or changed": 43
+      },
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    },
+    {
+      "injectedFaults": true,
+      "journalDelayMs": 24,
+      "startupMs": 2696,
+      "maxTimerDelayMs": 2454,
+      "first": {
+        "down": 38,
+        "up": 26
+      },
+      "visibleAtStartup": 26,
+      "causes": {
+        "OSError: SCPI identity unavailable or changed": 38
+      },
+      "verifiedMassesAfterRecovery": 64,
+      "commands": 0
+    }
+  ]
+}

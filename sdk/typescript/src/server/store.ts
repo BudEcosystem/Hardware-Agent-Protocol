@@ -7,7 +7,7 @@
  *
  * Durability boundary (BHMS-OPS-003, BHMS-LSE-003), the same as the Python journal's: every write is appended before it
  * returns (so a process crash loses nothing: the line is in the OS page cache), and the file is `fsync`ed where a power
- * loss must not lose it: `writeOp(rec, true)` for the `dispatching` record, *before* a command can reach the device (the
+ * loss must not lose it: the `dispatching` record, *before* a command can reach the device (the
  * fsync covers every earlier line, so the `accepted` line of the same operation too), and the fence counter before the
  * lease that uses it exists. `accepted` (queued, never dispatched: rejected after a restart), completions (a lost
  * completion recovers as `unknown`, the safe direction), programs (content-addressed; a run's `dispatching` fsync covers
@@ -18,15 +18,17 @@
  * {@link MemoryStore} has the same interface and no persistence: a server using it is `durable: false` and presents a
  * new epoch on every start (BHMS-OPS-034).
  *
- * Thread-safety: single event loop; all calls are synchronous.
+ * Mutations run on one event loop. Action intents can append and then await syncAsync() before acknowledgement
+ * or execution. The descriptor stays open until every outstanding fsync callback has returned.
  */
 import { spawn } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
-import { closeSync, existsSync, fsyncSync, mkdirSync, openSync, readFileSync, realpathSync, renameSync, unlinkSync, writeSync } from "node:fs";
+import { closeSync, existsSync, fsync, fsyncSync, mkdirSync, openSync, readdirSync, readSync, realpathSync, renameSync, statSync, unlinkSync, writeSync } from "node:fs";
 import net from "node:net";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import type { Event, HistoryEntry, Operation } from "../generated/types.js";
+import type { Principal } from "./authority.js";
 
 export class StoreError extends Error {
   constructor(message: string) {
@@ -85,8 +87,18 @@ export interface StoredOperation {
   admitted: Record<string, unknown>;
   budgetCharges?: BudgetCharge[];
   inhibitionLifted?: boolean;
+  /** Caller-visible description required at dispatch, including after bus waits. */
+  descriptionDigest?: string;
   /** Absolute wall-clock deadline in epoch milliseconds. */
   deadlineMs?: number;
+  transactionRead?: boolean;
+  /** Null until a program step finishes. Older journals omit this field. */
+  lastCompletedStep?: number | null;
+  /** Admitted permissions and device contracts for a resumable program. */
+  programContext?: {
+    authority: Pick<Principal, "scopes" | "bounds" | "gateway" | "budgets">;
+    equipment: Record<string, string>;
+  };
 }
 
 /** A registered program (BHMS-PRG-020): immutable, content-addressed. */
@@ -101,7 +113,11 @@ export interface LoadedState {
   ops: StoredOperation[];
   events: Event[];
   fence: number;
+  meta?: Record<string, string>;
 }
+
+/** An upstream cursor is committed in the same record as the event it produced. */
+export interface EventCheckpoint { key: string; value: string }
 
 export interface Store {
   readonly durable: boolean;
@@ -117,12 +133,18 @@ export interface Store {
   writeFence(n: number): void;
   /** Force everything written so far onto stable storage; throws {@link StoreSyncError} when that fails. */
   sync(): void;
+  /** Cover all preceding appends. A missing implementation requires synchronous writeOp(..., true). */
+  syncAsync?(): Promise<void>;
   writeProgram(p: StoredProgram): void;
-  writeEvent(ev: Event): void;
+  writeEvent(ev: Event, checkpoint?: EventCheckpoint): void;
+  metaGet?(key: string): string | undefined;
+  metaSet?(key: string, value: string): void;
+  metaDelete?(key: string): void;
+  metaPrefix?(prefix: string): Record<string, string>;
   setWritable(writable: boolean): void;
   /** True when a write can be committed now (retries after an I/O failure). */
   probeWritable(): boolean;
-  /** Drop settled operations last updated before `cutoffMs` and events recorded before it; returns ids dropped. */
+  /** Drop settled operations last updated before `cutoffMs`. Event retention has its own cutoff. */
   prune(cutoffMs: number): string[];
   /** Drop events recorded before `cutoffMs` (the event log's retention, BHMS-EVT-012). */
   pruneEvents(cutoffMs: number): void;
@@ -142,10 +164,11 @@ export class MemoryStore implements Store {
   private events: Event[] = [];
   private fence = 0;
   private _writable = true;
+  private readonly meta = new Map<string, string>();
 
   get writable(): boolean { return this._writable; }
   private programs = new Map<string, StoredProgram>();
-  load(): LoadedState { return { programs: [...this.programs.values()], ops: [], events: [], fence: this.fence }; }
+  load(): LoadedState { return { programs: [...this.programs.values()], ops: [], events: [], fence: this.fence, meta: Object.fromEntries(this.meta) }; }
   writeProgram(p: StoredProgram): void {
     if (!this._writable) throw new StoreError("the journal is read-only");
     this.programs.set(p.digest, structuredClone(p));
@@ -160,12 +183,29 @@ export class MemoryStore implements Store {
     this.fence = n;
   }
   sync(): void { /* nothing is durable */ }
-  writeEvent(ev: Event): void { this.events.push(ev); }
+  writeEvent(ev: Event, checkpoint?: EventCheckpoint): void {
+    this.events.push(ev);
+    if (checkpoint) this.meta.set(checkpoint.key, checkpoint.value);
+  }
+  metaGet(key: string): string | undefined { return this.meta.get(key); }
+  metaSet(key: string, value: string): void {
+    if (!this._writable) throw new StoreError("the journal is read-only");
+    this.meta.set(key, value);
+  }
+  metaDelete(key: string): void {
+    if (!this._writable) throw new StoreError("the journal is read-only");
+    this.meta.delete(key);
+  }
+  metaPrefix(prefix: string): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const [k, v] of this.meta) if (k.startsWith(prefix)) out[k] = v;
+    return out;
+  }
   setWritable(w: boolean): void { this._writable = w; }
   probeWritable(): boolean { return this._writable; }
   prune(): string[] { return []; }
   pruneEvents(cutoffMs: number): void { this.events = this.events.filter((e) => Date.parse(e.time) >= cutoffMs); }
-  close(): void { this.ops.clear(); this.events = []; }
+  close(): void { this.ops.clear(); this.events = []; this.meta.clear(); }
 }
 
 /** The terminal operation states (BHMS §6.3): the one definition in the package. */
@@ -291,6 +331,7 @@ export class JournalStore implements Store {
   readonly durable = true;
   epoch = "";
   private fd = -1;
+  private readonly flushing = new Set<Promise<void>>();
   private _writable = true;
   private broken = false;
   private release?: () => Promise<void>;
@@ -301,9 +342,13 @@ export class JournalStore implements Store {
   private events: Event[] = [];
   private fence = 0;
   private readonly programs = new Map<string, StoredProgram>();
+  private readonly meta = new Map<string, string>();
+  private activeBytes = 0;
+  rotations = 0;
 
   /** @param path journal file; its directory is created. */
-  constructor(private readonly path: string, private readonly lockMode: LockMode = "auto") {}
+  constructor(private readonly path: string, private readonly lockMode: LockMode = "auto",
+              readonly segmentMaxBytes: number = 4 * 1024 * 1024) {}
 
   /** Take the exclusive lock (see {@link acquireLock}); must complete before `load()`. Idempotent. */
   async acquire(): Promise<void> {
@@ -325,19 +370,63 @@ export class JournalStore implements Store {
     }
   }
 
+  private streamLines(filePath: string, onLine: (line: string, isLast: boolean) => void): void {
+    const fd = openSync(filePath, "r");
+    const chunk = Buffer.allocUnsafe(64 * 1024);
+    let carry = Buffer.alloc(0);
+    try {
+      for (;;) {
+        const bytesRead = readSync(fd, chunk, 0, chunk.length, null);
+        if (bytesRead === 0) break;
+        const combined = carry.length > 0 ? Buffer.concat([carry, chunk.subarray(0, bytesRead)]) : chunk.subarray(0, bytesRead);
+        let start = 0;
+        for (let idx = combined.indexOf(0x0A, start); idx !== -1; idx = combined.indexOf(0x0A, start)) {
+          const line = combined.subarray(start, idx).toString("utf8");
+          if (line.length > 0) onLine(line, false);
+          start = idx + 1;
+        }
+        carry = Buffer.from(combined.subarray(start));
+      }
+      if (carry.length > 0) {
+        onLine(carry.toString("utf8"), true);
+      }
+    } finally {
+      closeSync(fd);
+    }
+  }
+
+  private segmentFiles(): string[] {
+    const dir = dirname(this.path);
+    const prefix = basename(this.path) + ".seg.";
+    if (!existsSync(dir)) return [];
+    const segs = readdirSync(dir)
+      .filter((f) => f.startsWith(prefix))
+      .map((f) => ({ name: f, n: Number(f.slice(prefix.length)) }))
+      .filter((x) => Number.isFinite(x.n))
+      .sort((a, b) => a.n - b.n);
+    return segs.map((s) => join(dir, s.name));
+  }
+
   private read(): LoadedState {
     let epoch = "";
-    if (existsSync(this.path)) {
-      const lines = readFileSync(this.path, "utf8").split("\n");
-      let last = lines.length - 1;
-      while (last >= 0 && lines[last] === "") last--;
-      for (let i = 0; i <= last; i++) {
+    const files: string[] = [];
+    if (existsSync(this.path)) files.push(this.path);
+    files.push(...this.segmentFiles());
+    for (let fIdx = 0; fIdx < files.length; fIdx++) {
+      const fpath = files[fIdx];
+      let lineNum = 0;
+      const isFinalFile = fIdx === files.length - 1;
+      const totalSize = statSync(fpath).size;
+      let seenBytes = 0;
+      this.streamLines(fpath, (line, isTrailing) => {
+        lineNum++;
+        seenBytes += Buffer.byteLength(line) + 1;
         let rec: { k: string; [key: string]: unknown };
         try {
-          rec = JSON.parse(lines[i]);
+          rec = JSON.parse(line);
         } catch {
-          if (i === last) break; // a torn final line (crash mid-write) is dropped
-          throw new StoreError(`the journal ${this.path} is corrupt at line ${i + 1}; refusing to start (restore it or move it aside)`);
+          if (isFinalFile && (isTrailing || seenBytes >= totalSize - line.length - 2)) return; // drop torn final line
+          throw new StoreError(`the journal ${fpath} is corrupt at line ${lineNum}; refusing to start (restore it or move it aside)`);
         }
         if (rec.k === "hdr") epoch = rec.epoch as string;
         else if (rec.k === "op") {
@@ -346,27 +435,41 @@ export class JournalStore implements Store {
         }
         else if (rec.k === "budget") this.reservations.put(rec.row as BudgetReservation);
         else if (rec.k === "fence") this.fence = Math.max(this.fence, rec.n as number);
-        else if (rec.k === "ev") this.events.push(rec.ev as Event);
+        else if (rec.k === "ev") {
+          this.events.push(rec.ev as Event);
+          const checkpoint = rec.checkpoint as EventCheckpoint | undefined;
+          if (checkpoint) this.meta.set(checkpoint.key, checkpoint.value);
+        }
         else if (rec.k === "prog") this.programs.set((rec.p as StoredProgram).digest, rec.p as StoredProgram);
-        else throw new StoreError(`the journal ${this.path} has an unknown record at line ${i + 1}`);
-      }
+        else if (rec.k === "meta") {
+          if (rec.del) this.meta.delete(rec.key as string);
+          else this.meta.set(rec.key as string, String(rec.val ?? ""));
+        }
+        else throw new StoreError(`the journal ${fpath} has an unknown record at line ${lineNum}`);
+      });
     }
     this.epoch = epoch || newEpoch(); // a lost or missing journal is a new epoch (BHMS-OPS-034)
     this.rewrite();
-    return { programs: [...this.programs.values()], ops: [...this.ops.values()], events: [...this.events], fence: this.fence };
+    for (const seg of this.segmentFiles()) {
+      try { unlinkSync(seg); } catch { /* cleaned up next compaction */ }
+    }
+    return { programs: [...this.programs.values()], ops: [...this.ops.values()], events: [...this.events], fence: this.fence, meta: Object.fromEntries(this.meta) };
   }
 
   /** Compact: write the live state to a temporary file, fsync, rename over the journal, reopen for append. */
   private rewrite(): void {
+    if (this.flushing.size) throw new StoreError("cannot replace a journal during fsync");
     const tmp = `${this.path}.tmp`;
     const lines = [JSON.stringify({ k: "hdr", epoch: this.epoch, v: 1 }), JSON.stringify({ k: "fence", n: this.fence })];
     for (const row of this.reservations.all()) lines.push(JSON.stringify({ k: "budget", row }));
     for (const rec of this.ops.values()) lines.push(JSON.stringify({ k: "op", rec }));
     for (const p of this.programs.values()) lines.push(JSON.stringify({ k: "prog", p }));
+    for (const [key, val] of this.meta) lines.push(JSON.stringify({ k: "meta", key, val }));
     for (const ev of this.events) lines.push(JSON.stringify({ k: "ev", ev }));
+    const payload = lines.join("\n") + "\n";
     const fd = openSync(tmp, "w", 0o600);
     try {
-      writeSync(fd, lines.join("\n") + "\n");
+      writeSync(fd, payload);
       fsyncSync(fd);
     } finally {
       closeSync(fd);
@@ -379,10 +482,21 @@ export class JournalStore implements Store {
     this.fd = -1; // never keep a closed descriptor number: it may be reused by another file
     try {
       this.fd = openSync(this.path, "a", 0o600);
+      this.activeBytes = 0; // count new records since compaction, not the size of the snapshot
     } catch (e) {
       this.broken = true;
       throw e;
     }
+  }
+
+  private maybeRotate(): void {
+    if (this.flushing.size || this.segmentMaxBytes <= 0 || this.activeBytes < this.segmentMaxBytes) return;
+    const prevSegs = this.segmentFiles();
+    this.rewrite();
+    for (const seg of prevSegs) {
+      try { unlinkSync(seg); } catch { /* ignore */ }
+    }
+    this.rotations++;
   }
 
   private syncDirectory(): void {
@@ -394,24 +508,55 @@ export class JournalStore implements Store {
 
   private append(record: object, sync: boolean): void {
     if (!this.writable) throw new StoreError("the journal is read-only");
+    const serialized = JSON.stringify(record) + "\n";
     try {
-      writeSync(this.fd, JSON.stringify(record) + "\n");
+      writeSync(this.fd, serialized);
+      this.activeBytes += Buffer.byteLength(serialized);
     } catch (e) {
       this.broken = true;
       throw new StoreError(`journal write failed: ${(e as Error).message}`);
     }
-    if (!sync) return;
-    try {
-      this.syncFile();
-    } catch (e) {
-      this.broken = true;
-      throw new StoreSyncError(`journal fsync failed: ${(e as Error).message}`);
+    if (sync) {
+      try {
+        this.syncFile();
+      } catch (e) {
+        this.broken = true;
+        throw new StoreSyncError(`journal fsync failed: ${(e as Error).message}`);
+      }
+    }
+  }
+
+  /** Compaction reads the in-memory state, so it must follow application of the committed record. */
+  private applied(): void {
+    if (this.writable && this.segmentMaxBytes > 0 && this.activeBytes >= this.segmentMaxBytes) {
+      try { this.maybeRotate(); } catch { /* retry compaction on the next write */ }
     }
   }
 
   /** Force everything appended so far onto stable storage. */
   protected syncFile(): void {
     fsyncSync(this.fd);
+  }
+
+  protected syncFileAsync(): Promise<void> {
+    return new Promise((resolve, reject) => {
+      fsync(this.fd, error => error ? reject(error) : resolve());
+    });
+  }
+
+  async syncAsync(): Promise<void> {
+    if (!this.writable) throw new StoreSyncError("the journal is read-only");
+    const sync = this.syncFileAsync();
+    this.flushing.add(sync);
+    try {
+      await sync;
+      if (!this.writable) throw new StoreSyncError("the journal became unavailable during fsync");
+    } catch (error) {
+      this.broken = true;
+      throw new StoreSyncError(`journal fsync failed: ${(error as Error).message}`);
+    } finally {
+      this.flushing.delete(sync);
+    }
   }
 
   sync(): void {
@@ -436,22 +581,51 @@ export class JournalStore implements Store {
     }
     this.ops.set(rec.id, structuredClone(rec)); // only a committed write is part of the live state
     this.reservations.update(rec);
+    this.applied();
   }
 
   writeFence(n: number): void {
     this.append({ k: "fence", n }, true);
     this.fence = Math.max(this.fence, n);
+    this.applied();
   }
 
   writeProgram(p: StoredProgram): void {
     this.append({ k: "prog", p }, false);
     this.programs.set(p.digest, structuredClone(p));
+    this.applied();
   }
 
-  writeEvent(ev: Event): void {
+  metaGet(key: string): string | undefined { return this.meta.get(key); }
+
+  metaSet(key: string, value: string): void {
+    this.append({ k: "meta", key, val: value }, false);
+    this.meta.set(key, value);
+    this.applied();
+  }
+
+  metaDelete(key: string): void {
+    this.append({ k: "meta", key, del: true }, false);
+    this.meta.delete(key);
+    this.applied();
+  }
+
+  metaPrefix(prefix: string): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const [k, v] of this.meta) if (k.startsWith(prefix)) out[k] = v;
+    return out;
+  }
+
+  writeEvent(ev: Event, checkpoint?: EventCheckpoint): void {
     this.events.push(ev); // kept even while the file is degraded, so that recovery re-writes them
+    if (checkpoint) this.meta.set(checkpoint.key, checkpoint.value);
     if (!this.writable) return;
-    try { writeSync(this.fd, JSON.stringify({ k: "ev", ev }) + "\n"); } catch { this.broken = true; }
+    try {
+      const s = JSON.stringify({ k: "ev", ev, checkpoint }) + "\n";
+      writeSync(this.fd, s);
+      this.activeBytes += Buffer.byteLength(s);
+      this.applied();
+    } catch { this.broken = true; }
   }
 
   setWritable(w: boolean): void { this._writable = w; }
@@ -470,23 +644,27 @@ export class JournalStore implements Store {
 
   pruneEvents(cutoffMs: number): void {
     const before = this.events.length;
+    const last = this.events.at(-1);
     this.events = this.events.filter((e) => Date.parse(e.time) >= cutoffMs);
+    // Once all retained events expire, the next cursor must still be greater than every old cursor.
+    if (last && !this.events.length) this.meta.set("events.lastPruned", last.cursor);
     if (this.events.length < before && this.writable) {
       try { this.rewrite(); } catch { /* compaction is retried by the next prune or recovery */ }
     }
   }
 
   prune(cutoffMs: number): string[] {
+    if (this.flushing.size) return [];
     const dropped: string[] = [];
     for (const [id, r] of this.ops) {
       if (TERMINAL.has(r.op.state) && Date.parse(r.op.updatedAt) < cutoffMs) { dropped.push(id); this.ops.delete(id); }
     }
-    this.events = this.events.filter((e) => Date.parse(e.time) >= cutoffMs);
     if (dropped.length > 0) this.rewrite();
     return dropped;
   }
 
-  close(): Promise<void> {
+  async close(): Promise<void> {
+    while (this.flushing.size) await Promise.allSettled(this.flushing);
     if (this.fd >= 0) {
       try { fsyncSync(this.fd); } catch { /* ignore */ }
       try { closeSync(this.fd); } catch { /* ignore */ }

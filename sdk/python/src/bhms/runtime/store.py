@@ -25,13 +25,12 @@ Group commit (Ruling R12). A barrier is either synchronous (``transaction(barrie
 commit returns at once with a ticket (:attr:`Store.commit_seq`) and the caller awaits :meth:`Store.wait_synced`
 with it before it acts. Deferred barriers share ``fdatasync`` calls: one runs in a worker thread while the event loop goes
 on serving; every commit made while it runs is covered by the next one, which starts as soon as the running one ends.
-A lone caller waits for exactly one ``fdatasync`` (no batching window), and with ``wait_synced(..., inline=True)`` a caller
-that finds nobody to share with syncs on the event loop thread, so a single client pays no thread hand-off; a hundred
-callers on distinct devices share a handful. The price of the inline sync (and of every synchronous barrier: fence
-counters, a compact bridge's handle record): while it runs the event loop reads nothing, ``stop`` included, so on a durable
-server the latency of a ``stop`` is bounded by one ``fdatasync`` in flight (Ruling R48): about 1.3 ms typically on the
-shared AMD host of Task 12b, and loop stalls of up to 261.7 ms measured there (356.9 ms in a variant without the start-up
-heap freeze). Only the thread path leaves the loop serving while the disk is slow. The rule that matters is unchanged:
+The Python server and gateway create stores with ``async_sync=True`` by default. Even an isolated
+action, lease allocation, program or Compact handle uses the worker, leaving the loop free to dispatch
+``stop`` during that sync (BHMS-AUTH-027). With ``async_sync=False``, ``wait_synced(..., inline=True)``
+can sync on the loop instead. Raw Store construction retains that opt-in fast path for low-level users.
+Neither mode isolates synchronous transactions, SQLite's own I/O, initialization or driver callbacks.
+The rule that matters is unchanged:
 nobody is told a barrier commit is durable before an ``fdatasync`` that
 began after that commit has returned. An ``fdatasync`` that fails makes the store refuse every later barrier
 (:class:`StoreError`): after an I/O error the kernel may have dropped the dirty pages, and a later successful sync would
@@ -99,6 +98,7 @@ CREATE TABLE IF NOT EXISTS programs(digest TEXT PRIMARY KEY, program BLOB NOT NU
   created_ns INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS budget_ledger(principal TEXT NOT NULL, budget TEXT NOT NULL, op_key TEXT NOT NULL,
   amount REAL NOT NULL, at_ns INTEGER NOT NULL, released INTEGER NOT NULL DEFAULT 0,
+  finalized INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY(principal, budget, op_key)) WITHOUT ROWID;
 """
 
@@ -139,10 +139,15 @@ class Store:
         durability: ``"dispatch"`` (default), ``"full"`` or ``"process"``.
     """
 
-    def __init__(self, path: str | os.PathLike[str] | None, *, durability: str = "dispatch") -> None:
+    def __init__(self, path: str | os.PathLike[str] | None, *, durability: str = "dispatch",
+                 async_sync: bool = False, coalesce_ms: float = 0.0) -> None:
         if durability not in DURABILITY_MODES:
             raise ValueError(f"durability must be one of {', '.join(DURABILITY_MODES)}, got {durability!r}")
         self.durability = durability
+        self._async_sync = bool(async_sync)
+        self._coalesce_ms = max(0.0, float(coalesce_ms))
+        self.sync_calls = 0
+        self._prune_task: asyncio.Task[None] | None = None
         self.path = None if path is None or str(path) == ":memory:" else Path(path)
         self.durable = self.path is not None
         self._lock_fd: int | None = None
@@ -162,6 +167,9 @@ class Store:
         # One safety level for the life of the connection: barriers sync the WAL themselves (module docstring).
         self._db.execute(f"PRAGMA synchronous={'FULL' if durability == 'full' else 'NORMAL'}")
         self._db.executescript(_DDL)
+        cols = {r[1] for r in self._db.execute("PRAGMA table_info(budget_ledger)").fetchall()}
+        if "finalized" not in cols:
+            self._db.execute("ALTER TABLE budget_ledger ADD COLUMN finalized INTEGER NOT NULL DEFAULT 0")
         self._in_txn = False
         self._promote = False
         self._owner = threading.get_ident()
@@ -195,6 +203,9 @@ class Store:
 
     def close(self) -> None:
         """Close the database (after a final checkpoint) and release the file lock (idempotent)."""
+        if self._prune_task is not None:
+            self._prune_task.cancel()
+            self._prune_task = None
         for hook in list(self.on_synced):  # nothing waits for a sync any more
             hook(self._synced, True)
         if self._syncer is not None:
@@ -272,6 +283,7 @@ class Store:
             raise self._failed_sync(self._sync_failure)
         target = self._commits
         try:
+            self.sync_calls += 1
             os.fdatasync(self._wal())
         except OSError as exc:
             raise self._failed_sync(exc) from exc
@@ -282,7 +294,7 @@ class Store:
 
         Concurrent callers share ``fdatasync`` calls (group commit): a call that finds one running waits for it and,
         if its own commit came later, for the next one, which covers every commit made meanwhile; a caller that finds
-        none starts one at once in the store's sync thread. With ``inline=True`` a caller that finds no sync running
+        none starts one at once in the store's sync thread. With ``inline=True`` and ``async_sync=False`` a caller that finds no sync running
         first yields once to the event loop, so that requests already read reach their own commit, and if no other
         commit is then waiting it syncs on the event loop thread, as a synchronous barrier does: a lone intent (one
         client, or operations queued on one device) pays no hand-off to the sync thread and back (0.1 to 0.2 ms, more
@@ -293,6 +305,8 @@ class Store:
             if self._sync_failure is not None:
                 raise self._failed_sync(self._sync_failure)
             flight = self._flight
+            if self._async_sync or self._coalesce_ms > 0:
+                inline = False
             if flight is None and inline:
                 if await self._alone(ticket):
                     if self._flight is None:
@@ -300,6 +314,11 @@ class Store:
                 else:
                     inline = False  # others are waiting: share one sync in the thread
                 continue
+            if flight is None and self._coalesce_ms > 0:
+                await asyncio.sleep(self._coalesce_ms / 1000.0)
+                if not self._barriers or self._synced >= ticket:
+                    break
+                flight = self._flight
             if flight is None:
                 flight = self._start_flush()
             elif flight.done():
@@ -336,10 +355,29 @@ class Store:
             failed.set_exception(exc)
             self._failed_sync(exc)
             return failed
+        self.sync_calls += 1
         flight = loop.run_in_executor(self._syncer, os.fdatasync, fd)
         flight.add_done_callback(lambda done: self._land(done, target))
         self._flight, self._flight_target = flight, target
         return flight
+
+    def start_periodic_prune(self, *, interval_s: float = 60.0, key_retention_s: int = 7 * 86400,
+                             event_retention_ns: int | None = None) -> None:
+        """Periodically prune aged terminal operations and old events in the background (SBC flash hygiene)."""
+        if self._prune_task is not None and not self._prune_task.done():
+            return
+        from bhms.runtime.operations import now_ns
+
+        async def _loop() -> None:
+            while True:
+                await asyncio.sleep(interval_s)
+                with contextlib.suppress(StoreError):
+                    self.prune_operations(["completed", "failed", "canceled", "rejected"],
+                                          now_ns() - key_retention_s * 1_000_000_000)
+                    if event_retention_ns is not None and hasattr(self, "prune_events"):
+                        self.prune_events(now_ns() - event_retention_ns)
+
+        self._prune_task = asyncio.get_running_loop().create_task(_loop(), name="bhms-store-prune")
 
     def _land(self, flight: asyncio.Future[None], target: int) -> None:
         """Account for a finished sync (idempotent): every commit up to ``target`` is durable, or the store has failed."""
@@ -360,14 +398,39 @@ class Store:
         """
         self._db.execute(f"PRAGMA query_only={'OFF' if writable else 'ON'}")
 
-    def probe_writable(self) -> bool:
-        """True when a write can be committed now (used to lift a degraded-audit refusal, BHMS-AUTH-025)."""
+    def probe_writable(self, *, require_sync: bool = False) -> bool:
+        """True when a write can be committed now (used to lift a degraded-audit refusal, BHMS-AUTH-025).
+
+        If ``_sync_failure`` was recorded transiently with no un-synced prior commits, a successful
+        ``fdatasync`` clears it. If prior commits remain un-synced or ``fdatasync`` still fails,
+        ``_sync_failure`` remains latched so barrier dispatches are still refused. Pass
+        ``require_sync=True`` to require barrier durability as well.
+        """
+        had_unsynced = self._barriers and self._commits > self._synced
         try:
             with self.transaction():
                 self._db.execute("INSERT OR REPLACE INTO meta(key, value) VALUES('probe', '1')")
-            return True
         except StoreError:
             return False
+        if self._sync_failure is not None:
+            if not self._barriers:
+                self._sync_failure = None
+            elif not had_unsynced:
+                try:
+                    os.fdatasync(self._wal())
+                    self._sync_failure = None
+                    self._synced = self._commits
+                except OSError:
+                    if require_sync:
+                        return False
+            elif require_sync:
+                return False
+        elif require_sync and self._barriers:
+            try:
+                self._sync_now()
+            except StoreError:
+                return False
+        return True
 
     def execute_scalar(self, sql: str, args: Sequence[Any] = ()) -> Any:
         """Run a read-only query and return the first column of the first row (diagnostics)."""
@@ -434,6 +497,19 @@ class Store:
     def meta_set(self, key: str, value: str, *, barrier: bool = False) -> None:
         self.meta_set_many({key: value}, barrier=barrier)
 
+    async def meta_set_durable(self, key: str, value: str) -> None:
+        """Commit a marker, then wait for its WAL barrier without holding a transaction across an await."""
+        await self.meta_set_many_durable({key: value})
+
+    async def meta_set_many_durable(self, items: dict[str, str]) -> None:
+        """Write a group of related markers and await the same WAL barrier for all of them."""
+        if self.in_transaction:
+            raise StoreError("a deferred barrier needs its own transaction")
+        with self.transaction(barrier=True, defer_sync=True):
+            for key, value in items.items():
+                self.meta_set(key, value)
+        await self.wait_synced(self.commit_seq, inline=True)
+
     def meta_set_many(self, items: dict[str, str], *, barrier: bool = False) -> None:
         """Write several meta entries in one transaction; ``barrier=True`` makes it durable before returning (a compact
         bridge records an operation's handle this way before it sends the INVOKE)."""
@@ -457,6 +533,14 @@ class Store:
             self._write("INSERT OR REPLACE INTO meta(key, value) VALUES(?, ?)", (f"counter:{name}", str(value)))
         return value
 
+    async def reserve_fences(self) -> None:
+        """Back one grant and its possible later revocation with two durable counter positions.
+
+        One lease manager issues the numbers in memory in actual grant/revocation order. A restart
+        skips any unused positions. Only the high-water mark needs disk I/O, never revocation.
+        """
+        await self.meta_set_durable("counter:fence", str(self.counter("fence") + 2))
+
     def counter(self, name: str) -> int:
         return int(self.meta_get(f"counter:{name}") or "0")
 
@@ -467,18 +551,24 @@ class Store:
         operation's or the pending forward's), so the reservation is durable exactly when that record is. Never pruned."""
         with self.transaction():
             for budget, amount in charges:
-                self._write("INSERT OR REPLACE INTO budget_ledger(principal, budget, op_key, amount, at_ns, released) "
-                            "VALUES(?,?,?,?,?,0)", (principal, budget, key, amount, at_ns))
+                self._write("INSERT OR REPLACE INTO budget_ledger(principal, budget, op_key, amount, at_ns, released, "
+                            "finalized) VALUES(?,?,?,?,?,0,0)", (principal, budget, key, amount, at_ns))
 
     def release_reservations(self, principal: str, key: str) -> None:
         """Mark the reservations of ``(principal, operationKey)`` released (the operation proved it had no effect)."""
         with self.transaction():
             self._write("UPDATE budget_ledger SET released=1 WHERE principal=? AND op_key=?", (principal, key))
 
-    def open_reservations(self) -> list[tuple[str, str, str, float, int]]:
-        """Every reservation not released: ``(principal, budget id, operationKey, amount, at_ns)`` in admission order."""
-        return self._db.execute("SELECT principal, budget, op_key, amount, at_ns FROM budget_ledger WHERE released=0 "
-                                "ORDER BY at_ns").fetchall()
+    def finalize_reservations(self, principal: str, key: str) -> None:
+        """Mark the reservations of ``(principal, operationKey)`` permanently consumed (survives operation pruning)."""
+        with self.transaction():
+            self._write("UPDATE budget_ledger SET finalized=1 WHERE principal=? AND op_key=? AND released=0",
+                        (principal, key))
+
+    def open_reservations(self) -> list[tuple[str, str, str, float, int, int]]:
+        """Every reservation not released: ``(principal, budget id, operationKey, amount, at_ns, finalized)``."""
+        return self._db.execute("SELECT principal, budget, op_key, amount, at_ns, finalized FROM budget_ledger "
+                                "WHERE released=0 ORDER BY at_ns").fetchall()
 
     # ------------------------------------------------------------------ operations
 
@@ -580,6 +670,8 @@ class Store:
 
     def read_events(self, *, after: int, limit: int, device_ids: Sequence[str] | None = None,
                     types: Sequence[str] | None = None, upto: int | None = None) -> list[tuple[int, dict[str, Any]]]:
+        if (device_ids is not None and len(device_ids) == 0) or (types is not None and len(types) == 0):
+            return []
         where, args = ["seq > ?"], [after]
         if upto is not None:
             where.append("seq <= ?")
@@ -624,6 +716,16 @@ class Store:
     def get_program(self, digest: str) -> tuple[dict[str, Any], dict[str, Any]] | None:
         row = self._db.execute("SELECT program, info FROM programs WHERE digest=?", (digest,)).fetchone()
         return (_loads(row[0]), _loads(row[1])) if row else None
+
+    def program_boundary(self) -> int:
+        """High water mark for a search of the append-only registry."""
+        return self._db.execute("SELECT COALESCE(MAX(rowid), 0) FROM programs").fetchone()[0]
+
+    def program_info_batch(self, after: int, through: int, limit: int) -> list[tuple[int, dict[str, Any]]]:
+        """Materialize one batch so yielding to the event loop never holds an SQLite cursor open."""
+        rows = self._db.execute("SELECT rowid, info FROM programs WHERE rowid > ? AND rowid <= ? ORDER BY rowid LIMIT ?",
+                                (after, through, limit))
+        return [(r[0], _loads(r[1])) for r in rows]
 
     def list_programs(self, *, after: str | None, limit: int) -> list[dict[str, Any]]:
         rows = self._db.execute("SELECT info FROM programs WHERE digest > ? ORDER BY digest LIMIT ?",

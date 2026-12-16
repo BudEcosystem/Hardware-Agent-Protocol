@@ -1,0 +1,64 @@
+# Desktop hub service chassis
+
+The instrument sits between the left slide loader and the right desktop hub. The editable workstation includes the registered cassette, the optical and park sensors, the populated reader tray and the separate loader electronics. The printable hub holds the eight routed axis cards, the populated carrier envelope, the passive HD44 board and the separate loader power converter. Its two front controls are the hardwired NC STOP and momentary NO ARM. Each instrument branch retains its own five conductors, both focus hard limits retain distinct pairs, and the loader retains its own six-contact connection. A continuous Pico USB data cable exits the rear through a two-piece gland. The camera connects directly to a host USB3 port. [Editable workstation](review/Installed-workstation.blend) · [Installed view](review/04-workstation.jpg) · [Editable hub](review/Hub-chassis.blend) · [Operator view](review/01-operator.jpg) · [Rear interfaces](review/02-interfaces.jpg) · [Service view](review/03-open-service.jpg)
+
+## Dimensions and service
+
+| Measure | Nominal result |
+|---|---|
+| Printed base and lid | 216 × 176 mm footprint; top at 164 mm above the bench |
+| Full hardware envelope | 216 × 209.57 × 164.15 mm, including the operator, rubber feet and recessed screwheads, before attached bench leads |
+| Hub on the R4 bench | Center (298, −32, 0) mm. X spans 190…406 mm. Bare hardware spans Y −146.5…63.07 mm. |
+| Overall unplugged study | 751.5 × 346.5 × 342.8 mm including both electronics trays. At frames 1, 48, 100, 164, 248 and 312, the hub clears the reader by at least 13.93 mm. The reader at (209, 118, 0) clears the Stage Y loom by at least 7.55 mm. The hub itself clears that loom by at least 22.55 mm. These are conservative box measurements. |
+| Native carrier | 178 × 128 × 1.60 mm. With (u,v) from the KiCad upper-left, its front surface is (89−u, 55, 148−v) mm. Carrier screws use four Ø2.7 holes at u=3.5/174.5, v=3.5/124.5. |
+| Rear daughter | 64 × 25 × 1.60 mm. Its front surface is (34−u, 61.9, 133.3−v). Board faces are 5.30 mm apart. All 44 mating pad centers coincide to better than 0.001 mm nominal. Trim D-sub solder tails to 1.0–1.5 mm beyond the board and clean the trimmed ends before installation. |
+| Eight channel cards | 76 × 36 × 1.60 mm on 20 mm pitch. Four Ø2.7 mm holes per tile on a 70 × 30 mm rectangle carry threaded rods with insulating sleeves. The tallest specified components clear the adjacent card by 6.70 mm. |
+| SD-50A-12 | 159 × 97 mm case. Model reserves 39 mm height for the 38 ±1 mm mechanical drawing. The closest rack beam clears the case by 3 mm. Inspect the actual length and width tolerance too. |
+| Physical interfaces | HD44 center (2,69.5,123) on 1.50 mm flange insert, six-pole EXT center (60,87.2,123), nominally 58 mm apart. DC center (−84,87.2,74); Pico cable exit (86,87.2,50). |
+| Front and cover | ARM and STOP are 52 mm apart. A representative Ø50 × 40 mm frontal approach to STOP leaves 12 mm to the ARM bezel. Remove four cover screws, then lift the unwired U-cover straight up. Exact surface checks at 0.5 mm increments cover a 164.5 mm lift. |
+
+The installation image is a disconnected placement study. For the new mounting centers, the microscope receptacle moves approximately 143 mm from the old R4 receptacle and the loader receptacle approximately 146 mm. Measure and make both external leads on the bench with the intended service loop, locking hood, minimum cable bend radius and access behind the new case. Do the same for the camera-to-host lead. Coordinates and lead displacements describe layout; they do not determine a cable cutting length. [Placement measurements](review/placement.json) · [Rigid-fit measurements and source board hashes](review/fit.json)
+
+## Print and assemble
+
+Each STL is in millimetres, oriented for manufacture. The largest cross-section is 216 × 176 mm. A bed of at least 230 × 190 mm allows working space for adhesion. Start with PETG, a 0.4 mm nozzle, 0.2 mm layer, three perimeters and 25% fill. The upper lid prints roof-down. The reference slicing check requested support for the case panels, lid, gland and carrier rails, which have holes, counterbores and projecting ears. Ream holes to their finished dimensions and try the HD44 insert and two controls first. Defer printer-specific fit compensation to those coupons. [STL set](stl) · [Manifold meshes](review/print-check.json) · [PrusaSlicer toolpath and layer checks](review/slices.json)
+
+1. Mount the SD-50A-12 on its two bottom M3 points with insulating spacers. Use the manufacturer’s 24/102 mm and 65 mm datums. Limit insertion into the converter to the verified sample thread depth. Connect its frame-ground lug to the dedicated metal tab at the HD44 screwlock. Test continuity of the shield bond and isolation from each field return. Fit insulated covers over energized terminal lugs.
+2. Fit two printed carrier rails and the four vertical cover posts to the base. Cross-drill the posts for the saddle screws at 30.6 and 150.3 mm above bench level, with the radial holes facing the centerline. Fit the graphite rear panel, two-piece host gland and separate thin D-sub insert. Four accessible M2.5 screws through the well retain that insert.
+3. Fit the three Phoenix two-position terminal blocks at **J21, J22 and J23 with wire mouths facing the upper edge** of the vertically mounted board. Rotate each block 180° in its two symmetric holes relative to the standard KiCad courtyard orientation. The numbered PCB pads define polarity. Pad 1 is at the larger chassis X coordinate in each pair. This assembly variant gives the wires clearance from the Pico and the discharge resistor. Probe J21.1 to the fused input, J22.1 to the measured primary feed and J23.1 to isolated +12 V before power.
+4. Mount the carrier at four holes. Fit the rear board on its two asymmetric guides and plug all 44 Samtec contacts into J20. Hold the D-sub in its panel as you tighten the screwlocks. Confirm the 1.50 mm printed insert seats without warping, the trimmed tails clear the carrier and the mating hood enters the well freely.
+5. Stack AX01 through AX08 on the four M2.5 rods with 18.4 mm insulating spacers. Keep each component face towards +X. Install the two endframes on the crossbars, bond or capture the underside M3 nuts and seat the crossbars on the independent risers. Remove the rack as a unit for converter access. The bench power source must be disconnected first.
+6. Fit the four connector types and front contact blocks, route the identified internal pairs and label each matching primary and field lead at both ends. Attach the optical camera cable to the workstation host separately. Test the split gland on the actual 3.5 mm USB cable for grip without crushing it. Support the terminal blocks while tightening wires, as Phoenix specifies. Finally, dry-fit the lid with both panels secured.
+
+## Parts and wiring
+
+| Item | Quantity and interface |
+|---|---|
+| Routed PCBs | One [hub carrier](../../electronics/hub-controller), one [passive rear board](../../electronics/hub-interface), eight [isolated axis cards](../../electronics/axis-power). Their native outlines, pad locations and package courtyards are exported into the model. |
+| Converter | One Mean Well SD-50A-12. Pins 1/2 are input +/−, 3 is FG, 4/5 are output −/+. Carrier J22 powers its input and J23 receives its isolated output. The external 12 V, 5 A system input and firmware budget still govern total simultaneous load. [Mean Well dimensions, terminals and derating, p. 2](https://www.meanwell.com/Upload/PDF/SD-50/SD-50-SPEC.PDF) |
+| Motion harness | Eight keyed seven-way JST PH primary harnesses to carrier J1–J8, plus eight separate five-way PH field harnesses to J11–J18. Both ends carry the same axis identity. PHR-7/PHR-5 housings; choose contacts appropriate for the actual conductor gauge. [JST PH family](https://www.jst.com/wp-content/uploads/2025/06/ePH.pdf) |
+| Rear instrument | NorComp 180-M44-113R001 male on the board mates with 180-M44-203L001 female solder cups. Select the physical hood for the cable diameter and gauge its locking hardware. Use Ø3.05 holes spaced 47.04 and the 42.52 × 10.67 mm keyed aperture on the insert. [NorComp connector family drawing](https://content.norcomp.net/rohspdfs/Connectors/18Y/180-M/180-MYY-11YRYYY.pdf) · [Manufacturer panel drawing](https://www.norcomp.net/storage/components/Panel_Cutout_D-Sub-Single.pdf) · [1:1 drawing](../../electronics/hub-interface/panel-template.pdf) |
+| Loader EXT | One binder 09 0124 00 06 female six-contact DIN 06-a panel socket. Its indexed 99 5121 09 06 male mate serves 4–6 mm cable; confirm current, wire diameter and locking seal for your harness. Inside, J24 carries CTRL, housekeeping return, RS485 P/N, switched motion, motion return in that order. [Binder panel socket and mating products](https://www.binder-connector.com/en/products/miniature-circular-connectors/m16-ip67/09-0124-00-06-m16-ip67-female-panel-mount-connector-contacts-6-din-unshielded-solder-ip67-ul) |
+| Front controls | One Omron A22E-M-01 maintained NC, one Omron A22NN-BNM-NGA-G100-NN momentary NO. STOP spans J25 pins 1/2, ARM spans 3/4. Pressing STOP drops the hardware latches. Contact identity and wiring must be metered. [Omron A22E drawings](https://www.ia.omron.com/data_pdf/cat/a22ne-pd_a22ne-p_a22e_a263-e1_20_16_csm1265.pdf) · [Omron ARM](https://www.ia.omron.com/product/item/59919/) |
+| DC and USB | One Switchcraft 721A center-positive jack, full 5 A nominal rating, Ø8.00 mm finished hole. Insulate unused shunt lug. One continuous data-capable side-exit Micro-B cable to the Pico H through the split clamp. The selected commercial shape reserves a 21.5 × 4.5 × 12 mm overmold; gauge the purchased cable and the direction of the exit before cutting or fastening. [Switchcraft drawing](https://www.switchcraft.com/assets/1/24/721A_CD.PDF) · [USB cable and 3.5 mm jacket reference](https://sgcdn.startech.com/005329/media/sets/UUSBHAUBxLA/Diagram/UUSBHAUBxLA_Diagram.PDF) |
+| Rack and case hardware | Four M2.5 rods about 173 mm, 28 insulating spacers 18.4 mm long, eight end sleeves and eight nuts. Four Ø8.1 × 152.65 mm tapped metal posts with radial saddle fixings, four M3 beam risers 45 mm long, four carrier M2.5 fixings, four rubber feet, metric cover/panel/rack fixing screws. Cut lengths from the printed assembly using actual washers and purchased heads. |
+
+The 27 routed paths cover all 16 field/primary cables plus the converter conductors, frame bond, two DC wires, two switches, EXT and Pico USB. The editable curves carry both endpoint names, nominal outside diameter and centerline length. Allow for contact strip lengths, dressing and movement when cutting harnesses. The cable check tests each path against populated component envelopes and all 351 wire pairs. Only the last 9 mm at an intended matching terminal may enter its own envelope. Each record includes the nearest obstacle, clearance lower bound and minimum modeled local bend radius. All eight field branches follow the same 7.975 mm minimum-radius path over the backplane. The commissioned cable set also has to accommodate a tighter 1.74 mm local centerline radius at the ARM lead, and a closest modeled body lower bound of 0.294 mm. Check jacket diameter and acceptable bend radius for the chosen cable, particularly at the power terminal and PH plugs. [Harness measurements](review/wiring.json)
+
+Nominal geometry does not establish grip, creep, thermal or electrical performance. Confirm converter operating temperature with the lid fitted and all enabled axes operating within the 5 A budget. Measure currents, touch temperature, voltage drop, physical stopping behavior, USB enumeration/data quality and actual connector retention. Establish the frame/shield bonding arrangement for the real enclosed unit without tying a floating field return to the primary supply.
+
+## Reproduce
+
+Use KiCad 9's Python bindings for footprint extraction, Blender 4.5 for solid models and STL export, and Python with NumPy, SciPy and scikit-image for wiring. Run the steps from this directory.
+
+```sh
+python3 export_boards.py
+blender -b --python-exit-code 1 -P build.py -- --out /tmp/tri-hub --geometry-only
+python3 route_harness.py /tmp/tri-hub/route-input.json /tmp/tri-hub/routes.json
+python3 fair_routes.py /tmp/tri-hub/route-input.json /tmp/tri-hub/routes.json
+python3 check_routes.py /tmp/tri-hub/route-input.json /tmp/tri-hub/routes.json review/wiring.json
+blender -b /tmp/tri-hub/geometry.blend --python-exit-code 1 -P package.py -- /tmp/tri-hub/routes.json review --render
+blender -b review/Hub-chassis.blend --python-exit-code 1 -P verify_fit.py -- review/fit.json
+python3 slice_check.py --slicer prusa-slicer
+blender -b review/Hub-chassis.blend --python-exit-code 1 -P workstation.py -- ../loader-tray/review/Loader-tray.blend review --render
+```

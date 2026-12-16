@@ -1,0 +1,528 @@
+{
+  "records": [
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "initiated",
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "control",
+      "operatorOutcome": "confirmed",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "initiated",
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "control": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "dark",
+      "operatorOutcome": "unsupported",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "unsupported"
+      ],
+      "stopHandlers": {},
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "initiated",
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "control",
+      "operatorOutcome": "confirmed",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "initiated",
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "control": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "dark",
+      "operatorOutcome": "unsupported",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "unsupported"
+      ],
+      "stopHandlers": {},
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "python",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "prior",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "initiated",
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "control",
+      "operatorOutcome": "confirmed",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "control": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "dark",
+      "operatorOutcome": "unsupported",
+      "phase": "live",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [],
+      "stopHandlers": {},
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "control",
+      "operatorOutcome": "confirmed",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [
+        "confirmed"
+      ],
+      "stopHandlers": {
+        "control": 1
+      },
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "dark",
+      "operatorOutcome": "unsupported",
+      "phase": "down",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "python",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [],
+      "stopHandlers": {},
+      "stopHistory": false
+    },
+    {
+      "after": {
+        "blank": 1,
+        "control": 1,
+        "dark": 1,
+        "sample": 1
+      },
+      "before": {
+        "blank": 1,
+        "control": 0,
+        "dark": 1,
+        "sample": 0
+      },
+      "children": 4,
+      "error": null,
+      "gateway": "node",
+      "mayHaveActed": null,
+      "meter": "sample",
+      "operatorOutcome": "confirmed",
+      "phase": "prior",
+      "replayed": true,
+      "result": {
+        "blank": 405,
+        "control": 105,
+        "dark": 5,
+        "sample": 255
+      },
+      "server": "node",
+      "state": "completed",
+      "steps": 11,
+      "stopEvents": [],
+      "stopHandlers": {
+        "sample": 1
+      },
+      "stopHistory": false
+    }
+  ],
+  "simulated": true
+}

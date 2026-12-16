@@ -1,0 +1,16 @@
+Item,Per station,Full six axes,Specification,Disposition
+Stator carrier,1,6,Windowed 6061-T6 yoke and deck; stator-carrier.step,Repeat same part at each selected quarter turn
+Post half-cap,2,12,6061-T6; post-cap-1.step,Identical shape at both posts; STL coordinates are assembly coordinates
+Post screws,4,24,M4 x 20 socket head; 9 mm nominal threaded engagement,Inspect screw-head access on assembled actuator
+Shell cap,1,6,6061-T6; shell-cap.step,Removable independently from jacket cap
+Jacket cap,1,6,6061-T6; jacket-cap.step,Removable to relieve outgoing jacket during connector service
+Shell cap screws,3,18,M3 x 25 socket head,Verify seating and usable tapped depth
+Jacket cap screws,3,18,M3 x 16 socket head,Verify seating and usable tapped depth
+Shell half-liners,4,24,Split 1.5 mm radial wall at nominal OD26 shell; elastomer density estimate 1150 kg/m3,Locate against a nonrotating shell region confirmed by supplier; measure compression and pullout
+Motor boot,1,6,Flexible molding motor-boot.step; nominal 12 mm bore,Replaces both prototype jacket half-liners; install before terminating cable or order preinstalled
+Feedback boot,1,6,Flexible molding feedback-boot.step; nominal 10 mm bore,Replaces both prototype jacket half-liners; installed stiffness and fatigue require testing
+Motor mating connector,1,6,Harmonic Drive 303549 M23 8 contact allocation,Confirm ordered motor option and mating drawing
+Feedback mating connector,1,6,Harmonic Drive 270199 M23 17 contact allocation,Confirm C1024 differential and commutation interface
+Motor extension,1,6,Shielded motor plus PE brake pair and PTC pair; 12 mm OD and 0.23 kg/m modeled,Procurement pending vendor-approved flex construction current temperature EMC and bend ratings
+Feedback extension,1,6,Shielded paired encoder supply sense and shield signals; 10 mm OD and 0.13 kg/m modeled,Procurement pending drive cable compatibility flex construction and bend ratings
+Fixed support terminal,2,12,One angularly compliant jacket anchor per extension at scheduled XYZ,Stationary rack frame anchor hardware and bend transition to cabinet require dimensioning

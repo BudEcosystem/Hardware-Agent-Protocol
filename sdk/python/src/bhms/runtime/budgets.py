@@ -36,6 +36,7 @@ Thread-safety: one event loop (the store's thread).
 from __future__ import annotations
 
 import math
+import time
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
@@ -138,6 +139,7 @@ class _Row:
     op_key: str
     amount: float
     at_ns: int
+    mono_ns: int
 
 
 @dataclass
@@ -150,12 +152,17 @@ class Reservation:
     key: str
     charges: tuple[Charge, ...]
     at_ns: int = field(default_factory=now_ns)
+    mono_ns: int = field(default_factory=time.monotonic_ns)
 
     def write(self) -> None:
         self.ledger.write(self)
 
     def commit(self) -> None:
         self.ledger.remember(self)
+
+    def projected_charges(self) -> list[dict[str, Any]]:
+        """Show the proposed amounts without writing or committing a reservation."""
+        return [{"budgetId": c.budget.id, "amount": c.amount} for c in self.charges]
 
 
 class BudgetLedger:
@@ -166,34 +173,63 @@ class BudgetLedger:
         journal: its operation journal: settled operations release their reservations (``on_settled``).
     """
 
-    def __init__(self, store: Store, journal: Journal) -> None:
+    def __init__(self, store: Store, journal: Journal, *,
+                 mono_clock: Callable[[], int] = time.monotonic_ns,
+                 wall_clock: Callable[[], int] = now_ns) -> None:
         self.store = store
         self.journal = journal
+        self.mono_clock = mono_clock
+        self.wall_clock = wall_clock
         self._rows: dict[tuple[str, str], list[_Row]] = {}
         self._by_key: dict[tuple[str, str], list[str]] = {}  # (principal, operationKey) -> budget ids reserved
-        self._deferred: set[tuple[str, str]] = set()  # releases asked for inside an enclosing transaction
-        for principal, budget, op_key, amount, at_ns in store.open_reservations():
-            self._rows.setdefault((principal, budget), []).append(_Row(op_key, amount, at_ns))
+        self._finalized: set[tuple[str, str]] = set()  # operations settled as consumed; never refunded on prune
+        self._deferred: set[tuple[str, str]] = set()  # releases/finalizes asked for inside an enclosing transaction
+        cur_mono = mono_clock()
+        cur_wall = wall_clock()
+        for principal, budget, op_key, amount, at_ns, finalized in store.open_reservations():
+            age_ns = max(0, cur_wall - at_ns)
+            self._rows.setdefault((principal, budget), []).append(_Row(op_key, amount, at_ns, cur_mono - age_ns))
             self._by_key.setdefault((principal, op_key), []).append(budget)
+            if finalized:
+                self._finalized.add((principal, op_key))
         journal.on_settled.append(self.on_settled)
 
     # ------------------------------------------------------------------ what remains
 
-    def _counted(self, principal: str, budget: Budget, at_ns: int) -> list[_Row]:
-        rows = self._rows.get((principal, budget.id), [])
+    def _counted(self, principal: str, budget: Budget, at_mono_ns: int) -> list[_Row]:
+        key = (principal, budget.id)
+        rows = self._rows.get(key, [])
         if budget.window_ms is None:
             return rows
-        since = at_ns - budget.window_ms * 1_000_000
-        return [row for row in rows if row.at_ns > since]
+        since_mono = at_mono_ns - budget.window_ms * 1_000_000
+        active: list[_Row] = []
+        pruned = False
+        for row in rows:
+            if row.mono_ns > since_mono:
+                active.append(row)
+            elif (principal, row.op_key) in self._finalized:
+                pruned = True
+                # Keep unfinalized entries until settlement, drop finalized expired rows from memory.
+            else:
+                active.append(row)
+        if pruned:
+            self._rows[key] = active
+        return [row for row in active if row.mono_ns > since_mono]
 
-    def remaining(self, principal: str, budget: Budget, *, at_ns: int | None = None) -> tuple[float, int | None]:
+    def remaining(self, principal: str, budget: Budget, *, at_ns: int | None = None,
+                  at_mono_ns: int | None = None) -> tuple[float, int | None]:
         """``(what remains of budget, when the oldest counted reservation leaves its window or None)``."""
         self._flush_deferred()
-        at = now_ns() if at_ns is None else at_ns
-        counted = self._counted(principal, budget, at)
+        wall = self.wall_clock() if at_ns is None else at_ns
+        mono = self.mono_clock() if at_mono_ns is None else at_mono_ns
+        counted = self._counted(principal, budget, mono)
         used = math.fsum(row.amount for row in counted)
-        resets = min(row.at_ns for row in counted) + budget.window_ms * 1_000_000 \
-            if budget.window_ms is not None and counted else None
+        if budget.window_ms is not None and counted:
+            oldest_mono = min(row.mono_ns for row in counted)
+            rem_ns = max(0, oldest_mono + budget.window_ms * 1_000_000 - mono)
+            resets = wall + rem_ns
+        else:
+            resets = None
         return max(0.0, budget.total - used), resets
 
     def state(self, principal: str, budget: Budget) -> dict[str, Any]:
@@ -220,7 +256,8 @@ class BudgetLedger:
         found = [b for b in principal.budgets if b.matches(device_id, action)]
         if not found:
             return None
-        at = now_ns()
+        at = self.wall_clock()
+        at_mono = self.mono_clock()
         charges = []
         for budget in found:
             declared = budget.declared_unit(input_schema)
@@ -231,11 +268,11 @@ class BudgetLedger:
                                 hint=f"{device_id}/{action} is unavailable to you until the budget's quantity names a "
                                      f"numeric argument in a unit convertible to {budget.unit} (BHMS-AUTH-031)")
             amount = abs(units.convert(float(value), declared, budget.unit))
-            left, resets = self.remaining(principal.id, budget, at_ns=at)
+            left, resets = self.remaining(principal.id, budget, at_ns=at, at_mono_ns=at_mono)
             if amount > left + _EPSILON * max(1.0, budget.total):
                 raise _exceeded(device_id, action, budget, amount, left, resets, declared, field_prefix)
             charges.append(Charge(budget, amount, declared))
-        return Reservation(self, principal.id, key, tuple(charges), at)
+        return Reservation(self, principal.id, key, tuple(charges), at, at_mono)
 
     def write(self, reservation: Reservation) -> None:
         """Insert the reservation's rows (inside the caller's transaction)."""
@@ -247,7 +284,7 @@ class BudgetLedger:
         for charge in reservation.charges:
             rows = self._rows.setdefault((reservation.principal, charge.budget.id), [])
             rows[:] = [row for row in rows if row.op_key != reservation.key]
-            rows.append(_Row(reservation.key, charge.amount, reservation.at_ns))
+            rows.append(_Row(reservation.key, charge.amount, reservation.at_ns, reservation.mono_ns))
             budgets = self._by_key.setdefault((reservation.principal, reservation.key), [])
             if charge.budget.id not in budgets:
                 budgets.append(charge.budget.id)
@@ -274,7 +311,23 @@ class BudgetLedger:
         for budget in self._by_key.pop((principal, key)):
             rows = self._rows.get((principal, budget), [])
             rows[:] = [row for row in rows if row.op_key != key]
+        self._finalized.discard((principal, key))
         return True
+
+    def finalize(self, principal: str, key: str) -> None:
+        """Mark ``(principal, key)`` consumed so later pruning of aged operations never refunds it."""
+        if (principal, key) not in self._by_key or (principal, key) in self._finalized:
+            return
+        if self.store.in_transaction:
+            self._deferred.add((principal, key))
+            return
+        from bhms.runtime.store import StoreError
+
+        try:
+            self.store.finalize_reservations(principal, key)
+        except StoreError:
+            return
+        self._finalized.add((principal, key))
 
     def _flush_deferred(self) -> None:
         if not self._deferred or self.store.in_transaction:
@@ -282,27 +335,41 @@ class BudgetLedger:
         pending, self._deferred = self._deferred, set()
         for principal, key in pending:
             rec = self.journal.lookup_key(principal, key)
-            if rec is not None and rec.terminal and proves_no_effect(rec.op):
-                self.release(principal, key)
+            if rec is not None and rec.terminal:
+                if proves_no_effect(rec.op):
+                    self.release(principal, key)
+                else:
+                    self.finalize(principal, key)
 
     def on_settled(self, rec: OperationRecord) -> None:
-        """Journal hook: an operation that ended with proof of no effect gives its reservation back (BHMS-AUTH-033)."""
-        if rec.terminal and proves_no_effect(rec.op):
-            self.release(rec.principal, rec.op["operationKey"])
+        """Journal hook: release on proof of no effect, else finalize so operation pruning cannot refund it."""
+        if not rec.terminal:
+            return
+        key = rec.op["operationKey"]
+        if proves_no_effect(rec.op):
+            self.release(rec.principal, key)
+        else:
+            self.finalize(rec.principal, key)
 
     def repair(self, lookup: Callable[[str, str], OperationRecord | None], pending: Iterable[tuple[str, str]] = ()) -> int:
         """At start: release the reservations whose operation settled with proof of no effect (the release was lost in a
         crash) or that have neither an operation nor a pending forward (an admission whose record was rolled back).
-        ``pending`` lists the ``(principal, key)`` of a gateway's pending forwards, which keep theirs. Returns how many
-        operations' reservations were released."""
+        Finalized reservations (consumed by an already-settled effectful op, even if later pruned) are never released."""
         keep = set(pending)
         released = 0
         for principal, key in list(self._by_key):
-            if (principal, key) in keep:
+            if (principal, key) in keep or (principal, key) in self._finalized:
                 continue
             rec = lookup(principal, key)
-            if (rec is None or (rec.terminal and proves_no_effect(rec.op))) and self.release(principal, key):
-                released += 1
+            if rec is None:
+                if self.release(principal, key):
+                    released += 1
+            elif rec.terminal:
+                if proves_no_effect(rec.op):
+                    if self.release(principal, key):
+                        released += 1
+                else:
+                    self.finalize(principal, key)
         return released
 
 

@@ -277,10 +277,17 @@ class PropertySpec:
     device_param: str | None = None
     """The getter parameter that receives the :class:`~bhms.server.device.Device` (see :func:`device_parameter`), if any."""
     blocking: bool = False
+    challenge_param: str | None = None
+    bus: str | None = None
 
-    def getter_arguments(self, device: Any) -> dict[str, Any]:
-        """Keyword arguments for one call of the getter: the device under its declared parameter, nothing else."""
-        return {} if self.device_param is None else {self.device_param: device}
+    def getter_arguments(self, device: Any, *, challenge: str | None = None) -> dict[str, Any]:
+        """Keyword arguments for one call of the getter: the device and optional challenge under their declared parameters."""
+        out: dict[str, Any] = {}
+        if self.device_param is not None:
+            out[self.device_param] = device
+        if self.challenge_param is not None:
+            out[self.challenge_param] = challenge
+        return out
 
     def describe(self) -> dict[str, Any]:
         out: dict[str, Any] = {"description": self.description, "schema": self.schema, "evidence": self.evidence,
@@ -297,6 +304,23 @@ class PropertySpec:
     def unit(self) -> str | None:
         unit = self.schema.get("x-bhms-unit")
         return unit if isinstance(unit, str) else None
+
+
+@dataclass(frozen=True)
+class FreshnessRequirement:
+    property: str
+    max_age_ms: int
+    device_id: str | None = None
+
+    @classmethod
+    def from_wire(cls, item: dict[str, Any]) -> FreshnessRequirement:
+        return cls(item["property"], int(item["maxAgeMs"]), item.get("deviceId"))
+
+    def describe(self) -> dict[str, Any]:
+        out: dict[str, Any] = {"property": self.property, "maxAgeMs": self.max_age_ms}
+        if self.device_id is not None:
+            out["deviceId"] = self.device_id
+        return out
 
 
 @dataclass(frozen=True)
@@ -320,10 +344,11 @@ class ActionSpec:
     verified_by: tuple[str, ...] = ()
     typical_duration_ms: int | None = None
     on_lease_loss: str | None = None
-    requires_fresh: tuple[tuple[str, int], ...] = ()
+    requires_fresh: tuple[FreshnessRequirement, ...] = ()
     preconditions: str | None = None
     blocking: bool = False
     extra: dict[str, Any] = field(default_factory=dict)
+    bus: str | None = None
 
     def describe(self) -> dict[str, Any]:
         out: dict[str, Any] = {"description": self.description, "input": self.input, "effect": self.effect,
@@ -339,7 +364,7 @@ class ActionSpec:
         if self.on_lease_loss is not None:
             out["onLeaseLoss"] = self.on_lease_loss
         if self.requires_fresh:
-            out["requiresFresh"] = [{"property": p, "maxAgeMs": m} for p, m in self.requires_fresh]
+            out["requiresFresh"] = [req.describe() for req in self.requires_fresh]
         if self.preconditions is not None:
             out["preconditions"] = self.preconditions
         return out
@@ -359,32 +384,31 @@ def _is_device_annotation(annotation: Any) -> bool:
     return getattr(annotation, "__name__", None) == "Device" and getattr(annotation, "__module__", "") == "bhms.server.device"
 
 
-def device_parameter(sig: inspect.Signature, owner: str) -> str | None:
-    """The parameter of a property getter that receives the device, decided by declaration and never by arity.
-
-    A getter receives the :class:`~bhms.server.device.Device` only through a parameter **named** ``device`` or
-    **annotated** ``Device`` (positional-or-keyword or keyword-only; it is passed by keyword). Every other parameter is
-    the getter's own and must have a default, which the SDK never overrides — so ``def get(register=register)`` in a loop
-    keeps its register. Anything else is refused when the property is declared: a required parameter that is not marked
-    as the device, two candidates, ``*args``/``**kwargs`` or a positional-only device parameter.
-    """
+def device_parameter(sig: inspect.Signature, owner: str) -> tuple[str | None, str | None]:
+    """The parameters of a property getter that receive the device and optional challenge nonce."""
     candidates = [p for p in sig.parameters.values() if p.name == "device" or _is_device_annotation(p.annotation)]
     if len(candidates) > 1:
         raise DescriptionError(f"{owner}: the getter has more than one device parameter "
                                f"({', '.join(p.name for p in candidates)}); keep one, named 'device' or annotated Device")
     chosen = candidates[0] if candidates else None
+    challenge_param: str | None = None
     for param in sig.parameters.values():
         if param is chosen:
             if param.kind not in (param.POSITIONAL_OR_KEYWORD, param.KEYWORD_ONLY):
                 raise DescriptionError(f"{owner}: the device parameter {param.name!r} must be a plain or keyword-only "
                                        "parameter (it is passed by keyword)")
             continue
+        if param.name == "challenge":
+            if param.kind not in (param.POSITIONAL_OR_KEYWORD, param.KEYWORD_ONLY):
+                raise DescriptionError(f"{owner}: the challenge parameter must be a plain or keyword-only parameter")
+            challenge_param = param.name
+            continue
         if param.kind in (param.VAR_POSITIONAL, param.VAR_KEYWORD) or param.default is inspect.Parameter.empty:
             raise DescriptionError(
                 f"{owner}: the getter's parameter {param.name!r} is ambiguous: name it 'device' (or annotate it Device) "
                 "to receive the device, or give it a default to keep it as the getter's own value; the SDK never "
                 "decides by the number of parameters")
-    return chosen.name if chosen is not None else None
+    return (chosen.name if chosen is not None else None), challenge_param
 
 
 def build_property(fn: Callable[..., Any] | None, *, name: str | None = None, unit: str | None = None,
@@ -392,7 +416,7 @@ def build_property(fn: Callable[..., Any] | None, *, name: str | None = None, un
                    max_rate_hz: float | None = None, requires_lease: bool = False,
                    resources: tuple[str, ...] | list[str] = (), validity_ms: int | None = None, timeout_ms: int = 1000,
                    schema: Any = None, description: str | None = None, blocking: bool = False,
-                   localns: dict[str, Any] | None = None) -> PropertySpec:
+                   bus: str | None = None, localns: dict[str, Any] | None = None) -> PropertySpec:
     """Build a :class:`PropertySpec` from a getter (``None`` for a push-only property published by the device)."""
     prop_name = name or (fn.__name__ if fn is not None else None)
     if not prop_name:
@@ -403,7 +427,7 @@ def build_property(fn: Callable[..., Any] | None, *, name: str | None = None, un
     if requires_lease and read_effect != "transaction":
         raise DescriptionError(f"{owner}: requires_lease applies only to read_effect='transaction' (BHMS-DEV-050)")
     sig = _signature(fn, localns) if fn is not None else None
-    device_param = device_parameter(sig, owner) if sig is not None else None
+    device_param, challenge_param = device_parameter(sig, owner) if sig is not None else (None, None)
     if schema is None:
         if sig is None:
             raise DescriptionError(f"{owner}: give schema= (or unit=) for a property without a getter")
@@ -419,7 +443,8 @@ def build_property(fn: Callable[..., Any] | None, *, name: str | None = None, un
         value_schema.setdefault("x-bhms-unit", unit)
     text = describe_text(fn, description, 1000) if fn is not None else (description or "")
     return PropertySpec(prop_name, fn, value_schema, evidence, observable, read_effect, text, max_rate_hz,
-                        requires_lease, tuple(resources), validity_ms, timeout_ms, device_param, blocking)
+                        requires_lease, tuple(resources), validity_ms, timeout_ms, device_param, blocking,
+                        challenge_param, bus)
 
 
 def build_action(fn: Callable[..., Any], *, effect: str, idempotency: str, max_duration_ms: int | None = None,
@@ -428,7 +453,8 @@ def build_action(fn: Callable[..., Any], *, effect: str, idempotency: str, max_d
                  on_lease_loss: str | None = None, requires_fresh: dict[str, int] | list[Any] | None = None,
                  verified_by: tuple[str, ...] | list[str] = (), typical_duration_ms: int | None = None,
                  preconditions: str | None = None, description: str | None = None, name: str | None = None,
-                 output: Any = None, blocking: bool = False, localns: dict[str, Any] | None = None) -> ActionSpec:
+                 output: Any = None, blocking: bool = False, bus: str | None = None,
+                 localns: dict[str, Any] | None = None) -> ActionSpec:
     """Build an :class:`ActionSpec` from a handler ``def name(ctx?, arg: Annotation = default, ...) -> output``.
 
     The first parameter is the :class:`~bhms.server.context.ActionContext` when it is named ``ctx`` (or has no
@@ -490,17 +516,17 @@ def build_action(fn: Callable[..., Any], *, effect: str, idempotency: str, max_d
     if requires_lease and not resources:
         raise DescriptionError(f"{owner}: requires_lease=True needs at least one resource (BHMS-DEV-032); declare "
                                "resources on the device or the action")
-    fresh: list[tuple[str, int]] = []
+    fresh: list[FreshnessRequirement] = []
     if isinstance(requires_fresh, dict):
-        fresh = [(str(p), int(m)) for p, m in requires_fresh.items()]
+        fresh = [FreshnessRequirement(str(p), int(m)) for p, m in requires_fresh.items()]
     elif requires_fresh:
         for item in requires_fresh:
-            fresh.append((item["property"], int(item["maxAgeMs"])) if isinstance(item, dict) else
-                         (str(item[0]), int(item[1])))
-    names = [p for p, _ in fresh]
+            fresh.append(FreshnessRequirement.from_wire(item) if isinstance(item, dict) else
+                         FreshnessRequirement(str(item[0]), int(item[1])))
+    names = [(req.device_id, req.property) for req in fresh]
     if len(names) != len(set(names)):
         raise DescriptionError(f"{owner}: requires_fresh names a property twice (BHMS-DEV-034)")
     return ActionSpec(action_name, fn, input_schema, output_schema, effect, idempotency, cancel, completion_evidence,
                       max_duration_ms, requires_lease, resources, describe_text(fn, description, 1000),
                       tuple(p.name for p in params), ctx_param, tuple(verified_by), typical_duration_ms,
-                      on_lease_loss, tuple(fresh), preconditions, blocking)
+                      on_lease_loss, tuple(fresh), preconditions, blocking, bus=bus)

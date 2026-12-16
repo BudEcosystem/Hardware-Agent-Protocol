@@ -1,0 +1,1734 @@
+(kicad_symbol_lib
+	(version 20231120)
+	(generator "kicad_symbol_editor")
+	(symbol "J1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "Six cable lands"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J1_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J1_1_1"
+			(pin power_out line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "P1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_out line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "P2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "P3" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "P4" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_out line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "P5" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "P6" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "J2"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "PM15 winding lands"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J2_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J2_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "P1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "P2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "P3" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "P4" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "J4"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SWD contact lands"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "J4_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "J4_1_1"
+			(pin passive line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "VTREF" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "SWDIO" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "SWCLK" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "NRST" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "RTN" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 25.59 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "STM32G031K8T6"
+			(at 0 23.59 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U1_0_1"
+			(rectangle
+				(start -7.62 21.59)
+				(end 7.62 -21.59)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U1_1_1"
+			(pin input line
+				(at -10.16 19.05 0)
+				(length 2.54)
+				(name "PB9" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at -10.16 16.51 0)
+				(length 2.54)
+				(name "PC14-OSC32_IN" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at -10.16 13.97 0)
+				(length 2.54)
+				(name "PC15-OSC32_OUT" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -10.16 11.43 0)
+				(length 2.54)
+				(name "VDD/VDDA" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -10.16 8.89 0)
+				(length 2.54)
+				(name "VSS/VSSA" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 6.35 0)
+				(length 2.54)
+				(name "PF2" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 3.81 0)
+				(length 2.54)
+				(name "PA0" (effects (font (size 0.82 0.82))))
+				(number "7" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 1.27 0)
+				(length 2.54)
+				(name "PA1" (effects (font (size 0.82 0.82))))
+				(number "8" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -10.16 -1.27 0)
+				(length 2.54)
+				(name "PA2" (effects (font (size 0.82 0.82))))
+				(number "9" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 -3.81 0)
+				(length 2.54)
+				(name "PA3" (effects (font (size 0.82 0.82))))
+				(number "10" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 -6.35 0)
+				(length 2.54)
+				(name "PA4" (effects (font (size 0.82 0.82))))
+				(number "11" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -10.16 -8.89 0)
+				(length 2.54)
+				(name "PA5" (effects (font (size 0.82 0.82))))
+				(number "12" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -10.16 -11.43 0)
+				(length 2.54)
+				(name "PA6" (effects (font (size 0.82 0.82))))
+				(number "13" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -10.16 -13.97 0)
+				(length 2.54)
+				(name "PA7" (effects (font (size 0.82 0.82))))
+				(number "14" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -10.16 -16.51 0)
+				(length 2.54)
+				(name "PB0" (effects (font (size 0.82 0.82))))
+				(number "15" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -10.16 -19.05 0)
+				(length 2.54)
+				(name "PB1" (effects (font (size 0.82 0.82))))
+				(number "16" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at 10.16 19.05 180)
+				(length 2.54)
+				(name "PB2" (effects (font (size 0.82 0.82))))
+				(number "17" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 16.51 180)
+				(length 2.54)
+				(name "PA8" (effects (font (size 0.82 0.82))))
+				(number "18" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 13.97 180)
+				(length 2.54)
+				(name "PA9" (effects (font (size 0.82 0.82))))
+				(number "19" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 11.43 180)
+				(length 2.54)
+				(name "PC6" (effects (font (size 0.82 0.82))))
+				(number "20" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 8.89 180)
+				(length 2.54)
+				(name "PA10" (effects (font (size 0.82 0.82))))
+				(number "21" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 6.35 180)
+				(length 2.54)
+				(name "PA11" (effects (font (size 0.82 0.82))))
+				(number "22" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 3.81 180)
+				(length 2.54)
+				(name "PA12" (effects (font (size 0.82 0.82))))
+				(number "23" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 1.27 180)
+				(length 2.54)
+				(name "PA13" (effects (font (size 0.82 0.82))))
+				(number "24" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 10.16 -1.27 180)
+				(length 2.54)
+				(name "PA14-BOOT0" (effects (font (size 0.82 0.82))))
+				(number "25" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -3.81 180)
+				(length 2.54)
+				(name "PA15" (effects (font (size 0.82 0.82))))
+				(number "26" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -6.35 180)
+				(length 2.54)
+				(name "PB3" (effects (font (size 0.82 0.82))))
+				(number "27" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -8.89 180)
+				(length 2.54)
+				(name "PB4" (effects (font (size 0.82 0.82))))
+				(number "28" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -11.43 180)
+				(length 2.54)
+				(name "PB5" (effects (font (size 0.82 0.82))))
+				(number "29" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -13.97 180)
+				(length 2.54)
+				(name "PB6" (effects (font (size 0.82 0.82))))
+				(number "30" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -16.51 180)
+				(length 2.54)
+				(name "PB7" (effects (font (size 0.82 0.82))))
+				(number "31" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 10.16 -19.05 180)
+				(length 2.54)
+				(name "PB8" (effects (font (size 0.82 0.82))))
+				(number "32" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U2"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 10.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SN65HVD72DR"
+			(at 0 8.35 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U2_0_1"
+			(rectangle
+				(start -6.35 6.35)
+				(end 6.35 -6.35)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U2_1_1"
+			(pin output line
+				(at -8.89 3.81 0)
+				(length 2.54)
+				(name "R" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "nRE" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "DE" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -3.81 0)
+				(length 2.54)
+				(name "D" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 3.81 180)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "A" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "B" (effects (font (size 0.82 0.82))))
+				(number "7" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 -3.81 180)
+				(length 2.54)
+				(name "VCC" (effects (font (size 0.82 0.82))))
+				(number "8" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U3"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TPS560430X3FDBVR"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U3_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U3_1_1"
+			(pin passive line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "CB" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "FB" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "EN" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "VIN" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_out line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "SW" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U4"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 16.7 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "DRV8428PWPR"
+			(at 0 14.7 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U4_0_1"
+			(rectangle
+				(start -6.35 12.7)
+				(end 6.35 -12.7)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U4_1_1"
+			(pin power_in line
+				(at -8.89 10.16 0)
+				(length 2.54)
+				(name "VM" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 7.62 0)
+				(length 2.54)
+				(name "PGND" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -8.89 5.08 0)
+				(length 2.54)
+				(name "AOUT1" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "AOUT2" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "BOUT2" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "BOUT1" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 -5.08 0)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "7" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_out line
+				(at -8.89 -7.62 0)
+				(length 2.54)
+				(name "DVDD" (effects (font (size 0.82 0.82))))
+				(number "8" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -10.16 0)
+				(length 2.54)
+				(name "VREF" (effects (font (size 0.82 0.82))))
+				(number "9" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 10.16 180)
+				(length 2.54)
+				(name "M0" (effects (font (size 0.82 0.82))))
+				(number "10" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 7.62 180)
+				(length 2.54)
+				(name "DECAY" (effects (font (size 0.82 0.82))))
+				(number "11" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 5.08 180)
+				(length 2.54)
+				(name "M1" (effects (font (size 0.82 0.82))))
+				(number "12" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "STEP" (effects (font (size 0.82 0.82))))
+				(number "13" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "DIR" (effects (font (size 0.82 0.82))))
+				(number "14" (effects (font (size 0.8 0.8))))
+			)
+			(pin bidirectional line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "EN/nFLT" (effects (font (size 0.82 0.82))))
+				(number "15" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 -5.08 180)
+				(length 2.54)
+				(name "nSLEEP" (effects (font (size 0.82 0.82))))
+				(number "16" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 -7.62 180)
+				(length 2.54)
+				(name "PAD" (effects (font (size 0.82 0.82))))
+				(number "17" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U5"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "TPS3808G01DBVR"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U5_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U5_1_1"
+			(pin open_collector line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "nRESET" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "nMR" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "CT" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "SENSE" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "VDD" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U6"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SN74LVC2G07DBVR"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U6_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U6_1_1"
+			(pin input line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "1A" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "2A" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin open_collector line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "2Y" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "VCC" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin open_collector line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "1Y" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U7"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 9.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SN74LVC2G17DBVR"
+			(at 0 7.08 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U7_0_1"
+			(rectangle
+				(start -6.35 5.08)
+				(end 6.35 -5.08)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U7_1_1"
+			(pin input line
+				(at -8.89 2.54 0)
+				(length 2.54)
+				(name "1A" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "GND" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin input line
+				(at -8.89 -2.54 0)
+				(length 2.54)
+				(name "2A" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at 8.89 2.54 180)
+				(length 2.54)
+				(name "2Y" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_in line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "VCC" (effects (font (size 0.82 0.82))))
+				(number "5" (effects (font (size 0.8 0.8))))
+			)
+			(pin output line
+				(at 8.89 -2.54 180)
+				(length 2.54)
+				(name "1Y" (effects (font (size 0.82 0.82))))
+				(number "6" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "Q1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138LT1G"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "Q1_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Q1_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "G" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "S" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "D" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "Q2"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138LT1G"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "Q2_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Q2_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "G" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "S" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "D" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "Q3"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "Q"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "BSS138LT1G"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "Q3_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "Q3_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "G" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "S" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "D" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "R"
+		(pin_names
+			(offset 0.45)
+			(hide yes)
+		)
+		(pin_numbers (hide yes))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 0 5.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "R"
+			(at 0 3.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -2.54 1.27)
+				(end 2.54 -1.27)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "C"
+		(pin_names
+			(offset 0.45)
+			(hide yes)
+		)
+		(pin_numbers (hide yes))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0 5.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "C"
+			(at 0 3.27 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.54 0)
+					(xy -0.55 0)
+				)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type none))
+			)
+			(polyline
+				(pts
+					(xy 0.55 0)
+					(xy 2.54 0)
+				)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type none))
+			)
+			(polyline
+				(pts
+					(xy -0.55 -1.25)
+					(xy -0.55 1.25)
+				)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type none))
+			)
+			(polyline
+				(pts
+					(xy 0.55 -1.25)
+					(xy 0.55 1.25)
+				)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type none))
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "TP1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "VM_SW"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "TP1_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "TP1_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "TP" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "TP2"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "RTN"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "TP2_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "TP2_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "TP" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "TP3"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "VREF"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "TP3_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "TP3_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "TP" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "TP4"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "SLEEP_N"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "TP4_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "TP4_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "TP" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "TP5"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "TP"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "V3V3"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "TP5_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "TP5_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "TP" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "L1"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "L"
+			(at 0 6.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "10uH"
+			(at 0 4.54 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "L1_0_1"
+			(rectangle
+				(start -6.35 2.54)
+				(end 6.35 -2.54)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "L1_1_1"
+			(pin passive line
+				(at -8.89 0 0)
+				(length 2.54)
+				(name "SW" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin power_out line
+				(at 8.89 0 180)
+				(length 2.54)
+				(name "OUT" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U8"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "VCNT2020"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U8_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U8_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "Emitter" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "Collector" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "Anode" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "Cathode" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+	(symbol "U9"
+		(pin_names (offset 0.45))
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 0 7.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Value" "VCNT2020"
+			(at 0 5.81 0)
+			(effects (font (size 0.95 0.95)))
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(effects
+				(font (size 0.95 0.95))
+				(hide yes)
+			)
+		)
+		(symbol "U9_0_1"
+			(rectangle
+				(start -6.35 3.81)
+				(end 6.35 -3.81)
+				(stroke
+					(width 0.2)
+					(type default)
+				)
+				(fill (type background))
+			)
+		)
+		(symbol "U9_1_1"
+			(pin passive line
+				(at -8.89 1.27 0)
+				(length 2.54)
+				(name "Emitter" (effects (font (size 0.82 0.82))))
+				(number "1" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at -8.89 -1.27 0)
+				(length 2.54)
+				(name "Collector" (effects (font (size 0.82 0.82))))
+				(number "2" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 1.27 180)
+				(length 2.54)
+				(name "Anode" (effects (font (size 0.82 0.82))))
+				(number "3" (effects (font (size 0.8 0.8))))
+			)
+			(pin passive line
+				(at 8.89 -1.27 180)
+				(length 2.54)
+				(name "Cathode" (effects (font (size 0.82 0.82))))
+				(number "4" (effects (font (size 0.8 0.8))))
+			)
+		)
+	)
+)

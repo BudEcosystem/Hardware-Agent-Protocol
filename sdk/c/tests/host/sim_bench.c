@@ -4,7 +4,7 @@
  * confirmed later, fences with a lease-requiring action, device faults, local refusals, a disconnectable sensor,
  * and (without --epoch) an endpoint with no persistent boot epoch. The description is bench.sidecar.json.
  *
- *   sim_bench [--epoch FILE] [--stop-immediate] [--no-stop] [--stop-ms N]   (N: how long an initiated stop takes, default 100)
+ *   sim_bench [--epoch FILE] [--publish-level] [--stop-immediate] [--no-stop] [--lease-hold | --run-guard] [--no-hold | --fail-hold] [--stop-ms N]   (N: how long an initiated stop takes, default 100)
  * Effects are reported on stderr, one line each ("SET 500", "MOVE 3 start", "MOVE 3 cancel", "MOVE 3 done",
  * "LOCK 4 start", "STOP"), so a test can count what really happened. */
 #define _POSIX_C_SOURCE 200809L
@@ -21,6 +21,8 @@ static bhms_endpoint g_ep;
 static uint8_t g_writes, g_probes;
 static uint16_t g_level;
 static int g_sensor_connected = 1;
+/* Optional second channel on a temperature acquisition, sent after the reply. */
+static int g_publish_level, g_level_pending;
 
 typedef struct {
     uint8_t active, cancelling;
@@ -82,6 +84,25 @@ static uint8_t move_cancel(void *u, uint16_t handle) {
     return BHMS_CANCEL_ACK;
 }
 
+static int fail_hold;
+
+static uint8_t hold_axis(void *u, uint8_t mask, uint32_t fence) {
+    (void)u;
+    (void)fence;
+    if (fail_hold) {
+        note("MOVE-hold-failed", g_move.handle, g_move.progress);
+        return BHMS_HOLD_UNCONFIRMED;
+    }
+    if (mask != 1u) return BHMS_HOLD_UNCONFIRMED;
+    if (g_move.active) {
+        g_move.active = 0;
+        note("MOVE-hold", g_move.handle, g_move.progress);
+        if (bhms_op_finish(&g_ep, g_move.handle, BHMS_ST_CANCELED, BHMS_EV_REPORTED, 0, NULL) != BHMS_OK)
+            return BHMS_HOLD_UNCONFIRMED;
+    }
+    return BHMS_HOLD_REPORTED;
+}
+
 static uint8_t lock_run(void *u, const bhms_value *a, bhms_call *c) {
     (void)u;
     return start_timed(&g_lock, "LOCK-start", a, c, 0);
@@ -125,6 +146,7 @@ static uint8_t level_read(void *u, uint8_t fresh, bhms_value *v, bhms_sample *m)
 static uint8_t temp_read(void *u, uint8_t fresh, bhms_value *v, bhms_sample *m) {
     (void)u;
     (void)fresh;
+    if (g_publish_level) g_level_pending = 1;
     if (!g_sensor_connected) return BHMS_Q_INVALID; /* BHMS-CMP-060: no value bytes */
     v->f = 21.5f;
     m->age_ms = 2;
@@ -162,7 +184,7 @@ BHMS_FIELDS(probe_in) = {BHMS_U8_RANGE(0, 2)};
 BHMS_FIELDS(probe_out) = {BHMS_U8()};
 BHMS_FIELDS(lock_in) = {BHMS_U16_RANGE(1, 5000)};
 BHMS_FIELDS(sensor_in) = {BHMS_BOOL()};
-static const bhms_action kActions[] BHMS_PROGMEM = {
+static bhms_action kActions[] = {
     BHMS_ACTION(set_level, 0, 0, BHMS_FIELDS_REF(set_in), BHMS_FIELDS_REF(set_out)),
     BHMS_ACTION(move_run, move_cancel, BHMS_ACT_REQUIRES_LEASE, BHMS_FIELDS_REF(move_in), BHMS_FIELDS_REF(move_out)),
     BHMS_ACTION(probe_run, 0, 0, BHMS_FIELDS_REF(probe_in), BHMS_FIELDS_REF(probe_out)),
@@ -201,21 +223,40 @@ static void service(timed_op *op, const char *name, uint32_t now) {
 int main(int argc, char **argv) {
     const char *epoch_path = NULL;
     bhms_posix px;
-    int i;
+    /* bench.sidecar.json with just actions.move.onLeaseLoss set to "hold". */
+    static const uint8_t hold_digest[] = {0xce, 0x92, 0xb3, 0x5f, 0x06, 0x17, 0xcd, 0x05};
+    /* As above, with actions.move.compact.runGuardMs = 750. */
+    static const uint8_t guard_digest[] = {0xb4, 0x6c, 0x4a, 0x6b, 0x50, 0xca, 0x0c, 0x5f};
+    int i, no_hold = 0, guard = 0;
     for (i = 1; i < argc; ++i) {
         if (strcmp(argv[i], "--epoch") == 0 && i + 1 < argc) epoch_path = argv[++i];
+        else if (strcmp(argv[i], "--publish-level") == 0) g_publish_level = 1;
         else if (strcmp(argv[i], "--stop-immediate") == 0) g_stop_immediate = 1;
+        else if (strcmp(argv[i], "--lease-hold") == 0) memcpy(g_dev.digest8, hold_digest, sizeof hold_digest);
+        else if (strcmp(argv[i], "--run-guard") == 0) guard = 1;
+        else if (strcmp(argv[i], "--fail-hold") == 0) fail_hold = 1;
+        else if (strcmp(argv[i], "--no-hold") == 0) no_hold = 1;
         else if (strcmp(argv[i], "--no-stop") == 0) g_no_stop = 1;
         else if (strcmp(argv[i], "--stop-ms") == 0 && i + 1 < argc) g_stop_ms = (uint32_t)strtoul(argv[++i], NULL, 10);
         else return 2;
     }
+    if (guard) {
+        if (BHMS_RUN_GUARD_MS != 750u) return 2;
+        kActions[1].flags |= BHMS_ACT_RUN_GUARD;
+        memcpy(g_dev.digest8, guard_digest, sizeof guard_digest);
+    }
     if (!g_no_stop) g_dev.stop = stop_proc;
     bhms_posix_init(&px, 0, 1, epoch_path);
     if (bhms_init(&g_ep, &g_dev, &px.hal) != BHMS_OK) return 3;
+    if (!no_hold) bhms_set_hold_handler(&g_ep, hold_axis);
     for (;;) {
         uint32_t now;
         (void)bhms_posix_wait(&px, 5);
         bhms_poll(&g_ep);
+        if (g_level_pending) {
+            g_level_pending = 0;
+            if (bhms_publish(&g_ep, 0) != BHMS_OK) return 4;
+        }
         now = now_ms();
         service(&g_move, "MOVE-done", now);
         service(&g_lock, "LOCK-done", now);

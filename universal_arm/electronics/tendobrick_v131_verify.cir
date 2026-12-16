@@ -1,0 +1,82 @@
+* TendoBrick v1.3.1 Complete Analog, Power, E-Stop & K-DOCK Verification Deck (Ngspice-42)
+
+* ----------------------------------------------------------------------------
+* 1. IEC 60204-1 Stop Cat-0 Relay Opening Under 4.0A Inductive Motor Bus Load
+*    11.8V SMPS -> Relay SW -> VM_MOTOR (2x 1000uF ESR=40mOhm + SMBJ12A TVS) -> Motor L=2.5mH
+* ----------------------------------------------------------------------------
+Vsmps v_src 0 DC 11.8
+Vctrl_estop estop_drv 0 PULSE(5 0 2m 10u 10u 20m 40m)
+Srelay v_src vm_motor estop_drv 0 SW_REL
+.model SW_REL SW(Ron=0.04 Roff=10Meg Vt=2.5 Vh=0.2)
+* Bulk bank: 2x 1000uF low-ESR electrolytic (0.04 Ohm parallel ESR)
+R_esr vm_motor v_cap 0.04
+C_bulk v_cap 0 2000u IC=11.8
+* SMBJ12A bidirectional TVS clamp model (breakdown ~13.3V, clamp ~18V)
+D_tvs1 vm_motor n_tvs D_TVS_FWD
+D_tvs2 0 n_tvs D_TVS_Z
+.model D_TVS_FWD D(Is=1e-12 Rs=0.05 N=1.0)
+.model D_TVS_Z D(Is=1e-12 Rs=0.25 BV=13.3 IBV=1m)
+* Inductive 4A motor load (4x JGY-370 worm motors active)
+L_mot vm_motor n_mot 2.5m IC=4.0
+R_mot n_mot 0 2.95
+* ESTOP_SENSE divider (100k / 22k -> ESP32 GPIO34 <= 2.45V)
+R_es1 vm_motor estop_sense 100k
+R_es2 estop_sense 0 22k
+C_es estop_sense 0 10n
+
+* ----------------------------------------------------------------------------
+* 2. K-DOCK IRF9540N Cold-Switch 5ms Soft-Start Ramp (10k + 100nF gate RC)
+* ----------------------------------------------------------------------------
+V_kd_en kd_en 0 PULSE(0 3.3 1m 1u 1u 15m 30m)
+* Gate pull-up 10k to 11.8V, 2N2222 open-collector drive via 10k series + 100nF Cgs/C_soft
+V_vm2 vm2 0 DC 11.8
+R_gpu vm2 kd_gate 10k
+S_npn kd_gate_pulled 0 kd_en 0 SW_NPN
+.model SW_NPN SW(Ron=10 Roff=10Meg Vt=1.5)
+R_gsoft kd_gate kd_gate_pulled 4.7k
+C_gsoft vm2 kd_gate 330n
+* High-side P-MOSFET IRF9540N modeled as Vsg-controlled switch/conductance
+B_pmos vm2 kd_12v_sw I = (v(vm2)-v(kd_12v_sw)) / (0.12 + 1e6 / (1 + exp((v(vm2)-v(kd_gate)-3.5)*4)))
+C_tool kd_12v_sw 0 100u IC=0
+R_tool kd_12v_sw 0 11.8
+
+* ----------------------------------------------------------------------------
+* 3. 74HC4053 3.3V Mux Worst-Case R_ON=300 Ohm on 24-Bin E24 R_id Ladder (R_ref=22k)
+* ----------------------------------------------------------------------------
+V33 v33 0 DC 3.3
+* Bin 01 (1.2k) @ R_ON = 300 Ohm vs R_ON = 0 Ohm
+Rref_b1h v33 v_b1_hi 21780
+Rron_b1h v_b1_hi n_b1h 300
+Rid_b1h n_b1h 0 1212
+* Bin 02 (1.8k) @ R_ON = 0 Ohm
+Rref_b2l v33 v_b2_lo 22220
+Rid_b2l v_b2_lo 0 1782
+* Bin 24 (56k) @ R_ON = 300 Ohm (upper linear ceiling check <= 2.40V)
+Rref_b24 v33 v_b24_hi 21780
+Rron_b24 v_b24_hi n_b24 300
+Rid_b24 n_b24 0 56560
+
+* ----------------------------------------------------------------------------
+* 4. Distal I2C1 100kHz Open-Drain Waveform Through 74HC4053 (R_ON=300, C_bus=55pF)
+* ----------------------------------------------------------------------------
+Rp_i2c v33 i2c_sda 2200
+R_damp i2c_sda i2c_tool 100
+R_mux i2c_tool i2c_drv 300
+C_i2c i2c_sda 0 55p
+V_i2c_clk i2c_clk 0 PULSE(3.3 0 1u 10n 10n 5u 10u)
+S_i2c i2c_drv 0 i2c_clk 0 SW_I2C
+.model SW_I2C SW(Ron=20 Roff=10Meg Vt=1.65)
+
+.tran 2u 12m UIC
+.meas tran vm_peak_estop MAX v(vm_motor) FROM=1.9m TO=5m
+.meas tran vm_at_10ms FIND v(vm_motor) AT=10m
+.meas tran estop_sense_on FIND v(estop_sense) AT=1m
+.meas tran estop_sense_off FIND v(estop_sense) AT=10m
+.meas tran kd_12v_steady FIND v(kd_12v_sw) AT=10m
+.meas tran kd_rise_ms TRIG v(kd_12v_sw) VAL=1.18 RISE=1 TARG v(kd_12v_sw) VAL=10.62 RISE=1
+.meas tran v_bin01_hi FIND v(v_b1_hi) AT=5m
+.meas tran v_bin02_lo FIND v(v_b2_lo) AT=5m
+.meas tran v_bin24_hi FIND v(v_b24_hi) AT=5m
+.meas tran i2c_vol_min MIN v(i2c_sda) FROM=0.2u TO=0.8u
+.meas tran i2c_trise TRIG v(i2c_sda) VAL=0.99 RISE=1 TARG v(i2c_sda) VAL=2.31 RISE=1
+.end

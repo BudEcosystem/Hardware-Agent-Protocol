@@ -180,6 +180,46 @@ new fence is higher: True
 A gateway forwards the upstream lease's fence, and a BHMS-Compact board checks the fence floor itself, so a superseded
 holder is refused at every enforcement point between it and the hardware.
 
+## When a running action loses its lease
+
+For `onLeaseLoss: "hold"`, the operation ends with `LEASE_EXPIRED`.
+That tells you why control ended. It does not establish the current device
+state. The agent should suspend dependent steps, inspect fresh relevant
+observations and determine whether the device is still acting before
+acquiring another lease.
+
+The reference servers record `device.fault` with
+`data.code = "HOLD_UNCONFIRMED"` if the hold handler raises or the
+Compact bridge cannot confirm the request. Use `events/read` or a live
+subscription and correlate by device and operation id. Check for gaps
+and preserve the original failed result. A controller report alone cannot
+establish that motion ceased, and a missing reply can mean the device is
+still acting or the return path failed.
+
+For a Compact device that declares this policy, use a v3 controller
+with both HOLD capabilities. See the [wire contract](../../../spec/bhms/11-compact-binding.md#hold-on-lease-loss)
+and the [12-axis simulation](../../validation/2026-12-12-bhms/README.md#lease-loss-across-a-moving-rack).
+A disconnected gateway cannot guarantee delivery. Declare
+`safety.onDisconnect` as `unknown` unless the device independently
+implements the behavior.
+
+### When the gateway disappears during a move
+
+Look for `compact.runGuardMs` in the action description. The
+[guarded Compact binding](../../../spec/bhms/11-compact-binding.md#guarded-execution)
+requires a permit before starting and periodically while running. The
+board applies its local hold procedure if fresh permits stop arriving.
+Lease release still sends HOLD immediately. A previously granted permit
+can remain valid for part of the window.
+
+If the board reports a local timeout, the bridge emits `device.fault`
+with `data.code = "RUN_GUARD_EXPIRED"` and `data.holdReported`. The
+report can be lost during the outage. Recheck the operation and observe
+the device before continuing a dependent step. Separate the operation
+outcome from any physical measurement. The
+[simulated outages](../../validation/2026-12-12-bhms/README.md#guarded-motion-during-a-link-outage)
+exercise both cases.
+
 ## When a reply is lost: unknown outcomes
 
 Simulate a link that drops the reply after the controller accepted the command. The operation becomes `unknown`, not
@@ -196,9 +236,12 @@ from bhms.client import Client
 async def main():
     Path("link-down").write_text("after")
     async with await Client.connect("unix:oven.sock") as client:
+        original = client.server
         lease = (await client.leases_acquire(["oven-1/heater"], ttl_ms=30_000)).lease
         op = (await client.actions_invoke("oven-1", "heat_to", {"target": 90}, lease_id=lease.lease_id,
                                           operation_key="heat-90", wait_ms=5000)).operation
+        record = await client.operations_lookup("heat-90", original=original)
+        assert record is not None and record.operation_id == op.operation_id and record.state == "unknown"
         print(op.state, op.effect, op.error.bhms_code, op.error.may_have_acted, op.error.retry)
         Path("unknown-op.txt").write_text(op.operation_id)
         try:
@@ -216,8 +259,19 @@ unknown unknown DEADLINE_EXCEEDED True after-reconcile
 new work on the resource: STALE True
 ```
 
-Retrying with the same key returns the same `unknown` operation and sends nothing; a new key would be refused with
-`STALE` too. The resource stays blocked until evidence arrives. The server asks the device's reconcile hook after a
+If the reply carrying the operation id goes missing, use the original key to read the
+journal. Before dispatch, save the discovery result (`original = client.server`) and
+the exact intent. On a new connection, use the original authenticated endpoint.
+The lookup is available when the server advertises `io.bhms/operations.v1`.
+
+TypeScript clients use `await client.operationsLookup("heat-90", { original })`.
+Agents call `bhms_operation` with `{"operation_key":"heat-90"}`. A miss, a refusal
+or an identity change leaves the effect uncertain. Ask the operator to check the
+controller log. Reissuing the command could start it for the first time or repeat
+an effect after a key expired or an account changed.
+
+In this example the record exists and is `unknown`. A command with a new key
+would be refused with `STALE` too. The resource stays blocked until evidence arrives. The server asks the device's reconcile hook after a
 restart, whenever the device comes back online, and when an operator asks (`bhms resolve` with no `--state`, or
 `operations_resolve` with no resolution). While the link is down the device cannot say, so the operation stays unknown
 (exit status 3):
@@ -324,6 +378,23 @@ setpoint: 25.0
 a stop that was sent but not confirmed is `initiated`. A device with no stop procedure reports `unsupported`, and its
 work is still cancelled and its leases revoked. From the command line: `bhms stop unix:oven.sock oven-1`, or
 `bhms stop --all`.
+
+### Stopping a rack through a gateway
+
+Check each device in `stops`, including any additional devices coupled to the
+ones you named. A tool call can finish while a stop is still `initiated`.
+Follow its stop events and read current state before continuing. A failed
+report with `mayHaveActed` means the device may have received the request.
+
+During commissioning, compare the operator's stop grants with the coupled
+groups on every instrument server. Grant the whole group if its procedures
+must always run together. For a narrower grant, configure the upstream
+principal as a gateway and verify that the peer advertises
+[`io.bhms/stop-scope.v1`](../../../spec/bhms/07-leases-and-authority.md#forwarding-stops-through-gateways)
+for its current epoch. An older peer cannot isolate part of a known
+cascade. The gateway reports that part as failed and still sends
+independent stops. Test the independent controls before relying on a
+commissioned procedure.
 
 ## Verified effects
 

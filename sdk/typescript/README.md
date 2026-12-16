@@ -1,7 +1,12 @@
 # @bhms/sdk (TypeScript)
 
-Client, device server and conformance device for the BHMS protocol. The SDK negotiates v0.2 (`2026-11-15`) and retains v0.1 (`2026-11-13`) compatibility.
-Each request selects its revision; v0.1 discovery omits new fields while retaining all device-protection rules.
+Client, device server, gateway and agent bridge for BHMS. The SDK supports
+[v0.4 through v0.1](src/version.ts). Each request selects its revision.
+Older discovery replies omit later fields.
+
+The [agent recovery guide](../../docs/bhms/guides/connecting-agents.md#recover-a-command-after-an-agent-restart)
+shows how to share a durable caller journal with Python or MCP. The optional
+`OperationJournal` needs built-in `node:sqlite`. The ordinary bridge runs on Node 20.
 
 The server accepts `_meta["bhms/authorization"] = "Bearer <token>"` on stdio and headerless loopback WebSockets.
 Each credential authenticates only its own request; invalid credentials never fall back to the parent or connection identity.

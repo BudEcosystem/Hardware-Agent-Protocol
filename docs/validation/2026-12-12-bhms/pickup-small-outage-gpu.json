@@ -1,0 +1,136 @@
+{
+  "suite": "full",
+  "profileTrials": [],
+  "calibration": {
+    "open": "ff2bc2f198491f404d5ec6daa299fa45a01c003acd143425e0b07b04c21b337b",
+    "closed": "5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d"
+  },
+  "noAlert": [
+    "resting",
+    "open-door lift",
+    "door closes after lift",
+    "restored on sofa",
+    "lift without person",
+    "returned to sofa",
+    "missing bag",
+    "reappears held",
+    "restored before occlusion",
+    "door out of view",
+    "restored before light change",
+    "unfamiliar light",
+    "resting before pickup"
+  ],
+  "linkRecoveryMs": 437.9,
+  "upstreamConnections": 2,
+  "liftToNotificationMs": 1245.4,
+  "pipelineDigest": "sha256:d2386883d314c44222e95d99840836f56210f6bf9fb69c509def9be3f4588f1c",
+  "cpuAttention": null,
+  "streamDrops": 18,
+  "observationGaps": 0,
+  "observationInterrupted": false,
+  "framesProcessed": 221,
+  "expiredEvaluations": 0,
+  "expiredReferences": 0,
+  "evidence": {
+    "before": [
+      {
+        "label": "a bag",
+        "score": 0.842,
+        "box": [
+          88.7,
+          189.1,
+          143.1,
+          247.3
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.564,
+        "box": [
+          22.9,
+          192.0,
+          207.2,
+          299.0
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.809,
+        "box": [
+          546.2,
+          44.9,
+          633.8,
+          261.5
+        ]
+      }
+    ],
+    "after": [
+      {
+        "label": "a bag",
+        "score": 0.78,
+        "box": [
+          88.4,
+          79.7,
+          142.7,
+          138.1
+        ]
+      },
+      {
+        "label": "a sofa",
+        "score": 0.724,
+        "box": [
+          22.9,
+          193.8,
+          207.5,
+          300.0
+        ]
+      },
+      {
+        "label": "a closed door",
+        "score": 0.764,
+        "box": [
+          546.2,
+          44.8,
+          633.8,
+          261.6
+        ]
+      },
+      {
+        "label": "a person",
+        "score": 0.775,
+        "box": [
+          96.0,
+          81.0,
+          179.2,
+          321.4
+        ]
+      }
+    ],
+    "evidence": "estimated",
+    "inferenceMs": 179.33,
+    "maskInferenceMs": 165.8,
+    "pickupProfile": {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024
+    },
+    "frameAgeMs": 409.6,
+    "masks": {
+      "beforePixels": 2347,
+      "afterPixels": 2358,
+      "minPredictedMaskIoU": 0.947,
+      "medianColorDifference": 0.0
+    },
+    "doorEvidence": "paired-reference",
+    "models": {
+      "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "sam2.1-hiera-small": "ee5bba1d82bb8749febdf90f45e84b687142ba03"
+    }
+  },
+  "backend": "cuda",
+  "events": 1,
+  "matchingReplays": 1,
+  "localNotifications": 1,
+  "externalModelCalls": 0
+}

@@ -1,0 +1,11 @@
+item,quantity,assembly,scope,existing_source
+Pico H SC0917,4,hub controller / loader / focus / OR1,Socket modules counted in assembly-all. Fit two 20-way sockets per module.,electronics/hub-controller/panel-parts.csv
+Pololu 2133 DRV8825,3,loader axes,Socket modules counted in assembly-all. Fit six female 8-way strips.,loader/electronics/assembly-extras.csv
+Pololu 2851 D24V50F5,1,loader motion input to servo 5 V,Separate commercial converter and harness.,loader/electronics/assembly-extras.csv
+WAGO 221-413,2,split-input AX09,One per HK feed and return.,electronics/axis-power-loader/assembly-extras.csv
+UB0240 UVC camera,2,distal iris and beam witnesses,Buy complete camera modules. Two LED branches use wired resistors at their protected source; no custom light PCB.,design/distal-reader/COST.md
+Specimen imaging camera,1,optical camera path,Compatible ToupCam endpoint with a commissioned device identity and pixel calibration.,camera/README.md
+ToupTek C3CMOS04100KPA and Edmund 59-870,1 set,dedicated machine-vision label station,Commercial USB3 camera and 16 mm C-mount optic. Validate focal plane and lighting.,loader/identity/README.md
+Optical focus TCST2202 + 10k EOL and park microswitch,1 set,focus reader,Directly wired field components; hard trips are independent pairs on HD44.,electronics/focus-reader/field-parts.csv
+Control sensors and cable terminations,as fitted,loader and stand,Commission physical contact identities and field conditioning on actual hardware.,loader/wiring.md
+Ledex 195204-230,1,index brake coil,Existing separate gated J15 pair; optical conditioning uses J6 V3.,design/index-brake/README.md

@@ -134,11 +134,21 @@ answer, a measurement). The prior `unknown` entry MUST remain in history.
 `measured` evidence; with `reported` evidence it is `unverified`; for an action
 whose `effect` class is `none` it is `none`.
 
+For an effect check, obtain an independent reading after issuing the command.
+An age bound alone can admit a sample from before dispatch. The reference
+SDKs' `ctx.verify` requests a new acquisition and waits for the comparison,
+including an asynchronous comparison. Every check must confirm the effect
+with valid measured evidence. A later failed read or comparison prevents
+verification even if the handler catches the error and returns a result.
+
 **BHMS-OPS-007** When `require.effect` is `"verified"`, the server MUST refuse at
 admission with `UNSUPPORTED` if the action's `completionEvidence` is not
 `measured`, and MUST NOT mark the operation `completed` unless the effect is
 verified; otherwise it ends `failed` with error `UNVERIFIED` and
-`mayHaveActed: true`.
+`mayHaveActed: true`. On `UNVERIFIED` the server MUST preserve the available
+verification readings in `evidence.observations`, including measurements
+that contradicted the target. This also applies to child operations of
+[program steps](08-programs.md#84-execution).
 
 **BHMS-OPS-008** `result` MUST be present exactly when `state` is `completed` and
 MUST validate against the action's `output` schema. When a returned result is
@@ -248,9 +258,13 @@ operation's `error.mayHaveActed`, or `true` if it reached `dispatching` and has 
 error.
 
 **BHMS-OPS-041** Checks that depend on time (lease validity and fence, deadline,
-device reachability, preconditions) MUST be repeated immediately before dispatch.
-A failure at that point makes the operation `rejected` with the corresponding
-error and `effect: "none"`.
+device reachability, preconditions and any supplied `descriptionDigest`) MUST
+be repeated immediately before dispatch. While still `accepted`, a failure
+makes the operation `rejected` with the corresponding error and `effect: "none"`.
+If dispatch was journaled before a bus wait, recheck the pin at bus acquisition.
+On mismatch the server MUST withhold the command. A server that can prove the
+handler never ran records `failed` with `STALE`, `mayHaveActed: false` and
+`effect: "none"`. If execution is uncertain, apply BHMS-OPS-004.
 
 **BHMS-OPS-042** While an operation whose action has `effect` other than `none`
 is `unknown`, the server MUST refuse new operations that use any of its resources
@@ -323,6 +337,68 @@ journal after an incident. A device server never sends `upstream`.
 
 **BHMS-OPS-063** An operation that a client has seen MUST remain retrievable with
 `operations/get` for at least `keyRetentionS` seconds after it settled.
+
+### 6.7.1 Optional read-only lookup by operation key
+
+A lost acknowledgement can leave a client with a key and no operation id. A peer
+can advertise `{"io.bhms/operations.v1":{"lookup":true}}` in
+`capabilities.extensions` (BHMS-LIF-070). A client may then send
+`io.bhms/operations.v1/lookup` with the usual `_meta` and these parameters.
+
+| Field | Meaning |
+| --- | --- |
+| `serverName` | Original `serverInfo.name` |
+| `epoch` | Original journal epoch |
+| `principalId` | Original authenticated `principal.id` |
+| `operationKey` | The key used for the original action or program |
+| `requestDigest` (optional) | Digest of the original intent per §6.4 |
+
+The server authenticates this request and checks the asserted principal against
+the caller (`UNAUTHORIZED` on mismatch). A server name or epoch mismatch gives
+`STALE`. These assertions complement transport authentication and any
+commissioned identity pin. They convey no authority. Even for an administrator
+the search is local to the authenticated caller's own key namespace. A gateway
+reads its own journal. It never forwards a downstream caller's lookup.
+
+A hit returns `{resultType:"complete", found:true, operation}` including history.
+A supplied digest that differs from the stored intent gives `KEY_CONFLICT`.
+A miss returns `{resultType:"complete", found:false}`. A first write awaiting
+durability can still be invisible. A miss, unsupported method or failed lookup
+provides no proof about physical effects. The original request may still be in
+flight or the record may have expired. Reading a key neither admits work nor
+extends its retention window. Use the returned id for subsequent reads or waits.
+
+### 6.7.2 Binding a request to the discovered journal
+
+An implementation may also advertise `bindIdentity: true` alongside `lookup`
+under the same extension. This protects a command from a principal remapping
+between discovery and dispatch, even on a connection that never dropped.
+For `actions/invoke`, `programs/run`, `operations/get`, `operations/wait`,
+`operations/cancel` and `operations/resolve`, a client can include this
+additional request metadata.
+
+```json
+{
+  "_meta": {
+    "bhms/protocolVersion": "2027-01-15",
+    "io.bhms/operations.v1": {
+      "serverName": "rack",
+      "epoch": "83cecde87f9164b8",
+      "principalId": "operator"
+    }
+  }
+}
+```
+
+The receiving hop checks these three values against the authenticated request
+and its own journal as in §6.7.1, before handling the method. A mismatch refuses
+this request and says nothing about any earlier request. Gateways generate a
+new assertion from their own upstream discovery. Never copy the downstream
+assertion to the next hop. The metadata is outside the request digest and
+does not apply to `stop`. Requests without this optional extension retain the
+core behavior. A client must retain the original identity across a reconnect
+or fresh discovery when recovering work. A new discovery describes the current
+account and cannot prove which account submitted an earlier request.
 
 ## 6.8 Deadlines and duration bounds
 
@@ -439,3 +515,26 @@ until the operation is resolved there.
 **BHMS-OPS-090** A server MUST deliver `notifications/operation` to matching
 subscriptions for every change of `state`, `cancel.state` or `effect`, with the
 operation (without `history`) as of that change, in change order per operation.
+
+## 6.12 Preflight
+
+With protocol `2027-01-15`, `actions/invoke` accepts `dryRun: true` to check a
+proposed call without dispatching it. A successful response carries `admitted: true`,
+`deviceId`, `action`, `admittedArguments`, `requiredResources` and `requiresLease`.
+It can include projected charges, effect and duration. The TypeScript server also
+returns `dryRun` and `wouldAdmit` for older callers. Refusals use the standard error
+envelope. See the [request](examples/actions.invoke.dry-run.request.json) and
+[response](examples/actions.invoke.dry-run.response.json).
+
+A preflight creates no operation, consumes no operation key and reserves no authority.
+The execution request has to meet the current admission conditions independently.
+
+The reference servers check available budget and can return `projectedCharges`
+as a list of `{budgetId, amount}` entries in each budget's declared unit.
+They do not debit the balance. For `requiresFresh`, a preflight can refresh a
+passive property. It returns `STALE` if satisfying the requirement would involve
+a new transaction read, since that read could consume a sample. An authorized
+caller can explicitly acquire the sample and preview again while it is fresh.
+When a connection negotiates an earlier revision, the SDK clients refuse
+the preview locally. A peer that ignores an unfamiliar `dryRun` field could
+otherwise execute the action.

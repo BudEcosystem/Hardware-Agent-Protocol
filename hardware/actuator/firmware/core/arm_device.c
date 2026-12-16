@@ -144,18 +144,22 @@ BHMS_FIELDS(press_args) = {BHMS_U8_RANGE(0, 78), BHMS_U8_RANGE(1, 100)};
 BHMS_FIELDS(press_res) = {BHMS_U8(), BHMS_U8()};
 
 #define LEASE BHMS_ACT_REQUIRES_LEASE
+#define ARM_RES_JOINTS 0x01u
+#define ARM_RES_POWER  0x02u
+#define ARM_RES_TOOL   0x04u
 static const bhms_action kActions[ARM_ACT_COUNT] BHMS_PROGMEM = {
-    BHMS_ACTION(act_move, act_cancel, LEASE, BHMS_FIELDS_REF(move_args), BHMS_FIELDS_REF(move_res)),
-    BHMS_ACTION(act_home, act_cancel, LEASE, BHMS_FIELDS_REF(home_args), BHMS_FIELDS_REF(move_res)),
+    BHMS_ACTION_RES(act_move, act_cancel, LEASE, BHMS_FIELDS_REF(move_args), BHMS_FIELDS_REF(move_res), ARM_RES_JOINTS),
+    BHMS_ACTION_RES(act_home, act_cancel, LEASE, BHMS_FIELDS_REF(home_args), BHMS_FIELDS_REF(move_res), ARM_RES_JOINTS),
     BHMS_ACTION(act_hold, 0, 0, BHMS_NO_FIELDS, BHMS_NO_FIELDS),
-    BHMS_ACTION(act_release, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS),
-    BHMS_ACTION(act_enable, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS),
-    BHMS_ACTION(act_mount, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_FIELDS_REF(mount_res)),
-    BHMS_ACTION(act_unmount, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS),
-    BHMS_ACTION(act_grip, act_cancel, LEASE, BHMS_FIELDS_REF(grip_args), BHMS_FIELDS_REF(grip_res)),
-    BHMS_ACTION(act_turn, act_cancel, LEASE, BHMS_FIELDS_REF(turn_args), BHMS_FIELDS_REF(turn_res)),
-    BHMS_ACTION(act_press, act_cancel, LEASE, BHMS_FIELDS_REF(press_args), BHMS_FIELDS_REF(press_res)),
-    BHMS_ACTION(act_calibrate, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS),
+    BHMS_ACTION_RES(act_release, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS, ARM_RES_JOINTS),
+    BHMS_ACTION_RES(act_enable, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS, ARM_RES_POWER),
+    BHMS_ACTION_RES(act_mount, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_FIELDS_REF(mount_res), ARM_RES_TOOL),
+    BHMS_ACTION_RES(act_unmount, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS, ARM_RES_TOOL),
+    BHMS_ACTION_RES(act_grip, act_cancel, LEASE, BHMS_FIELDS_REF(grip_args), BHMS_FIELDS_REF(grip_res), ARM_RES_TOOL),
+    BHMS_ACTION_RES(act_turn, act_cancel, LEASE, BHMS_FIELDS_REF(turn_args), BHMS_FIELDS_REF(turn_res), ARM_RES_TOOL),
+    BHMS_ACTION_RES(act_press, act_cancel, LEASE, BHMS_FIELDS_REF(press_args), BHMS_FIELDS_REF(press_res), ARM_RES_TOOL),
+    BHMS_ACTION_RES(act_calibrate, act_cancel, LEASE, BHMS_NO_FIELDS, BHMS_NO_FIELDS,
+                    (uint8_t)(ARM_RES_JOINTS | ARM_RES_POWER)),
 };
 
 /* ---- Properties ------------------------------------------------------------------------- */
@@ -264,10 +268,13 @@ static uint8_t prop_fault(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
     return BHMS_Q_VALID;
 }
 static uint8_t prop_torque(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
+    const arm *a = self(u)->a;
     (void)f;
-    m->evidence = BHMS_VEV_COMMANDED;
-    m->age_ms = 0;
-    o->u = self(u)->a->torque_on ? 1u : 0u;
+    if (!a->ina_ok) return BHMS_Q_UNKNOWN;
+    m->evidence = BHMS_VEV_MEASURED;
+    m->age_ms = 20u;
+    if (a->torque_on && a->rail_mv < PWR_RAIL_OK_MV) return BHMS_Q_INVALID;
+    o->u = (a->torque_on && arm_servos_powered(a)) ? 1u : 0u;
     return BHMS_Q_VALID;
 }
 static uint8_t prop_tool_id(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
@@ -278,10 +285,12 @@ static uint8_t prop_tool_id(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
     return BHMS_Q_VALID;
 }
 static uint8_t prop_tool_state(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
+    const arm *a = self(u)->a;
     (void)f;
-    m->evidence = BHMS_VEV_REPORTED;
-    m->age_ms = 0;
-    o->u = (uint32_t)self(u)->a->tool_state;
+    (void)arm_tool_present(a);
+    m->evidence = BHMS_VEV_MEASURED;
+    m->age_ms = 20u;
+    o->u = (uint32_t)a->tool_state;
     return BHMS_Q_VALID;
 }
 static uint8_t prop_gripper(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
@@ -325,8 +334,8 @@ static uint8_t prop_pose_unknown(void *u, uint8_t f, bhms_value *o, bhms_sample 
 
 static uint8_t prop_calibrated(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
     (void)f;
-    m->evidence = BHMS_VEV_REPORTED;
-    m->age_ms = 0;
+    m->evidence = BHMS_VEV_MEASURED;
+    m->age_ms = 25u;
     o->u = self(u)->a->calibrated ? 1u : 0u;
     return BHMS_Q_VALID;
 }
@@ -338,11 +347,17 @@ static uint8_t prop_watchdog(void *u, uint8_t f, bhms_value *o, bhms_sample *m) 
     return BHMS_Q_VALID;
 }
 static uint8_t prop_temp_warning(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
+    const arm *a = self(u)->a;
+    unsigned j;
+    int any_valid = 0;
     (void)f;
+    for (j = 0; j < ARM_NUM_JOINTS; ++j)
+        if (a->sv[j].valid) any_valid = 1;
+    if (!arm_servos_powered(a) || !any_valid) return BHMS_Q_UNKNOWN;
     m->evidence = BHMS_VEV_MEASURED;
     m->age_ms = 25u;
-    o->u = arm_temperature_warning(self(u)->a);
-    return arm_servos_powered(self(u)->a) ? BHMS_Q_VALID : BHMS_Q_UNKNOWN;
+    o->u = arm_temperature_warning(a);
+    return BHMS_Q_VALID;
 }
 static uint8_t prop_servo_error(void *u, uint8_t f, bhms_value *o, bhms_sample *m) {
     (void)f;
@@ -391,6 +406,26 @@ static const bhms_property kProps[ARM_PROP_COUNT] BHMS_PROGMEM = {
 };
 
 /* ---- Stop and completion sink ------------------------------------------------------------- */
+/* Use the same controller transition as a handle-specific cancellation.
+ * A late request for one group must never interrupt a different group. */
+static uint8_t dev_hold(void *u, uint8_t mask, uint32_t fence) {
+    arm_device *d = self(u);
+    uint8_t active;
+    (void)fence; /* checked against the live INVOKE and the resource floors */
+    if (d->op_handle == 0) return BHMS_HOLD_UNCONFIRMED;
+    switch (d->a->op) {
+    case ARM_OP_MOVE: case ARM_OP_HOME: case ARM_OP_RELEASE: active = ARM_RES_JOINTS; break;
+    case ARM_OP_ENABLE: active = ARM_RES_POWER; break;
+    case ARM_OP_CALIBRATE: active = ARM_RES_JOINTS | ARM_RES_POWER; break;
+    case ARM_OP_TOOL_MOUNT: case ARM_OP_TOOL_UNMOUNT: case ARM_OP_GRIP: case ARM_OP_TURN: case ARM_OP_PRESS:
+        active = ARM_RES_TOOL;
+        break;
+    default: return BHMS_HOLD_UNCONFIRMED;
+    }
+    if (mask != active || !arm_cancel(d->a, 1)) return BHMS_HOLD_UNCONFIRMED;
+    return BHMS_HOLD_REPORTED;
+}
+
 static uint8_t dev_stop(void *u, uint8_t reason, uint8_t *evidence) {
     arm_device *d = self(u);
     uint8_t measured = 0;
@@ -466,7 +501,11 @@ bhms_err arm_device_init(arm_device *d, arm *a, const bhms_hal *hal) {
     d->sink.progress = sink_progress;
     d->sink.stop_confirmed = sink_stop_confirmed;
     a->sink = &d->sink;
-    return bhms_init(&d->ep, &d->dev, hal);
+    {
+        bhms_err err = bhms_init(&d->ep, &d->dev, hal);
+        if (err == BHMS_OK) bhms_set_hold_handler(&d->ep, dev_hold);
+        return err;
+    }
 }
 
 void arm_device_poll(arm_device *d) {

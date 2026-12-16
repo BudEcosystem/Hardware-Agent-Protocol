@@ -1,0 +1,16 @@
+Item,Quantity,Specification,Interface or verification
+Rotary spindle,1,TA90-A repeatable joint,Build from the parent module BOM
+Index flag,1,6061-T6 single machined billet,Finish the common input face and the aperture from the same datum
+Flag screws,4,M6 x 20 socket head steel,20 mm underhead through 10 mm plate and 1.6 mm washer gives 8.4 mm nominal engagement
+Flag washers,4,Steel 6.4 mm ID x 12 mm OD x 1.6 mm,Check the four driver-access cylinders
+Bench baseplate,1,6061-T6 blank 295 x 215 x 14 mm,Finish base thickness 12 mm and integral pilot 2 mm above datum
+Base indexing pin,1,TA90-A 4 mm diamond-head locating pin,Inspect receiver engagement and retention
+Spindle base screws and washers,4 sets,M6 x 20 socket head plus 1.6 mm washer,Into the 12 mm base at R40
+Sensor yokes,2,6061-T6 machined C brackets,Same part installed at minus 15 and plus 30 degrees
+Yoke screws and washers,4 sets,M6 x 18 socket head plus 1.6 mm washer,8 mm foot provides 8.4 mm nominal base engagement
+Fiber emitter/receiver pairs,4,Omron E32-TC200 2M candidate,Two through-beam pairs per station and eight M4x0.7 yoke mounts
+Fiber amplifiers,4,Omron E3X-HD41 PNP prewired candidate,Use 24 V DC and select Light-ON for all four channels
+Bench hold-downs,4,Fasteners for diameter 6.6 mm base clearance holes,Length and anchor capacity depend on supporting bench
+Analogue input terminal,1,Beckhoff EL3068 candidate,Use channels 1 to 4 with four cabinet terminators
+Supervised line interface,4 pairs,See line_board/assembly-bom.csv,One field and one cabinet population per signal
+EtherCAT coupler and end terminal,1 set,Existing compatible station or EK1100 with EL9011,Power and network provided by the commissioning cabinet

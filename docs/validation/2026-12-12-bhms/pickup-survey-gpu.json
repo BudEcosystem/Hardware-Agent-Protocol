@@ -1,0 +1,386 @@
+{
+  "plan": {
+    "required": [
+      "zero-shot-object-detection",
+      "mask-generation"
+    ],
+    "publicResearch": null,
+    "agentMaxDownloadBytes": 0,
+    "watcherMaxBytes": 900000000,
+    "candidates": [
+      {
+        "task": "pickup",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-tiny"
+        ],
+        "digest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+        "fileBytes": 846220082,
+        "downloadBytes": 0,
+        "reasons": []
+      },
+      {
+        "task": "pickup_small",
+        "stages": [
+          "grounding-dino-tiny",
+          "sam2.1-hiera-small"
+        ],
+        "digest": "sha256:d2386883d314c44222e95d99840836f56210f6bf9fb69c509def9be3f4588f1c",
+        "fileBytes": 874617301,
+        "downloadBytes": 0,
+        "reasons": []
+      }
+    ],
+    "selected": "pickup"
+  },
+  "activatedModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "newFiles": 0,
+  "newBytes": 0,
+  "survey": {
+    "watcher": "vision/gpu_watcher",
+    "camera": "qubo/cam360",
+    "stream": "video_jpeg",
+    "pipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+    "models": {
+      "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+      "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+    },
+    "backend": "cuda",
+    "prompts": [
+      "a bag",
+      "a sofa"
+    ],
+    "origin": [
+      700,
+      0
+    ],
+    "views": [
+      {
+        "position": [
+          700,
+          0
+        ],
+        "viewId": "3fd3c99cbcf7c101a2c82ef1606ba64c",
+        "frameDigest": "sha256:a47c3aeea8b89550e04fc2547aaa862f850fcf6f934ad88a7494aa288d62976f",
+        "frameAgeMs": 590.14,
+        "result": "cropped",
+        "detections": [
+          {
+            "label": "a door",
+            "score": 0.825,
+            "box": [
+              126.0,
+              44.6,
+              215.4,
+              261.0
+            ]
+          },
+          {
+            "label": "a bag",
+            "score": 0.723,
+            "box": [
+              38.5,
+              200.1,
+              76.7,
+              236.5
+            ]
+          },
+          {
+            "label": "a sofa",
+            "score": 0.594,
+            "box": [
+              0.1,
+              232.5,
+              122.9,
+              346.4
+            ]
+          }
+        ],
+        "comparison": [
+          {
+            "label": "a door",
+            "score": 0.663,
+            "box": [
+              125.6,
+              44.4,
+              215.6,
+              261.2
+            ]
+          },
+          {
+            "label": "a mug",
+            "score": 0.508,
+            "box": [
+              37.8,
+              199.5,
+              77.1,
+              236.7
+            ]
+          }
+        ]
+      },
+      {
+        "position": [
+          -480,
+          0
+        ],
+        "viewId": "04b425f6f6095b99df5871b89a29a303",
+        "frameDigest": "sha256:5a489b4bd324baa5f3ab9258e299061853ec78569d60ec8c7226e13ac0a0735f",
+        "frameAgeMs": 457.72,
+        "result": "disagreement",
+        "detections": [
+          {
+            "label": "a bag",
+            "score": 0.828,
+            "box": [
+              376.5,
+              189.2,
+              430.6,
+              247.9
+            ]
+          },
+          {
+            "label": "a door",
+            "score": 0.637,
+            "box": [
+              317.4,
+              44.6,
+              444.7,
+              174.2
+            ]
+          },
+          {
+            "label": "a sofa",
+            "score": 0.86,
+            "box": [
+              310.4,
+              192.8,
+              495.7,
+              300.0
+            ]
+          }
+        ],
+        "comparison": [
+          {
+            "label": "a laptop",
+            "score": 0.785,
+            "box": [
+              511.1,
+              158.5,
+              608.7,
+              231.0
+            ]
+          },
+          {
+            "label": "a window",
+            "score": 0.73,
+            "box": [
+              316.8,
+              44.1,
+              445.1,
+              174.3
+            ]
+          },
+          {
+            "label": "a bag",
+            "score": 0.773,
+            "box": [
+              376.4,
+              189.6,
+              430.9,
+              247.9
+            ]
+          },
+          {
+            "label": "a sofa",
+            "score": 0.643,
+            "box": [
+              310.3,
+              193.0,
+              495.6,
+              300.4
+            ]
+          }
+        ]
+      },
+      {
+        "position": [
+          0,
+          0
+        ],
+        "viewId": "6ce3c123e79380e6d59e42659205236e",
+        "frameDigest": "sha256:5f38f288dac4c5101ffa4d892adffbd23e1d8a49314f28aea72fee6f97dc736d",
+        "frameAgeMs": 576.94,
+        "result": "candidate",
+        "detections": [
+          {
+            "label": "a door",
+            "score": 0.796,
+            "box": [
+              546.1,
+              44.8,
+              633.8,
+              261.6
+            ]
+          },
+          {
+            "label": "a bag",
+            "score": 0.766,
+            "box": [
+              88.7,
+              188.9,
+              143.0,
+              247.9
+            ]
+          },
+          {
+            "label": "a sofa",
+            "score": 0.743,
+            "box": [
+              23.0,
+              192.3,
+              207.5,
+              300.2
+            ]
+          }
+        ],
+        "comparison": [
+          {
+            "label": "a laptop",
+            "score": 0.906,
+            "box": [
+              223.5,
+              159.1,
+              320.8,
+              229.9
+            ]
+          },
+          {
+            "label": "a window",
+            "score": 0.821,
+            "box": [
+              29.5,
+              44.0,
+              156.9,
+              174.6
+            ]
+          },
+          {
+            "label": "a mug",
+            "score": 0.743,
+            "box": [
+              456.9,
+              199.3,
+              497.1,
+              236.9
+            ]
+          },
+          {
+            "label": "a bag",
+            "score": 0.818,
+            "box": [
+              88.5,
+              189.3,
+              143.4,
+              248.0
+            ]
+          },
+          {
+            "label": "a door",
+            "score": 0.795,
+            "box": [
+              545.9,
+              44.8,
+              633.5,
+              261.5
+            ]
+          },
+          {
+            "label": "a sofa",
+            "score": 0.821,
+            "box": [
+              23.0,
+              192.7,
+              207.6,
+              300.4
+            ]
+          }
+        ]
+      }
+    ],
+    "selected": [
+      0,
+      0
+    ],
+    "finalPosition": [
+      0,
+      0
+    ],
+    "finalViewId": "6ce3c123e79380e6d59e42659205236e",
+    "moves": 2,
+    "scans": 3,
+    "leases": 1
+  },
+  "operatorLabels": 2,
+  "modelSetupViaBhms": true,
+  "liftFrames": 2,
+  "duringRefresh": true,
+  "liftEndedMs": 321.8,
+  "yieldedRefreshes": 0,
+  "liftSelections": 2,
+  "triggerModels": {
+    "grounding-dino-tiny": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+    "sam2.1-hiera-tiny": "de431c4043854a71d8101e17995dfe596bf101a5"
+  },
+  "rulePipelineDigest": "sha256:a0277efcaab1ce372687c11112c99856486d1d7009dce5a137870ddb3f078a27",
+  "liftToReceiptMs": 802.4,
+  "frameAgeMs": 379.0,
+  "masks": {
+    "beforePixels": 2345,
+    "afterPixels": 2364,
+    "minPredictedMaskIoU": 0.944,
+    "medianColorDifference": 0.0
+  },
+  "profile": {
+    "name": "full",
+    "referenceMaxSide": 640,
+    "detectionMaxSide": 640,
+    "maskSide": 1024
+  },
+  "streamDrops": 0,
+  "expiredEvaluations": 0,
+  "framesReceived": 207,
+  "framesCoalesced": 3,
+  "motionSelections": 2,
+  "quietRefreshes": 18,
+  "profileTrials": [],
+  "ruleChanges": [
+    "disabled",
+    "enabled"
+  ],
+  "ruleCoverage": [
+    "interrupted",
+    "verify_feed"
+  ],
+  "backend": "cuda",
+  "openDoorAlerts": 0,
+  "closedDoorAlerts": 1,
+  "initialImageVerified": true,
+  "credentialRotated": true,
+  "agentKilledBeforeCommit": true,
+  "recoveredOperation": true,
+  "recoveredAlert": true,
+  "recoveredEvidence": "unavailable",
+  "coverageWarnings": 1,
+  "manualTests": 1,
+  "manualAlerts": 0,
+  "newAlerts": 0,
+  "newRules": 0,
+  "operationLookups": 1,
+  "pendingOnSecondDrain": 0,
+  "outboxRecords": 1,
+  "externalModelCalls": 0
+}

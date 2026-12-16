@@ -44,6 +44,7 @@ class PropertyView:
     observable: bool
     read_effect: str
     resources: tuple[str, ...]
+    requires_lease: bool = False
 
 
 def gateway_description(namespace: str, description: dict[str, Any]) -> dict[str, Any]:
@@ -67,8 +68,29 @@ def gateway_description(namespace: str, description: dict[str, Any]) -> dict[str
         for name, member in body.get(section, {}).items():
             if member.get("resources"):
                 member = {**member, "resources": [rid(r) for r in member["resources"]]}
+            if member.get("requiresFresh"):
+                member = {**member, "requiresFresh": [
+                    {**req, "deviceId": gateway_id(namespace, req["deviceId"])}
+                    if req.get("deviceId") and "/" not in req["deviceId"] else req
+                    for req in member["requiresFresh"]
+                ]}
             members[name] = member
         body[section] = members
+    if isinstance(body.get("topology"), dict):
+        topo = dict(body["topology"])
+        if isinstance(topo.get("aliases"), dict):
+            topo["aliases"] = {rid(k): rid(v) for k, v in topo["aliases"].items()}
+        if isinstance(topo.get("partOf"), dict):
+            topo["partOf"] = {rid(k): rid(v) for k, v in topo["partOf"].items() if isinstance(v, str)}
+        if isinstance(topo.get("exclusiveWith"), dict):
+            topo["exclusiveWith"] = {rid(k): [rid(v) for v in vs] for k, vs in topo["exclusiveWith"].items()}
+        # Every peer id belongs to this mount. A slash can name a nested gateway.
+        def _did(target: str) -> str:
+            return gateway_id(namespace, target)
+        for edge in ("operates", "operatedBy", "observes", "observedBy", "stopCoupledWith"):
+            if isinstance(topo.get(edge), dict):
+                topo[edge] = {_did(k): [_did(v) for v in vs] for k, vs in topo[edge].items()}
+        body["topology"] = topo
     body["digest"] = digest(body)
     return body
 
@@ -87,6 +109,8 @@ class CatalogEntry:
     served: dict[str | None, tuple[dict[str, Any], str]] = field(default_factory=dict)
     validators: dict[str, ArgumentValidator] = field(default_factory=dict)
     _properties: dict[str, PropertyView] | None = None
+    # Rotated on a producer reset even when the peer, device ID and schema stay the same.
+    observation_generation: object = field(default_factory=object, repr=False, compare=False)
 
     @property
     def digest(self) -> str:
@@ -100,7 +124,8 @@ class CatalogEntry:
     def properties(self) -> dict[str, PropertyView]:
         if self._properties is None:
             self._properties = {n: PropertyView(bool(p.get("observable")), p.get("readEffect", "none"),
-                                                tuple(p.get("resources") or self.description.get("resources", ())))
+                                                tuple(p.get("resources") or self.description.get("resources", ())),
+                                                bool(p.get("requiresLease", False)))
                                 for n, p in self.description.get("properties", {}).items()}
         return self._properties
 
@@ -230,6 +255,18 @@ class Catalog:
         for section in ("actions", "properties"):
             for member in entry.description.get(section, {}).values():
                 found.update(member.get("resources") or ())
+        topo = entry.description.get("topology")
+        if isinstance(topo, dict):
+            for k, v in (topo.get("aliases") or {}).items():
+                found.add(k)
+                found.add(v)
+            for k, v in (topo.get("partOf") or {}).items():
+                found.add(k)
+                if isinstance(v, str):
+                    found.add(v)
+            for k, vs in (topo.get("exclusiveWith") or {}).items():
+                found.add(k)
+                found.update(vs)
         return found
 
 

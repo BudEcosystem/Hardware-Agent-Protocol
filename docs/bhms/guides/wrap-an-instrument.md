@@ -29,6 +29,11 @@ correlation record (operation id, the command you sent, when) in the adapter's o
 attribute effects after an incident; and if a reading can be meaningless (an empty field, an unstable balance), return
 a validity indicator with it rather than a plausible number (BHMS-DEV-035).
 
+For dedicated SCPI links with simple numeric or boolean readings, the Python gateway can also
+[select an installed profile](../../validation/2026-12-12-bhms/commissioning.md#connect-an-scpi-instrument)
+from the instrument identity. Use a custom adapter when the device needs a different completion
+protocol, physical stop, or instrument-specific evidence for recovery.
+
 ## SCPI over TCP, step by step
 
 ### The instrument
@@ -310,8 +315,8 @@ op-... balance-1.tare unknown unknown ...
 
 For `tare` a reconcile hook cannot read back anything that proves the tare happened (a later reading near zero could
 equally mean an empty pan), so this adapter has none, and an operator resolves the operation with what they checked
-(`bhms resolve ... --state completed --basis ...`; [leases and safety](leases-and-safety.md)). For writes that can be
-read back (a setpoint register), write the hook: see the Modbus adapter's `reconcile` below.
+(`bhms resolve ... --state completed --basis ...`; [leases and safety](leases-and-safety.md)). For an absolute setpoint, review the conditions for enabling
+[readback reconciliation](#map-values-and-recover-outcomes).
 
 The full SimLab version, [`simlab/src/simlab/adapters/scpi.py`](../../../simlab/src/simlab/adapters/scpi.py), is
 driven by a profile (queries become properties, commands become actions) and tags each command for correlation with the
@@ -319,27 +324,125 @@ instrument's journal; its tests are [`simlab/tests/test_scpi_adapter.py`](../../
 
 ## Modbus TCP
 
-SimLab's [`adapters/modbus.py`](../../../simlab/src/simlab/adapters/modbus.py) turns a register profile into a device
-with pymodbus 3.8.6 (fault-tested in [`simlab/tests/test_modbus_adapter.py`](../../../simlab/tests/test_modbus_adapter.py),
-against a pymodbus thermal block; it needs pymodbus and the SimLab world, so it is not run by the docs test). The
-mapping:
+The Python gateway can host an assigned unit directly. The
+[adapter](../../../sdk/python/src/bhms/drivers/modbus_tcp.py) uses the Python
+standard library for TCP and the normal BHMS server for descriptions,
+validation, leases and journaling. SimLab uses the same adapter with a
+[pymodbus instrument](../../../simlab/src/simlab/instruments/modbus_thermal.py)
+and a command log for its independent checks.
 
-| Modbus | BHMS |
-|---|---|
-| Holding or input register, scaled: `value = (raw - offset) * scale` | a property in the register's unit, `reported` unless the profile marks it `measured` |
-| A sentinel raw value (sensor open) | the getter raises: `quality: invalid` |
-| Writable holding register | an action `set_<name>`, `effect="reversible"`, `idempotency="absolute"`, `completion_evidence="reported"`, then read back |
-| Exception response 1, 2 or 3 (illegal function, address, value) | `DeviceFault(..., proof=..., effect="none")`: the request was rejected, not executed |
-| Exception 4 and above, a timeout or a dropped connection after the write | unknown (the unit may have acted) |
-| Reconcile | read the register back: equal to the target is `completed` (`unverified`), anything else stays unknown |
+Use a dedicated endpoint with a reviewed register map. This adapter has no
+way to authenticate the Modbus instrument. Confirm the physical assignment,
+unit ID and address convention independently. The BHMS side enforces its
+own caller policy. The gateway contacts only configured units. It never
+scans registers to guess their meaning.
 
-The code is in [`simlab/src/simlab/adapters/modbus.py`](../../../simlab/src/simlab/adapters/modbus.py) (not copied
-here, so it cannot drift): the `Register` dataclass (address, table, scale, unit, evidence, bounds, `invalid_raw`
-sentinel), `ILLEGAL_CODES = {1, 2, 3}` and `ModbusLink.write` (an exception response with one of those codes raises
-`Refused`, which `refusal_fault` turns into `DeviceFault(..., effect="none")`; any other code, a timeout or a lost
-connection after the write is left to become `unknown`), `_decode` (scale, sign, sentinel), and the `reconcile` hook
-inside `build_server` (read the register back; equal within one scale step is `Reconciled("completed", ...,
-effect="unverified")`, anything else returns `None`).
+### Assign a unit to a gateway
+
+Add a table like this to your [gateway configuration](gateway.md).
+The loopback endpoint is illustrative. The [simulated lab](../../validation/2026-12-12-bhms/README.md#integrating-light-with-modbus-tcp)
+starts a local endpoint and generates matching files on a free port.
+
+```toml file=optical-gateway.toml
+[[upstream]]
+name = "optics"
+type = "modbus-tcp"
+host = "127.0.0.1"
+port = 1502
+unit_id = 11
+profile = "timer.toml"
+read_only = true
+```
+
+Put `timer.toml` next to the gateway file. This example describes a timer
+with one holding register. Each count represents half a millisecond.
+The simulator uses zero-based address 4.
+
+```toml file=timer.toml
+device_id = "timer"
+name = "Simulated optical timer"
+description = "Integration time for the counter"
+capabilities = ["lab.integrator"]
+
+[[registers]]
+name = "exposure"
+table = "holding"
+address = 4
+description = "Integration time"
+unit = "ms"
+scale = 0.5
+minimum = 0.5
+maximum = 20
+writable = true
+```
+
+Save the upstream table as `optical-gateway.toml`. You can check both
+files without connecting to anything.
+
+```python run
+from bhms.gateway.config import load_config
+
+cfg = load_config("optical-gateway.toml")
+upstream, = cfg.upstreams
+print(upstream.name, upstream.read_only)
+```
+
+```text output
+optics True
+```
+
+Start with `read_only = true` and a read-only agent. Check
+`optics/timer` with `bhms_find`, `bhms_describe` and a fresh `bhms_read`.
+Only map registers that are safe to read repeatedly. Startup and periodic
+health checks read the first non-writable register, or the first declared
+register if all are writable. A read that drains a FIFO, resets a counter
+or acknowledges an alarm needs a different driver.
+
+After commissioning, an operator can remove the read-only restriction,
+grant `read`, `lease` and `invoke:optics/timer/set_exposure` under the
+applicable equipment limits, and restart the gateway. The bridge uses the
+action's declared register resource. Use a stable operation key. The
+setpoint action takes `{"value": 10}` for 10 ms. A request for 10.25 ms
+is rejected before dispatch. The adapter supplies no physical stop
+procedure. Keep hazardous loads and command, trigger and pulse registers
+out of this adapter.
+
+### Map values and recover outcomes
+
+- Use `table = "input"` for an input register or `"holding"` for a holding
+  register. One BHMS property maps to one 16-bit word. The default is
+  read-only and `evidence = "reported"`. Only mark independent sensor
+  readings `"measured"`.
+- Numeric values use `(count - offset) * scale`. The optional integer count
+  offset defaults to zero. Scale defaults to one and must be positive.
+  `signed = true` selects two's complement. Use unit `"1"` for counts.
+  The optional `invalid_raw` sentinel is compared before signed conversion.
+  A boolean register uses `boolean = true`, omits the unit and accepts
+  exactly zero or one.
+- A numeric setpoint requires explicit bounds. The driver checks that
+  each bound converts to a register word and back to the same number.
+  For a scale of `0.1`, specify `0.3` directly. Computing the bound as
+  `0.1 + 0.2` in Python produces a slightly larger value and the driver
+  rejects the profile. A write needs a matching acknowledgment and exact
+  readback. A completed action
+  reports the register value with `effect = "unverified"`. Confirm the
+  actual physical change independently before relying on it.
+- A matching write refusal with exception code 1, 2 or 3 proves the
+  command was refused. A mismatched reply or lost connection can leave
+  the action `unknown`. Reconcile the original operation before sending
+  more commands. An acknowledged write followed by a different word
+  fails and may have changed the device.
+- Keep `reconcile_setpoints` off unless the unit has a single controller
+  and the current absolute value suffices for recovery. If enabled, an
+  exact readback can settle an unknown action as completed and unverified.
+  It cannot prove which command established the value. After restart this
+  also needs the original description pin, including the assigned endpoint
+  and register map. Review a changed binding before granting access.
+
+An embedded Python server can call `attach_modbus_tcp` from
+`bhms.drivers.modbus_tcp` with a `ModbusProfile` and a tuple of `Register`
+objects. Attach before starting the server and await `link.close()`
+after shutdown. See the [executable tests](../../../sdk/python/tests/test_modbus_tcp.py).
 
 ## OPC UA
 

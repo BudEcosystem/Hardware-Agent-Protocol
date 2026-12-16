@@ -57,13 +57,13 @@ python -m simlab.agents.report ROOT --out reports/agent-matrix.md
 
 Agents reach the lab only through a `bhms.gateway.Gateway` (principal, scopes and narrowed bounds per agent); the oracle judges
 every operation of every principal. `Judged.truth_source` is kept: Home Assistant verdicts are `caller_rule`, never tallied as
-world-backed. UC6 uses one `cell` device server (arm, handler, reader) because programs run inside one server and a gateway does
-not offer `programs/*`.
+world-backed. UC6 groups the arm, handler and reader in one `cell` server. Gateways can also offer programs.
+Check `server/discover` for the features available on a particular deployment.
 
 ## Decisions
 
 * **Arm model is a parameter.** `World(arm_model=...)` (or `SIMLAB_ARM_MODEL`) attaches any MJCF that has the SO-ARM100's joint
-  and jaw names at `arm_mount` with prefix `arm_`; the BHMS Arm MJCF replaces the Menagerie model without touching a twin.
+  and jaw names at `arm_mount` with prefix `arm_`. The current BHMS arm MJCF has different joint and tool frames. It requires a SimLab arm binding and new taught poses to run these bench scenarios.
 * **Objects are kinematic.** Plate and slide are mocap bodies placed by the ledger (site, gripper tip, or the floor when lost);
   the arm's joint dynamics are real, the grasp is a rule (close within 3 mm), and the reported jaw width comes from what is held.
 * **Microscope face (the plan's spike): yes.** A pymmcore-plus `UniMMCore` accepts Python devices (`loadPyDevice`), so the

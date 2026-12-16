@@ -31,9 +31,30 @@ Core types (`data` members in parentheses):
 | `operation.state` | An operation changed state (`state`, `previousState`) |
 | `operation.resolved` | An `unknown` operation was resolved (`state`, `source`: `device` or `operator`, `principal?`; §6.10) |
 | `operation.late_report` | A terminal report arrived after the operation had ended and did not change it (`outcome`, `evidence`, `state`; BHMS-OPS-072; since 2026-11-15) |
-| `stop` | A stop was requested or its outcome became known (`outcome`, `reason`) |
+| `stop` | A stop was requested or its outcome became known (`outcome`, `reason`, optional `phase`) |
 | `lease.revoked`, `lease.expired` | A lease ended other than by release (`leaseId`) |
 | `policy.changed` | The server's authorization policy changed |
+| `stream.frame` | A frame became available on an open stream (`streamId`, `sequence`, `blobId?`, `mediaType`; since 2026-12-15) |
+
+A server that has already recorded a stop request can mark its later
+`confirmed` or `failed` event with `data.phase` set to `"outcome"`. This
+identifies a follow-up to that request. Leave the marker absent when the
+terminal report is the first notice of a stop, including an unsolicited
+Compact stop. Preserve the marker when forwarding the event.
+
+For program interruption (§8), treat every other `stop` event as a request.
+A stop without a `deviceId` covers the reporting server's equipment. A gateway
+forwarding such a stop records the affected devices by their gateway IDs so
+another gateway can distinguish them from equipment on other connections.
+
+A gateway can have a complete local log while an upstream connection has
+lost events. For a detected upstream gap, record a `device.fault` with
+`data.code` set to `UPSTREAM_EVENTS_GAP` for each affected device under its
+gateway ID. A relay preserves the code and translates each device ID again.
+An optional `data.namespace` describes the source of the diagnostic. Use
+`deviceId` to determine which instruments are affected. The `gap` flag on
+`events/read` still describes the queried log. A later `device.online`
+event cannot establish what happened in the missing interval (§8).
 
 Device-specific types are declared in the description's `events` map and MUST
 NOT equal a core type.
@@ -97,6 +118,13 @@ events or present a discontinuous history as continuous.
 about a device the principal cannot read MUST be skipped, without affecting
 cursor continuity (`gap` stays false).
 
+When serving devices through a durable gateway, save a position for each
+event source before admitting work, including sources that have been quiet
+since connection. Restore the retained interval on reconnect and subscribe
+from the resulting cursor. Advance the saved position after recording the
+corresponding downstream evidence. A fresh binding starts at the current
+head so that earlier events do not interrupt a new program.
+
 ## 9.4 Live events
 
 **BHMS-EVT-020** With `subscriptions/listen` `events.after`, the server MUST first
@@ -104,12 +132,22 @@ deliver retained events after that cursor, then live events, with no duplicate
 and no omission between the two; if the cursor is too old, the acknowledgement
 MUST carry `eventsGap: true`.
 
+For example, a host can save an event before waking an agent, then commit
+its cursor once the handler has recorded the result. If the process stops
+in between, the handler can receive the same event again. A host can derive
+a stable operation key for each step from the original server, epoch,
+account, consumer, cursor and step name. Keep the original intent and
+first-use time under §6.4. Reconcile an uncertain command by read-only
+lookup before proceeding. A saved event cannot reconstruct other events
+lost to a gap or restore expired media references.
+
 ## 9.5 Streams
 
 v0.1 defines no bulk-data streaming (camera frames, waveforms). Actions that
 produce bulk data return a reference in their `result` (for example a URI and a
-digest) defined by the device's `output` schema. A streaming extension is
-expected in a later version.
+digest) defined by the device's `output` schema. In `2026-12-15` (v0.3), bulk data
+and live frame streams are standardized by [Chapter 16](16-streams-and-blobs.md)
+(`blobs/*`, `streams/*`, `ws-binary`, `http-octet`, `unix-shm`).
 
 **BHMS-EVT-030** Observation notifications MUST NOT carry values larger than
 64 KiB of canonical JSON; larger data MUST be returned by reference.

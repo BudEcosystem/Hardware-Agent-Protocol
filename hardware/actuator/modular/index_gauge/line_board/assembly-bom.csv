@@ -1,0 +1,16 @@
+Location,Reference,Qty for four channels,Specification,Connection or assembly requirement,Candidate order code
+Both,J1,8,Phoenix Contact 1715734 MKDS 1.5/3-5.08,Mount screw terminal at the board edge,Phoenix Contact 1715734
+Both,PCB,8,index-line 39 x 32 mm two-layer FR4 nominal 1.6 mm,One board artwork for both ends,
+Field,R1,4,4700 ohm 1% 1W 2512,Pin 1 signal to pin 2 local protected supply,Vishay CRCW25124K70FKEG
+Field,R2,4,750 ohm 1% 1W 2512,Pin 1 signal to midpoint,Vishay CRCW2512750RFKEG
+Field,R4,4,750 ohm 1% 1W 2512,Midpoint to pin 3 amplifier black PNP output,Vishay CRCW2512750RFKEG
+Field,R3,0,Do not populate,Field pin 2 and pin 3 are separate,
+Field,R5,0,Do not populate,Field pin 2 and pin 3 are separate,
+Cabinet,R1,4,3300 ohm 1% 1W 2512,Pin 1 signal to pin 2 field 0 V,Vishay CRCW25123K30FKEG
+Cabinet,R2,4,4990 ohm 1% 1W 2512,Pin 1 signal to midpoint,Vishay CRCW25124K99FKEG
+Cabinet,R4,4,4990 ohm 1% 1W 2512,Midpoint to pin 3 analogue input,Vishay CRCW25124K99FKEG
+Cabinet,R3,4,7870 ohm 1% 1W 2512,Pin 2 field 0 V to pin 3 analogue input,Vishay CRCW25127K87FKEG
+Cabinet,R5,4,7870 ohm 1% 1W 2512,Second parallel path from pin 2 to pin 3,Vishay CRCW25127K87FKEG
+Cabinet,I/O,1,Beckhoff EL3068,Check coupler E-bus current budget and reference input ground,Beckhoff EL3068
+Both,Mounts,16,M3 insulating standoffs or equivalent held by enclosure,Two 3.2 mm board holes per assembly,
+Both,Labels,8,Durable FIELD or CABINET tag and channel number,Record channel continuity and population at installation,

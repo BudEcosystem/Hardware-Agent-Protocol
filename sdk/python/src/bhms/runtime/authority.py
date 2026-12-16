@@ -122,6 +122,20 @@ class Principal:
         return self.has("read")
 
     @property
+    def can_blob_write(self) -> bool:
+        """Whether this principal may write blobs (``blobs:write``, any ``invoke:*`` scope, or ``admin``; §16.2)."""
+        return self.admin or "blobs:write" in self.scopes or any(s.startswith("invoke:") for s in self.scopes)
+
+    def can_write_stream(self, device_id: str, source: str) -> bool:
+        """Check the sink grant independently of blob storage, device visibility and leases (§16)."""
+        return self.has("streams:write") or self.can_invoke(device_id, source, ())
+
+    @property
+    def can_resolve(self) -> bool:
+        """Whether this principal may invoke ``operations/resolve`` (``operations:resolve`` or ``admin``)."""
+        return self.admin or "operations:resolve" in self.scopes
+
+    @property
     def operations_all(self) -> bool:
         """Whether the principal sees every principal's operations (``admin`` or ``operations:read``, §7.4)."""
         return self.admin or "operations:read" in self.scopes
@@ -172,33 +186,44 @@ class _Entry:
     token_digests: tuple[str, ...]
     uids: tuple[int, ...]
     principal: Principal
+    cert_fingerprints: tuple[str, ...] = ()
 
 
 class Policy:
     """Maps a transport :class:`~bhms.transport.base.Peer` to a :class:`Principal`; see the module docstring.
 
     Args:
-        principals: ``{name: {"tokens"?: [sha256 digests], "uids"?: [int], "scopes": [...], "bounds"?: {...},
-            "gateway"?: bool}}``.
+        principals: ``{name: {"tokens"?: [sha256 digests], "uids"?: [int], "certFingerprints"?: [sha256:...],
+            "scopes": [...], "bounds"?: {...}, "gateway"?: bool}}``.
         trust_same_uid: grant ``admin`` to Unix peers running as the server's uid that no entry names.
         stdio_scopes: scopes of the stdio parent.
+        oauth_verifier: optional callable ``(token: str) -> Principal | None`` for OAuth 2.1 / JWT bearer verification.
     """
 
     def __init__(self, principals: dict[str, dict[str, Any]] | None = None, *, trust_same_uid: bool = True,
-                 stdio_scopes: tuple[str, ...] = ("admin",)) -> None:
+                 stdio_scopes: tuple[str, ...] = ("admin",),
+                 oauth_verifier: Callable[[str], Principal | None] | None = None) -> None:
         entries = []
         for name, spec in sorted((principals or {}).items()):
             gateway = bool(spec.get("gateway", False))
-            body = {k: v for k, v in spec.items() if k != "gateway"}
+            cert_fps = tuple(str(fp).lower() for fp in (spec.get("certFingerprints") or spec.get("cert_fingerprints") or ()))
+            body = {k: v for k, v in spec.items() if k not in ("gateway", "certFingerprints", "cert_fingerprints")}
+            # Allow extension scopes such as blobs:write or discovery:* while keeping PolicyPrincipal checks
+            raw_scopes = list(body.get("scopes") or ())
+            extra_scopes = [s for s in raw_scopes if s == "blobs:write" or s.startswith(("io.bhms.", "provisioning:", "discovery:"))]
+            if extra_scopes:
+                body = {**body, "scopes": [s for s in raw_scopes if s not in extra_scopes] or ["read"]}
             parsed = types.PolicyPrincipal.model_validate(body)
+            final_scopes = tuple(raw_scopes) if extra_scopes else tuple(parsed.scopes)
             bounds = {key: {member: types.to_wire(bound) for member, bound in members.items()}
                       for key, members in (parsed.bounds or {}).items()}
             budgets = tuple(Budget.from_wire(types.to_wire(b)) for b in parsed.budgets or ())
             entries.append(_Entry(name, tuple(parsed.tokens or ()), tuple(parsed.uids or ()),
-                                  Principal(name, tuple(parsed.scopes), bounds, gateway, budgets)))
+                                  Principal(name, final_scopes, bounds, gateway, budgets), cert_fps))
         self._entries = tuple(entries)
         self.trust_same_uid = trust_same_uid
         self.stdio = Principal("stdio", stdio_scopes, gateway=True)  # a launching gateway may use g- keys (OPS-037)
+        self.oauth_verifier = oauth_verifier
 
     @classmethod
     def from_document(cls, document: dict[str, Any], **kw: Any) -> Policy:
@@ -228,7 +253,7 @@ class Policy:
         return None
 
     def by_token(self, token: str | None) -> Principal | None:
-        """The principal holding ``token`` (constant-time comparison of digests, BHMS-SEC-002)."""
+        """The principal holding ``token`` (constant-time comparison of digests, BHMS-SEC-002; then optional OAuth 2.1)."""
         if not token:
             return None
         presented = token_digest(token)
@@ -236,6 +261,20 @@ class Policy:
         for entry in self._entries:
             for stored in entry.token_digests:
                 if hmac.compare_digest(stored, presented):
+                    found = entry.principal
+        if found is None and self.oauth_verifier is not None:
+            found = self.oauth_verifier(token)
+        return found
+
+    def by_cert_fingerprint(self, fingerprint: str | None) -> Principal | None:
+        """The principal bound to a verified mTLS client certificate SHA-256 fingerprint."""
+        if not fingerprint:
+            return None
+        target = fingerprint.lower()
+        found = None
+        for entry in self._entries:
+            for stored in entry.cert_fingerprints:
+                if hmac.compare_digest(stored, target):
                     found = entry.principal
         return found
 
@@ -250,8 +289,11 @@ class Policy:
             if self.trust_same_uid and peer.uid == os.getuid():
                 return Principal(f"uid:{peer.uid}", ("admin",))
             return None
-        if peer.kind in ("ws", "http"):
-            return self.by_token(peer.token)
+        if peer.kind in ("ws", "http", "tcp"):
+            if peer.token is not None:
+                return self.by_token(peer.token)
+            if peer.cert_fingerprint is not None:
+                return self.by_cert_fingerprint(peer.cert_fingerprint)
         return None
 
     def check_bounds(self, describe: Any, *, allow_unknown: bool = False) -> None:
@@ -304,6 +346,10 @@ def carried_token(ctx: Any) -> str | None:
 
 def carrier_refusal(peer: Peer) -> BhmsError | None:
     """The refusal of a carrier sent where the transport already identifies the caller (BHMS-SEC-006), else None."""
+    if peer.cert_fingerprint is not None:
+        return BhmsError("UNAUTHORIZED", "this connection is already identified by an mTLS client certificate; a request "
+                         "must not carry a second credential in _meta[\"bhms/authorization\"]",
+                         hint="drop _meta[\"bhms/authorization\"] on mTLS connections (BHMS-SEC-006)")
     if peer.kind in CARRIER_TRANSPORTS and not (peer.kind == "ws" and peer.token is not None):
         return None
     how = {"unix": "the Unix peer credential", "http": "the Authorization header",

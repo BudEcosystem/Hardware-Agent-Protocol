@@ -1,0 +1,1602 @@
+{
+  "requireVerified": false,
+  "unverifiedSamples": 9,
+  "route": "python",
+  "simulated": true,
+  "deviceCount": 24,
+  "calls": {
+    "bhms_find": 1,
+    "bhms_describe": 12,
+    "bhms_lease": 2,
+    "bhms_run_program": 24
+  },
+  "filterDigest": "sha256:75171da265cf2920afa01a59a07c3882b7d1fcfbfeecda405917f1cb57015dd8",
+  "rows": [
+    {
+      "state": "completed",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.2
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "nominal",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 0,
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "state": "completed",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.205
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "upper-edge",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.5,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5505,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 0,
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "state": "completed",
+      "effect": "verified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.205
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": 550,
+      "case": "lower-edge",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          549.5,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5495,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "verified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 0,
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "red-drift",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "blue-drift",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.0
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "unlocked",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          false
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          0
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.0
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "both",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          false
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          0
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "old-sample",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.7
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "unknown-age",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          6000,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 1
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.2
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "invalid",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.2
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "reported-value",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 10,
+      "badSamples": 0
+    },
+    {
+      "state": "completed",
+      "effect": "unverified",
+      "error": null,
+      "replayed": true,
+      "readings": [
+        [
+          450,
+          0.9
+        ],
+        [
+          500,
+          0.7
+        ],
+        [
+          550,
+          0.2
+        ],
+        [
+          600,
+          0.7
+        ],
+        [
+          650,
+          0.9
+        ]
+      ],
+      "minimumNm": null,
+      "case": "reported-result",
+      "acquired": [
+        [
+          450.0,
+          true
+        ],
+        [
+          500.0,
+          true
+        ],
+        [
+          550.0,
+          true
+        ],
+        [
+          600.0,
+          true
+        ],
+        [
+          650.0,
+          true
+        ]
+      ],
+      "commands": [
+        [
+          4500,
+          4500,
+          1
+        ],
+        [
+          5000,
+          5000,
+          1
+        ],
+        [
+          5500,
+          5500,
+          1
+        ],
+        [
+          6000,
+          6000,
+          1
+        ],
+        [
+          6500,
+          6500,
+          1
+        ]
+      ],
+      "history": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "children": [
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "unverified"
+        ],
+        [
+          "completed",
+          "verified"
+        ],
+        [
+          "completed",
+          "verified"
+        ]
+      ],
+      "center": {
+        "state": "completed",
+        "effect": "unverified",
+        "error": null,
+        "mayHaveActed": null
+      },
+      "unverifiedSamples": 1,
+      "verificationReads": 8,
+      "badSamples": 0
+    }
+  ],
+  "badSamples": 6,
+  "spectra": 3
+}

@@ -1,0 +1,340 @@
+{
+  "simulated": true,
+  "route": "node",
+  "pinned": true,
+  "mismatches": 0,
+  "records": [
+    {
+      "slot": "station00",
+      "program": "sha256:cb0aa46c6f8fb2f5dae7ee5de4729b3ad8f044edbebaf79b62c188761a4c0abe",
+      "reviewed": {
+        "meter/station00": "sha256:5992b6cc352ffdaf103f302589a21baee7a3da79fb63efd0b9d58858a3c9ce3a",
+        "lamp/station00": "sha256:da6630b5eb3c433d5e582983b29abe82ad5ea449f5580138990dd9dc338f60aa"
+      },
+      "actual": {
+        "meter/station00": "sha256:5992b6cc352ffdaf103f302589a21baee7a3da79fb63efd0b9d58858a3c9ce3a",
+        "lamp/station00": "sha256:da6630b5eb3c433d5e582983b29abe82ad5ea449f5580138990dd9dc338f60aa"
+      },
+      "changed": [],
+      "preflight": true,
+      "replayed": true,
+      "referenceUw": 120,
+      "trace": [
+        [
+          "sample",
+          120,
+          "uW"
+        ],
+        [
+          "emit",
+          120,
+          "uW"
+        ],
+        [
+          "monitor",
+          120,
+          "uW"
+        ]
+      ],
+      "effect": "verified",
+      "error": null,
+      "field": null,
+      "mayHaveActed": null
+    },
+    {
+      "slot": "station01",
+      "program": "sha256:c1cc965331c5653cf3e3b6513e33003e833891d8b724443179c4c619d636e045",
+      "reviewed": {
+        "meter/station01": "sha256:d842fef830d9bda65ce04d3648b95e18d74904de7ac17ae211c50a0693beee9b",
+        "lamp/station01": "sha256:6114143471aedb0e57af272096b6cd2b48aea11cd0352b6d21e891119de7ae35"
+      },
+      "actual": {
+        "meter/station01": "sha256:b3ead2402f9563cf2605d6a676daeab01487377d5dc340d395a2719bc60b9005",
+        "lamp/station01": "sha256:6114143471aedb0e57af272096b6cd2b48aea11cd0352b6d21e891119de7ae35"
+      },
+      "changed": [
+        "meter/station01"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 130,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.meter/station01",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station02",
+      "program": "sha256:226410f7045c9c71e9419759f6a4d9a8e48ed0b8cc856ee32d0a154b196f543f",
+      "reviewed": {
+        "meter/station02": "sha256:bd47d82da73f63caa482626cc0ea54fdcaf1cce00be82b33b146c5f6d7bce3f3",
+        "lamp/station02": "sha256:69b7193e1b058f207a339423447ad407cd9bc3cad931680feda43601273b9243"
+      },
+      "actual": {
+        "meter/station02": "sha256:bd47d82da73f63caa482626cc0ea54fdcaf1cce00be82b33b146c5f6d7bce3f3",
+        "lamp/station02": "sha256:d86d1c31b5d38669a5603d676e421373d12c8982b19c2dbaa4435e84a7967c52"
+      },
+      "changed": [
+        "lamp/station02"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 140,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.lamp/station02",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station03",
+      "program": "sha256:584bd4c3e2bdbec9281f869399d305d4babcac2f4f05ead15d13b5e746f0530a",
+      "reviewed": {
+        "meter/station03": "sha256:1e1acd56e53e1e011096cb6ee2f606e96afec233539adc45b9baf397a459712b",
+        "lamp/station03": "sha256:3a311ea8a26dc6913042ef4a2654b85b5160f8837436e8e5179047b47409c48b"
+      },
+      "actual": {
+        "meter/station03": "sha256:1e1acd56e53e1e011096cb6ee2f606e96afec233539adc45b9baf397a459712b",
+        "lamp/station03": "sha256:3a311ea8a26dc6913042ef4a2654b85b5160f8837436e8e5179047b47409c48b"
+      },
+      "changed": [],
+      "preflight": true,
+      "replayed": true,
+      "referenceUw": 150,
+      "trace": [
+        [
+          "sample",
+          150,
+          "uW"
+        ],
+        [
+          "emit",
+          150,
+          "uW"
+        ],
+        [
+          "monitor",
+          150,
+          "uW"
+        ]
+      ],
+      "effect": "verified",
+      "error": null,
+      "field": null,
+      "mayHaveActed": null
+    },
+    {
+      "slot": "station04",
+      "program": "sha256:49e8dc5e0eafb17b39826a4f2147b05544b2fd89388c3016e5dbe3269319d892",
+      "reviewed": {
+        "meter/station04": "sha256:ec68cfb54d800fb7945a50998036e03f731b328b4f57a001703f71f4638e2f38",
+        "lamp/station04": "sha256:afba6ce713d945f40827e3cf5292ce4cce181c41cad2ca9f5b6c791da5d61a4c"
+      },
+      "actual": {
+        "meter/station04": "sha256:0a55b31d8a36a4990df53514449e84a2cff6db1c9497aed73425f6d76b7e43f5",
+        "lamp/station04": "sha256:afba6ce713d945f40827e3cf5292ce4cce181c41cad2ca9f5b6c791da5d61a4c"
+      },
+      "changed": [
+        "meter/station04"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 160,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.meter/station04",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station05",
+      "program": "sha256:078defc921a7954df12f62a3122e267024ce63b4ab3f0a7a755d22767e002cc9",
+      "reviewed": {
+        "meter/station05": "sha256:9f983f1c7b0d210f0be51f435285cc2645deb52f8c8ea0eff50469ec45a66cf4",
+        "lamp/station05": "sha256:5bce5a4c6f00d0bbbdfd31edcc75914a704d099ac1132ddb0098b64460289855"
+      },
+      "actual": {
+        "meter/station05": "sha256:9f983f1c7b0d210f0be51f435285cc2645deb52f8c8ea0eff50469ec45a66cf4",
+        "lamp/station05": "sha256:840f07f03d831d289eaa20dc22f28b771cf23cacfecf753d3f3edcac00aa922d"
+      },
+      "changed": [
+        "lamp/station05"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 170,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.lamp/station05",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station06",
+      "program": "sha256:7f1593c71e05dd1fc071660faf6bedf2e35a4bd33ac66ecc5c3923d73c7a2bcf",
+      "reviewed": {
+        "meter/station06": "sha256:77b32b9ec0730198b7d80ab308ba5600a0b2eef07ccadb52a2c28ac45cf16e84",
+        "lamp/station06": "sha256:200c12c7cbf062200e7a3c4fb95320e74c39bc27256643d612963bdb40575268"
+      },
+      "actual": {
+        "meter/station06": "sha256:77b32b9ec0730198b7d80ab308ba5600a0b2eef07ccadb52a2c28ac45cf16e84",
+        "lamp/station06": "sha256:200c12c7cbf062200e7a3c4fb95320e74c39bc27256643d612963bdb40575268"
+      },
+      "changed": [],
+      "preflight": true,
+      "replayed": true,
+      "referenceUw": 180,
+      "trace": [
+        [
+          "sample",
+          180,
+          "uW"
+        ],
+        [
+          "emit",
+          180,
+          "uW"
+        ],
+        [
+          "monitor",
+          180,
+          "uW"
+        ]
+      ],
+      "effect": "verified",
+      "error": null,
+      "field": null,
+      "mayHaveActed": null
+    },
+    {
+      "slot": "station07",
+      "program": "sha256:801d36c877cea1f170527e375b323abb3b949978e2b30a1645e560a84d108278",
+      "reviewed": {
+        "meter/station07": "sha256:3963f91a909725585d3963b116713c653af0779cea8154ed4a84cc6f91360931",
+        "lamp/station07": "sha256:fec642725c5c2450d2ec28cbc8558dab288e75cc1e3bfb3fa1369732d1686f02"
+      },
+      "actual": {
+        "meter/station07": "sha256:622a88c8ba44b6f9d1797ae5d6c2531febbafdff740cb929c1c5883623ecca68",
+        "lamp/station07": "sha256:fec642725c5c2450d2ec28cbc8558dab288e75cc1e3bfb3fa1369732d1686f02"
+      },
+      "changed": [
+        "meter/station07"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 190,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.meter/station07",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station08",
+      "program": "sha256:31e2002f1b53bd5795b4797a2eabd11432c4300487959846f2e3ebbb29d4d02d",
+      "reviewed": {
+        "meter/station08": "sha256:b563c3c2bc4f8ca3312dc8dd04521de14eb820d78da59097a75a8119730d213a",
+        "lamp/station08": "sha256:d50c647860b9b5414e8f4bef47db6101ca9499e790ed605f26bf166740c638d6"
+      },
+      "actual": {
+        "meter/station08": "sha256:b563c3c2bc4f8ca3312dc8dd04521de14eb820d78da59097a75a8119730d213a",
+        "lamp/station08": "sha256:5c90c3291c14bc04a85472a877aa2e5073dc8d9972ce26db5fba0483d944c4dd"
+      },
+      "changed": [
+        "lamp/station08"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 200,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.lamp/station08",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station09",
+      "program": "sha256:a588c72cdf6d7821f454ca61e2d5b4ac2a8d706b12a1df8febe5ff9f3a463a9e",
+      "reviewed": {
+        "meter/station09": "sha256:480868d7d185b529c25aafe1753919991765c4a6f756278960b3ad83c654b1ca",
+        "lamp/station09": "sha256:0544316776a8da8753f319f82c078f1fe71eb00a08713c7567bb4939424ed176"
+      },
+      "actual": {
+        "meter/station09": "sha256:480868d7d185b529c25aafe1753919991765c4a6f756278960b3ad83c654b1ca",
+        "lamp/station09": "sha256:0544316776a8da8753f319f82c078f1fe71eb00a08713c7567bb4939424ed176"
+      },
+      "changed": [],
+      "preflight": true,
+      "replayed": true,
+      "referenceUw": 210,
+      "trace": [
+        [
+          "sample",
+          210,
+          "uW"
+        ],
+        [
+          "emit",
+          210,
+          "uW"
+        ],
+        [
+          "monitor",
+          210,
+          "uW"
+        ]
+      ],
+      "effect": "verified",
+      "error": null,
+      "field": null,
+      "mayHaveActed": null
+    },
+    {
+      "slot": "station10",
+      "program": "sha256:a7e01edb3c0dfefbca37ed321467308e87a71bd25cf43863339c432f10b9e09c",
+      "reviewed": {
+        "meter/station10": "sha256:167a76c2fff1e19efd580dd71cc9f94b3d663553bf604e7d6e17f2775bf09bcf",
+        "lamp/station10": "sha256:3f2cb5612352127d6a53a77774d75cd4450fc3304440054957ecaee517b503e1"
+      },
+      "actual": {
+        "meter/station10": "sha256:22914835f2de74bd340ddbed1a7811d62c2151296b8998d6cb2ba7ac0387c4a1",
+        "lamp/station10": "sha256:3f2cb5612352127d6a53a77774d75cd4450fc3304440054957ecaee517b503e1"
+      },
+      "changed": [
+        "meter/station10"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 220,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.meter/station10",
+      "mayHaveActed": false
+    },
+    {
+      "slot": "station11",
+      "program": "sha256:bca002dbb978329aa7710f085ec0b8f92dfd7bcc5da6c4ff14c12847599fd5f1",
+      "reviewed": {
+        "meter/station11": "sha256:139766ea352e7f01f1b520329b15d6c3e2525dfb350a5a00098ec98febfc1e88",
+        "lamp/station11": "sha256:e5d629eefa4c11cf1ad874fdc6ceab9109b41de0b503cd015ed9971816ce4e81"
+      },
+      "actual": {
+        "meter/station11": "sha256:139766ea352e7f01f1b520329b15d6c3e2525dfb350a5a00098ec98febfc1e88",
+        "lamp/station11": "sha256:0615c00b508f6e147c0acce81dd4c136d0cf01dbb2a65fbc7be01aee49077c78"
+      },
+      "changed": [
+        "lamp/station11"
+      ],
+      "preflight": false,
+      "replayed": true,
+      "referenceUw": 230,
+      "trace": [],
+      "effect": null,
+      "error": "STALE",
+      "field": "program.descriptionDigests.lamp/station11",
+      "mayHaveActed": false
+    }
+  ]
+}

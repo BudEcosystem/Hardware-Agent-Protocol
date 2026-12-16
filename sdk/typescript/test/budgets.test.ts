@@ -18,6 +18,21 @@ async function setup(b: Budget = budget, stateDir?: string): Promise<Rig> {
 }
 const connect = (r: Rig, scopes = ["read", "invoke:axis-1/*"]) => r.connect({ principal: "budgeted", scopes });
 
+test("preview checks remaining budget without reserving it or dispatching", async () => {
+  const r = await setup();
+  try {
+    const c = await connect(r);
+    for (let i = 0; i < 2; i++) {
+      const result = await c.actionsDryRun("axis-1", "pulse", { count: 2 });
+      assert.deepEqual(result.projectedCharges, [{ budgetId: "total", amount: 2 }]);
+    }
+    assert.equal((await counters(r.client)).pulses, 0);
+    await c.actionsInvoke("axis-1", "pulse", { count: 2 }, { waitMs: 2000 });
+    await assert.rejects(c.actionsDryRun("axis-1", "pulse", { count: 2 }), denied);
+    assert.equal((await counters(r.client)).pulses, 2);
+  } finally { await r.close(); }
+});
+
 test("budget admission is atomic across racing calls and same-key replay never charges twice", async () => {
   const r = await setup();
   try {

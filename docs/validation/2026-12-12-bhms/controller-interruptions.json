@@ -1,0 +1,78 @@
+{
+  "stations": 7,
+  "devices": 21,
+  "leaseMs": 1800,
+  "leasesRemaining": 0,
+  "controls": [
+    {
+      "incident": "before-reservation",
+      "reportedPossibleEffect": false,
+      "review": "incomplete operation reservation",
+      "massReads": 1,
+      "resistanceReads": 0,
+      "lookups": 0,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "before-send",
+      "reportedPossibleEffect": false,
+      "review": "bhms_operation STALE",
+      "massReads": 1,
+      "resistanceReads": 0,
+      "lookups": 4,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "missing-store",
+      "reportedPossibleEffect": false,
+      "review": "store unavailable",
+      "massReads": 4,
+      "resistanceReads": 3,
+      "lookups": 0,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "changed-job",
+      "reportedPossibleEffect": false,
+      "review": "job or device contract changed",
+      "massReads": 4,
+      "resistanceReads": 3,
+      "lookups": 0,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "changed-limits",
+      "reportedPossibleEffect": false,
+      "review": "job or device contract changed",
+      "massReads": 4,
+      "resistanceReads": 3,
+      "lookups": 0,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "changed-part",
+      "reportedPossibleEffect": false,
+      "review": "part changed",
+      "massReads": 4,
+      "resistanceReads": 3,
+      "lookups": 4,
+      "newCommands": 0,
+      "routed": 0
+    },
+    {
+      "incident": "failed-reading",
+      "reportedPossibleEffect": true,
+      "review": "bhms_operation failed",
+      "massReads": 4,
+      "resistanceReads": 1,
+      "lookups": 4,
+      "newCommands": 0,
+      "routed": 0
+    }
+  ]
+}

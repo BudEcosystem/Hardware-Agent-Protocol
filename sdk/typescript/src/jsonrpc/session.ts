@@ -37,6 +37,12 @@ export interface Peer {
   scopes?: string[];
   /** Bearer token presented on a WebSocket upgrade, if any (never logged). */
   token?: string;
+  /** Client certificate SHA-256 fingerprint (`sha256:<hex>`) for mTLS peers. */
+  certFingerprint?: string;
+  /** Client certificate Common Name (CN) for mTLS peers. */
+  certCn?: string;
+  /** Client certificate subject string for mTLS peers. */
+  certSubject?: string;
 }
 
 export interface TransportSink {
@@ -68,6 +74,8 @@ export class TransportClosed extends Error {
 }
 
 export interface Notification {
+  /** Local delivery guard for an outgoing subscription. Never sent over the wire. */
+  canDeliver?: () => boolean;
   method: string;
   params: Record<string, unknown>;
 }
@@ -83,6 +91,8 @@ export interface RequestContext {
   session: Session;
   /** Aborted when the client cancelled this request or the connection closed. */
   signal: AbortSignal;
+  /** Optional routing target from the Streamable HTTP `BHMS-Target` header. */
+  target?: string;
 }
 
 export type HandlerResult = Record<string, unknown> | AsyncIterable<Notification | Complete>;
@@ -246,6 +256,11 @@ export class Session {
     await this.waitClosed();
   }
 
+  /** Abandon a failed link immediately. Never wait for a blocked send or flush queued work to a dead peer. */
+  abort(): void {
+    void this.teardown(new TransportClosed("session aborted"));
+  }
+
   /** Wait up to `timeoutMs` for detached handlers; survivors are logged, never cancelled (BHMS-TRN-005). */
   async drain(timeoutMs: number): Promise<void> {
     if (this.detached.size === 0) return;
@@ -259,7 +274,7 @@ export class Session {
 
   // ---------------------------------------------------------------------------------------------------- outbound
 
-  private enqueue(text: string): Promise<void> {
+  private enqueue(text: string, canDeliver?: () => boolean): Promise<void> {
     if (this.closedFlag) return Promise.reject(new TransportClosed("session is closed"));
     const bytes = Buffer.byteLength(text);
     if (bytes > this.maxMessageBytes) return Promise.reject(new RangeError(`message of ${bytes} bytes exceeds the ${this.maxMessageBytes} byte limit`));
@@ -271,7 +286,8 @@ export class Session {
     }
     const p = this.sendChain.then(async () => {
       try {
-        await this.transport.send(text);
+        if (this.closedFlag) throw new TransportClosed("session is closed");
+        if (!canDeliver || canDeliver()) await this.transport.send(text);
       } finally {
         this.queuedBytes -= bytes;
       }
@@ -456,7 +472,7 @@ export class Session {
       this.sendError(id, { code: METHOD_NOT_FOUND, message: `method not found: ${String(m.method)}` });
       return;
     }
-    if (this.inflight.size + this.detached.size >= this.maxInflight) {
+    if (m.method !== "stop" && this.inflight.size + this.detached.size >= this.maxInflight) {
       this.sendRaw({ jsonrpc: "2.0", id, error: new BhmsError("BUSY", "too many requests in flight", { hint: "retry later with the same operationKey" }).toJsonRpc() });
       return;
     }
@@ -525,7 +541,7 @@ export class Session {
           return;
         }
         const params = { ...item.params, _meta: { ...((item.params._meta as object | undefined) ?? {}), ...tag } };
-        await this.enqueue(JSON.stringify({ jsonrpc: "2.0", method: item.method, params })).catch(() => undefined);
+        await this.enqueue(JSON.stringify({ jsonrpc: "2.0", method: item.method, params }), item.canDeliver).catch(() => undefined);
       }
     } catch (e) {
       if (!entry.abandoned) this.sendRaw({ jsonrpc: "2.0", id: ctx.id, error: this.errorObject(e) });

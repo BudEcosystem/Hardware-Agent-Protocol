@@ -1,0 +1,237 @@
+{
+  "schema": "tendobrick-bench-qual-v1",
+  "spec_version": "TENDOBRICK-V1.3.1",
+  "test_id": "B1_CREEP_FATIGUE",
+  "test_name": "24-Hr Dyneema Creep & 10,000-Cycle Fatigue Qualification",
+  "timestamp_utc": "2026-12-16T02:54:04Z",
+  "execution_mode": "HIL_EMULATED_DRY_RUN",
+  "physical_bench_signoff": "PENDING_PHYSICAL_UNIT_1",
+  "unit_serial": "TB-V131-UNIT-001",
+  "operator": "automated-bench-qual",
+  "host": {
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "python": "3.14.3"
+  },
+  "primary_unit_passed": true,
+  "negative_control_properly_rejected": true,
+  "primary_unit": {
+    "unit_label": "HEALTHY_PRESTRETCHED_UNIT",
+    "overall_passed": true,
+    "failed_gates": [],
+    "acceptance_gates": {
+      "stabilized_creep_pct": {
+        "measured": 0.7388,
+        "limit": 1.2,
+        "operator": "<=",
+        "unit": "%",
+        "passed": true
+      },
+      "final_10k_tcp_drift_mm": {
+        "measured": 0.0929,
+        "max_observed_mm": 0.0932,
+        "limit": 0.15,
+        "operator": "<=",
+        "unit": "mm",
+        "passed": true
+      },
+      "post_10k_j2_pluck_hz": {
+        "measured": 1636.1,
+        "limit": 1550.0,
+        "operator": ">=",
+        "unit": "Hz",
+        "passed": true
+      }
+    },
+    "circuits_24h_hang": {
+      "J2_SHOULDER_TWIN_170N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.2435,
+          "eps_kv_pct": 0.3449,
+          "tau_kv_hr": 2.2133,
+          "c_log_pct": 0.0396,
+          "r_squared": 0.994617
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.1469,
+          "k_nb_pct_per_hr_n": 0.3426,
+          "n_exponent": 0.1914,
+          "r_squared": 0.897348
+        },
+        "stabilized_24h_creep_pct": 0.7388,
+        "last_6h_delta_pct": -0.0012,
+        "last_6h_delta_mm_per_m": -0.012
+      },
+      "J3_ELBOW_SINGLE_120N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.2054,
+          "eps_kv_pct": 0.3042,
+          "tau_kv_hr": 2.0541,
+          "c_log_pct": 0.036,
+          "r_squared": 0.994528
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.1246,
+          "k_nb_pct_per_hr_n": 0.3056,
+          "n_exponent": 0.1873,
+          "r_squared": 0.891953
+        },
+        "stabilized_24h_creep_pct": 0.6542,
+        "last_6h_delta_pct": 0.008,
+        "last_6h_delta_mm_per_m": 0.08
+      },
+      "J45_WRIST_SINGLE_80N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.1594,
+          "eps_kv_pct": 0.2287,
+          "tau_kv_hr": 1.9086,
+          "c_log_pct": 0.0316,
+          "r_squared": 0.992752
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.097,
+          "k_nb_pct_per_hr_n": 0.242,
+          "n_exponent": 0.185,
+          "r_squared": 0.895194
+        },
+        "stabilized_24h_creep_pct": 0.5161,
+        "last_6h_delta_pct": 0.0088,
+        "last_6h_delta_mm_per_m": 0.088
+      }
+    },
+    "fatigue_10k_cycles": {
+      "total_cycles": 10000,
+      "final_tcp_drift_mm": 0.0929,
+      "max_tcp_drift_mm": 0.0932,
+      "pre_10k_pluck_hz": {
+        "J2_SHOULDER_TWIN": 1694.2,
+        "J3_ELBOW_SINGLE": 2070.4,
+        "J45_WRIST_SINGLE": 1336.5
+      },
+      "post_10k_pluck_hz": {
+        "J2_SHOULDER_TWIN": 1636.1,
+        "J3_ELBOW_SINGLE": 2008.07,
+        "J45_WRIST_SINGLE": 1301.02
+      },
+      "post_10k_recovered_tension_n": {
+        "J2_total_N": 79.31,
+        "J3_N": 56.46,
+        "J45_wrist_N": 23.7
+      }
+    }
+  },
+  "negative_control_defective_unit": {
+    "unit_label": "DEFECTIVE_UNPRESTRETCHED_NEG_CTRL",
+    "overall_passed": false,
+    "failed_gates": [
+      "stabilized_creep_pct",
+      "final_10k_tcp_drift_mm",
+      "post_10k_j2_pluck_hz"
+    ],
+    "acceptance_gates": {
+      "stabilized_creep_pct": {
+        "measured": 2.5131,
+        "limit": 1.2,
+        "operator": "<=",
+        "unit": "%",
+        "passed": false
+      },
+      "final_10k_tcp_drift_mm": {
+        "measured": 0.4519,
+        "max_observed_mm": 0.4845,
+        "limit": 0.15,
+        "operator": "<=",
+        "unit": "mm",
+        "passed": false
+      },
+      "post_10k_j2_pluck_hz": {
+        "measured": 1312.03,
+        "limit": 1550.0,
+        "operator": ">=",
+        "unit": "Hz",
+        "passed": false
+      }
+    },
+    "circuits_24h_hang": {
+      "J2_SHOULDER_TWIN_170N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.4052,
+          "eps_kv_pct": 1.3365,
+          "tau_kv_hr": 4.7208,
+          "c_log_pct": 0.1999,
+          "r_squared": 0.999124
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.0435,
+          "k_nb_pct_per_hr_n": 1.0531,
+          "n_exponent": 0.2864,
+          "r_squared": 0.958568
+        },
+        "stabilized_24h_creep_pct": 2.5131,
+        "last_6h_delta_pct": 0.059,
+        "last_6h_delta_mm_per_m": 0.59
+      },
+      "J3_ELBOW_SINGLE_120N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.3729,
+          "eps_kv_pct": 1.1498,
+          "tau_kv_hr": 4.3847,
+          "c_log_pct": 0.1647,
+          "r_squared": 0.999032
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.0631,
+          "k_nb_pct_per_hr_n": 0.9227,
+          "n_exponent": 0.2771,
+          "r_squared": 0.952609
+        },
+        "stabilized_24h_creep_pct": 2.1328,
+        "last_6h_delta_pct": 0.0427,
+        "last_6h_delta_mm_per_m": 0.427
+      },
+      "J45_WRIST_SINGLE_80N": {
+        "kelvin_voigt_log": {
+          "eps0_pct": 0.288,
+          "eps_kv_pct": 0.8655,
+          "tau_kv_hr": 4.1449,
+          "c_log_pct": 0.135,
+          "r_squared": 0.998214
+        },
+        "norton_bailey": {
+          "eps0_pct": 0.0505,
+          "k_nb_pct_per_hr_n": 0.7288,
+          "n_exponent": 0.2712,
+          "r_squared": 0.949482
+        },
+        "stabilized_24h_creep_pct": 1.6706,
+        "last_6h_delta_pct": 0.0418,
+        "last_6h_delta_mm_per_m": 0.418
+      }
+    },
+    "fatigue_10k_cycles": {
+      "total_cycles": 10000,
+      "final_tcp_drift_mm": 0.4519,
+      "max_tcp_drift_mm": 0.4845,
+      "pre_10k_pluck_hz": {
+        "J2_SHOULDER_TWIN": 1691.0,
+        "J3_ELBOW_SINGLE": 2065.0,
+        "J45_WRIST_SINGLE": 1334.0
+      },
+      "post_10k_pluck_hz": {
+        "J2_SHOULDER_TWIN": 1312.03,
+        "J3_ELBOW_SINGLE": 1643.06,
+        "J45_WRIST_SINGLE": 1085.55
+      },
+      "post_10k_recovered_tension_n": {
+        "J2_total_N": 51.0,
+        "J3_N": 37.8,
+        "J45_wrist_N": 16.5
+      }
+    },
+    "expected_outcome": "REJECT",
+    "verification_passed": true
+  },
+  "artifacts": {
+    "plot_png": "/home/bud/Desktop/bud/hms/universal_arm/bench_qual/out/b1_creep_fatigue.png"
+  },
+  "report_sha256": "sha256:b732b9e2014b88c3a5c5527f03c33becd19230a16ff67b8dd34c1499c2715bf5"
+}

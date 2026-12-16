@@ -1,0 +1,68 @@
+* TendoBrick v1.3.1 — 13-Conductor L1/L2 Flex Loom (450 mm) Coupled PWM-to-I2C1 & R_id Crosstalk Audit (Ngspice-42)
+* Worst-case unmitigated vs hardware-mitigated (100 nF RC on KDOCK_RID_ADC + twisted GND guard)
+
+* ----------------------------------------------------------------------------
+* Aggressor: 11.8V / 20 kHz PWM motor drive (P2_TSA & Local J6 N20, 50 ns edges, 1.0 A peak)
+* ----------------------------------------------------------------------------
+V_pwm pwm_src 0 PULSE(0 11.8 10u 50n 50n 25u 50u)
+R_pwm_s pwm_src pwm_line 0.35
+L_pwm pwm_line pwm_end 220n
+R_mot_load pwm_end 0 11.8
+
+* ----------------------------------------------------------------------------
+* Victim 1A (UNMITIGATED): KDOCK_RID_ADC (22 kOhm R_ref, Bin 01 = 1.2 kOhm, R_ON = 300 Ohm)
+* Capacitive coupling C_m = 15 pF across 450 mm adjacent unshielded 26 AWG ribbon!
+* ----------------------------------------------------------------------------
+V33 v33 0 DC 3.3
+R_ref_u v33 rid_u 22000
+R_ron_u rid_u rid_u_n 300
+R_id_u rid_u_n 0 1200
+C_adc_u rid_u 0 12p
+C_mut_rid_u pwm_line rid_u 15p
+
+* ----------------------------------------------------------------------------
+* Victim 1B (MITIGATED — Rs 1 100 nF ceramic cap on GPIO36 + twisted ground return C_m = 3 pF):
+* ----------------------------------------------------------------------------
+R_ref_m v33 rid_m 22000
+R_ron_m rid_m rid_m_n 300
+R_id_m rid_m_n 0 1200
+* 100 nF low-pass decoupling cap right at ESP32 GPIO36 (RC tau = 1.4 kOhm * 100 nF = 0.14 ms << 10 ms tool-ID debounce!)
+C_filt_m rid_m 0 100n
+C_mut_rid_m pwm_line rid_m 3p
+
+* ----------------------------------------------------------------------------
+* Victim 2A (UNMITIGATED): Distal 100 kHz I2C1 SDA (2.2 kOhm pull-up, 100 Ohm damping, 55 pF bus)
+* Capacitive coupling C_m = 15 pF directly from unshielded adjacent PWM line
+* ----------------------------------------------------------------------------
+R_pu_u v33 i2c_u_sda 2200
+R_dmp_u i2c_u_sda i2c_u_mux 100
+R_mux_u i2c_u_mux i2c_u_drv 300
+C_bus_u i2c_u_sda 0 55p
+C_mut_i2c_u pwm_line i2c_u_sda 15p
+* Slave holding SDA LOW (worst-case V_OL margin test under PWM rising edge!)
+S_i2c_u i2c_u_drv 0 v_low_hold 0 SW_ON
+V_low_hold v_low_hold 0 DC 3.3
+.model SW_ON SW(Ron=20 Roff=10Meg Vt=1.5)
+
+* ----------------------------------------------------------------------------
+* Victim 2B (MITIGATED — Shielded/Twisted I2C1 pair + GND separation: C_m = 2.5 pF)
+* ----------------------------------------------------------------------------
+R_pu_m v33 i2c_m_sda 2200
+R_dmp_m i2c_m_sda i2c_m_mux 100
+R_mux_m i2c_m_mux i2c_m_drv 300
+C_bus_m i2c_m_sda 0 55p
+C_mut_i2c_m pwm_line i2c_m_sda 2.5p
+S_i2c_m i2c_m_drv 0 v_low_hold 0 SW_ON
+
+.tran 20n 120u
+.meas tran rid_u_dc AVG v(rid_u) FROM=1u TO=9u
+.meas tran rid_u_max MAX v(rid_u) FROM=9.5u TO=65u
+.meas tran rid_u_min MIN v(rid_u) FROM=9.5u TO=65u
+.meas tran rid_m_dc AVG v(rid_m) FROM=1u TO=9u
+.meas tran rid_m_max MAX v(rid_m) FROM=9.5u TO=65u
+.meas tran rid_m_min MIN v(rid_m) FROM=9.5u TO=65u
+.meas tran i2c_u_vol_dc AVG v(i2c_u_sda) FROM=1u TO=9u
+.meas tran i2c_u_vol_peak MAX v(i2c_u_sda) FROM=9.5u TO=65u
+.meas tran i2c_m_vol_dc AVG v(i2c_m_sda) FROM=1u TO=9u
+.meas tran i2c_m_vol_peak MAX v(i2c_m_sda) FROM=9.5u TO=65u
+.end

@@ -1,0 +1,5 @@
+(footprint "Mount1p82" (version 20240108) (generator pcbnew) (layer "F.Cu")
+ (fp_text reference "REF**" (at 0 -3)(layer "F.SilkS")(effects (font(size .65 .65)(thickness .10))))
+ (fp_text value "Mount1p82" (at 0 3)(layer "F.Fab")(effects (font(size .65 .65)(thickness .10))))
+(fp_rect (start -1.575 -1.575) (end 1.575 1.575)(stroke(width 0.05)(type default))(fill none)(layer "F.CrtYd"))
+(pad "" np_thru_hole circle (at 0 0)(size 1.82 1.82)(drill 1.82)(layers "*.Cu" "*.Mask")))

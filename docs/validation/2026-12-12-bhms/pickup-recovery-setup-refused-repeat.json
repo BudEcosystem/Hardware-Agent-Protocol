@@ -1,0 +1,26 @@
+{
+  "action": "prepare_vision",
+  "state": "failed",
+  "message": "Model setup failed: No CPU pickup profile met the 2700 ms setup budget. Check vision_readiness.profileTrials and reduce compute load before retrying.",
+  "setupBudgetMs": 2700,
+  "profileTrials": [
+    {
+      "name": "full",
+      "referenceMaxSide": 640,
+      "detectionMaxSide": 640,
+      "maskSide": 1024,
+      "fits": false,
+      "referenceMs": 5619.3
+    },
+    {
+      "name": "reduced",
+      "referenceMaxSide": 448,
+      "detectionMaxSide": 384,
+      "maskSide": 288,
+      "fits": false,
+      "referenceMs": 3309.5
+    }
+  ],
+  "rules": 0,
+  "alerts": 0
+}

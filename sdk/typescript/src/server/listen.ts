@@ -8,7 +8,7 @@
  * up, `unauthorized` when its `read` scope was revoked (authorization is re-evaluated at every delivery, BHMS-LIF-042).
  * When the client cancels or disconnects the generator is simply closed and sends nothing more (BHMS-LIF-051).
  *
- * The per-subscription queue is bounded (1024). On overflow the oldest observation notifications are dropped first;
+ * Each subscription buffers 1024 items plus the one triggering overflow. The oldest observations are dropped first;
  * notifications for terminal operation states are never dropped, and if the queue is full of undroppable items the
  * subscription ends with `overflow` rather than blocking device work (BHMS-LIF-043).
  *
@@ -32,8 +32,15 @@ interface Item {
   droppable: boolean;
 }
 
+type Subscribe = DeviceServer["observations"]["subscribe"];
+type ListenerServer = Pick<DeviceServer, "policy" | "deviceListeners" | "events" | "closingSignal"> & {
+  devices: Pick<DeviceServer["devices"], "has" | "get">;
+  journal: Pick<DeviceServer["journal"], "get" | "listeners">;
+  observations: { subscribe(...args: Parameters<Subscribe>): (() => void) | Promise<(() => void) | undefined> };
+};
+
 export async function* listen(
-  srv: DeviceServer,
+  srv: ListenerServer,
   principal: Principal,
   peer: Peer,
   filter: SubscriptionFilter,
@@ -49,12 +56,14 @@ export async function* listen(
   const poke = (): void => { const w = wake; wake = undefined; w?.(); };
   const push = (item: Item): void => {
     if (end) return;
-    if (queue.length >= MAX_QUEUE) {
-      const i = queue.findIndex((q) => q.droppable);
-      if (i < 0) { end = "overflow"; poke(); return; }
-      queue.splice(i, 1);
-    }
     queue.push(item);
+    if (queue.length > MAX_QUEUE) {
+      // The incoming item can itself be droppable, or the terminal operation
+      // we must deliver before ending the stream. Stop accepting on overflow.
+      const i = queue.findIndex((q) => q.droppable);
+      if (i < 0) end = "overflow";
+      else queue.splice(i, 1);
+    }
     poke();
   };
   const refuse = (path: string, code: ConstructorParameters<typeof BhmsError>[0], hint: string): void => { refused.push({ path, bhmsCode: code, hint }); };
@@ -106,22 +115,24 @@ export async function* listen(
     // observations
     if (filter.observations) {
       const accepted: NonNullable<SubscriptionFilter["observations"]> = [];
-      filter.observations.forEach((o, i) => {
+      for (const [i, o] of filter.observations.entries()) {
         const dev = srv.devices.get(o.deviceId);
-        if (!dev) { refuse(`observations[${i}]`, "UNKNOWN_DEVICE", "devices/list shows the devices you can use"); return; }
+        if (!dev) { refuse(`observations[${i}]`, "UNKNOWN_DEVICE", "devices/list shows the devices you can use"); continue; }
         const spec = dev.properties.get(o.property);
-        if (!spec) { refuse(`observations[${i}]`, "INVALID_ARGUMENT", `the properties are: ${[...dev.properties.keys()].sort().join(", ")}`); return; }
-        if (!spec.observable) { refuse(`observations[${i}]`, "UNSUPPORTED", `${o.property} is not observable; read it with properties/read`); return; }
+        if (!spec) { refuse(`observations[${i}]`, "INVALID_ARGUMENT", `the properties are: ${[...dev.properties.keys()].sort().join(", ")}`); continue; }
+        if (!spec.observable) { refuse(`observations[${i}]`, "UNSUPPORTED", `${o.property} is not observable; read it with properties/read`); continue; }
         if (spec.readEffect === "transaction" && !principal.canInvoke(dev.deviceId, spec.name, dev.capabilities)) {
           refuse(`observations[${i}]`, "UNAUTHORIZED", `a subscription would start device transactions; missing scope invoke:${dev.deviceId}/${spec.name} (BHMS-OBS-022)`);
-          return;
+          continue;
         }
-        accepted.push(o);
-        const off = srv.observations.subscribe(dev, o.property, o.minIntervalMs, (n) => {
+        const subscription = srv.observations.subscribe(dev, o.property, o.minIntervalMs, (n) => {
           push({ note: { method: "notifications/observation", params: { deviceId: n.deviceId, property: n.property, observation: n.observation } }, droppable: true });
         });
+        const off = typeof subscription === "function" ? subscription : await subscription;
+        if (!off) { refuse(`observations[${i}]`, "UNSUPPORTED", "the upstream did not accept this subscription"); continue; }
+        accepted.push(o);
         cleanups.push(off);
-      });
+      }
       honoured.observations = accepted;
     }
   }
@@ -151,6 +162,21 @@ export async function* listen(
     refuse("events", "UNAUTHORIZED", "events need the read scope (missing scope read)");
   }
 
+  // Recheck just before transport handoff too. A write on another stream can
+  // stall the session's shared writer after we have yielded a notification.
+  const canDeliver = (): boolean => {
+    if (signal.aborted || end === "unauthorized") return false;
+    try {
+      const current = authenticate();
+      if (current.canRead && current.id === principal.id && (!principal.operationsAll || current.operationsAll)) return true;
+    } catch (error) {
+      if (!(error instanceof BhmsError) || error.bhmsCode !== "UNAUTHORIZED") throw error;
+    }
+    end = "unauthorized";
+    queue.length = 0;
+    return false;
+  };
+
   const ack: Record<string, unknown> = { notifications: honoured };
   if (refused.length > 0) ack.refused = refused;
   if (eventsGap) ack.eventsGap = true;
@@ -159,15 +185,10 @@ export async function* listen(
     const closing = srv.closingSignal;
     for (;;) {
       if (signal.aborted) return; // the client is gone: say nothing more (BHMS-LIF-051)
-      try {
-        if (!authenticate().canRead) { end = "unauthorized"; queue.length = 0; }
-      } catch (error) {
-        if (!(error instanceof BhmsError) || error.bhmsCode !== "UNAUTHORIZED") throw error;
-        end = "unauthorized"; queue.length = 0;
-      }
+      if (!canDeliver()) { yield new Complete({ resultType: "complete", endReason: "unauthorized" }); return; }
       if (closing.aborted && !end) end = "shutdown";
       const item = queue.shift();
-      if (item) { yield item.note; continue; }
+      if (item) { yield { ...item.note, canDeliver }; continue; }
       if (end) { yield new Complete({ resultType: "complete", endReason: end }); return; }
       await new Promise<void>((resolve) => {
         // re-check authority periodically even when idle, so revocation ends delivery promptly (BHMS-LIF-042)

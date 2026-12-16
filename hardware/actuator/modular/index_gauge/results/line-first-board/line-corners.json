@@ -1,0 +1,51 @@
+{
+  "corners_per_state": 2048,
+  "states": {
+    "dark": {
+      "min_code": 809,
+      "max_code": 1196,
+      "volts": [
+        1.9756,
+        2.9206
+      ],
+      "max_nodal_difference_v": 4.53010224887862e-08
+    },
+    "light": {
+      "min_code": 1538,
+      "max_code": 2231,
+      "volts": [
+        3.7558,
+        5.4481
+      ],
+      "max_nodal_difference_v": 6.249764261667679e-08
+    },
+    "open": {
+      "min_code": 0,
+      "max_code": 20,
+      "volts": [
+        0.0,
+        0.0488
+      ],
+      "max_nodal_difference_v": 0.0
+    },
+    "short_24V": {
+      "min_code": 2296,
+      "max_code": 3142,
+      "volts": [
+        5.6068,
+        7.6728
+      ],
+      "max_nodal_difference_v": 6.016660059060541e-08
+    },
+    "short_0V": {
+      "min_code": 0,
+      "max_code": 20,
+      "volts": [
+        0.0,
+        0.0488
+      ],
+      "max_nodal_difference_v": 1.683721936246818e-08
+    }
+  },
+  "classification_failures": 0
+}

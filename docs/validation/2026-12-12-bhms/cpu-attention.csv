@@ -1,0 +1,13 @@
+scene,side,labels,max_score_delta,max_pixel_delta,reference_ms,sdpa_ms
+closed-reference,448,a door,1.2e-07,0.0,1562.0,1359.5
+closed-resting,384,a bag | a door | a sofa,6e-07,0.0,1367.0,1151.6
+closed-nearby,384,a bag | a door | a person | a sofa,1.13e-06,3.1e-05,1367.0,1273.9
+closed-lift,384,a bag | a door | a person | a sofa,6.6e-07,3.1e-05,1340.8,1167.0
+closed-absent,384,a door | a person | a sofa,2.4e-07,3.1e-05,1477.8,1164.1
+open-reference,448,a door,3e-07,0.0,1664.1,1410.1
+open-resting,384,a bag | a door | a sofa,2.74e-06,3.1e-05,1345.9,1127.7
+open-nearby,384,a bag | a door | a person | a sofa,2.5e-06,6.1e-05,1328.3,1155.4
+open-lift,384,a bag | a door | a person | a sofa,1.25e-06,9.2e-05,1387.2,1142.1
+open-absent,384,a door | a person | a sofa,5.13e-06,6.1e-05,1345.0,1099.5
+occlusion,384,a bag | a person | a sofa,6e-07,6.1e-05,1477.9,1106.9
+dim,384,a bag | a door | a person | a sofa,6.6e-07,3.1e-05,1283.7,1113.8

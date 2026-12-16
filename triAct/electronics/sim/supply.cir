@@ -1,0 +1,24 @@
+TriAct R4 | source capacity example at common 12 V input
+* Representative 12 V/5 A laboratory source current limit; GST60A protection
+* dynamics are not emulated. Resistance loads match system budgets only at 12 V.
+Vref request 0 12
+Breg request adapter I=min(5,max(0,(V(request)-V(adapter))/.035))
+Rfeed adapter bus .09
+Cbus bus 0 680u
+Ridle bus 0 24
+Vwork normal 0 PWL(0 0 4.99m 0 5m 1)
+Snormal bus work normal 0 SW1
+Rwork work 0 {144/(49.70-6)}
+Vover extra 0 PWL(0 0 19.99m 0 20m 1 49.99m 1 50m 0)
+Sextra bus heavy extra 0 SW1
+Rextra heavy 0 {144/(77.38-49.70)}
+.model SW1 SW(Ron=.001 Roff=1e12 Vt=.5 Vh=.01)
+.tran 5u 70m
+.control
+set wr_singlescale
+set wr_vecnames
+run
+wrdata @output v(bus) i(Vref)
+quit
+.endc
+.end

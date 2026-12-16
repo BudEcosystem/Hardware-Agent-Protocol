@@ -1,0 +1,113 @@
+{
+  "nominal_input_v": {
+    "light": 4.72079,
+    "dark": 2.43766
+  },
+  "component_faults": {
+    "Field.R1 open": {
+      "light": [
+        4.30965,
+        "light"
+      ],
+      "dark": [
+        0.0,
+        "fault"
+      ]
+    },
+    "Field.R1 short": {
+      "light": [
+        6.73356,
+        "fault"
+      ],
+      "dark": [
+        6.73356,
+        "fault"
+      ]
+    },
+    "Field.R2 open": {
+      "light": [
+        2.43766,
+        "dark"
+      ],
+      "dark": [
+        2.43766,
+        "dark"
+      ]
+    },
+    "Field.R2 short": {
+      "light": [
+        6.73356,
+        "fault"
+      ],
+      "dark": [
+        2.43766,
+        "dark"
+      ]
+    },
+    "Cabinet.R1 open": {
+      "light": [
+        6.22456,
+        "fault"
+      ],
+      "dark": [
+        5.03223,
+        "light"
+      ]
+    },
+    "Cabinet.R1 short": {
+      "light": [
+        1e-05,
+        "fault"
+      ],
+      "dark": [
+        0.0,
+        "fault"
+      ]
+    },
+    "Cabinet.R2 open": {
+      "light": [
+        0.0,
+        "fault"
+      ],
+      "dark": [
+        0.0,
+        "fault"
+      ]
+    },
+    "Cabinet.R2 short": {
+      "light": [
+        14.66818,
+        "fault"
+      ],
+      "dark": [
+        6.61261,
+        "fault"
+      ]
+    },
+    "Cabinet.R3 open": {
+      "light": [
+        17.84911,
+        "fault"
+      ],
+      "dark": [
+        9.89988,
+        "fault"
+      ]
+    },
+    "Cabinet.R3 short": {
+      "light": [
+        0.0,
+        "fault"
+      ],
+      "dark": [
+        0.0,
+        "fault"
+      ]
+    }
+  },
+  "resistive_line_false_dark_ohms": [
+    1990,
+    5640
+  ],
+  "resistive_step_ohms": 10
+}

@@ -124,6 +124,26 @@ static void test_decoders(void) {
     CHECK(bhms_dec_hello(b, n, &h) == 0 && h.epoch == 7 && h.nonce == 8 && h.last_handle == 9);
     CHECK(h.ring == 4 && h.max_active == 1 && h.max_args == 12 && h.digest8[7] == 9);
     CHECK(bhms_dec_hello(b, n + 1, &h) == -1);
+    /* Reject unsupported HELLO version bytes cleanly for both 24- and 26-byte frames. */
+    {
+        uint8_t bad_v[BHMS_LEN_HELLO_V3];
+        static const uint8_t bad_vers[] = {0u, 1u, 4u, 0xFFu};
+        size_t vi;
+        for (vi = 0; vi < sizeof bad_vers; ++vi) {
+            memcpy(bad_v, b, BHMS_LEN_HELLO);
+            bad_v[1] = bad_vers[vi];
+            CHECK(bhms_dec_hello(bad_v, BHMS_LEN_HELLO, &h) == -1);
+            bad_v[24] = 0u;
+            bad_v[25] = 0u;
+            CHECK(bhms_dec_hello(bad_v, BHMS_LEN_HELLO_V3, &h) == -1);
+        }
+        /* Version/length mismatches must also be rejected. */
+        n = bhms_enc_hello_v3(bad_v, 3, (const uint8_t[8]){9, 9, 9, 9, 9, 9, 9, 9}, 7, 8, 9, 4, 1, 12, 5, 1);
+        CHECK(bhms_dec_hello(bad_v, n, &h) == 0 && h.version == BHMS_VERSION_V3);
+        CHECK(bhms_dec_hello(bad_v, BHMS_LEN_HELLO, &h) == -1);
+        bad_v[1] = BHMS_VERSION;
+        CHECK(bhms_dec_hello(bad_v, BHMS_LEN_HELLO_V3, &h) == -1);
+    }
     n = bhms_enc_status(b, 5, 3, 0, 255);
     CHECK(bhms_dec_status(b, n, &s) == 0 && s.handle == 5 && s.progress == 255);
     n = bhms_enc_value(b, 4, 2, 0, 0, 10, 20, (const uint8_t[]){1, 2, 3, 4}, 4);
@@ -207,11 +227,47 @@ static void test_size_budget(void) {
     CHECK(w <= 64);
 }
 
+static void test_overlapping_encoders(void) {
+    uint8_t b[32];
+    bhms_valuemsg vm;
+    bhms_result res;
+    bhms_invoke inv;
+    size_t n;
+
+    /* Exact in-place overlap used by handle_read/bhms_publish (value == b + BHMS_LEN_VALUE_FIXED). */
+    memset(b, 0, sizeof b);
+    b[BHMS_LEN_VALUE_FIXED + 0] = 0xDEu;
+    b[BHMS_LEN_VALUE_FIXED + 1] = 0xADu;
+    b[BHMS_LEN_VALUE_FIXED + 2] = 0xBEu;
+    b[BHMS_LEN_VALUE_FIXED + 3] = 0xEFu;
+    n = bhms_enc_value(b, 7u, 2u, BHMS_Q_VALID, BHMS_VEV_MEASURED, 11u, 0u,
+                       b + BHMS_LEN_VALUE_FIXED, 4u);
+    CHECK(n == BHMS_LEN_VALUE_FIXED + 4u);
+    CHECK(bhms_dec_value(b, n, &vm) == 0 && vm.request == 7u && vm.n_value == 4u);
+    CHECK(vm.value[0] == 0xDEu && vm.value[1] == 0xADu && vm.value[2] == 0xBEu && vm.value[3] == 0xEFu);
+
+    /* Forward overlap where value starts at b[0] (inside header prefix). */
+    b[0] = 0x11u; b[1] = 0x22u; b[2] = 0x33u; b[3] = 0x44u;
+    n = bhms_enc_value(b, 9u, 1u, BHMS_Q_STALE, BHMS_VEV_REPORTED, 12u, 5u, b, 4u);
+    CHECK(n == BHMS_LEN_VALUE_FIXED + 4u);
+    CHECK(bhms_dec_value(b, n, &vm) == 0 && vm.request == 9u && vm.n_value == 4u);
+    CHECK(vm.value[0] == 0x11u && vm.value[1] == 0x22u && vm.value[2] == 0x33u && vm.value[3] == 0x44u);
+
+    /* Overlapping bhms_enc_result and bhms_enc_invoke. */
+    b[0] = 0xAAu; b[1] = 0xBBu;
+    n = bhms_enc_result(b, 3u, BHMS_ST_COMPLETED, BHMS_EV_MEASURED, 0u, b, 2u);
+    CHECK(bhms_dec_result(b, n, &res) == 0 && res.n_fields == 2u && res.fields[0] == 0xAAu && res.fields[1] == 0xBBu);
+    b[0] = 0x55u; b[1] = 0x66u;
+    n = bhms_enc_invoke(b, 4u, 1u, 100u, 50u, b, 2u);
+    CHECK(bhms_dec_invoke(b, n, &inv) == 0 && inv.n_args == 2u && inv.args[0] == 0x55u && inv.args[1] == 0x66u);
+}
+
 int main(void) {
     test_spec_vectors();
     test_message_layouts();
     test_decoders();
     test_values();
+    test_overlapping_encoders();
     test_stuffing_roundtrip();
     test_size_budget();
     TEST_FINISH("test_codec");

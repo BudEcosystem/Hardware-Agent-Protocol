@@ -1,0 +1,22 @@
+{
+  "$comment": "Notification delivering a stream frame.",
+  "against": "#/$defs/StreamFrameNotification",
+  "message": {
+    "jsonrpc": "2.0",
+    "method": "notifications/stream/frame",
+    "params": {
+      "frame": {
+        "streamId": "str-01",
+        "deviceId": "cam-1",
+        "source": "image",
+        "sequence": 2,
+        "acquiredAt": "2026-12-15T10:00:02.000Z",
+        "mediaType": "image/png",
+        "byteLength": 1024,
+        "digest": "sha256:9f64a747e1b97f131fabb6b447296c9b6f0201e79fb3c5356e6c77e89b6a806a",
+        "delivery": "blob-ref",
+        "blobId": "blob-03"
+      }
+    }
+  }
+}

@@ -1,0 +1,491 @@
+{
+  "passed": true,
+  "parked_challenge": true,
+  "dark_wire": false,
+  "clock_error_deg": 0.0,
+  "beam_radius_mm": 0.4,
+  "scenario": "web conductor opens at A",
+  "input_type": "supervised",
+  "wire_opens_at": "A",
+  "slip_at_break": true,
+  "physical_registration_valid": false,
+  "model": null,
+  "structured_report": null,
+  "assembly": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+  "answer": {
+    "passed": false,
+    "last_station": "A"
+  },
+  "operations": [
+    {
+      "operationId": "op-18ed7fdefed11d77f80527282a",
+      "operationKey": "g-laptm3pfvz3w2q6vtvy4arostj",
+      "keyOrigin": "client",
+      "kind": "action",
+      "deviceId": "triact-89ea40a0e7071430-9d1716ab58604ed7",
+      "action": "move_to",
+      "programDigest": null,
+      "parentOperationId": null,
+      "arguments": {
+        "configuration": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+        "target": [
+          -15.0
+        ]
+      },
+      "admittedArguments": {
+        "configuration": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+        "target": [
+          -15.0
+        ],
+        "synchronized": false
+      },
+      "requestDigest": "sha256:e86b260e9a9c1abee3b7c126384dd8c5a14dc4d3387182a4e80b083214903b46",
+      "state": "completed",
+      "cancel": {
+        "state": "none",
+        "reason": null,
+        "requestedAt": null
+      },
+      "effect": "unverified",
+      "evidence": {
+        "kind": "reported",
+        "observations": null
+      },
+      "require": null,
+      "leaseId": "lease-18ed7fdefea249d444482011fd",
+      "fence": 1,
+      "deadlineAt": null,
+      "result": [
+        -15.002094240201325
+      ],
+      "error": null,
+      "progress": null,
+      "createdAt": "2026-12-02T17:27:02.125267Z",
+      "updatedAt": "2026-12-02T17:27:02.514761Z",
+      "upstream": null,
+      "history": null
+    }
+  ],
+  "final_joint_deg": [
+    -15.002094240201325
+  ],
+  "physical_observations": [
+    {
+      "encoder_deg": 0.0,
+      "states": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "optical": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "fixture_clock_deg": 0.0,
+      "broken": null,
+      "adc_codes": {
+        "A": {
+          "web": [
+            0,
+            428,
+            761,
+            1020,
+            1222,
+            1379,
+            1502,
+            1597,
+            1672,
+            1729,
+            1775,
+            1810,
+            1837,
+            1858,
+            1875,
+            1888,
+            1898,
+            1906,
+            1912,
+            1916,
+            1920
+          ],
+          "hole": [
+            0,
+            428,
+            761,
+            1020,
+            1222,
+            1379,
+            1502,
+            1597,
+            1672,
+            1729,
+            1775,
+            1810,
+            1837,
+            1858,
+            1875,
+            1888,
+            1898,
+            1906,
+            1912,
+            1916,
+            1920
+          ]
+        },
+        "B": {
+          "web": [
+            0,
+            428,
+            761,
+            1020,
+            1222,
+            1379,
+            1502,
+            1597,
+            1672,
+            1729,
+            1775,
+            1810,
+            1837,
+            1858,
+            1875,
+            1888,
+            1898,
+            1906,
+            1912,
+            1916,
+            1920
+          ],
+          "hole": [
+            0,
+            428,
+            761,
+            1020,
+            1222,
+            1379,
+            1502,
+            1597,
+            1672,
+            1729,
+            1775,
+            1810,
+            1837,
+            1858,
+            1875,
+            1888,
+            1898,
+            1906,
+            1912,
+            1916,
+            1920
+          ]
+        }
+      },
+      "window_end_ms": 100
+    },
+    {
+      "encoder_deg": -15.002094240201325,
+      "states": {
+        "A": {
+          "web": "fault",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "optical": {
+        "A": {
+          "web": "light",
+          "hole": "light"
+        },
+        "B": {
+          "web": "light",
+          "hole": "light"
+        }
+      },
+      "fixture_clock_deg": 90.0,
+      "broken": [
+        "A",
+        "web"
+      ],
+      "adc_codes": {
+        "A": {
+          "web": [
+            1920,
+            1495,
+            1165,
+            907,
+            706,
+            550,
+            428,
+            334,
+            260,
+            202,
+            158,
+            123,
+            96,
+            74,
+            58,
+            45,
+            35,
+            27,
+            21,
+            17,
+            13
+          ],
+          "hole": [
+            1920,
+            1923,
+            1925,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1931,
+            1932,
+            1932,
+            1932,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933
+          ]
+        },
+        "B": {
+          "web": [
+            1920,
+            1923,
+            1925,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1931,
+            1932,
+            1932,
+            1932,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933
+          ],
+          "hole": [
+            1920,
+            1923,
+            1925,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1931,
+            1932,
+            1932,
+            1932,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933,
+            1933
+          ]
+        }
+      },
+      "window_end_ms": 200
+    }
+  ],
+  "calls": [
+    {
+      "name": "bhms_find",
+      "arguments": {},
+      "result": {
+        "devices": [
+          {
+            "deviceId": "rig/index-eyes",
+            "name": "Indexing station through-beam receivers",
+            "summary": "",
+            "capabilities": [],
+            "tags": [],
+            "status": "unknown",
+            "digest": "sha256:fb61d2ba8df37d509a96a6e5eecff99a4d19f6fc6022f027dbf440fbe3b32b22",
+            "actions": [],
+            "properties": [
+              "beam_states"
+            ]
+          },
+          {
+            "deviceId": "rig/triact-89ea40a0e7071430-9d1716ab58604ed7",
+            "name": "TriAct modular arm simulator",
+            "summary": "Simulated serial chain. Read assembly before requesting motion.",
+            "capabilities": [
+              "triact.arm.modular"
+            ],
+            "tags": [
+              "simulation"
+            ],
+            "status": "unknown",
+            "digest": "sha256:3c41bebcc290863085083847e8f758a1a573f8b59b05813e8cafc55199d5df56",
+            "actions": [
+              "move_to"
+            ],
+            "properties": [
+              "assembly",
+              "joint_positions",
+              "modules",
+              "tool_center",
+              "working_point_mm"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/triact-89ea40a0e7071430-9d1716ab58604ed7",
+        "property": "assembly",
+        "fresh": true
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+          "evidence": "reported",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:27:02.097686Z",
+          "receivedAt": "2026-12-02T17:27:02.097896Z",
+          "ageMs": 2,
+          "sequence": 1,
+          "epoch": "1022c0c409621e55:8ec1cb23"
+        }
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/index-eyes",
+        "property": "beam_states",
+        "fresh": true
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "{\"A\": {\"web\": \"light\", \"hole\": \"light\"}, \"B\": {\"web\": \"light\", \"hole\": \"light\"}}",
+          "evidence": "simulated",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:27:02.103756Z",
+          "receivedAt": "2026-12-02T17:27:02.112735Z",
+          "ageMs": 10,
+          "sequence": 1,
+          "epoch": "1022c0c409621e55:8ec1cb23"
+        }
+      }
+    },
+    {
+      "name": "bhms_invoke",
+      "arguments": {
+        "device_id": "rig/triact-89ea40a0e7071430-9d1716ab58604ed7",
+        "action": "move_to",
+        "arguments": {
+          "configuration": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+          "target": [
+            -15.0
+          ]
+        },
+        "operation_key": "index-A",
+        "wait_ms": 5000
+      },
+      "result": {
+        "resultType": "complete",
+        "operation": {
+          "operationId": "op-18ed7fdeff20d144279a47f521",
+          "operationKey": "index-A",
+          "keyOrigin": "client",
+          "kind": "action",
+          "deviceId": "rig/triact-89ea40a0e7071430-9d1716ab58604ed7",
+          "action": "move_to",
+          "arguments": {
+            "configuration": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+            "target": [
+              -15.0
+            ]
+          },
+          "admittedArguments": {
+            "configuration": "89ea40a0e7071430e71f7b334ca54866740ef3efd832a0d3a75f29ae62267401",
+            "target": [
+              -15.0
+            ],
+            "synchronized": false
+          },
+          "requestDigest": "sha256:1dfa603e1dc29c99d650ecbdd5a64a93468dca99898c20f0c6d7c96d0b86b9ba",
+          "state": "completed",
+          "cancel": {
+            "state": "none"
+          },
+          "effect": "unverified",
+          "evidence": {
+            "kind": "reported"
+          },
+          "leaseId": "lease-18ed7fdefe8e97f527b965615a",
+          "fence": 1,
+          "result": [
+            -15.002094240201325
+          ],
+          "createdAt": "2026-12-02T17:27:02.130488Z",
+          "updatedAt": "2026-12-02T17:27:02.516588Z"
+        },
+        "replayed": false
+      }
+    },
+    {
+      "name": "bhms_read",
+      "arguments": {
+        "device_id": "rig/index-eyes",
+        "property": "beam_states",
+        "fresh": true
+      },
+      "result": {
+        "resultType": "complete",
+        "observation": {
+          "value": "{\"A\": {\"web\": \"fault\", \"hole\": \"light\"}, \"B\": {\"web\": \"light\", \"hole\": \"light\"}}",
+          "evidence": "simulated",
+          "quality": "valid",
+          "acquiredAt": "2026-12-02T17:27:02.524073Z",
+          "receivedAt": "2026-12-02T17:27:02.534486Z",
+          "ageMs": 11,
+          "sequence": 2,
+          "epoch": "1022c0c409621e55:8ec1cb23"
+        }
+      }
+    }
+  ],
+  "inference": []
+}

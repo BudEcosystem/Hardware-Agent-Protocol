@@ -1,0 +1,19 @@
+digraph Interposer {
+ graph [rankdir=LR, bgcolor="white", pad="0.35", nodesep="0.35", ranksep="0.42", fontname="DejaVu Sans", fontsize=20, labelloc=t, label="Dock interposer   |   Motor power and discharge"]
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, color="#90A5AA", fillcolor="#eff4f4", margin="0.15,0.10"]
+ edge [fontname="DejaVu Sans", fontsize=9, color="#344d58", arrowsize=.65]
+ x [label="AX03 stand tile J2.5\nUpstream 0.299 A eFuse + K1"]
+ y [label="AX04 stand tile J2.5\nUpstream 0.299 A eFuse + K1"]
+ e [label="Hub J24.5\nUpstream 1.99 A eFuse + K1"]
+ k1 [label="Interposer K1\nNO 43–44", fillcolor="#e1eddb"]; k2 [label="Interposer K2\nNO 43–44", fillcolor="#e1eddb"]
+ k1y [label="Interposer K1\nNO 53–54", fillcolor="#e1eddb"]; k2y [label="Interposer K2\nNO 53–54", fillcolor="#e1eddb"]
+ k3 [label="Interposer K3\nNO 43–44", fillcolor="#dae6ef"]; k4 [label="Interposer K4\nNO 43–44", fillcolor="#dae6ef"]
+ ox [label="Hub J13.5 → J20.15\nAX03 motor"]
+ oy [label="Hub J14.5 → J20.20\nAX04 motor"]
+ oe [label="Binder EXT contact 5\nLoader J1.5 and current AX09 motion"]
+ dx [label="K1 NC 31–32 + 22 Ω\n680 Ω permanent fallback\nAX03 private return", fillcolor="#fbf1df"]
+ dy [label="K2 NC 31–32 + 22 Ω\n680 Ω permanent fallback\nAX04 private return", fillcolor="#fbf1df"]
+ de [label="K3/K4 parallel NC 31–32 + 47 Ω\n680 Ω permanent fallback\nEXT private motion return", fillcolor="#fbf1df"]
+ x->k1->k2->ox; y->k1y->k2y->oy; e->k3->k4->oe; ox->dx; oy->dy; oe->de
+ {rank=same;x;y;e} {rank=same;k1;k1y;k3} {rank=same;k2;k2y;k4} {rank=same;ox;oy;oe} {rank=same;dx;dy;de}
+}

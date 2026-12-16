@@ -1,0 +1,89 @@
+[
+  {
+    "devices": [
+      "arm/bhms-arm",
+      "carousel/carousel-1",
+      "lab/interlock-1",
+      "lab/laser-1",
+      "lab/microscope-1",
+      "lab/pump-1",
+      "mcu/bench-rig",
+      "smu/keithley-sim",
+      "thermal/reactor-1"
+    ],
+    "fixture_plane_um": -32.5,
+    "focus_um": -32.5,
+    "restored_um": 0.0,
+    "observationEvidence": "simulated",
+    "challengedReads": 40,
+    "tool_calls": 114,
+    "exposures": 34,
+    "sequenceDigest": "1cc5564d0b906fc0c7caf53cc9167f89d4c681603ee055096e9a0ecc1a43121e"
+  },
+  {
+    "devices": [
+      "arm/bhms-arm",
+      "carousel/carousel-1",
+      "lab/interlock-1",
+      "lab/laser-1",
+      "lab/microscope-1",
+      "lab/pump-1",
+      "mcu/bench-rig",
+      "smu/keithley-sim",
+      "thermal/reactor-1"
+    ],
+    "fixture_plane_um": 11.0,
+    "focus_um": 11.0,
+    "restored_um": 0.0,
+    "observationEvidence": "simulated",
+    "challengedReads": 40,
+    "tool_calls": 114,
+    "exposures": 34,
+    "sequenceDigest": "1130df27d545c801407bbc9ceeacd1ed837a97d3e8e5961ecbaad9ab2013eba6"
+  },
+  {
+    "devices": [
+      "arm/bhms-arm",
+      "carousel/carousel-1",
+      "lab/interlock-1",
+      "lab/laser-1",
+      "lab/microscope-1",
+      "lab/pump-1",
+      "mcu/bench-rig",
+      "smu/keithley-sim",
+      "thermal/reactor-1"
+    ],
+    "fixture_plane_um": 36.5,
+    "focus_um": 36.5,
+    "restored_um": 0.0,
+    "observationEvidence": "simulated",
+    "challengedReads": 40,
+    "tool_calls": 114,
+    "exposures": 34,
+    "sequenceDigest": "e83bfe5e444ec21d7739b0c9d8f2f329e463076b5bb42a588e09d0f248816491"
+  },
+  {
+    "devices": [
+      "lab/interlock-1",
+      "lab/laser-1",
+      "lab/microscope-1",
+      "lab/pump-1",
+      "smu/keithley-sim",
+      "thermal/reactor-1"
+    ],
+    "fixture_plane_um": 27.5,
+    "focus_um": 27.5,
+    "restored_um": 0,
+    "observationEvidence": "simulated",
+    "challengedReads": 40,
+    "tool_calls": 116,
+    "uniqueCommands": 69,
+    "matchingLiveFrames": 34,
+    "lostReplies": [
+      "move_stage",
+      "snap"
+    ],
+    "exposures": 34,
+    "sequenceDigest": "7617e798a6527cf9bff4471bee3f9583bd12f79390eb5fe7d9c820a65007252e"
+  }
+]
